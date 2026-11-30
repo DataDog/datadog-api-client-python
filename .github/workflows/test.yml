@@ -43,6 +43,36 @@ jobs:
       - name: Build each split package and import it with only the core
         run: ./scripts/check-packages.sh
 
+  bdd:
+    name: Run BDD scenarios
+    if: >
+      github.event_name == 'push' ||
+      (github.event.pull_request.draft == false &&
+       !contains(github.event.pull_request.labels.*.name, 'ci/skip') &&
+       !contains(github.event.pull_request.head.ref, 'datadog-api-spec/test/'))
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Python ${{ matrix.python-version }}
+        if: hashFiles('package-mapping.json') != ''
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the test requirements and every split package
+        if: hashFiles('package-mapping.json') != ''
+        run: |
+          pip install --disable-pip-version-check -r tests/requirements.txt
+          pip install --disable-pip-version-check $(for package in packages/*; do printf -- '-e %s ' "$package"; done)
+      - name: Run the scenarios against the generated test server
+        if: hashFiles('package-mapping.json') != ''
+        run: python -m pytest tests -vvv
+        env:
+          DD_USE_GENERATED_TESTS: "true"
+
   report:
     runs-on: ubuntu-latest
     permissions:
@@ -50,6 +80,7 @@ jobs:
     if: always() && github.event_name == 'pull_request' && contains(github.event.pull_request.head.ref, 'datadog-api-spec/split/generated/')
     needs:
       - check-packages
+      - bdd
     steps:
       - name: Get dd-octo-sts token
         id: octo-sts
@@ -68,6 +99,6 @@ jobs:
           github-token: ${{ steps.octo-sts.outputs.token }}
           owner: ddoghq
           repo: datadog-api-spec
-          status: ${{ needs.check-packages.result == 'cancelled' && 'pending' || needs.check-packages.result == 'success' && 'success' || 'failure' }}
+          status: ${{ (needs.check-packages.result == 'cancelled' || needs.bdd.result == 'cancelled') && 'pending' || (needs.check-packages.result == 'success' && needs.bdd.result == 'success') && 'success' || 'failure' }}
           context: v3/unit
           pull-request: ${{ steps.get_pr_number.outputs.spec_pr }}
