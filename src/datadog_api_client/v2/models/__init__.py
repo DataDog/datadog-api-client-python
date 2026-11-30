@@ -10338,6 +10338,7 @@ from datadog_api_client.v2.model.product_analytics_sankey_response_attributes im
     ProductAnalyticsSankeyResponseAttributes,
 )
 from datadog_api_client.v2.model.product_analytics_sankey_response_data import ProductAnalyticsSankeyResponseData
+from datadog_api_client.v2.model.product_analytics_sankey_response_meta import ProductAnalyticsSankeyResponseMeta
 from datadog_api_client.v2.model.product_analytics_sankey_response_type import ProductAnalyticsSankeyResponseType
 from datadog_api_client.v2.model.product_analytics_sankey_search import ProductAnalyticsSankeySearch
 from datadog_api_client.v2.model.product_analytics_sankey_time import ProductAnalyticsSankeyTime
@@ -21621,6 +21622,7 @@ __all__ = [
     "ProductAnalyticsSankeyResponse",
     "ProductAnalyticsSankeyResponseAttributes",
     "ProductAnalyticsSankeyResponseData",
+    "ProductAnalyticsSankeyResponseMeta",
     "ProductAnalyticsSankeyResponseType",
     "ProductAnalyticsSankeySearch",
     "ProductAnalyticsSankeyTime",

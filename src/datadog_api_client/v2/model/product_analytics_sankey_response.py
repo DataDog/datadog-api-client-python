@@ -3,16 +3,19 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    unset,
+    UnsetType,
 )
 
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.product_analytics_sankey_response_data import ProductAnalyticsSankeyResponseData
+    from datadog_api_client.v2.model.product_analytics_sankey_response_meta import ProductAnalyticsSankeyResponseMeta
 
 
 class ProductAnalyticsSankeyResponse(ModelNormal):
@@ -21,23 +24,38 @@ class ProductAnalyticsSankeyResponse(ModelNormal):
         from datadog_api_client.v2.model.product_analytics_sankey_response_data import (
             ProductAnalyticsSankeyResponseData,
         )
+        from datadog_api_client.v2.model.product_analytics_sankey_response_meta import (
+            ProductAnalyticsSankeyResponseMeta,
+        )
 
         return {
             "data": (ProductAnalyticsSankeyResponseData,),
+            "meta": (ProductAnalyticsSankeyResponseMeta,),
         }
 
     attribute_map = {
         "data": "data",
+        "meta": "meta",
     }
 
-    def __init__(self_, data: ProductAnalyticsSankeyResponseData, **kwargs):
+    def __init__(
+        self_,
+        data: ProductAnalyticsSankeyResponseData,
+        meta: Union[ProductAnalyticsSankeyResponseMeta, UnsetType] = unset,
+        **kwargs,
+    ):
         """
         Response for a Sankey diagram query.
 
         :param data: The single JSON:API resource holding a computed Sankey diagram. Its attributes contain the
             nodes of every column and the links that carry sessions between them.
         :type data: ProductAnalyticsSankeyResponseData
+
+        :param meta: Metadata for a Sankey diagram response.
+        :type meta: ProductAnalyticsSankeyResponseMeta, optional
         """
+        if meta is not unset:
+            kwargs["meta"] = meta
         super().__init__(kwargs)
 
         self_.data = data
