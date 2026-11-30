@@ -1,0 +1,29 @@
+repos:
+- repo: local
+  hooks:
+  - id: docs
+    name: Format documentation
+    stages: [manual]
+    language: node
+    language_version: 20.5.0
+    entry: prettier --write --list-different --ignore-unknown README.md
+    "types": [text]
+    files: 'README.md'
+    pass_filenames: false
+    additional_dependencies:
+      # When updating the version of prettier, make sure to check the  pre-commit file
+      # And keep the `entry` here up to date https://github.com/pre-commit/mirrors-prettier/blob/master/.pre-commit-hooks.yaml
+      - prettier@3.0.0
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.1.4
+  hooks:
+  - id: ruff
+    entry: ruff --fix --quiet --exit-zero --fixable I001,F401 --ignore E501 packages
+    pass_filenames: false
+  - id: ruff-format
+    entry: ruff format packages
+    pass_filenames: false
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+    - id: check-case-conflict
