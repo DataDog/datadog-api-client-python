@@ -268,16 +268,21 @@ def package_classes():
         version, monolith_class, method = record["monolith"].split(".")
         module = "datadog_api_client_" + record["package"].removeprefix(DISTRIBUTION_PREFIX).replace("-", "_")
         key = (version, normalize_identifier(monolith_class), normalize_identifier(method))
-        result[key] = (f"{module}.{version}.apis", record["class"])
+        result[key] = (f"{module}.{record['namespace']}.apis", record["class"])
     return result
 
 
 def package_api(client, version, name, operation_id):
     """Instantiate the split API class that holds a monolith tag's operation."""
     key = (version, normalize_identifier(f"{name}Api"), normalize_identifier(operation_id))
-    if key not in package_classes():
-        raise NameError(f"No split package holds {version} {name}.{operation_id} in {PACKAGE_MAPPING.name}")
-    module, class_name = package_classes()[key]
+    try:
+        module, class_name = package_classes()[key]
+    except KeyError:
+        msg = (
+            f"No split package holds {version} {name}.{operation_id} in {PACKAGE_MAPPING.name}: "
+            f"give the {name!r} tag a package, or the operation an x-datadog-package-tag override"
+        )
+        raise NameError(msg) from None
     return getattr(importlib.import_module(module), class_name)(client)
 
 
