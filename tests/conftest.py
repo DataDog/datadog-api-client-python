@@ -42,7 +42,6 @@ import functools
 import json
 import logging
 import pathlib
-import pkgutil
 import re
 import subprocess
 import sys
@@ -58,10 +57,10 @@ from dateutil.relativedelta import relativedelta
 from jinja2 import Template, Environment, meta
 from pytest_bdd import given, parsers, then, when
 
-from datadog_api_client import exceptions
-from datadog_api_client.api_client import ApiClient, Endpoint
-from datadog_api_client.configuration import Configuration
-from datadog_api_client.model_utils import OpenApiModel, file_type, data_to_dict
+from datadog_api_client_core import exceptions
+from datadog_api_client_core.api_client import ApiClient, Endpoint
+from datadog_api_client_core.configuration import Configuration
+from datadog_api_client_core.model_utils import OpenApiModel, file_type, data_to_dict
 
 logging.basicConfig()
 
@@ -74,6 +73,8 @@ GENERATED_TEST_SERVER = GENERATED_TEST_ROOT / "test-server"
 GENERATED_TEST_PORT = os.getenv("DD_TEST_SERVER_PORT", "18082")
 GENERATED_TESTS_ENABLED = os.getenv("DD_USE_GENERATED_TESTS", "false").lower() == "true"
 GENERATED_TEST_RUNNER_BANNER = "=== Using Generated Test Runner ==="
+PACKAGE_MAPPING = pathlib.Path(__file__).parent.parent / "package-mapping.json"
+DISTRIBUTION_PREFIX = "datadog-api-client-"
 
 if GENERATED_TESTS_ENABLED and RECORD == "false" and GENERATED_TEST_SERVER.is_file():
     os.environ.setdefault("DD_TEST_RUNNER_DATA", str(GENERATED_TEST_ROOT / "test-runner-data"))
@@ -259,23 +260,25 @@ def find_identifier(value, candidates):
     return matches[0] if matches else None
 
 
-@functools.lru_cache
-def generated_api_module(package_name, name):
-    """Import the generated API module matching an OpenAPI tag."""
-    api_package = importlib.import_module(f"{package_name}.api")
-    modules = [module.name for module in pkgutil.iter_modules(api_package.__path__) if module.name.endswith("_api")]
-    module_name = find_identifier(name, (module.removesuffix("_api") for module in modules))
-    if module_name is None:
-        raise NameError(f"No generated API module for {name!r} in {package_name}")
-    return importlib.import_module(f"{package_name}.api.{module_name}_api")
+@functools.cache
+def package_classes():
+    """Index package-mapping.json by version, monolith class and method, all normalized."""
+    result = {}
+    for record in json.loads(PACKAGE_MAPPING.read_text()):
+        version, monolith_class, method = record["monolith"].split(".")
+        module = "datadog_api_client_" + record["package"].removeprefix(DISTRIBUTION_PREFIX).replace("-", "_")
+        key = (version, normalize_identifier(monolith_class), normalize_identifier(method))
+        result[key] = (f"{module}.{version}.apis", record["class"])
+    return result
 
 
-def generated_api_class(module, name):
-    """Return the generated API class matching an OpenAPI tag."""
-    class_name = find_identifier(f"{name}Api", (candidate for candidate in vars(module) if candidate.endswith("Api")))
-    if class_name is None:
-        raise NameError(f"No generated API class for {name!r} in {module.__name__}")
-    return getattr(module, class_name)
+def package_api(client, version, name, operation_id):
+    """Instantiate the split API class that holds a monolith tag's operation."""
+    key = (version, normalize_identifier(f"{name}Api"), normalize_identifier(operation_id))
+    if key not in package_classes():
+        raise NameError(f"No split package holds {version} {name}.{operation_id} in {PACKAGE_MAPPING.name}")
+    module, class_name = package_classes()[key]
+    return getattr(importlib.import_module(module), class_name)(client)
 
 
 def generated_operation_name(api, operation_id):
@@ -572,11 +575,6 @@ def a_valid_application_key(configuration):
 
 
 @pytest.fixture(scope="module")
-def package_name(api_version):
-    return "datadog_api_client." + api_version
-
-
-@pytest.fixture(scope="module")
 def undo_operations():
     result = {}
     for version in ("v1", "v2"):
@@ -620,34 +618,29 @@ def client(configuration, test_server_session):
 
 
 @given(parsers.parse('an instance of "{name}" API'))
-def api(context, package_name, client, name):
-    """Return an API instance."""
-    package = generated_api_module(package_name, name)
-    context["api"] = {
-        "api": generated_api_class(package, name)(client),
-        "name": name,
-        "package": package_name,
-        "calls": [],
-    }
+def api(context, name):
+    """Record the monolith API name; the split class is chosen per operation."""
+    context["api"] = {"name": name, "calls": []}
 
 
 @given(parsers.parse('operation "{name}" enabled'))
-def operation_enabled(client, context, name):
+def operation_enabled(client, context, api_version, name):
     """Enable the unstable operation specific in the clause."""
-    operation_name = generated_operation_name(context["api"]["api"], name)
+    api = package_api(client, api_version, context["api"]["name"], name)
+    operation_name = generated_operation_name(api, name)
     client.configuration.unstable_operations[operation_name] = True
 
 
 @given(parsers.parse('new "{name}" request'))
-def api_request(configuration, context, name):
+def api_request(client, context, api_version, name):
     """Call an endpoint."""
     if test_runner_enabled():
         return
-    api = context["api"]
-    operation_name = generated_operation_name(api["api"], name)
+    api = package_api(client, api_version, context["api"]["name"], name)
+    operation_name = generated_operation_name(api, name)
     context["api_request"] = {
-        "api": api["api"],
-        "request": getattr(api["api"], operation_name),
+        "api": api,
+        "request": getattr(api, operation_name),
         "args": [],
         "kwargs": {},
         "response": (None, None, None),
@@ -655,28 +648,9 @@ def api_request(configuration, context, name):
 
 
 @given(parsers.parse('new "{name}" with version "{version}" request'))
-def versioned_api_request(context, client, api_version, name, version):
-    """Call an endpoint using its versioned client namespace."""
-    api_name = context["api"]["name"]
-    package_name = "datadog_api_client.{}_{}".format(api_version, version.replace("-", ""))
-    package = generated_api_module(package_name, api_name)
-    api_instance = generated_api_class(package, api_name)(client)
-    context["api"] = {
-        "api": api_instance,
-        "name": api_name,
-        "package": package_name,
-        "calls": [],
-    }
-    if test_runner_enabled():
-        return
-    operation_name = generated_operation_name(api_instance, name)
-    context["api_request"] = {
-        "api": api_instance,
-        "request": getattr(api_instance, operation_name),
-        "args": [],
-        "kwargs": {},
-        "response": (None, None, None),
-    }
+def versioned_api_request(api_version, name, version):
+    """Fail, because split packages have no versioned client namespaces."""
+    raise NotImplementedError(f"split packages are base-only: no {api_version} {version} namespace for {name}")
 
 
 @given(parsers.parse("body with value {data}"))
@@ -689,12 +663,11 @@ def request_body(context, data):
 
 
 @given(parsers.parse('body from file "{path}"'))
-def request_body_from_file(context, path, package_name):
+def request_body_from_file(context, path, api_version):
     """Set request body."""
     if test_runner_enabled():
         return
-    version = package_name.split(".")[-1]
-    with test_feature_path(version, path).open() as f:
+    with test_feature_path(api_version, path).open() as f:
         data = f.read()
     tpl = Template(data).render(**context)
     context["api_request"]["kwargs"]["body"] = tpl
@@ -763,11 +736,11 @@ def assert_no_unparsed(data):
 def prepare_test_runner_request(context, client, api_version, request, path_parameters):
     """Build the SDK invocation from a generated, language-neutral plan."""
     plan = _test_runner_plan(request, api_version)
-    api = context["api"]
-    operation_name = generated_operation_name(api["api"], plan["operation_id"])
+    api = package_api(client, api_version, context["api"]["name"], plan["operation_id"])
+    operation_name = generated_operation_name(api, plan["operation_id"])
     api_request = {
-        "api": api["api"],
-        "request": getattr(api["api"], operation_name),
+        "api": api,
+        "request": getattr(api, operation_name),
         "args": [],
         "kwargs": {},
         "response": (None, None, None),
@@ -786,7 +759,7 @@ def prepare_test_runner_request(context, client, api_version, request, path_para
             value = glom(context, source["path"])
         else:
             value = _materialize_test_value(source["value"], context)
-        param_name = generated_parameter_name(api["api"], operation_name, parameter["name"])
+        param_name = generated_parameter_name(api, operation_name, parameter["name"])
         api_request["kwargs"][param_name] = json.dumps(value)
         path_parameters[parameter["name"]] = value
         path_parameters[param_name] = value
@@ -798,7 +771,6 @@ def build_given(version, operation):
     @sleep_after_request
     def wrapper(context, undo, test_server_session):
         name = operation["tag"].replace(" ", "")
-        package_name = f"datadog_api_client.{version}"
 
         # make sure we have a fresh instance of API client and configuration
         configuration = build_configuration(test_server_session)
@@ -807,13 +779,11 @@ def build_given(version, operation):
         configuration.check_input_type = False
         configuration.return_http_data_only = True
 
-        package = generated_api_module(package_name, operation["tag"])
         with ApiClient(configuration) as client:
             _add_test_server_session(client, test_server_session)
-            api = generated_api_class(package, name)(client)
+            api = package_api(client, version, name, operation["operationId"])
             operation_name = generated_operation_name(api, operation["operationId"])
-            if operation_name in configuration.unstable_operations:
-                configuration.unstable_operations[operation_name] = True
+            configuration.unstable_operations[operation_name] = True
             operation_method = getattr(api, operation_name)
             params_map = getattr(api, f"_{operation_name}_endpoint").params_map
 
@@ -841,7 +811,7 @@ def build_given(version, operation):
 
             # register undo method
             def undo_operation():
-                return undo(api, version, operation_name, result, request_body, client=client)
+                return undo(version, operation_name, result, request_body, client=client)
 
             if tracer:
                 undo_operation = tracer.wrap(name="undo", resource=operation["step"])(undo_operation)
@@ -884,10 +854,10 @@ def path_parameters():
 
 
 @pytest.fixture
-def undo(package_name, undo_operations, client, path_parameters):
+def undo(undo_operations, client, path_parameters):
     """Clean after operation."""
 
-    def cleanup(api, version, operation_id, response, request, client=client):
+    def cleanup(version, operation_id, response, request, client=client):
         operation = undo_operations.get(version, {}).get(normalize_identifier(operation_id))
         if operation is None:
             raise NotImplementedError((version, operation_id))
@@ -898,13 +868,10 @@ def undo(package_name, undo_operations, client, path_parameters):
         if operation["type"] != "unsafe":
             return
 
-        # If Undo tag is not the same as the the operation tag.
-        # For example, Service Accounts use the DisableUser operation to undo, which is part of Users.
-        if "tag" in operation and operation["base_tag"] != operation["tag"]:
-            undo_tag = operation["tag"]
-            undo_name = undo_tag.replace(" ", "")
-            undo_package = generated_api_module(package_name, undo_tag)
-            api = generated_api_class(undo_package, undo_name)(client)
+        # An undo may name another tag (Service Accounts undo with Users' DisableUser), and an override may
+        # place the undo operation in another class than the call it undoes.
+        undo_name = operation.get("tag", operation["base_tag"]).replace(" ", "")
+        api = package_api(client, version, undo_name, operation["operationId"])
 
         operation_name = generated_operation_name(api, operation["operationId"])
         method = getattr(api, operation_name)
@@ -927,8 +894,7 @@ def undo(package_name, undo_operations, client, path_parameters):
                 extract_parameters(kwargs, request, parameter, parameter_name)
             else:  # response or default
                 extract_parameters(kwargs, response, parameter, parameter_name)
-        if operation_name in client.configuration.unstable_operations:
-            client.configuration.unstable_operations[operation_name] = True
+        client.configuration.unstable_operations[operation_name] = True
 
         try:
             method(**kwargs)
@@ -972,13 +938,12 @@ def execute_request(undo, context, client, api_version, request, path_parameters
     if "skip-validation" not in request.node.__scenario_report__.scenario.tags:
         assert_no_unparsed(response[0])
 
-    api = api_request["api"]
     operation_id = api_request["request"].__name__
     response = api_request["response"][0]
     request_body = api_request.get("kwargs", {}).get("body", "")
 
     def undo_operation():
-        return undo(api, api_version, operation_id, response, request_body)
+        return undo(api_version, operation_id, response, request_body)
 
     if tracer:
         undo_operation = tracer.wrap(name="undo", resource="execute request")(undo_operation)
