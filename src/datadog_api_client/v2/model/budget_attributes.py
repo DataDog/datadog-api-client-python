@@ -39,6 +39,7 @@ class BudgetAttributes(ModelNormal):
             "created_by": (str,),
             "end_month": (int,),
             "entries": ([BudgetWithEntriesDataAttributesEntriesItems],),
+            "id": (str,),
             "metrics_query": (str,),
             "name": (str,),
             "org_id": (int,),
@@ -58,6 +59,7 @@ class BudgetAttributes(ModelNormal):
         "created_by": "created_by",
         "end_month": "end_month",
         "entries": "entries",
+        "id": "id",
         "metrics_query": "metrics_query",
         "name": "name",
         "org_id": "org_id",
@@ -78,6 +80,7 @@ class BudgetAttributes(ModelNormal):
         created_by: Union[str, UnsetType] = unset,
         end_month: Union[int, UnsetType] = unset,
         entries: Union[List[BudgetWithEntriesDataAttributesEntriesItems], UnsetType] = unset,
+        id: Union[str, UnsetType] = unset,
         metrics_query: Union[str, UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
         org_id: Union[int, UnsetType] = unset,
@@ -114,6 +117,12 @@ class BudgetAttributes(ModelNormal):
 
         :param entries: The list of monthly budget entries.
         :type entries: [BudgetWithEntriesDataAttributesEntriesItems], optional
+
+        :param id: The identifier of the budget to update, as an alternative to ``data.id``.
+            Omit both identifiers to create a new budget.
+            Only used in requests; the response returns the identifier in ``data.id``.
+            If both are provided, ``data.attributes.id`` takes precedence.
+        :type id: str, optional
 
         :param metrics_query: The cost query used to track against the budget.
         :type metrics_query: str, optional
@@ -155,6 +164,8 @@ class BudgetAttributes(ModelNormal):
             kwargs["end_month"] = end_month
         if entries is not unset:
             kwargs["entries"] = entries
+        if id is not unset:
+            kwargs["id"] = id
         if metrics_query is not unset:
             kwargs["metrics_query"] = metrics_query
         if name is not unset:
