@@ -1139,6 +1139,14 @@ Feature: Feature Flags
     When the request is sent
     Then the response status is 400 Bad Request
 
+  @generated @skip @team:ddoghq/feature-flags
+  Scenario: Update a feature flag returns "Created - A distribution channel suggestion was created because approval is required. No flag fields were updated." response
+    Given new "UpdateFeatureFlag" request
+    And request contains "feature_flag_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "Updated description for feature flag XYZ789", "json_schema": "{\"type\": \"object\", \"properties\": {\"enabled\": {\"type\": \"boolean\"}}}", "name": "Updated Feature Flag XYZ789", "tags": ["team:feature-flagging"]}, "type": "feature-flags"}}
+    When the request is sent
+    Then the response status is 201 Created - A distribution channel suggestion was created because approval is required. No flag fields were updated.
+
   @skip @team:ddoghq/feature-flags
   Scenario: Update a feature flag returns "Not Found" response
     Given new "UpdateFeatureFlag" request
