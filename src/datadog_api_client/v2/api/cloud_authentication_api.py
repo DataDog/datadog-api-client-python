@@ -36,6 +36,11 @@ from datadog_api_client.v2.model.git_hub_cloud_auth_persona_mapping_response imp
 from datadog_api_client.v2.model.git_hub_cloud_auth_persona_mapping_create_request import (
     GitHubCloudAuthPersonaMappingCreateRequest,
 )
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mappings_response import OIDCCloudAuthIntakeMappingsResponse
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_response import OIDCCloudAuthIntakeMappingResponse
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_create_request import (
+    OIDCCloudAuthIntakeMappingCreateRequest,
+)
 from datadog_api_client.v2.model.oidc_cloud_auth_persona_mappings_response import OIDCCloudAuthPersonaMappingsResponse
 from datadog_api_client.v2.model.oidc_cloud_auth_persona_mapping_response import OIDCCloudAuthPersonaMappingResponse
 from datadog_api_client.v2.model.oidc_cloud_auth_persona_mapping_create_request import (
@@ -138,6 +143,26 @@ class CloudAuthenticationApi:
                 "body": {
                     "required": True,
                     "openapi_types": (GitHubCloudAuthPersonaMappingCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_oidc_cloud_auth_intake_mapping_endpoint = _Endpoint(
+            settings={
+                "response_type": (OIDCCloudAuthIntakeMappingResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/wif/oidc/intake_mapping",
+                "operation_id": "create_oidc_cloud_auth_intake_mapping",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (OIDCCloudAuthIntakeMappingCreateRequest,),
                     "location": "body",
                 },
             },
@@ -288,6 +313,29 @@ class CloudAuthenticationApi:
                     "required": True,
                     "openapi_types": (str,),
                     "attribute": "persona_mapping_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_oidc_cloud_auth_intake_mapping_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}",
+                "operation_id": "delete_oidc_cloud_auth_intake_mapping",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "intake_mapping_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "intake_mapping_id",
                     "location": "path",
                 },
             },
@@ -458,6 +506,29 @@ class CloudAuthenticationApi:
             api_client=api_client,
         )
 
+        self._get_oidc_cloud_auth_intake_mapping_endpoint = _Endpoint(
+            settings={
+                "response_type": (OIDCCloudAuthIntakeMappingResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}",
+                "operation_id": "get_oidc_cloud_auth_intake_mapping",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "intake_mapping_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "intake_mapping_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_oidc_cloud_auth_persona_mapping_endpoint = _Endpoint(
             settings={
                 "response_type": (OIDCCloudAuthPersonaMappingResponse,),
@@ -591,6 +662,22 @@ class CloudAuthenticationApi:
             api_client=api_client,
         )
 
+        self._list_oidc_cloud_auth_intake_mappings_endpoint = _Endpoint(
+            settings={
+                "response_type": (OIDCCloudAuthIntakeMappingsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/wif/oidc/intake_mapping",
+                "operation_id": "list_oidc_cloud_auth_intake_mappings",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_oidc_cloud_auth_persona_mappings_endpoint = _Endpoint(
             settings={
                 "response_type": (OIDCCloudAuthPersonaMappingsResponse,),
@@ -702,6 +789,24 @@ class CloudAuthenticationApi:
         kwargs["body"] = body
 
         return self._create_git_hub_cloud_auth_persona_mapping_endpoint.call_with_http_info(**kwargs)
+
+    def create_oidc_cloud_auth_intake_mapping(
+        self,
+        body: OIDCCloudAuthIntakeMappingCreateRequest,
+    ) -> OIDCCloudAuthIntakeMappingResponse:
+        """Create a Custom OIDC intake mapping.
+
+        Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC
+        provider submit telemetry when their claims match the mapping. Both Custom OIDC authentication
+        and managed API key rotation must be enabled for the organization.
+
+        :type body: OIDCCloudAuthIntakeMappingCreateRequest
+        :rtype: OIDCCloudAuthIntakeMappingResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_oidc_cloud_auth_intake_mapping_endpoint.call_with_http_info(**kwargs)
 
     def create_oidc_cloud_auth_persona_mapping(
         self,
@@ -820,6 +925,23 @@ class CloudAuthenticationApi:
         kwargs["persona_mapping_id"] = persona_mapping_id
 
         return self._delete_git_hub_cloud_auth_persona_mapping_endpoint.call_with_http_info(**kwargs)
+
+    def delete_oidc_cloud_auth_intake_mapping(
+        self,
+        intake_mapping_id: UUID,
+    ) -> None:
+        """Delete a Custom OIDC intake mapping.
+
+        Delete a Custom OIDC intake mapping.
+
+        :param intake_mapping_id: UUID of the Custom OIDC intake mapping.
+        :type intake_mapping_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["intake_mapping_id"] = intake_mapping_id
+
+        return self._delete_oidc_cloud_auth_intake_mapping_endpoint.call_with_http_info(**kwargs)
 
     def delete_oidc_cloud_auth_persona_mapping(
         self,
@@ -940,6 +1062,23 @@ class CloudAuthenticationApi:
 
         return self._get_git_hub_cloud_auth_persona_mapping_endpoint.call_with_http_info(**kwargs)
 
+    def get_oidc_cloud_auth_intake_mapping(
+        self,
+        intake_mapping_id: UUID,
+    ) -> OIDCCloudAuthIntakeMappingResponse:
+        """Get a Custom OIDC intake mapping.
+
+        Get a Custom OIDC intake mapping by UUID.
+
+        :param intake_mapping_id: UUID of the Custom OIDC intake mapping.
+        :type intake_mapping_id: UUID
+        :rtype: OIDCCloudAuthIntakeMappingResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["intake_mapping_id"] = intake_mapping_id
+
+        return self._get_oidc_cloud_auth_intake_mapping_endpoint.call_with_http_info(**kwargs)
+
     def get_oidc_cloud_auth_persona_mapping(
         self,
         persona_mapping_id: UUID,
@@ -1038,6 +1177,18 @@ class CloudAuthenticationApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._list_git_hub_cloud_auth_persona_mappings_endpoint.call_with_http_info(**kwargs)
+
+    def list_oidc_cloud_auth_intake_mappings(
+        self,
+    ) -> OIDCCloudAuthIntakeMappingsResponse:
+        """List all Custom OIDC intake mappings.
+
+        List all Custom OIDC intake mappings in the organization.
+
+        :rtype: OIDCCloudAuthIntakeMappingsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_oidc_cloud_auth_intake_mappings_endpoint.call_with_http_info(**kwargs)
 
     def list_oidc_cloud_auth_persona_mappings(
         self,

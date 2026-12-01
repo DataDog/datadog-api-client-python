@@ -46,6 +46,8 @@ class OIDCCloudAuthProviderAttributesResponse(ModelNormal):
             "org_uuid_source": (OIDCCloudAuthOrgUUIDSource,),
             "provider_name": (str,),
             "required_claims": ([OIDCCloudAuthClaimMatcher],),
+            "updated_at": (datetime,),
+            "updated_by": (UUID,),
         }
 
     attribute_map = {
@@ -60,10 +62,14 @@ class OIDCCloudAuthProviderAttributesResponse(ModelNormal):
         "org_uuid_source": "org_uuid_source",
         "provider_name": "provider_name",
         "required_claims": "required_claims",
+        "updated_at": "updated_at",
+        "updated_by": "updated_by",
     }
     read_only_vars = {
         "created_at",
         "created_by",
+        "updated_at",
+        "updated_by",
     }
 
     def __init__(
@@ -79,6 +85,8 @@ class OIDCCloudAuthProviderAttributesResponse(ModelNormal):
         org_uuid_source: Union[OIDCCloudAuthOrgUUIDSource, UnsetType] = unset,
         provider_name: Union[str, UnsetType] = unset,
         required_claims: Union[List[OIDCCloudAuthClaimMatcher], UnsetType] = unset,
+        updated_at: Union[datetime, UnsetType] = unset,
+        updated_by: Union[UUID, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -116,6 +124,12 @@ class OIDCCloudAuthProviderAttributesResponse(ModelNormal):
 
         :param required_claims: Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
         :type required_claims: [OIDCCloudAuthClaimMatcher], optional
+
+        :param updated_at: Time the configuration was last updated.
+        :type updated_at: datetime, optional
+
+        :param updated_by: UUID of the user who last updated the configuration.
+        :type updated_by: UUID, optional
         """
         if audiences is not unset:
             kwargs["audiences"] = audiences
@@ -139,4 +153,8 @@ class OIDCCloudAuthProviderAttributesResponse(ModelNormal):
             kwargs["provider_name"] = provider_name
         if required_claims is not unset:
             kwargs["required_claims"] = required_claims
+        if updated_at is not unset:
+            kwargs["updated_at"] = updated_at
+        if updated_by is not unset:
+            kwargs["updated_by"] = updated_by
         super().__init__(kwargs)

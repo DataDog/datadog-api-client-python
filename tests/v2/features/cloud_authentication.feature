@@ -9,6 +9,35 @@ Feature: Cloud Authentication
     And an instance of "CloudAuthentication" API
 
   @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Create a Custom OIDC intake mapping returns "Bad Request" response
+    Given operation "CreateOIDCCloudAuthIntakeMapping" enabled
+    And new "CreateOIDCCloudAuthIntakeMapping" request
+    And body with value {"data": {"attributes": {"claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Create a Custom OIDC intake mapping returns "Conflict" response
+    Given operation "CreateOIDCCloudAuthIntakeMapping" enabled
+    And new "CreateOIDCCloudAuthIntakeMapping" request
+    And body with value {"data": {"attributes": {"claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @replay-only @skip-terraform-config @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Create a Custom OIDC intake mapping returns "Created" response
+    Given there is a valid "oidc_cloud_auth_provider" in the system
+    And operation "CreateOIDCCloudAuthIntakeMapping" enabled
+    And new "CreateOIDCCloudAuthIntakeMapping" request
+    And body with value {"data": {"type": "custom_oidc_intake_mapping", "attributes": {"provider_id": "{{ oidc_cloud_auth_provider.data.id }}", "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:agents:example-agent"]}]}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.type" is equal to "custom_oidc_intake_mapping"
+    And the response "data" has field "id"
+    And the response "data.attributes.provider_id" is equal to "{{ oidc_cloud_auth_provider.data.id }}"
+    And the response "data.attributes.claim_matchers[0].mode" is equal to "exact"
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Create a Custom OIDC persona mapping returns "Bad Request" response
     Given operation "CreateOIDCCloudAuthPersonaMapping" enabled
     And new "CreateOIDCCloudAuthPersonaMapping" request
@@ -201,6 +230,32 @@ Feature: Cloud Authentication
     And the response "data.attributes" has field "audience"
 
   @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Delete a Custom OIDC intake mapping returns "Bad Request" response
+    Given operation "DeleteOIDCCloudAuthIntakeMapping" enabled
+    And new "DeleteOIDCCloudAuthIntakeMapping" request
+    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @replay-only @skip-terraform-config @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Delete a Custom OIDC intake mapping returns "No Content" response
+    Given there is a valid "oidc_cloud_auth_provider" in the system
+    And there is a valid "oidc_cloud_auth_intake_mapping" in the system
+    And operation "DeleteOIDCCloudAuthIntakeMapping" enabled
+    And new "DeleteOIDCCloudAuthIntakeMapping" request
+    And request contains "intake_mapping_id" parameter from "oidc_cloud_auth_intake_mapping.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Delete a Custom OIDC intake mapping returns "Not Found" response
+    Given operation "DeleteOIDCCloudAuthIntakeMapping" enabled
+    And new "DeleteOIDCCloudAuthIntakeMapping" request
+    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Delete a Custom OIDC persona mapping returns "Bad Request" response
     Given operation "DeleteOIDCCloudAuthPersonaMapping" enabled
     And new "DeleteOIDCCloudAuthPersonaMapping" request
@@ -353,6 +408,36 @@ Feature: Cloud Authentication
     And request contains "persona_mapping_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Get a Custom OIDC intake mapping returns "Bad Request" response
+    Given operation "GetOIDCCloudAuthIntakeMapping" enabled
+    And new "GetOIDCCloudAuthIntakeMapping" request
+    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Get a Custom OIDC intake mapping returns "Not Found" response
+    Given operation "GetOIDCCloudAuthIntakeMapping" enabled
+    And new "GetOIDCCloudAuthIntakeMapping" request
+    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @replay-only @skip-terraform-config @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: Get a Custom OIDC intake mapping returns "OK" response
+    Given there is a valid "oidc_cloud_auth_provider" in the system
+    And there is a valid "oidc_cloud_auth_intake_mapping" in the system
+    And operation "GetOIDCCloudAuthIntakeMapping" enabled
+    And new "GetOIDCCloudAuthIntakeMapping" request
+    And request contains "intake_mapping_id" parameter from "oidc_cloud_auth_intake_mapping.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "custom_oidc_intake_mapping"
+    And the response "data" has field "id"
+    And the response "data.attributes.provider_id" is equal to "{{ oidc_cloud_auth_provider.data.id }}"
+    And the response "data.attributes.claim_matchers[0].mode" is equal to "exact"
 
   @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Get a Custom OIDC persona mapping returns "Bad Request" response
@@ -585,6 +670,23 @@ Feature: Cloud Authentication
     And new "ListTerraformCloudAuthPersonaMappings" request
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: List all Custom OIDC intake mappings returns "Bad Request" response
+    Given operation "ListOIDCCloudAuthIntakeMappings" enabled
+    And new "ListOIDCCloudAuthIntakeMappings" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @replay-only @skip-terraform-config @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  Scenario: List all Custom OIDC intake mappings returns "OK" response
+    Given there is a valid "oidc_cloud_auth_provider" in the system
+    And there is a valid "oidc_cloud_auth_intake_mapping" in the system
+    And operation "ListOIDCCloudAuthIntakeMappings" enabled
+    And new "ListOIDCCloudAuthIntakeMappings" request
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data" has item with field "id" with value "{{ oidc_cloud_auth_intake_mapping.data.id }}"
 
   @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: List all Custom OIDC persona mappings returns "Bad Request" response

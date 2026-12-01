@@ -44,7 +44,8 @@ class OIDCCloudAuthClaimMatcherCreate(ModelNormal):
         self_, claim: str, values: List[str], mode: Union[OIDCCloudAuthClaimMatchMode, UnsetType] = unset, **kwargs
     ):
         """
-        Claim condition for creating a provider or persona mapping. A token claim must match at least one configured value.
+        Claim condition for creating a provider, persona mapping, or intake mapping. A token claim must
+        match at least one configured value.
 
         :param claim: Name of the token claim.
         :type claim: str

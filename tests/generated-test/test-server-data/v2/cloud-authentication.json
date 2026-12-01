@@ -3,6 +3,130 @@
   "recordings": [
     {
       "feature": "Cloud Authentication",
+      "frozen_at": "2026-12-01T17:02:01.266Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "audiences": [
+                      "sdk-test"
+                    ],
+                    "discovery_type": "oidc_discovery",
+                    "issuer_url": "https://oidc-12371142bee938b9.example.com",
+                    "provider_name": "oidc-12371142bee938b9"
+                  },
+                  "type": "custom_oidc_provider_config"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/provider",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"f698f566-ccac-5b7c-826f-c18ed421e3e4\",\"type\":\"custom_oidc_provider_config\",\"attributes\":{\"audiences\":[\"sdk-test\"],\"created_at\":\"2026-12-01T17:02:06.391270488Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"discovery_type\":\"oidc_discovery\",\"identity_claim_name\":\"sub\",\"issuer_url\":\"https://oidc-12371142bee938b9.example.com\",\"org_uuid_source\":\"dd_org_uuid\",\"provider_name\":\"oidc-12371142bee938b9\",\"updated_at\":\"2026-12-01T17:02:06.391270488Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "claim_matchers": [
+                      {
+                        "claim": "sub",
+                        "mode": "exact",
+                        "values": [
+                          "system:serviceaccount:agents:example-agent"
+                        ]
+                      }
+                    ],
+                    "provider_id": "f698f566-ccac-5b7c-826f-c18ed421e3e4"
+                  },
+                  "type": "custom_oidc_intake_mapping"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/intake_mapping",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"db7d509d-a32b-5347-a0fa-79880ffc8ae1\",\"type\":\"custom_oidc_intake_mapping\",\"attributes\":{\"claim_matchers\":[{\"claim\":\"sub\",\"mode\":\"exact\",\"values\":[\"system:serviceaccount:agents:example-agent\"]}],\"created_at\":\"2026-12-01T17:02:11.793443907Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"provider_id\":\"f698f566-ccac-5b7c-826f-c18ed421e3e4\",\"updated_at\":\"2026-12-01T17:02:11.793443907Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/intake_mapping/db7d509d-a32b-5347-a0fa-79880ffc8ae1",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/provider/f698f566-ccac-5b7c-826f-c18ed421e3e4",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a Custom OIDC intake mapping returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
       "frozen_at": "2026-11-05T21:32:15.740Z",
       "interactions": [
         {
@@ -864,6 +988,153 @@
     },
     {
       "feature": "Cloud Authentication",
+      "frozen_at": "2026-12-01T17:02:22.200Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "audiences": [
+                      "sdk-test"
+                    ],
+                    "discovery_type": "oidc_discovery",
+                    "issuer_url": "https://oidc-a60f67870455bd26.example.com",
+                    "provider_name": "oidc-a60f67870455bd26"
+                  },
+                  "type": "custom_oidc_provider_config"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/provider",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"8c4c3011-3f8d-5e17-80b1-6bdd823b1873\",\"type\":\"custom_oidc_provider_config\",\"attributes\":{\"audiences\":[\"sdk-test\"],\"created_at\":\"2026-12-01T17:02:27.291555248Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"discovery_type\":\"oidc_discovery\",\"identity_claim_name\":\"sub\",\"issuer_url\":\"https://oidc-a60f67870455bd26.example.com\",\"org_uuid_source\":\"dd_org_uuid\",\"provider_name\":\"oidc-a60f67870455bd26\",\"updated_at\":\"2026-12-01T17:02:27.291555248Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "claim_matchers": [
+                      {
+                        "claim": "sub",
+                        "mode": "exact",
+                        "values": [
+                          "system:serviceaccount:agents:example-agent"
+                        ]
+                      }
+                    ],
+                    "provider_id": "8c4c3011-3f8d-5e17-80b1-6bdd823b1873"
+                  },
+                  "type": "custom_oidc_intake_mapping"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/intake_mapping",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"13e7f37b-cd7a-5889-b38e-4aa7dbf04b63\",\"type\":\"custom_oidc_intake_mapping\",\"attributes\":{\"claim_matchers\":[{\"claim\":\"sub\",\"mode\":\"exact\",\"values\":[\"system:serviceaccount:agents:example-agent\"]}],\"created_at\":\"2026-12-01T17:02:32.446548102Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"provider_id\":\"8c4c3011-3f8d-5e17-80b1-6bdd823b1873\",\"updated_at\":\"2026-12-01T17:02:32.446548102Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/intake_mapping/13e7f37b-cd7a-5889-b38e-4aa7dbf04b63",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/intake_mapping/13e7f37b-cd7a-5889-b38e-4aa7dbf04b63",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/provider/8c4c3011-3f8d-5e17-80b1-6bdd823b1873",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Delete a Custom OIDC intake mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
       "frozen_at": "2026-11-05T21:33:08.190Z",
       "interactions": [
         {
@@ -1541,6 +1812,153 @@
         }
       ],
       "scenario": "Delete an HCP Terraform persona mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "frozen_at": "2026-12-01T17:02:48.003Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "audiences": [
+                      "sdk-test"
+                    ],
+                    "discovery_type": "oidc_discovery",
+                    "issuer_url": "https://oidc-a302df44f6deb8d4.example.com",
+                    "provider_name": "oidc-a302df44f6deb8d4"
+                  },
+                  "type": "custom_oidc_provider_config"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/provider",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"fb78c011-95bc-57ec-9c07-c20410ff046f\",\"type\":\"custom_oidc_provider_config\",\"attributes\":{\"audiences\":[\"sdk-test\"],\"created_at\":\"2026-12-01T17:02:53.103443982Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"discovery_type\":\"oidc_discovery\",\"identity_claim_name\":\"sub\",\"issuer_url\":\"https://oidc-a302df44f6deb8d4.example.com\",\"org_uuid_source\":\"dd_org_uuid\",\"provider_name\":\"oidc-a302df44f6deb8d4\",\"updated_at\":\"2026-12-01T17:02:53.103443982Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "claim_matchers": [
+                      {
+                        "claim": "sub",
+                        "mode": "exact",
+                        "values": [
+                          "system:serviceaccount:agents:example-agent"
+                        ]
+                      }
+                    ],
+                    "provider_id": "fb78c011-95bc-57ec-9c07-c20410ff046f"
+                  },
+                  "type": "custom_oidc_intake_mapping"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/intake_mapping",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"29730b4f-ce33-5c19-b38b-ecccfc5754a3\",\"type\":\"custom_oidc_intake_mapping\",\"attributes\":{\"claim_matchers\":[{\"claim\":\"sub\",\"mode\":\"exact\",\"values\":[\"system:serviceaccount:agents:example-agent\"]}],\"created_at\":\"2026-12-01T17:02:58.769469542Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"provider_id\":\"fb78c011-95bc-57ec-9c07-c20410ff046f\",\"updated_at\":\"2026-12-01T17:02:58.769469542Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/wif/oidc/intake_mapping/29730b4f-ce33-5c19-b38b-ecccfc5754a3",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"29730b4f-ce33-5c19-b38b-ecccfc5754a3\",\"type\":\"custom_oidc_intake_mapping\",\"attributes\":{\"claim_matchers\":[{\"claim\":\"sub\",\"mode\":\"exact\",\"values\":[\"system:serviceaccount:agents:example-agent\"]}],\"created_at\":\"2026-12-01T17:02:58.769469542Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"provider_id\":\"fb78c011-95bc-57ec-9c07-c20410ff046f\",\"updated_at\":\"2026-12-01T17:02:58.769469542Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/intake_mapping/29730b4f-ce33-5c19-b38b-ecccfc5754a3",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/provider/fb78c011-95bc-57ec-9c07-c20410ff046f",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get a Custom OIDC intake mapping returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -2555,6 +2973,153 @@
         }
       ],
       "scenario": "List HCP Terraform persona mappings returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "frozen_at": "2026-12-01T17:03:14.226Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "audiences": [
+                      "sdk-test"
+                    ],
+                    "discovery_type": "oidc_discovery",
+                    "issuer_url": "https://oidc-f316a8d4b8609316.example.com",
+                    "provider_name": "oidc-f316a8d4b8609316"
+                  },
+                  "type": "custom_oidc_provider_config"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/provider",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"c4934647-ce19-5543-9c87-5859ad6e5888\",\"type\":\"custom_oidc_provider_config\",\"attributes\":{\"audiences\":[\"sdk-test\"],\"created_at\":\"2026-12-01T17:03:19.318387006Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"discovery_type\":\"oidc_discovery\",\"identity_claim_name\":\"sub\",\"issuer_url\":\"https://oidc-f316a8d4b8609316.example.com\",\"org_uuid_source\":\"dd_org_uuid\",\"provider_name\":\"oidc-f316a8d4b8609316\",\"updated_at\":\"2026-12-01T17:03:19.318387006Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "claim_matchers": [
+                      {
+                        "claim": "sub",
+                        "mode": "exact",
+                        "values": [
+                          "system:serviceaccount:agents:example-agent"
+                        ]
+                      }
+                    ],
+                    "provider_id": "c4934647-ce19-5543-9c87-5859ad6e5888"
+                  },
+                  "type": "custom_oidc_intake_mapping"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/wif/oidc/intake_mapping",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"946e01e4-ba77-51f6-984b-095c298801fc\",\"type\":\"custom_oidc_intake_mapping\",\"attributes\":{\"claim_matchers\":[{\"claim\":\"sub\",\"mode\":\"exact\",\"values\":[\"system:serviceaccount:agents:example-agent\"]}],\"created_at\":\"2026-12-01T17:03:24.490529307Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"provider_id\":\"c4934647-ce19-5543-9c87-5859ad6e5888\",\"updated_at\":\"2026-12-01T17:03:24.490529307Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/wif/oidc/intake_mapping",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"946e01e4-ba77-51f6-984b-095c298801fc\",\"type\":\"custom_oidc_intake_mapping\",\"attributes\":{\"claim_matchers\":[{\"claim\":\"sub\",\"mode\":\"exact\",\"values\":[\"system:serviceaccount:agents:example-agent\"]}],\"created_at\":\"2026-12-01T17:03:24.490529307Z\",\"created_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\",\"provider_id\":\"c4934647-ce19-5543-9c87-5859ad6e5888\",\"updated_at\":\"2026-12-01T17:03:24.490529307Z\",\"updated_by\":\"e593a460-428d-5039-8b5b-3681f6391ffe\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/intake_mapping/946e01e4-ba77-51f6-984b-095c298801fc",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/wif/oidc/provider/c4934647-ce19-5543-9c87-5859ad6e5888",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "List all Custom OIDC intake mappings returns \"OK\" response",
       "version": "v2"
     },
     {
