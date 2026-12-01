@@ -21,6 +21,9 @@ class TeamLinkAttributes(ModelNormal):
         "position": {
             "inclusive_maximum": 2147483647,
         },
+        "url": {
+            "max_length": 8192,
+        },
     }
 
     @cached_property
@@ -51,9 +54,9 @@ class TeamLinkAttributes(ModelNormal):
         **kwargs,
     ):
         """
-        Team link attributes
+        Team link attributes. A team can have at most 15 links.
 
-        :param label: The link's label
+        :param label: The link's label. Can't be blank.
         :type label: str
 
         :param position: The link's position, used to sort links for the team
@@ -62,7 +65,7 @@ class TeamLinkAttributes(ModelNormal):
         :param team_id: ID of the team the link is associated with
         :type team_id: str, optional
 
-        :param url: The URL for the link
+        :param url: The URL for the link. Must use the ``http`` , ``https`` , ``ftp`` , or ``ftps`` scheme.
         :type url: str
         """
         if position is not unset:

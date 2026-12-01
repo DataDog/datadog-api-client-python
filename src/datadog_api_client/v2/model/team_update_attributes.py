@@ -16,11 +16,24 @@ from datadog_api_client.model_utils import (
 
 class TeamUpdateAttributes(ModelNormal):
     validations = {
+        "banner": {
+            "inclusive_maximum": 15,
+            "inclusive_minimum": 0,
+        },
+        "description": {
+            "max_length": 16384,
+        },
         "handle": {
             "max_length": 195,
         },
+        "hidden_modules": {
+            "max_items": 64,
+        },
         "name": {
             "max_length": 200,
+        },
+        "visible_modules": {
+            "max_items": 64,
         },
     }
 
@@ -60,7 +73,7 @@ class TeamUpdateAttributes(ModelNormal):
         """
         Team update attributes
 
-        :param avatar: Unicode representation of the avatar for the team, limited to a single grapheme
+        :param avatar: Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
         :type avatar: str, none_type, optional
 
         :param banner: Banner selection for the team
@@ -69,16 +82,16 @@ class TeamUpdateAttributes(ModelNormal):
         :param description: Free-form markdown description/content for the team's homepage
         :type description: str, optional
 
-        :param handle: The team's identifier
+        :param handle: The team's identifier. Limited to 195 bytes.
         :type handle: str
 
-        :param hidden_modules: Collection of hidden modules for the team
+        :param hidden_modules: Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
         :type hidden_modules: [str], optional
 
-        :param name: The name of the team
+        :param name: The name of the team. Can't be blank.
         :type name: str
 
-        :param visible_modules: Collection of visible modules for the team
+        :param visible_modules: Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
         :type visible_modules: [str], optional
         """
         if avatar is not unset:

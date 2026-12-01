@@ -38,7 +38,7 @@ class TeamLink(ModelNormal):
         """
         Team link
 
-        :param attributes: Team link attributes
+        :param attributes: Team link attributes. A team can have at most 15 links.
         :type attributes: TeamLinkAttributes
 
         :param id: The team link's identifier
