@@ -8094,6 +8094,22 @@ from datadog_api_client.v2.model.oidc_cloud_auth_claim_match_mode import OIDCClo
 from datadog_api_client.v2.model.oidc_cloud_auth_claim_matcher import OIDCCloudAuthClaimMatcher
 from datadog_api_client.v2.model.oidc_cloud_auth_claim_matcher_create import OIDCCloudAuthClaimMatcherCreate
 from datadog_api_client.v2.model.oidc_cloud_auth_discovery_type import OIDCCloudAuthDiscoveryType
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_attributes_response import (
+    OIDCCloudAuthIntakeMappingAttributesResponse,
+)
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_create_attributes import (
+    OIDCCloudAuthIntakeMappingCreateAttributes,
+)
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_create_data import OIDCCloudAuthIntakeMappingCreateData
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_create_request import (
+    OIDCCloudAuthIntakeMappingCreateRequest,
+)
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_data_response import (
+    OIDCCloudAuthIntakeMappingDataResponse,
+)
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_response import OIDCCloudAuthIntakeMappingResponse
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mapping_type import OIDCCloudAuthIntakeMappingType
+from datadog_api_client.v2.model.oidc_cloud_auth_intake_mappings_response import OIDCCloudAuthIntakeMappingsResponse
 from datadog_api_client.v2.model.oidc_cloud_auth_org_uuid_source import OIDCCloudAuthOrgUUIDSource
 from datadog_api_client.v2.model.oidc_cloud_auth_persona_mapping_attributes_response import (
     OIDCCloudAuthPersonaMappingAttributesResponse,
@@ -20472,6 +20488,14 @@ __all__ = [
     "OIDCCloudAuthClaimMatcher",
     "OIDCCloudAuthClaimMatcherCreate",
     "OIDCCloudAuthDiscoveryType",
+    "OIDCCloudAuthIntakeMappingAttributesResponse",
+    "OIDCCloudAuthIntakeMappingCreateAttributes",
+    "OIDCCloudAuthIntakeMappingCreateData",
+    "OIDCCloudAuthIntakeMappingCreateRequest",
+    "OIDCCloudAuthIntakeMappingDataResponse",
+    "OIDCCloudAuthIntakeMappingResponse",
+    "OIDCCloudAuthIntakeMappingType",
+    "OIDCCloudAuthIntakeMappingsResponse",
     "OIDCCloudAuthOrgUUIDSource",
     "OIDCCloudAuthPersonaMappingAttributesResponse",
     "OIDCCloudAuthPersonaMappingCreateAttributes",

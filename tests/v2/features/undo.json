@@ -2215,6 +2215,19 @@
       "type": "unsafe"
     }
   },
+  "CreateOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "operationId": "DeleteOIDCCloudAuthIntakeMapping",
+      "parameters": [
+        {
+          "name": "intake_mapping_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateOIDCCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -4434,6 +4447,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteOIDCCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -6645,6 +6664,12 @@
   },
   "GetOAuth2ClientCredentials": {
     "tag": "Webhooks Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
     "undo": {
       "type": "safe"
     }
@@ -9042,6 +9067,12 @@
   },
   "ListNebiusCloudIntegrationAccounts": {
     "tag": "Nebius Cloud Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOIDCCloudAuthIntakeMappings": {
+    "tag": "Cloud Authentication",
     "undo": {
       "type": "safe"
     }

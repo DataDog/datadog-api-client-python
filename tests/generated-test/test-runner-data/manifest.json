@@ -4224,6 +4224,13 @@
     {
       "feature": "Cloud Authentication",
       "feature_file": "../../v2/features/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/create-a-custom-oidc-intake-mapping-returns-created-response.json",
+      "scenario": "Create a Custom OIDC intake mapping returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/features/cloud_authentication.feature",
       "file": "v2/cloud-authentication/create-a-custom-oidc-persona-mapping-returns-created-response.json",
       "scenario": "Create a Custom OIDC persona mapping returns \"Created\" response",
       "version": "v2"
@@ -4273,6 +4280,13 @@
     {
       "feature": "Cloud Authentication",
       "feature_file": "../../v2/features/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/delete-a-custom-oidc-intake-mapping-returns-no-content-response.json",
+      "scenario": "Delete a Custom OIDC intake mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/features/cloud_authentication.feature",
       "file": "v2/cloud-authentication/delete-a-custom-oidc-persona-mapping-returns-no-content-response.json",
       "scenario": "Delete a Custom OIDC persona mapping returns \"No Content\" response",
       "version": "v2"
@@ -4303,6 +4317,13 @@
       "feature_file": "../../v2/features/cloud_authentication.feature",
       "file": "v2/cloud-authentication/delete-an-hcp-terraform-persona-mapping-returns-no-content-response.json",
       "scenario": "Delete an HCP Terraform persona mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/features/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/get-a-custom-oidc-intake-mapping-returns-ok-response.json",
+      "scenario": "Get a Custom OIDC intake mapping returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -4359,6 +4380,13 @@
       "feature_file": "../../v2/features/cloud_authentication.feature",
       "file": "v2/cloud-authentication/list-hcp-terraform-persona-mappings-returns-ok-response.json",
       "scenario": "List HCP Terraform persona mappings returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/features/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/list-all-custom-oidc-intake-mappings-returns-ok-response.json",
+      "scenario": "List all Custom OIDC intake mappings returns \"OK\" response",
       "version": "v2"
     },
     {

@@ -2083,6 +2083,18 @@
     "tag": "Cloud Authentication"
   },
   {
+    "key": "oidc_cloud_auth_intake_mapping",
+    "operationId": "CreateOIDCCloudAuthIntakeMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"custom_oidc_intake_mapping\", \"attributes\": {\"provider_id\": \"{{ oidc_cloud_auth_provider.data.id }}\", \"claim_matchers\": [{\"claim\": \"sub\", \"mode\": \"exact\", \"values\": [\"system:serviceaccount:agents:example-agent\"]}]}}}"
+      }
+    ],
+    "step": "there is a valid \"oidc_cloud_auth_intake_mapping\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
     "key": "oidc_cloud_auth_persona_mapping",
     "operationId": "CreateOIDCCloudAuthPersonaMapping",
     "parameters": [
