@@ -10583,6 +10583,27 @@ from datadog_api_client.v2.model.rum_response_links import RUMResponseLinks
 from datadog_api_client.v2.model.rum_response_metadata import RUMResponseMetadata
 from datadog_api_client.v2.model.rum_response_page import RUMResponsePage
 from datadog_api_client.v2.model.rum_response_status import RUMResponseStatus
+from datadog_api_client.v2.model.rum_retention_filter_recommendation import RUMRetentionFilterRecommendation
+from datadog_api_client.v2.model.rum_retention_filter_recommendation_attributes import (
+    RUMRetentionFilterRecommendationAttributes,
+)
+from datadog_api_client.v2.model.rum_retention_filter_recommendation_category import (
+    RUMRetentionFilterRecommendationCategory,
+)
+from datadog_api_client.v2.model.rum_retention_filter_recommendation_event_type import (
+    RUMRetentionFilterRecommendationEventType,
+)
+from datadog_api_client.v2.model.rum_retention_filter_recommendation_source import (
+    RUMRetentionFilterRecommendationSource,
+)
+from datadog_api_client.v2.model.rum_retention_filter_recommendation_type import RUMRetentionFilterRecommendationType
+from datadog_api_client.v2.model.rum_retention_filter_recommendations_meta import RUMRetentionFilterRecommendationsMeta
+from datadog_api_client.v2.model.rum_retention_filter_recommendations_response import (
+    RUMRetentionFilterRecommendationsResponse,
+)
+from datadog_api_client.v2.model.rum_retention_filter_recommendations_warning import (
+    RUMRetentionFilterRecommendationsWarning,
+)
 from datadog_api_client.v2.model.rum_search_events_request import RUMSearchEventsRequest
 from datadog_api_client.v2.model.rum_sort import RUMSort
 from datadog_api_client.v2.model.rum_sort_order import RUMSortOrder
@@ -21829,6 +21850,15 @@ __all__ = [
     "RUMResponseMetadata",
     "RUMResponsePage",
     "RUMResponseStatus",
+    "RUMRetentionFilterRecommendation",
+    "RUMRetentionFilterRecommendationAttributes",
+    "RUMRetentionFilterRecommendationCategory",
+    "RUMRetentionFilterRecommendationEventType",
+    "RUMRetentionFilterRecommendationSource",
+    "RUMRetentionFilterRecommendationType",
+    "RUMRetentionFilterRecommendationsMeta",
+    "RUMRetentionFilterRecommendationsResponse",
+    "RUMRetentionFilterRecommendationsWarning",
     "RUMSearchEventsRequest",
     "RUMSort",
     "RUMSortOrder",

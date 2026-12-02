@@ -261,6 +261,166 @@
     },
     {
       "feature": "Rum Retention Filters",
+      "frozen_at": "2026-12-02T15:14:01.820Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/retention-filter-recommendations",
+            "query": [
+              [
+                "application_id",
+                "invalid-application-id"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"attribute query -> application_id: Input should be a valid UUID, invalid character: found `i` at 0\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "List RUM retention filter recommendations returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "frozen_at": "2026-12-02T15:14:02.152Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/retention-filter-recommendations",
+            "query": [
+              [
+                "application_id",
+                "17962244-0000-0000-0000-179622444200"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"RUM application not found.\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "List RUM retention filter recommendations returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "frozen_at": "2026-12-02T15:14:02.613Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "test-rum-b2c8cf12a358cec8",
+                    "type": "ios"
+                  },
+                  "type": "rum_application_create"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/applications",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"49651cb8-64f0-4673-abab-83a61caf5ab0\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":1667627,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"49651cb8-64f0-4673-abab-83a61caf5ab0\",\"client_token\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"created_at\":1796224442963,\"created_by_handle\":\"test-user@example.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"is_profiling_enabled\":false,\"name\":\"test-rum-b2c8cf12a358cec8\",\"ootb_metrics_installed\":false,\"org_id\":123456,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796224442963},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796224442963}},\"short_name\":\"test_rum_b2c8cf12a358cec8\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796224442963,\"updated_by_handle\":\"test-user@example.com\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/retention-filter-recommendations",
+            "query": [
+              [
+                "application_id",
+                "49651cb8-64f0-4673-abab-83a61caf5ab0"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"8165b7e6-8cc7-5b1d-a4a4-d5598e99f07d\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Flat random sampling of sessions (lower retention rate below 100%)\",\"category\":\"dynamic-session-sampling\",\"query\":\"@session.is_active:false\",\"event_type\":\"session\",\"sample_rate\":10.0,\"source\":\"static\",\"matching_retention_filter_ids\":[\"default_sessions\"]}},{\"id\":\"57e3a586-be7e-5bbc-9697-330acb0a46b4\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with replays\",\"category\":\"added-on-products\",\"query\":\"@session.has_replay:true\",\"event_type\":\"session\",\"sample_rate\":100.0,\"source\":\"static\",\"matching_retention_filter_ids\":[\"default_sessions\"]}},{\"id\":\"6a7f0989-bcb8-5b37-9331-a6853570bc4d\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with errors\",\"category\":\"errors\",\"query\":\"@session.error.count:>0\",\"event_type\":\"session\",\"sample_rate\":100.0,\"source\":\"static\",\"matching_retention_filter_ids\":[\"default_sessions\"]}},{\"id\":\"efc3d3df-aade-5078-8ab8-985b5f2e5d2c\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions from a specific app version\",\"category\":\"specific-versions\",\"query\":\"@version:>{custom_version}\",\"event_type\":\"session\",\"sample_rate\":100.0,\"source\":\"static\"}},{\"id\":\"7748b8bd-03cd-515c-b262-0ef5c037a442\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with profiling\",\"category\":\"added-on-products\",\"query\":\"@profiling.has_profile:true\",\"event_type\":\"session\",\"sample_rate\":25.0,\"source\":\"static\",\"matching_retention_filter_ids\":[\"default_sessions\"]}},{\"id\":\"1a07ec91-3477-5ed5-a4d1-8e22fdaa7a51\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with network errors\",\"category\":\"errors\",\"query\":\"@resource.status_code:(4* OR 5*)\",\"event_type\":\"resource\",\"sample_rate\":100.0,\"source\":\"static\",\"matching_retention_filter_ids\":[\"default_sessions\"]}},{\"id\":\"830c9a94-6315-5882-b109-08baae84ab86\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with lots of user activity\",\"category\":\"user-activity\",\"query\":\"@session.time_spent:>5min @session.action.count:>3\",\"event_type\":\"session\",\"sample_rate\":100.0,\"source\":\"static\",\"matching_retention_filter_ids\":[\"default_sessions\"]}},{\"id\":\"4c8a3dc4-c105-5c3e-a484-b9d383a596c9\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with a custom attribute\",\"category\":\"user-activity\",\"query\":\"@context.{custom_attribute}:{custom_value}\",\"event_type\":\"session\",\"sample_rate\":100.0,\"source\":\"static\"}},{\"id\":\"643d7b1c-5bec-5d00-a38b-49331e56b6f9\",\"type\":\"rum_retention_filter_recommendation\",\"attributes\":{\"name\":\"Sessions with a custom action\",\"category\":\"user-activity\",\"query\":\"@action.name:{custom_action}\",\"event_type\":\"action\",\"sample_rate\":100.0,\"source\":\"static\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/applications/49651cb8-64f0-4673-abab-83a61caf5ab0",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "List RUM retention filter recommendations returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
       "frozen_at": "2025-03-03T21:21:23.865Z",
       "interactions": [
         {
