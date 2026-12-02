@@ -5242,6 +5242,7 @@ from datadog_api_client.v2.model.full_service_access_token_relationships import 
 from datadog_api_client.v2.model.gcp_credentials import GCPCredentials
 from datadog_api_client.v2.model.gcp_credentials_update import GCPCredentialsUpdate
 from datadog_api_client.v2.model.gcp_cud_metadata_config import GCPCudMetadataConfig
+from datadog_api_client.v2.model.gcp_cud_metadata_config_patch import GCPCudMetadataConfigPatch
 from datadog_api_client.v2.model.gcp_integration import GCPIntegration
 from datadog_api_client.v2.model.gcp_integration_type import GCPIntegrationType
 from datadog_api_client.v2.model.gcp_integration_update import GCPIntegrationUpdate
@@ -18444,6 +18445,7 @@ __all__ = [
     "GCPCredentials",
     "GCPCredentialsUpdate",
     "GCPCudMetadataConfig",
+    "GCPCudMetadataConfigPatch",
     "GCPIntegration",
     "GCPIntegrationType",
     "GCPIntegrationUpdate",
