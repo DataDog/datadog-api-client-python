@@ -78,7 +78,7 @@ body = SecurityMonitoringRuleTestRequest(
                 hostname="i-012345678",
                 message="2019-11-19T14:37:58,995 INFO [process.name][20081] Hello World",
                 service="payment",
-                user_identity=dict([("assumed_role", "fake assumed_role")]),
+                user_identity={"assumed_role": "fake assumed_role"},
             ),
         ),
     ],

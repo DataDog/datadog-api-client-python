@@ -3,11 +3,14 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import List, TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
+    unset,
+    UnsetType,
 )
 
 
@@ -20,6 +23,7 @@ class SavedFilterConditionRequest(ModelNormal):
         "attribute": {
             "min_length": 1,
         },
+        "saved_filter_id": {},
         "value": {
             "min_items": 1,
         },
@@ -32,16 +36,25 @@ class SavedFilterConditionRequest(ModelNormal):
         return {
             "attribute": (str,),
             "operator": (SavedFilterConditionOperator,),
+            "saved_filter_id": (str, none_type),
             "value": ([str],),
         }
 
     attribute_map = {
         "attribute": "attribute",
         "operator": "operator",
+        "saved_filter_id": "saved_filter_id",
         "value": "value",
     }
 
-    def __init__(self_, attribute: str, operator: SavedFilterConditionOperator, value: List[str], **kwargs):
+    def __init__(
+        self_,
+        attribute: str,
+        operator: SavedFilterConditionOperator,
+        value: List[str],
+        saved_filter_id: Union[str, none_type, UnsetType] = unset,
+        **kwargs,
+    ):
         """
         An inline condition to write in a saved filter. Nested saved-filter references are not supported.
 
@@ -51,9 +64,14 @@ class SavedFilterConditionRequest(ModelNormal):
         :param operator: The comparison operator used by a saved filter condition.
         :type operator: SavedFilterConditionOperator
 
+        :param saved_filter_id: Nested saved-filter references are not supported. Omit this field or send null. All non-null values are rejected.
+        :type saved_filter_id: str, none_type, optional
+
         :param value: Values used by the condition operator. Values must satisfy the selected operator and the organization targeting limits.
         :type value: [str]
         """
+        if saved_filter_id is not unset:
+            kwargs["saved_filter_id"] = saved_filter_id
         super().__init__(kwargs)
 
         self_.attribute = attribute

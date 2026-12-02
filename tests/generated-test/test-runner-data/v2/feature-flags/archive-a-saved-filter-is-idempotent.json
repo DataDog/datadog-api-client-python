@@ -1,0 +1,35 @@
+{
+  "api": "FeatureFlags",
+  "expected_status": 204,
+  "feature": "Feature Flags",
+  "id": "v2/Feature Flags/Archive a saved filter is idempotent",
+  "operation_id": "ArchiveSavedFilter",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "saved_filter_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "cfda2394-258d-4623-b43b-6fe625445294"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive"
+  },
+  "scenario": "Archive a saved filter is idempotent",
+  "schema_version": 1,
+  "version": "v2"
+}

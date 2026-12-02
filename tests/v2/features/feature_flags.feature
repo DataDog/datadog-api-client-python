@@ -61,6 +61,37 @@ Feature: Feature Flags
     When the request is sent
     Then the response status is 200 OK
 
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Archive a saved filter is idempotent
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "cfda2394-258d-4623-b43b-6fe625445294"
+    When the request is sent
+    And the request is sent
+    Then the response status is 204 No Content
+
+  @replay-only @skip-go @skip-java @skip-python @skip-rust @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Archive a saved filter returns "Bad Request" response
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "not-a-uuid"
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Archive a saved filter returns "No Content" response
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "cfda2394-258d-4623-b43b-6fe625445294"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Archive a saved filter returns "Not Found" response
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "f01c4bee-f1a2-43ce-a597-2fc0f8604866"
+    When the request is sent
+    Then the response status is 404 Not Found
+    And the response "errors[0].status" is equal to "404"
+
   @skip @team:ddoghq/feature-flags
   Scenario: Create a feature flag returns "Bad Request" response
     Given new "CreateFeatureFlag" request
@@ -88,6 +119,166 @@ Feature: Feature Flags
     And the response "data.attributes.staleness_status_override" is equal to "PERMANENT"
     And the response "data.attributes.tags" is equal to ["env:api-client-test"]
     And the response "data.attributes.value_type" is equal to "BOOLEAN"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter accepts JSON array migration metadata
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"migration_metadata":["synthetic",1,true]}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.migration_metadata" is equal to ["synthetic", 1, true]
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter accepts a null creation type
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"creation_type":null}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.creation_type" is equal to "RULES"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter accepts a null description
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"description":null}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.creation_type" is equal to "RULES"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter accepts an empty creation type
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"creation_type":""}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.creation_type" is equal to "RULES"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter accepts explicit rules
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"creation_type":"RULES"}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.creation_type" is equal to "RULES"
+
+  @replay-only @skip-ruby @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects a nested saved filter
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["x"],"saved_filter_id":"550e8400-e29b-41d4-a716-446655440090"}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @skip-python @skip-ruby @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects an empty attribute
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"","value":["x"]}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @skip-python @skip-ruby @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects an empty conditions array
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects an unsupported creation type
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"creation_type":"CSV"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects an unsupported operator
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"UNKNOWN","attribute":"test_saved_filter_{{ unique_lower }}","value":["x"]}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @skip-python @skip-ruby @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects empty targeting rules
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @skip-python @skip-ruby @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects empty values
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":[]}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects invalid numeric operator values
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"GT","attribute":"synthetic_attribute","value":["not-a-number"]}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter rejects invalid semantic version operator values
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"SEMVER_GTE","attribute":"synthetic_attribute","value":["not-a-version"]}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @skip-python @skip-ruby @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter returns "Bad Request" response
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+    And the response "errors[0].detail" is equal to "attribute \"name\" is required"
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Create a saved filter returns "Conflict" response
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test duplicate saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}]}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+    And the response "errors[0].status" is equal to "409"
+    And the response "errors[0].title" is equal to "Conflict"
+    And the response "errors[0].detail" is equal to "a saved filter with this name already exists: conflict occurred"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter returns "Created" response
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}]}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.type" is equal to "saved-filters"
+    And the response "data" has field "id"
+    And the response "data.attributes.name" is equal to "Test create saved filter {{ unique }}"
+    And the response "data.attributes.creation_type" is equal to "RULES"
+    And the response "data.attributes.targeting_rules" has length 1
+    And the response "data.attributes.targeting_rules[0]" has field "id"
+    And the response "data.attributes.targeting_rules[0].conditions[0]" has field "id"
+    And the response "data.attributes.targeting_rules[0].conditions[0].value" is equal to ["test-user-1", "test-user-2"]
+    And the response "data.attributes" has field "created_by"
+    And the response "data.attributes" has field "created_at"
+    And the response "data.attributes" has field "updated_at"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Create a saved filter stores a saved list and migration metadata
+    Given new "CreateSavedFilter" request
+    And body with value {"data":{"type":"saved-filters","attributes":{"name":"Test create saved filter {{ unique }}","targeting_rules":[{"conditions":[{"operator":"ONE_OF","attribute":"test_saved_filter_{{ unique_lower }}","value":["test-user-1","test-user-2"]}]}],"creation_type":"LIST","description":"Synthetic migration test.","migration_metadata":{"provider":"synthetic","segment_key":"test-list"}}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.creation_type" is equal to "LIST"
+    And the response "data.attributes.description" is equal to "Synthetic migration test."
+    And the response "data.attributes.migration_metadata.provider" is equal to "synthetic"
+    And the response "data.attributes.migration_metadata.segment_key" is equal to "test-list"
 
   @team:ddoghq/feature-flags
   Scenario: Create allocation for a flag in an environment returns "Created" response
@@ -847,7 +1038,7 @@ Feature: Feature Flags
     And the response "errors[0].title" is equal to "Bad Request"
     And the response "errors[0].detail" is equal to "attribute \"targeting_rules\" failed min validation"
 
-  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  @replay-only @skip-ruby @team:ddoghq/feature-flags @validate-error-response
   Scenario: Patch a saved filter rejects nested saved filters
     Given new "UpdateSavedFilterAttributes" request
     And request contains "saved_filter_id" parameter with value "2cfc7949-7eb4-4d76-b1b8-d1aa9b565535"

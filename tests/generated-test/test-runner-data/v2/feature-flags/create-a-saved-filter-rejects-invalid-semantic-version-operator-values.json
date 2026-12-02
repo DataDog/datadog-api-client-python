@@ -1,0 +1,46 @@
+{
+  "api": "FeatureFlags",
+  "expected_status": 400,
+  "feature": "Feature Flags",
+  "id": "v2/Feature Flags/Create a saved filter rejects invalid semantic version operator values",
+  "operation_id": "CreateSavedFilter",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CreateSavedFilterRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "name": "Test create saved filter {{ unique }}",
+            "targeting_rules": [
+              {
+                "conditions": [
+                  {
+                    "attribute": "synthetic_attribute",
+                    "operator": "SEMVER_GTE",
+                    "value": [
+                      "not-a-version"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "saved-filters"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/feature-flags/saved-filters"
+  },
+  "scenario": "Create a saved filter rejects invalid semantic version operator values",
+  "schema_version": 1,
+  "version": "v2"
+}
