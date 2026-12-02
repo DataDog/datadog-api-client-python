@@ -3599,6 +3599,7 @@ from datadog_api_client.v2.model.deployment_gate_rule_evaluation_data import Dep
 from datadog_api_client.v2.model.deployment_gate_rule_evaluation_data_type import DeploymentGateRuleEvaluationDataType
 from datadog_api_client.v2.model.deployment_gate_rule_evaluation_type import DeploymentGateRuleEvaluationType
 from datadog_api_client.v2.model.deployment_gate_rule_evaluations_response import DeploymentGateRuleEvaluationsResponse
+from datadog_api_client.v2.model.deployment_gate_rule_failure_evidence import DeploymentGateRuleFailureEvidence
 from datadog_api_client.v2.model.deployment_gate_rule_failure_monitor import DeploymentGateRuleFailureMonitor
 from datadog_api_client.v2.model.deployment_gate_rule_failure_narrative import DeploymentGateRuleFailureNarrative
 from datadog_api_client.v2.model.deployment_gate_rule_failures import DeploymentGateRuleFailures
@@ -17441,6 +17442,7 @@ __all__ = [
     "DeploymentGateRuleEvaluationDataType",
     "DeploymentGateRuleEvaluationType",
     "DeploymentGateRuleEvaluationsResponse",
+    "DeploymentGateRuleFailureEvidence",
     "DeploymentGateRuleFailureMonitor",
     "DeploymentGateRuleFailureNarrative",
     "DeploymentGateRuleFailures",
