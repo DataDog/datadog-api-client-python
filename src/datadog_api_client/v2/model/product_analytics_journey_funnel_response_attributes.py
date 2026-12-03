@@ -3,11 +3,13 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import List, TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    unset,
+    UnsetType,
 )
 
 
@@ -39,29 +41,34 @@ class ProductAnalyticsJourneyFunnelResponseAttributes(ModelNormal):
     def __init__(
         self_,
         end_to_end_conversion_rate: float,
-        end_to_end_elapsed_time: ProductAnalyticsElapsedTime,
         funnel_steps: List[ProductAnalyticsJourneyFunnelStep],
-        initial_count: int,
+        end_to_end_elapsed_time: Union[ProductAnalyticsElapsedTime, UnsetType] = unset,
+        initial_count: Union[int, UnsetType] = unset,
         **kwargs,
     ):
         """
-        Attributes of a journey funnel response.
+        Attributes of a journey funnel response. ``end_to_end_elapsed_time`` is omitted when no entity converts, for
+        example for a one-step funnel or when conversion is 0.
 
         :param end_to_end_conversion_rate: Conversion rate from the first step to the last step.
         :type end_to_end_conversion_rate: float
 
         :param end_to_end_elapsed_time: Elapsed time statistics (min/max/avg in milliseconds).
-        :type end_to_end_elapsed_time: ProductAnalyticsElapsedTime
+        :type end_to_end_elapsed_time: ProductAnalyticsElapsedTime, optional
 
         :param funnel_steps: The funnel steps, in the order given by the search expression.
         :type funnel_steps: [ProductAnalyticsJourneyFunnelStep]
 
-        :param initial_count: Number of entities that entered the funnel.
-        :type initial_count: int
+        :param initial_count: Number of entities that entered the funnel. The service does not return this field. Use the ``value`` of
+            the first entry in ``funnel_steps`` only when the query counts the joined entity. For rates or other
+            aggregates, run a separate entity-count query to get the number of entrants.
+        :type initial_count: int, optional
         """
+        if end_to_end_elapsed_time is not unset:
+            kwargs["end_to_end_elapsed_time"] = end_to_end_elapsed_time
+        if initial_count is not unset:
+            kwargs["initial_count"] = initial_count
         super().__init__(kwargs)
 
         self_.end_to_end_conversion_rate = end_to_end_conversion_rate
-        self_.end_to_end_elapsed_time = end_to_end_elapsed_time
         self_.funnel_steps = funnel_steps
-        self_.initial_count = initial_count

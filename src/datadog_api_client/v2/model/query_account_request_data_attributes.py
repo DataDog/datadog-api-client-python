@@ -58,6 +58,11 @@ class QueryAccountRequestDataAttributes(ModelNormal):
         :type limit: int, optional
 
         :param query: Filter expression using account attribute conditions to narrow results.
+            To filter timestamp attributes such as ``first_seen`` , use Unix timestamps in milliseconds, such as
+            ``first_seen:>=1793750400000`` or ``first_seen:[1793750400000 TO 1794355200000]``. You can also use offsets in
+            milliseconds relative to now, such as ``first_seen:[-604800000 TO 0]`` for the last 7 days. A range needs an
+            upper bound. Date strings such as ``2026-10-26T00:00:00Z`` are not supported because their colons break the
+            query syntax.
         :type query: str, optional
 
         :param select_columns: List of account attribute column names to include in the response.

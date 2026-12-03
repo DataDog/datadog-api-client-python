@@ -3,11 +3,13 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import List, TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    unset,
+    UnsetType,
 )
 
 
@@ -37,9 +39,9 @@ class ProductAnalyticsJourneyFunnelStepGroup(ModelNormal):
     def __init__(
         self_,
         conversion_count: int,
-        elapsed_time_to_next_step: ProductAnalyticsElapsedTime,
         group_tags: List[str],
         value: float,
+        elapsed_time_to_next_step: Union[ProductAnalyticsElapsedTime, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -49,7 +51,7 @@ class ProductAnalyticsJourneyFunnelStepGroup(ModelNormal):
         :type conversion_count: int
 
         :param elapsed_time_to_next_step: Elapsed time statistics (min/max/avg in milliseconds).
-        :type elapsed_time_to_next_step: ProductAnalyticsElapsedTime
+        :type elapsed_time_to_next_step: ProductAnalyticsElapsedTime, optional
 
         :param group_tags: Group-by values identifying this cohort.
         :type group_tags: [str]
@@ -57,9 +59,10 @@ class ProductAnalyticsJourneyFunnelStepGroup(ModelNormal):
         :param value: Value of the computed metric for this group at this step.
         :type value: float
         """
+        if elapsed_time_to_next_step is not unset:
+            kwargs["elapsed_time_to_next_step"] = elapsed_time_to_next_step
         super().__init__(kwargs)
 
         self_.conversion_count = conversion_count
-        self_.elapsed_time_to_next_step = elapsed_time_to_next_step
         self_.group_tags = group_tags
         self_.value = value
