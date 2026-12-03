@@ -16,7 +16,7 @@ class ApplicationSecurityWafCustomRuleConditionOperator(ModelSimple):
     """
     Operator to use for the WAF Condition.
 
-    :param value: Must be one of ["match_regex", "!match_regex", "phrase_match", "!phrase_match", "is_xss", "is_sqli", "exact_match", "!exact_match", "ip_match", "!ip_match", "capture_data", "exists", "!exists", "equals", "!equals"].
+    :param value: Must be one of ["match_regex", "!match_regex", "phrase_match", "!phrase_match", "is_xss", "is_sqli", "exact_match", "!exact_match", "ip_match", "!ip_match", "capture_data", "exists", "!exists", "equals", "!equals", "greater_than", "lower_than"].
     :type value: str
     """
 
@@ -36,6 +36,8 @@ class ApplicationSecurityWafCustomRuleConditionOperator(ModelSimple):
         "!exists",
         "equals",
         "!equals",
+        "greater_than",
+        "lower_than",
     }
     MATCH_REGEX: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
     NOT_MATCH_REGEX: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
@@ -52,6 +54,8 @@ class ApplicationSecurityWafCustomRuleConditionOperator(ModelSimple):
     NOT_EXISTS: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
     EQUALS: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
     NOT_EQUALS: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
+    GREATER_THAN: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
+    LOWER_THAN: ClassVar["ApplicationSecurityWafCustomRuleConditionOperator"]
 
     @cached_property
     def openapi_types(_):
@@ -96,4 +100,10 @@ ApplicationSecurityWafCustomRuleConditionOperator.NOT_EXISTS = ApplicationSecuri
 ApplicationSecurityWafCustomRuleConditionOperator.EQUALS = ApplicationSecurityWafCustomRuleConditionOperator("equals")
 ApplicationSecurityWafCustomRuleConditionOperator.NOT_EQUALS = ApplicationSecurityWafCustomRuleConditionOperator(
     "!equals"
+)
+ApplicationSecurityWafCustomRuleConditionOperator.GREATER_THAN = ApplicationSecurityWafCustomRuleConditionOperator(
+    "greater_than"
+)
+ApplicationSecurityWafCustomRuleConditionOperator.LOWER_THAN = ApplicationSecurityWafCustomRuleConditionOperator(
+    "lower_than"
 )

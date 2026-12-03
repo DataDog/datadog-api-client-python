@@ -43,7 +43,8 @@ class ApplicationSecurityWafCustomRuleTags(ModelNormal):
         Tags associated with the WAF Custom Rule. The concatenation of category and type will form the security
         activity field associated with the traces.
 
-        :param category: The category of the WAF Rule, can be either ``business_logic`` , ``attack_attempt`` or ``security_response``.
+        :param category: The category of the WAF rule: ``business_logic`` , ``attack_attempt`` , ``security_response`` , or ``api_security``.
+            A ``business_logic`` rule cannot be blocking.
         :type category: ApplicationSecurityWafCustomRuleTagsCategory
 
         :param type: The type of the WAF rule, associated with the category will form the security activity.

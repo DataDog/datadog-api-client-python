@@ -14,6 +14,9 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.application_security_policy_protection_preset import (
+        ApplicationSecurityPolicyProtectionPreset,
+    )
     from datadog_api_client.v2.model.application_security_policy_rule_override import (
         ApplicationSecurityPolicyRuleOverride,
     )
@@ -26,6 +29,9 @@ if TYPE_CHECKING:
 class ApplicationSecurityPolicyAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.application_security_policy_protection_preset import (
+            ApplicationSecurityPolicyProtectionPreset,
+        )
         from datadog_api_client.v2.model.application_security_policy_rule_override import (
             ApplicationSecurityPolicyRuleOverride,
         )
@@ -38,7 +44,7 @@ class ApplicationSecurityPolicyAttributes(ModelNormal):
             "description": (str,),
             "is_default": (bool,),
             "name": (str,),
-            "protection_presets": ([str],),
+            "protection_presets": ([ApplicationSecurityPolicyProtectionPreset],),
             "rules": ([ApplicationSecurityPolicyRuleOverride],),
             "rulesets": ([ApplicationSecurityPolicyRulesetOverride],),
             "scope": ([ApplicationSecurityPolicyScope],),
@@ -61,7 +67,7 @@ class ApplicationSecurityPolicyAttributes(ModelNormal):
         description: str,
         name: str,
         is_default: Union[bool, UnsetType] = unset,
-        protection_presets: Union[List[str], UnsetType] = unset,
+        protection_presets: Union[List[ApplicationSecurityPolicyProtectionPreset], UnsetType] = unset,
         rules: Union[List[ApplicationSecurityPolicyRuleOverride], UnsetType] = unset,
         rulesets: Union[List[ApplicationSecurityPolicyRulesetOverride], UnsetType] = unset,
         scope: Union[List[ApplicationSecurityPolicyScope], UnsetType] = unset,
@@ -81,8 +87,8 @@ class ApplicationSecurityPolicyAttributes(ModelNormal):
         :param name: The name of the WAF policy.
         :type name: str
 
-        :param protection_presets: Presets enabled on this policy.
-        :type protection_presets: [str], optional
+        :param protection_presets: Presets enabled on this policy. Unknown presets are ignored.
+        :type protection_presets: [ApplicationSecurityPolicyProtectionPreset], optional
 
         :param rules: Rule overrides applied by the policy.
         :type rules: [ApplicationSecurityPolicyRuleOverride], optional

@@ -926,6 +926,9 @@ from datadog_api_client.v2.model.application_security_policy_create_request impo
 from datadog_api_client.v2.model.application_security_policy_data import ApplicationSecurityPolicyData
 from datadog_api_client.v2.model.application_security_policy_list_response import ApplicationSecurityPolicyListResponse
 from datadog_api_client.v2.model.application_security_policy_metadata import ApplicationSecurityPolicyMetadata
+from datadog_api_client.v2.model.application_security_policy_protection_preset import (
+    ApplicationSecurityPolicyProtectionPreset,
+)
 from datadog_api_client.v2.model.application_security_policy_response import ApplicationSecurityPolicyResponse
 from datadog_api_client.v2.model.application_security_policy_rule_override import ApplicationSecurityPolicyRuleOverride
 from datadog_api_client.v2.model.application_security_policy_ruleset_override import (
@@ -994,6 +997,18 @@ from datadog_api_client.v2.model.application_security_waf_custom_rule_list_respo
 from datadog_api_client.v2.model.application_security_waf_custom_rule_metadata import (
     ApplicationSecurityWafCustomRuleMetadata,
 )
+from datadog_api_client.v2.model.application_security_waf_custom_rule_output import (
+    ApplicationSecurityWafCustomRuleOutput,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_output_attribute import (
+    ApplicationSecurityWafCustomRuleOutputAttribute,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_output_attribute_value import (
+    ApplicationSecurityWafCustomRuleOutputAttributeValue,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_policy import (
+    ApplicationSecurityWafCustomRulePolicy,
+)
 from datadog_api_client.v2.model.application_security_waf_custom_rule_response import (
     ApplicationSecurityWafCustomRuleResponse,
 )
@@ -1001,6 +1016,9 @@ from datadog_api_client.v2.model.application_security_waf_custom_rule_scope impo
 from datadog_api_client.v2.model.application_security_waf_custom_rule_tags import ApplicationSecurityWafCustomRuleTags
 from datadog_api_client.v2.model.application_security_waf_custom_rule_tags_category import (
     ApplicationSecurityWafCustomRuleTagsCategory,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_transformer import (
+    ApplicationSecurityWafCustomRuleTransformer,
 )
 from datadog_api_client.v2.model.application_security_waf_custom_rule_type import ApplicationSecurityWafCustomRuleType
 from datadog_api_client.v2.model.application_security_waf_custom_rule_update_attributes import (
@@ -1015,6 +1033,15 @@ from datadog_api_client.v2.model.application_security_waf_custom_rule_update_req
 from datadog_api_client.v2.model.application_security_waf_exclusion_filter_attributes import (
     ApplicationSecurityWafExclusionFilterAttributes,
 )
+from datadog_api_client.v2.model.application_security_waf_exclusion_filter_condition import (
+    ApplicationSecurityWafExclusionFilterCondition,
+)
+from datadog_api_client.v2.model.application_security_waf_exclusion_filter_condition_operator import (
+    ApplicationSecurityWafExclusionFilterConditionOperator,
+)
+from datadog_api_client.v2.model.application_security_waf_exclusion_filter_condition_parameters import (
+    ApplicationSecurityWafExclusionFilterConditionParameters,
+)
 from datadog_api_client.v2.model.application_security_waf_exclusion_filter_create_attributes import (
     ApplicationSecurityWafExclusionFilterCreateAttributes,
 )
@@ -1023,6 +1050,9 @@ from datadog_api_client.v2.model.application_security_waf_exclusion_filter_creat
 )
 from datadog_api_client.v2.model.application_security_waf_exclusion_filter_create_request import (
     ApplicationSecurityWafExclusionFilterCreateRequest,
+)
+from datadog_api_client.v2.model.application_security_waf_exclusion_filter_input import (
+    ApplicationSecurityWafExclusionFilterInput,
 )
 from datadog_api_client.v2.model.application_security_waf_exclusion_filter_metadata import (
     ApplicationSecurityWafExclusionFilterMetadata,
@@ -15650,6 +15680,7 @@ __all__ = [
     "ApplicationSecurityPolicyData",
     "ApplicationSecurityPolicyListResponse",
     "ApplicationSecurityPolicyMetadata",
+    "ApplicationSecurityPolicyProtectionPreset",
     "ApplicationSecurityPolicyResponse",
     "ApplicationSecurityPolicyRuleOverride",
     "ApplicationSecurityPolicyRulesetOverride",
@@ -15680,18 +15711,27 @@ __all__ = [
     "ApplicationSecurityWafCustomRuleData",
     "ApplicationSecurityWafCustomRuleListResponse",
     "ApplicationSecurityWafCustomRuleMetadata",
+    "ApplicationSecurityWafCustomRuleOutput",
+    "ApplicationSecurityWafCustomRuleOutputAttribute",
+    "ApplicationSecurityWafCustomRuleOutputAttributeValue",
+    "ApplicationSecurityWafCustomRulePolicy",
     "ApplicationSecurityWafCustomRuleResponse",
     "ApplicationSecurityWafCustomRuleScope",
     "ApplicationSecurityWafCustomRuleTags",
     "ApplicationSecurityWafCustomRuleTagsCategory",
+    "ApplicationSecurityWafCustomRuleTransformer",
     "ApplicationSecurityWafCustomRuleType",
     "ApplicationSecurityWafCustomRuleUpdateAttributes",
     "ApplicationSecurityWafCustomRuleUpdateData",
     "ApplicationSecurityWafCustomRuleUpdateRequest",
     "ApplicationSecurityWafExclusionFilterAttributes",
+    "ApplicationSecurityWafExclusionFilterCondition",
+    "ApplicationSecurityWafExclusionFilterConditionOperator",
+    "ApplicationSecurityWafExclusionFilterConditionParameters",
     "ApplicationSecurityWafExclusionFilterCreateAttributes",
     "ApplicationSecurityWafExclusionFilterCreateData",
     "ApplicationSecurityWafExclusionFilterCreateRequest",
+    "ApplicationSecurityWafExclusionFilterInput",
     "ApplicationSecurityWafExclusionFilterMetadata",
     "ApplicationSecurityWafExclusionFilterOnMatch",
     "ApplicationSecurityWafExclusionFilterResource",
