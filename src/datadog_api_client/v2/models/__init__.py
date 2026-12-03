@@ -11614,6 +11614,76 @@ from datadog_api_client.v2.model.security_findings_search_request_data_attribute
 from datadog_api_client.v2.model.security_findings_search_request_page import SecurityFindingsSearchRequestPage
 from datadog_api_client.v2.model.security_findings_sort import SecurityFindingsSort
 from datadog_api_client.v2.model.security_findings_status import SecurityFindingsStatus
+from datadog_api_client.v2.model.security_ia_c_custom_rule_attributes import SecurityIaCCustomRuleAttributes
+from datadog_api_client.v2.model.security_ia_c_custom_rule_category import SecurityIaCCustomRuleCategory
+from datadog_api_client.v2.model.security_ia_c_custom_rule_create_attributes import (
+    SecurityIaCCustomRuleCreateAttributes,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_create_data import SecurityIaCCustomRuleCreateData
+from datadog_api_client.v2.model.security_ia_c_custom_rule_create_request import SecurityIaCCustomRuleCreateRequest
+from datadog_api_client.v2.model.security_ia_c_custom_rule_data import SecurityIaCCustomRuleData
+from datadog_api_client.v2.model.security_ia_c_custom_rule_platform import SecurityIaCCustomRulePlatform
+from datadog_api_client.v2.model.security_ia_c_custom_rule_publish_attributes import (
+    SecurityIaCCustomRulePublishAttributes,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_publish_data import SecurityIaCCustomRulePublishData
+from datadog_api_client.v2.model.security_ia_c_custom_rule_publish_request import SecurityIaCCustomRulePublishRequest
+from datadog_api_client.v2.model.security_ia_c_custom_rule_response import SecurityIaCCustomRuleResponse
+from datadog_api_client.v2.model.security_ia_c_custom_rule_revision_attributes import (
+    SecurityIaCCustomRuleRevisionAttributes,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_revision_data import SecurityIaCCustomRuleRevisionData
+from datadog_api_client.v2.model.security_ia_c_custom_rule_revision_type import SecurityIaCCustomRuleRevisionType
+from datadog_api_client.v2.model.security_ia_c_custom_rule_revisions_response import (
+    SecurityIaCCustomRuleRevisionsResponse,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_revisions_response_meta import (
+    SecurityIaCCustomRuleRevisionsResponseMeta,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_revisions_response_meta_page import (
+    SecurityIaCCustomRuleRevisionsResponseMetaPage,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_severity import SecurityIaCCustomRuleSeverity
+from datadog_api_client.v2.model.security_ia_c_custom_rule_stored_platform import SecurityIaCCustomRuleStoredPlatform
+from datadog_api_client.v2.model.security_ia_c_custom_rule_type import SecurityIaCCustomRuleType
+from datadog_api_client.v2.model.security_ia_c_custom_rule_update_attributes import (
+    SecurityIaCCustomRuleUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_update_data import SecurityIaCCustomRuleUpdateData
+from datadog_api_client.v2.model.security_ia_c_custom_rule_update_request import SecurityIaCCustomRuleUpdateRequest
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_error import SecurityIaCCustomRuleValidationError
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_finding import (
+    SecurityIaCCustomRuleValidationFinding,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_request import (
+    SecurityIaCCustomRuleValidationRequest,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_request_attributes import (
+    SecurityIaCCustomRuleValidationRequestAttributes,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_request_data import (
+    SecurityIaCCustomRuleValidationRequestData,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_request_type import (
+    SecurityIaCCustomRuleValidationRequestType,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_response import (
+    SecurityIaCCustomRuleValidationResponse,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_result_attributes import (
+    SecurityIaCCustomRuleValidationResultAttributes,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_result_data import (
+    SecurityIaCCustomRuleValidationResultData,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rule_validation_result_type import (
+    SecurityIaCCustomRuleValidationResultType,
+)
+from datadog_api_client.v2.model.security_ia_c_custom_rules_response import SecurityIaCCustomRulesResponse
+from datadog_api_client.v2.model.security_ia_c_custom_rules_response_meta import SecurityIaCCustomRulesResponseMeta
+from datadog_api_client.v2.model.security_ia_c_custom_rules_response_meta_page import (
+    SecurityIaCCustomRulesResponseMetaPage,
+)
 from datadog_api_client.v2.model.security_monitoring_aws_identity_center_aws_account import (
     SecurityMonitoringAWSIdentityCenterAWSAccount,
 )
@@ -22642,6 +22712,42 @@ __all__ = [
     "SecurityFindingsSearchRequestPage",
     "SecurityFindingsSort",
     "SecurityFindingsStatus",
+    "SecurityIaCCustomRuleAttributes",
+    "SecurityIaCCustomRuleCategory",
+    "SecurityIaCCustomRuleCreateAttributes",
+    "SecurityIaCCustomRuleCreateData",
+    "SecurityIaCCustomRuleCreateRequest",
+    "SecurityIaCCustomRuleData",
+    "SecurityIaCCustomRulePlatform",
+    "SecurityIaCCustomRulePublishAttributes",
+    "SecurityIaCCustomRulePublishData",
+    "SecurityIaCCustomRulePublishRequest",
+    "SecurityIaCCustomRuleResponse",
+    "SecurityIaCCustomRuleRevisionAttributes",
+    "SecurityIaCCustomRuleRevisionData",
+    "SecurityIaCCustomRuleRevisionType",
+    "SecurityIaCCustomRuleRevisionsResponse",
+    "SecurityIaCCustomRuleRevisionsResponseMeta",
+    "SecurityIaCCustomRuleRevisionsResponseMetaPage",
+    "SecurityIaCCustomRuleSeverity",
+    "SecurityIaCCustomRuleStoredPlatform",
+    "SecurityIaCCustomRuleType",
+    "SecurityIaCCustomRuleUpdateAttributes",
+    "SecurityIaCCustomRuleUpdateData",
+    "SecurityIaCCustomRuleUpdateRequest",
+    "SecurityIaCCustomRuleValidationError",
+    "SecurityIaCCustomRuleValidationFinding",
+    "SecurityIaCCustomRuleValidationRequest",
+    "SecurityIaCCustomRuleValidationRequestAttributes",
+    "SecurityIaCCustomRuleValidationRequestData",
+    "SecurityIaCCustomRuleValidationRequestType",
+    "SecurityIaCCustomRuleValidationResponse",
+    "SecurityIaCCustomRuleValidationResultAttributes",
+    "SecurityIaCCustomRuleValidationResultData",
+    "SecurityIaCCustomRuleValidationResultType",
+    "SecurityIaCCustomRulesResponse",
+    "SecurityIaCCustomRulesResponseMeta",
+    "SecurityIaCCustomRulesResponseMetaPage",
     "SecurityMonitoringAWSIdentityCenterAWSAccount",
     "SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes",
     "SecurityMonitoringAWSIdentityCenterAWSAccountsData",
