@@ -10,6 +10,8 @@ from datadog_api_client.model_utils import (
     cached_property,
     datetime,
     none_type,
+    unset,
+    UnsetType,
     UUID,
 )
 
@@ -50,6 +52,7 @@ class DeploymentGateRuleEvaluationAttributes(ModelNormal):
             "gate_id": (UUID, none_type),
             "identifier": (str,),
             "name": (str,),
+            "primary_tag": (str,),
             "reason": (str,),
             "rule_id": (UUID, none_type),
             "service": (str,),
@@ -72,6 +75,7 @@ class DeploymentGateRuleEvaluationAttributes(ModelNormal):
         "gate_id": "gate_id",
         "identifier": "identifier",
         "name": "name",
+        "primary_tag": "primary_tag",
         "reason": "reason",
         "rule_id": "rule_id",
         "service": "service",
@@ -102,6 +106,7 @@ class DeploymentGateRuleEvaluationAttributes(ModelNormal):
         status: DeploymentGatesEvaluationResultResponseAttributesGateStatus,
         type: DeploymentGateRuleEvaluationType,
         version: str,
+        primary_tag: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -145,6 +150,9 @@ class DeploymentGateRuleEvaluationAttributes(ModelNormal):
         :param name: Rule name.
         :type name: str
 
+        :param primary_tag: Primary tag used to scope the rule evaluation. Omitted when unset.
+        :type primary_tag: str, optional
+
         :param reason: Reason for the rule result.
         :type reason: str
 
@@ -170,6 +178,8 @@ class DeploymentGateRuleEvaluationAttributes(ModelNormal):
         :param version: Evaluated deployment version. Empty when no version was provided.
         :type version: str
         """
+        if primary_tag is not unset:
+            kwargs["primary_tag"] = primary_tag
         super().__init__(kwargs)
 
         self_.configuration = configuration
