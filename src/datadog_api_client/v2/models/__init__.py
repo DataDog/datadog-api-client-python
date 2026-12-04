@@ -5030,6 +5030,12 @@ from datadog_api_client.v2.model.feature_flag_staleness_recommended_action impor
 from datadog_api_client.v2.model.feature_flag_staleness_status import FeatureFlagStalenessStatus
 from datadog_api_client.v2.model.feature_flag_staleness_status_override import FeatureFlagStalenessStatusOverride
 from datadog_api_client.v2.model.feature_flag_status import FeatureFlagStatus
+from datadog_api_client.v2.model.feature_flag_suggestion import FeatureFlagSuggestion
+from datadog_api_client.v2.model.feature_flag_suggestion_attributes import FeatureFlagSuggestionAttributes
+from datadog_api_client.v2.model.feature_flag_suggestion_data_type import FeatureFlagSuggestionDataType
+from datadog_api_client.v2.model.feature_flag_suggestion_experiment_action import FeatureFlagSuggestionExperimentAction
+from datadog_api_client.v2.model.feature_flag_suggestion_metadata import FeatureFlagSuggestionMetadata
+from datadog_api_client.v2.model.feature_flag_suggestion_response import FeatureFlagSuggestionResponse
 from datadog_api_client.v2.model.feature_flags_pagination_links import FeatureFlagsPaginationLinks
 from datadog_api_client.v2.model.feature_flags_pagination_meta import FeatureFlagsPaginationMeta
 from datadog_api_client.v2.model.feature_flags_pagination_meta_page import FeatureFlagsPaginationMetaPage
@@ -18317,6 +18323,12 @@ __all__ = [
     "FeatureFlagStalenessStatus",
     "FeatureFlagStalenessStatusOverride",
     "FeatureFlagStatus",
+    "FeatureFlagSuggestion",
+    "FeatureFlagSuggestionAttributes",
+    "FeatureFlagSuggestionDataType",
+    "FeatureFlagSuggestionExperimentAction",
+    "FeatureFlagSuggestionMetadata",
+    "FeatureFlagSuggestionResponse",
     "FeatureFlagsPaginationLinks",
     "FeatureFlagsPaginationMeta",
     "FeatureFlagsPaginationMetaPage",
