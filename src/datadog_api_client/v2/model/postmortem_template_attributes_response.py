@@ -31,32 +31,32 @@ class PostmortemTemplateAttributesResponse(ModelNormal):
         return {
             "confluence_postmortem_settings": (ConfluencePostmortemSettings,),
             "content": (str,),
-            "created_at": (datetime,),
+            "created": (datetime,),
             "google_docs_postmortem_settings": (GoogleDocsPostmortemSettings,),
             "is_default": (datetime, none_type),
             "location": (PostmortemTemplateLocation,),
-            "modified_at": (datetime,),
+            "modified": (datetime,),
             "name": (str,),
         }
 
     attribute_map = {
         "confluence_postmortem_settings": "confluence_postmortem_settings",
         "content": "content",
-        "created_at": "createdAt",
+        "created": "created",
         "google_docs_postmortem_settings": "google_docs_postmortem_settings",
         "is_default": "is_default",
         "location": "location",
-        "modified_at": "modifiedAt",
+        "modified": "modified",
         "name": "name",
     }
 
     def __init__(
         self_,
         content: str,
-        created_at: datetime,
+        created: datetime,
         is_default: Union[datetime, none_type],
         location: PostmortemTemplateLocation,
-        modified_at: datetime,
+        modified: datetime,
         name: str,
         confluence_postmortem_settings: Union[ConfluencePostmortemSettings, UnsetType] = unset,
         google_docs_postmortem_settings: Union[GoogleDocsPostmortemSettings, UnsetType] = unset,
@@ -71,8 +71,8 @@ class PostmortemTemplateAttributesResponse(ModelNormal):
         :param content: The templated content of the postmortem, supporting Markdown and incident template variables.
         :type content: str
 
-        :param created_at: When the template was created.
-        :type created_at: datetime
+        :param created: When the template was created.
+        :type created: datetime
 
         :param google_docs_postmortem_settings: Settings for a postmortem template stored in Google Docs. Required when ``location`` is ``google_docs``.
         :type google_docs_postmortem_settings: GoogleDocsPostmortemSettings, optional
@@ -83,8 +83,8 @@ class PostmortemTemplateAttributesResponse(ModelNormal):
         :param location: The location where the postmortem is created and stored.
         :type location: PostmortemTemplateLocation
 
-        :param modified_at: When the template was last modified.
-        :type modified_at: datetime
+        :param modified: When the template was last modified.
+        :type modified: datetime
 
         :param name: The name of the template.
         :type name: str
@@ -96,8 +96,8 @@ class PostmortemTemplateAttributesResponse(ModelNormal):
         super().__init__(kwargs)
 
         self_.content = content
-        self_.created_at = created_at
+        self_.created = created
         self_.is_default = is_default
         self_.location = location
-        self_.modified_at = modified_at
+        self_.modified = modified
         self_.name = name
