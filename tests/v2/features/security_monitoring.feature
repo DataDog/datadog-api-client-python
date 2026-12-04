@@ -3696,6 +3696,29 @@ Feature: Security Monitoring
     Then the response status is 200 OK
 
   @replay-only @team:ddoghq/k9-investigation
+  Scenario: Search remediation groups filtered by host and container vulnerabilities returns "OK" response
+    Given operation "SearchRemediationGroups" enabled
+    And new "SearchRemediationGroups" request
+    And request contains "filter[finding_type]" parameter with value ["host_and_container_vulnerability"]
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].attributes.grouping_definition_id" is equal to "cloudvm.image_update"
+    And the response "data[0].attributes.image_update.repository_id" is equal to "github.com/acme/api"
+    And the response "data[1].attributes.image_update.repository_id" is equal to "unknown"
+
+  @replay-only @team:ddoghq/k9-investigation
+  Scenario: Search remediation groups filtered by status and assignee returns "OK" response
+    Given operation "SearchRemediationGroups" enabled
+    And new "SearchRemediationGroups" request
+    And request contains "filter[status]" parameter with value ["triage", "open"]
+    And request contains "filter[assignee_id]" parameter with value ["unassigned"]
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].attributes.status" is equal to "open"
+    And the response "data[1].attributes.status" is equal to "triage"
+    And the response "data[1].attributes.findings.query" is equal to "@package.dependency_type:direct @remediation.is_available:true @advisory.type:component_with_known_vulnerability -@git.is_default_branch:false @status:open @git.repository_id:* @remediation.recommended.name:* @package.declaration.block.filename:* @finding_type:(library_vulnerability) @git.repository_id:\"github.com/acme/web\" @vulnerability.stack.ecosystem:\"npm\" @remediation.recommended.name:\"minimist\""
+
+  @replay-only @team:ddoghq/k9-investigation
   Scenario: Search remediation groups returns "Bad Request" response
     Given operation "SearchRemediationGroups" enabled
     And new "SearchRemediationGroups" request
