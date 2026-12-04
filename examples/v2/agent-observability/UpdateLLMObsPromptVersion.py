@@ -27,7 +27,6 @@ body = LLMObsUpdatePromptVersionRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["update_llm_obs_prompt_version"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.update_llm_obs_prompt_version(prompt_id="prompt_id", version=9223372036854775807, body=body)

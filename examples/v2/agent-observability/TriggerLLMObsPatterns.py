@@ -23,7 +23,6 @@ body = LLMObsPatternsTriggerRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["trigger_llm_obs_patterns"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.trigger_llm_obs_patterns(body=body)

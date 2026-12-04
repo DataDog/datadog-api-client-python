@@ -58,7 +58,6 @@ body = LLMObsExperimentationAnalyticsRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["aggregate_llm_obs_experimentation"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.aggregate_llm_obs_experimentation(body=body)
