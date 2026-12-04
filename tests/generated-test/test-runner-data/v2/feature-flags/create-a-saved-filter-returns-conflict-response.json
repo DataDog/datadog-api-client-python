@@ -1,0 +1,47 @@
+{
+  "api": "FeatureFlags",
+  "expected_status": 409,
+  "feature": "Feature Flags",
+  "id": "v2/Feature Flags/Create a saved filter returns \"Conflict\" response",
+  "operation_id": "CreateSavedFilter",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CreateSavedFilterRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "name": "Test duplicate saved filter {{ unique }}",
+            "targeting_rules": [
+              {
+                "conditions": [
+                  {
+                    "attribute": "test_saved_filter_{{ unique_lower }}",
+                    "operator": "ONE_OF",
+                    "value": [
+                      "test-user-1",
+                      "test-user-2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "saved-filters"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/feature-flags/saved-filters"
+  },
+  "scenario": "Create a saved filter returns \"Conflict\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

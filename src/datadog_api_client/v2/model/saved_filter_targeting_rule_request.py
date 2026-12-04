@@ -36,7 +36,7 @@ class SavedFilterTargetingRuleRequest(ModelNormal):
 
     def __init__(self_, conditions: List[SavedFilterConditionRequest], **kwargs):
         """
-        A replacement saved filter targeting rule.
+        A saved filter targeting rule to create or replace.
 
         :param conditions: Inline conditions combined with AND. Must contain at least one condition.
         :type conditions: [SavedFilterConditionRequest]

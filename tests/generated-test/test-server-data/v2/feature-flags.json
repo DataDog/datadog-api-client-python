@@ -125,6 +125,147 @@
     },
     {
       "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:57.464Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/cfda2394-258d-4623-b43b-6fe625445294/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/cfda2394-258d-4623-b43b-6fe625445294/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter is idempotent",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:58.012Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/not-a-uuid/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"invalid saved filter ID format: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:57.464Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/cfda2394-258d-4623-b43b-6fe625445294/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:58.088Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/f01c4bee-f1a2-43ce-a597-2fc0f8604866/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"saved filter not found: record not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
       "frozen_at": "2026-08-31T18:34:18.733Z",
       "interactions": [
         {
@@ -203,6 +344,1076 @@
         }
       ],
       "scenario": "Create a feature flag returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:40.728Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "migration_metadata": [
+                      "synthetic",
+                      1,
+                      true
+                    ],
+                    "name": "Test create saved filter Test-Create_a_saved_filter_accepts_JSON_array_migration_metadata-1795633360",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_accepts_json_array_migration_metadata-1795633360",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"13dd1bb5-ce79-416f-af62-e5a9807f4dff\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:40Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"RULES\",\"migration_metadata\":[\"synthetic\",1,true],\"name\":\"Test create saved filter Test-Create_a_saved_filter_accepts_JSON_array_migration_metadata-1795633360\",\"targeting_rules\":[{\"id\":\"0907284d-d69b-4e96-bfb2-e412397802a5\",\"conditions\":[{\"id\":\"9badfa7a-0e99-4775-98bb-b883688f670c\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_accepts_json_array_migration_metadata-1795633360\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:40Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/13dd1bb5-ce79-416f-af62-e5a9807f4dff/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter accepts JSON array migration metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:41.341Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "creation_type": null,
+                    "name": "Test create saved filter Test-Create_a_saved_filter_accepts_a_null_creation_type-1795633361",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_accepts_a_null_creation_type-1795633361",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"0e17ce8d-57d2-4bc6-95cb-6adb442b58c4\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:41Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"RULES\",\"name\":\"Test create saved filter Test-Create_a_saved_filter_accepts_a_null_creation_type-1795633361\",\"targeting_rules\":[{\"id\":\"c2da0232-0809-4f30-a973-cd17e4dd3925\",\"conditions\":[{\"id\":\"a461cad5-020d-4933-a238-9cdaf6253f04\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_accepts_a_null_creation_type-1795633361\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:41Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/0e17ce8d-57d2-4bc6-95cb-6adb442b58c4/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter accepts a null creation type",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:41.746Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "description": null,
+                    "name": "Test create saved filter Test-Create_a_saved_filter_accepts_a_null_description-1795633361",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_accepts_a_null_description-1795633361",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"541de357-59de-4027-b756-7cf2c8d95fb4\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:41Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"RULES\",\"name\":\"Test create saved filter Test-Create_a_saved_filter_accepts_a_null_description-1795633361\",\"targeting_rules\":[{\"id\":\"65d93729-c832-4cf8-b15f-11dc7f7b186d\",\"conditions\":[{\"id\":\"144fd221-da34-4914-9968-e81c185c1860\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_accepts_a_null_description-1795633361\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:41Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/541de357-59de-4027-b756-7cf2c8d95fb4/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter accepts a null description",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:42.245Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "creation_type": "",
+                    "name": "Test create saved filter Test-Create_a_saved_filter_accepts_an_empty_creation_type-1795633362",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_accepts_an_empty_creation_type-1795633362",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"85f6959b-b4c3-4f55-a087-18b2f6f118fd\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:42Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"RULES\",\"name\":\"Test create saved filter Test-Create_a_saved_filter_accepts_an_empty_creation_type-1795633362\",\"targeting_rules\":[{\"id\":\"d91b2620-e060-4e62-a1f2-a4709932608e\",\"conditions\":[{\"id\":\"c11666b2-784e-4f6d-9167-e027fde22d90\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_accepts_an_empty_creation_type-1795633362\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:42Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/85f6959b-b4c3-4f55-a087-18b2f6f118fd/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter accepts an empty creation type",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:42.612Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "creation_type": "RULES",
+                    "name": "Test create saved filter Test-Create_a_saved_filter_accepts_explicit_rules-1795633362",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_accepts_explicit_rules-1795633362",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"bfc7d784-08e2-45c4-9f78-c9060ef3ea82\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:42Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"RULES\",\"name\":\"Test create saved filter Test-Create_a_saved_filter_accepts_explicit_rules-1795633362\",\"targeting_rules\":[{\"id\":\"518c6a59-ae28-4054-9eaf-6cb45431d545\",\"conditions\":[{\"id\":\"4d0abcae-5bbd-45ed-a447-617a437ce24e\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_accepts_explicit_rules-1795633362\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:42Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/bfc7d784-08e2-45c4-9f78-c9060ef3ea82/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter accepts explicit rules",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:45.865Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_a_nested_saved_filter-1795622085",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_rejects_a_nested_saved_filter-1795622085",
+                            "operator": "ONE_OF",
+                            "saved_filter_id": "550e8400-e29b-41d4-a716-446655440090",
+                            "value": [
+                              "x"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"targeting rule 0 condition 0: saved filters cannot reference other saved filters\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects a nested saved filter",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:45.927Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_an_empty_attribute-1795622085",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "x"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"condition attribute is required: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects an empty attribute",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:46.005Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_an_empty_conditions_array-1795622086",
+                    "targeting_rules": [
+                      {
+                        "conditions": []
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"targeting rule 0 must have at least one condition: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects an empty conditions array",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:46.167Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "creation_type": "CSV",
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_an_unsupported_creation_type-1795622086",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_rejects_an_unsupported_creation_type-1795622086",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"invalid creation_type \\\"CSV\\\" (must be \\\"RULES\\\" or \\\"LIST\\\")\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects an unsupported creation type",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:46.505Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_an_unsupported_operator-1795622086",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_rejects_an_unsupported_operator-1795622086",
+                            "operator": "UNKNOWN",
+                            "value": [
+                              "x"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"targeting rule 0 condition 0: operator \\\"UNKNOWN\\\" is not supported in saved filters: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects an unsupported operator",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:46.569Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_empty_targeting_rules-1795622086",
+                    "targeting_rules": []
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"attribute \\\"targeting_rules\\\" failed min validation\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects empty targeting rules",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:46.712Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_empty_values-1795622086",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_rejects_empty_values-1795622086",
+                            "operator": "ONE_OF",
+                            "value": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"empty value array for operator ONE_OF: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects empty values",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:42.912Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_invalid_numeric_operator_values-1795633362",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "synthetic_attribute",
+                            "operator": "GT",
+                            "value": [
+                              "not-a-number"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"failed to parse numeric value 'not-a-number' for operator GT: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects invalid numeric operator values",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:42.988Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_rejects_invalid_semantic_version_operator_values-1795633362",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "synthetic_attribute",
+                            "operator": "SEMVER_GTE",
+                            "value": [
+                              "not-a-version"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"invalid semver value 'not-a-version' for operator SEMVER_GTE: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter rejects invalid semantic version operator values",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T15:54:46.774Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_returns_bad_request_response-1795622086",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"attribute \\\"name\\\" is required\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a saved filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:43.138Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test duplicate saved filter Test-Create_a_saved_filter_returns_Conflict_response-1795633363",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_returns_conflict_response-1795633363",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"409\",\"title\":\"Conflict\",\"detail\":\"a saved filter with this name already exists: conflict occurred\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Conflict",
+            "status": 409
+          }
+        }
+      ],
+      "scenario": "Create a saved filter returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:43.662Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test create saved filter Test-Create_a_saved_filter_returns_Created_response-1795633363",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_returns_created_response-1795633363",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"89d5ac79-2cd9-4cc9-ba73-0ee332f1e2e7\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:43Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"RULES\",\"name\":\"Test create saved filter Test-Create_a_saved_filter_returns_Created_response-1795633363\",\"targeting_rules\":[{\"id\":\"016ebe20-88ba-4e36-b0cc-e21527d0af4d\",\"conditions\":[{\"id\":\"77389e44-d76b-413b-8fc5-787d09f52202\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_returns_created_response-1795633363\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:43Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/89d5ac79-2cd9-4cc9-ba73-0ee332f1e2e7/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-25T19:02:43.981Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "creation_type": "LIST",
+                    "description": "Synthetic migration test.",
+                    "migration_metadata": {
+                      "provider": "synthetic",
+                      "segment_key": "test-list"
+                    },
+                    "name": "Test create saved filter Test-Create_a_saved_filter_stores_a_saved_list_and_migration_metadata-1795633363",
+                    "targeting_rules": [
+                      {
+                        "conditions": [
+                          {
+                            "attribute": "test_saved_filter_test-create_a_saved_filter_stores_a_saved_list_and_migration_metadata-1795633363",
+                            "operator": "ONE_OF",
+                            "value": [
+                              "test-user-1",
+                              "test-user-2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "saved-filters"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"ca7ac994-673c-4708-b410-b6da812db3b9\",\"type\":\"saved-filters\",\"attributes\":{\"created_at\":\"2026-11-25T19:02:44Z\",\"created_by\":\"550e8400-e29b-41d4-a716-446655440091\",\"creation_type\":\"LIST\",\"description\":\"Synthetic migration test.\",\"migration_metadata\":{\"provider\":\"synthetic\",\"segment_key\":\"test-list\"},\"name\":\"Test create saved filter Test-Create_a_saved_filter_stores_a_saved_list_and_migration_metadata-1795633363\",\"targeting_rules\":[{\"id\":\"9f074a78-e412-40b4-979f-6cbfdee75b58\",\"conditions\":[{\"id\":\"281a8bd9-b893-4596-8676-46fded6501fb\",\"operator\":\"ONE_OF\",\"attribute\":\"test_saved_filter_test-create_a_saved_filter_stores_a_saved_list_and_migration_metadata-1795633363\",\"value\":[\"test-user-1\",\"test-user-2\"]}]}],\"updated_at\":\"2026-11-25T19:02:44Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/ca7ac994-673c-4708-b410-b6da812db3b9/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a saved filter stores a saved list and migration metadata",
       "version": "v2"
     },
     {

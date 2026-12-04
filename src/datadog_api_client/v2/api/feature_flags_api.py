@@ -27,6 +27,7 @@ from datadog_api_client.v2.model.update_environment_request import UpdateEnviron
 from datadog_api_client.v2.model.allocation_exposure_schedule_response import AllocationExposureScheduleResponse
 from datadog_api_client.v2.model.list_feature_flag_history_response import ListFeatureFlagHistoryResponse
 from datadog_api_client.v2.model.saved_filter_response import SavedFilterResponse
+from datadog_api_client.v2.model.create_saved_filter_request import CreateSavedFilterRequest
 from datadog_api_client.v2.model.patch_saved_filter_request import PatchSavedFilterRequest
 from datadog_api_client.v2.model.update_feature_flag_request import UpdateFeatureFlagRequest
 from datadog_api_client.v2.model.allocation_response import AllocationResponse
@@ -67,6 +68,29 @@ class FeatureFlagsApi:
             },
             headers_map={
                 "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._archive_saved_filter_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive",
+                "operation_id": "archive_saved_filter",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "saved_filter_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "saved_filter_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
             },
             api_client=api_client,
         )
@@ -136,6 +160,26 @@ class FeatureFlagsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (CreateEnvironmentRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_saved_filter_endpoint = _Endpoint(
+            settings={
+                "response_type": (SavedFilterResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/feature-flags/saved-filters",
+                "operation_id": "create_saved_filter",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (CreateSavedFilterRequest,),
                     "location": "body",
                 },
             },
@@ -919,6 +963,28 @@ class FeatureFlagsApi:
 
         return self._archive_feature_flag_endpoint.call_with_http_info(**kwargs)
 
+    def archive_saved_filter(
+        self,
+        saved_filter_id: UUID,
+    ) -> None:
+        """Archive a saved filter.
+
+        Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+        Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+
+        Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+        Saved filters that are deleted or belong to another organization return a not found error.
+        No request body is required. A successful request returns no response body.
+
+        :param saved_filter_id: The ID of the saved filter to archive.
+        :type saved_filter_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["saved_filter_id"] = saved_filter_id
+
+        return self._archive_saved_filter_endpoint.call_with_http_info(**kwargs)
+
     def create_allocations_for_feature_flag_in_environment(
         self,
         feature_flag_id: UUID,
@@ -978,6 +1044,32 @@ class FeatureFlagsApi:
         kwargs["body"] = body
 
         return self._create_feature_flags_environment_endpoint.call_with_http_info(**kwargs)
+
+    def create_saved_filter(
+        self,
+        body: CreateSavedFilterRequest,
+    ) -> SavedFilterResponse:
+        """Create a saved filter.
+
+        Creates a reusable saved filter with targeting rules and inline conditions.
+        Both saved lists (LIST) and saved rules (RULES) use the same targeting-rule structure.
+        If creation_type is omitted, null, or empty, the saved filter is created as RULES.
+
+        Targeting values must satisfy the selected operator and organization targeting limits.
+        For EQUALS, ONE_OF, and NOT_ONE_OF conditions, values must satisfy a matching saved attribute's number or semantic version type.
+        Values for a STRICT saved attribute must also match its saved choices exactly.
+        Saved filters cannot reference other saved filters.
+
+        The response includes server-generated identifiers and audit timestamps. Targeting rules can be returned in a different order from the request.
+        Optional migration_metadata is stored for client-side tracking and does not provide server-side deduplication.
+
+        :type body: CreateSavedFilterRequest
+        :rtype: SavedFilterResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_saved_filter_endpoint.call_with_http_info(**kwargs)
 
     def create_variant_for_feature_flag(
         self,
