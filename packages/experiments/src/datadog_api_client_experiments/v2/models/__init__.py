@@ -1,0 +1,1223 @@
+from datadog_api_client_experiments.v2.model.api_error_response import APIErrorResponse
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_v2_dto import ExperimentsAnalysisPlanV2DTO
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_v2_dto_data import (
+    ExperimentsAnalysisPlanV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_v2_dto_data_attributes_confidence_interval_method import (
+    ExperimentsAnalysisPlanV2DTODataAttributesConfidenceIntervalMethod,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_v2_mutation_response import (
+    ExperimentsAnalysisPlanV2MutationResponse,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_v2_mutation_response_data_attributes import (
+    ExperimentsAnalysisPlanV2MutationResponseDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_v2_mutation_response_data_attributes_bayesian_prior import (
+    ExperimentsAnalysisPlanV2MutationResponseDataAttributesBayesianPrior,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_write_v2_request import (
+    ExperimentsAnalysisPlanWriteV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_write_v2_request_data import (
+    ExperimentsAnalysisPlanWriteV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_write_v2_request_data_attributes import (
+    ExperimentsAnalysisPlanWriteV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_write_v2_request_data_attributes_bayesian_prior import (
+    ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior,
+)
+from datadog_api_client_experiments.v2.model.experiments_analysis_plan_write_v2_request_data_type import (
+    ExperimentsAnalysisPlanWriteV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_arm_data_status import ExperimentsBanditArmDataStatus
+from datadog_api_client_experiments.v2.model.experiments_bandit_bayesian_prior_input_v2 import (
+    ExperimentsBanditBayesianPriorInputV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_bayesian_prior_v2 import (
+    ExperimentsBanditBayesianPriorV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_confidence_interval_v2 import (
+    ExperimentsBanditConfidenceIntervalV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_daily_traffic_v2 import ExperimentsBanditDailyTrafficV2
+from datadog_api_client_experiments.v2.model.experiments_bandit_desired_change import ExperimentsBanditDesiredChange
+from datadog_api_client_experiments.v2.model.experiments_bandit_flag_configuration_input_v2 import (
+    ExperimentsBanditFlagConfigurationInputV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_flag_configuration_v2 import (
+    ExperimentsBanditFlagConfigurationV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_nullable_confidence_interval_v2 import (
+    ExperimentsBanditNullableConfidenceIntervalV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_observation_counts_v2 import (
+    ExperimentsBanditObservationCountsV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_optimal_variant_unavailable_reason import (
+    ExperimentsBanditOptimalVariantUnavailableReason,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_point_estimate_v2 import (
+    ExperimentsBanditPointEstimateV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_history_v2_dto_array import (
+    ExperimentsBanditPolicyHistoryV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_history_v2_dto_data import (
+    ExperimentsBanditPolicyHistoryV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_history_v2_dto_data_attributes import (
+    ExperimentsBanditPolicyHistoryV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_history_v2_dto_data_type import (
+    ExperimentsBanditPolicyHistoryV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_kind import ExperimentsBanditPolicyKind
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_reason import ExperimentsBanditPolicyReason
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_v2 import ExperimentsBanditPolicyV2
+from datadog_api_client_experiments.v2.model.experiments_bandit_policy_variant_v2 import (
+    ExperimentsBanditPolicyVariantV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_posterior_unavailable_reason import (
+    ExperimentsBanditPosteriorUnavailableReason,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_refresh_status import ExperimentsBanditRefreshStatus
+from datadog_api_client_experiments.v2.model.experiments_bandit_refresh_v2 import ExperimentsBanditRefreshV2
+from datadog_api_client_experiments.v2.model.experiments_bandit_refresh_v2_dto import ExperimentsBanditRefreshV2DTO
+from datadog_api_client_experiments.v2.model.experiments_bandit_refresh_v2_dto_data import (
+    ExperimentsBanditRefreshV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_refresh_v2_dto_data_attributes import (
+    ExperimentsBanditRefreshV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_refresh_v2_dto_data_type import (
+    ExperimentsBanditRefreshV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_results_state import ExperimentsBanditResultsState
+from datadog_api_client_experiments.v2.model.experiments_bandit_results_v2_dto import ExperimentsBanditResultsV2DTO
+from datadog_api_client_experiments.v2.model.experiments_bandit_results_v2_dto_data import (
+    ExperimentsBanditResultsV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_results_v2_dto_data_attributes import (
+    ExperimentsBanditResultsV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_results_v2_dto_data_type import (
+    ExperimentsBanditResultsV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_scheduled_end_failure_v2 import (
+    ExperimentsBanditScheduledEndFailureV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_statistics_status import (
+    ExperimentsBanditStatisticsStatus,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_status import ExperimentsBanditStatus
+from datadog_api_client_experiments.v2.model.experiments_bandit_traffic_summary_v2_dto import (
+    ExperimentsBanditTrafficSummaryV2DTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_traffic_summary_v2_dto_data import (
+    ExperimentsBanditTrafficSummaryV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_traffic_summary_v2_dto_data_attributes import (
+    ExperimentsBanditTrafficSummaryV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_traffic_summary_v2_dto_data_type import (
+    ExperimentsBanditTrafficSummaryV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_traffic_variant_v2 import (
+    ExperimentsBanditTrafficVariantV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_dto import ExperimentsBanditV2DTO
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_dto_data import ExperimentsBanditV2DTOData
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_dto_data_attributes import (
+    ExperimentsBanditV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_dto_data_type import ExperimentsBanditV2DTODataType
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_list_dto_array import ExperimentsBanditV2ListDTOArray
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_list_dto_data import ExperimentsBanditV2ListDTOData
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_list_dto_data_attributes import (
+    ExperimentsBanditV2ListDTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_read_meta_dto import ExperimentsBanditV2ReadMetaDTO
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_warning_code import ExperimentsBanditV2WarningCode
+from datadog_api_client_experiments.v2.model.experiments_bandit_v2_warning_dto import ExperimentsBanditV2WarningDTO
+from datadog_api_client_experiments.v2.model.experiments_bandit_variant_input_v2 import ExperimentsBanditVariantInputV2
+from datadog_api_client_experiments.v2.model.experiments_bandit_variant_result_v2 import (
+    ExperimentsBanditVariantResultV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_bandit_variant_v2 import ExperimentsBanditVariantV2
+from datadog_api_client_experiments.v2.model.experiments_cancel_experiment_v2_request import (
+    ExperimentsCancelExperimentV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_cancel_experiment_v2_request_data import (
+    ExperimentsCancelExperimentV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_cancel_experiment_v2_request_data_attributes import (
+    ExperimentsCancelExperimentV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_cancel_experiment_v2_request_data_type import (
+    ExperimentsCancelExperimentV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_conclude_experiment_v2_request import (
+    ExperimentsConcludeExperimentV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_conclude_experiment_v2_request_data import (
+    ExperimentsConcludeExperimentV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_conclude_experiment_v2_request_data_attributes import (
+    ExperimentsConcludeExperimentV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_conclude_experiment_v2_request_data_type import (
+    ExperimentsConcludeExperimentV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_confidence_interval import ExperimentsConfidenceInterval
+from datadog_api_client_experiments.v2.model.experiments_create_bandit_v2_request import (
+    ExperimentsCreateBanditV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_bandit_v2_request_data import (
+    ExperimentsCreateBanditV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_bandit_v2_request_data_attributes import (
+    ExperimentsCreateBanditV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_metric_group_v2_request import (
+    ExperimentsCreateExperimentMetricGroupV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_metric_group_v2_request_data import (
+    ExperimentsCreateExperimentMetricGroupV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_metric_group_v2_request_data_attributes import (
+    ExperimentsCreateExperimentMetricGroupV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_metric_group_v2_request_data_attributes_metrics_items import (
+    ExperimentsCreateExperimentMetricGroupV2RequestDataAttributesMetricsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_protocol_request import (
+    ExperimentsCreateExperimentProtocolRequest,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_protocol_request_data import (
+    ExperimentsCreateExperimentProtocolRequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_protocol_request_data_attributes import (
+    ExperimentsCreateExperimentProtocolRequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request import (
+    ExperimentsCreateExperimentV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data import (
+    ExperimentsCreateExperimentV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes import (
+    ExperimentsCreateExperimentV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_datadog_flag_configuration import (
+    ExperimentsCreateExperimentV2RequestDataAttributesDatadogFlagConfiguration,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_decision_metrics_items import (
+    ExperimentsCreateExperimentV2RequestDataAttributesDecisionMetricsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_related_links_items import (
+    ExperimentsCreateExperimentV2RequestDataAttributesRelatedLinksItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_split_by_properties_items import (
+    ExperimentsCreateExperimentV2RequestDataAttributesSplitByPropertiesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_structured_metadata_items import (
+    ExperimentsCreateExperimentV2RequestDataAttributesStructuredMetadataItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_traffic_exposure_mode import (
+    ExperimentsCreateExperimentV2RequestDataAttributesTrafficExposureMode,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_traffic_exposure_steps_items import (
+    ExperimentsCreateExperimentV2RequestDataAttributesTrafficExposureStepsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_variants_items import (
+    ExperimentsCreateExperimentV2RequestDataAttributesVariantsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_experiment_v2_request_data_attributes_warehouse_exposure_configuration import (
+    ExperimentsCreateExperimentV2RequestDataAttributesWarehouseExposureConfiguration,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_exposure_sql_model_v2_request import (
+    ExperimentsCreateExposureSQLModelV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_exposure_sql_model_v2_request_data import (
+    ExperimentsCreateExposureSQLModelV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_exposure_sql_model_v2_request_data_attributes_items_column_type import (
+    ExperimentsCreateExposureSQLModelV2RequestDataAttributesItemsColumnType,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_exposure_sql_model_v2_request_data_attributes_subject_types_items import (
+    ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_collection_v2_request import (
+    ExperimentsCreateMetricCollectionV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_collection_v2_request_data import (
+    ExperimentsCreateMetricCollectionV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_collection_v2_request_data_attributes import (
+    ExperimentsCreateMetricCollectionV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_collection_v2_request_data_attributes_metrics_items import (
+    ExperimentsCreateMetricCollectionV2RequestDataAttributesMetricsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_numerator_attributes import (
+    ExperimentsCreateMetricNumeratorAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_percentile_attributes import (
+    ExperimentsCreateMetricPercentileAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_sql_model_v2_request import (
+    ExperimentsCreateMetricSQLModelV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_sql_model_v2_request_data import (
+    ExperimentsCreateMetricSQLModelV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_sql_model_v2_request_data_attributes_measures_items import (
+    ExperimentsCreateMetricSQLModelV2RequestDataAttributesMeasuresItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request import (
+    ExperimentsCreateMetricV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request_data import (
+    ExperimentsCreateMetricV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request_data_attributes import (
+    ExperimentsCreateMetricV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request_data_attributes_data_source_type import (
+    ExperimentsCreateMetricV2RequestDataAttributesDataSourceType,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request_data_attributes_desired_change import (
+    ExperimentsCreateMetricV2RequestDataAttributesDesiredChange,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request_data_attributes_numerator_aggregation import (
+    ExperimentsCreateMetricV2RequestDataAttributesNumeratorAggregation,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_metric_v2_request_data_attributes_percentile_aggregation import (
+    ExperimentsCreateMetricV2RequestDataAttributesPercentileAggregation,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_subject_type_v2_request import (
+    ExperimentsCreateSubjectTypeV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_subject_type_v2_request_data import (
+    ExperimentsCreateSubjectTypeV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_create_subject_type_v2_request_data_attributes import (
+    ExperimentsCreateSubjectTypeV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_entry_point_filter import (
+    ExperimentsDatadogEntryPointFilter,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_entry_point_filter_column_type import (
+    ExperimentsDatadogEntryPointFilterColumnType,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_entry_point_filter_operation import (
+    ExperimentsDatadogEntryPointFilterOperation,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_metric_aggregation_input import (
+    ExperimentsDatadogMetricAggregationInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_metric_measure_input import (
+    ExperimentsDatadogMetricMeasureInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_percentile_aggregation_input import (
+    ExperimentsDatadogPercentileAggregationInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_datadog_percentile_measure_input import (
+    ExperimentsDatadogPercentileMeasureInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_evsi_context import ExperimentsEVSIContext
+from datadog_api_client_experiments.v2.model.experiments_evsi_traffic_unavailable_reason import (
+    ExperimentsEVSITrafficUnavailableReason,
+)
+from datadog_api_client_experiments.v2.model.experiments_evsi_unavailable_reason import ExperimentsEVSIUnavailableReason
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto import (
+    ExperimentsExperimentDiagnosticsV2DTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data import (
+    ExperimentsExperimentDiagnosticsV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes_diagnostics_items import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes_diagnostics_items_skipped_reason import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsSkippedReason,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes_diagnostics_items_status import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsStatus,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes_diagnostics_items_type import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsType,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes_result import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributesResult,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_attributes_state import (
+    ExperimentsExperimentDiagnosticsV2DTODataAttributesState,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_diagnostics_v2_dto_data_type import (
+    ExperimentsExperimentDiagnosticsV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_array import (
+    ExperimentsExperimentHoldoutV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_data import (
+    ExperimentsExperimentHoldoutV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_data_attributes import (
+    ExperimentsExperimentHoldoutV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_data_attributes_holdout_type import (
+    ExperimentsExperimentHoldoutV2DTODataAttributesHoldoutType,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_data_attributes_kind import (
+    ExperimentsExperimentHoldoutV2DTODataAttributesKind,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_data_attributes_state import (
+    ExperimentsExperimentHoldoutV2DTODataAttributesState,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_holdout_v2_dto_data_type import (
+    ExperimentsExperimentHoldoutV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_metric_group_mutation_v2 import (
+    ExperimentsExperimentMetricGroupMutationV2,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_metric_group_mutation_v2_data import (
+    ExperimentsExperimentMetricGroupMutationV2Data,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_metric_group_mutation_v2_data_attributes_metrics_items import (
+    ExperimentsExperimentMetricGroupMutationV2DataAttributesMetricsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_metric_group_v2_dto_array import (
+    ExperimentsExperimentMetricGroupV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_metric_group_v2_dto_data_attributes import (
+    ExperimentsExperimentMetricGroupV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_results_v2_meta_dto import (
+    ExperimentsExperimentResultsV2MetaDTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_dto import ExperimentsExperimentV2DTO
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_dto_data import ExperimentsExperimentV2DTOData
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_dto_data_attributes_conclusion_outcome import (
+    ExperimentsExperimentV2DTODataAttributesConclusionOutcome,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_dto_data_attributes_split_by_properties_items import (
+    ExperimentsExperimentV2DTODataAttributesSplitByPropertiesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_dto_data_attributes_status import (
+    ExperimentsExperimentV2DTODataAttributesStatus,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_dto_data_attributes_variants_items import (
+    ExperimentsExperimentV2DTODataAttributesVariantsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_list_dto_array import (
+    ExperimentsExperimentV2ListDTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_list_dto_data import (
+    ExperimentsExperimentV2ListDTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_experiment_v2_list_dto_data_attributes import (
+    ExperimentsExperimentV2ListDTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_exposure_sql_model_v2_dto import (
+    ExperimentsExposureSQLModelV2DTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_exposure_sql_model_v2_dto_array import (
+    ExperimentsExposureSQLModelV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_exposure_sql_model_v2_dto_data import (
+    ExperimentsExposureSQLModelV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_exposure_sql_model_v2_dto_data_attributes import (
+    ExperimentsExposureSQLModelV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_exposure_sql_model_v2_dto_data_attributes_items import (
+    ExperimentsExposureSQLModelV2DTODataAttributesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_inline_condition import ExperimentsInlineCondition
+from datadog_api_client_experiments.v2.model.experiments_measure_comparison_filter_input import (
+    ExperimentsMeasureComparisonFilterInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_measure_comparison_filter_input_operation import (
+    ExperimentsMeasureComparisonFilterInputOperation,
+)
+from datadog_api_client_experiments.v2.model.experiments_measure_null_filter_input import (
+    ExperimentsMeasureNullFilterInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_measure_range_filter_input import (
+    ExperimentsMeasureRangeFilterInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_measure_range_filter_input_operation import (
+    ExperimentsMeasureRangeFilterInputOperation,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_collection_v2_dto import (
+    ExperimentsMetricCollectionV2DTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_collection_v2_dto_array import (
+    ExperimentsMetricCollectionV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_collection_v2_dto_data import (
+    ExperimentsMetricCollectionV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_collection_v2_dto_data_attributes import (
+    ExperimentsMetricCollectionV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_collection_v2_dto_data_attributes_metrics_items import (
+    ExperimentsMetricCollectionV2DTODataAttributesMetricsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_property_filter import ExperimentsMetricPropertyFilter
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_property_input import (
+    ExperimentsMetricSQLModelPropertyInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_v2_dto import ExperimentsMetricSQLModelV2DTO
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_v2_dto_array import (
+    ExperimentsMetricSQLModelV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_v2_dto_data import (
+    ExperimentsMetricSQLModelV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_v2_dto_data_attributes import (
+    ExperimentsMetricSQLModelV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_v2_dto_data_attributes_measures_items import (
+    ExperimentsMetricSQLModelV2DTODataAttributesMeasuresItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_sql_model_v2_dto_data_attributes_subject_types_items import (
+    ExperimentsMetricSQLModelV2DTODataAttributesSubjectTypesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto import ExperimentsMetricV2DTO
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_array import ExperimentsMetricV2DTOArray
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data import ExperimentsMetricV2DTOData
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes import (
+    ExperimentsMetricV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_data_source_type import (
+    ExperimentsMetricV2DTODataAttributesDataSourceType,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_desired_change import (
+    ExperimentsMetricV2DTODataAttributesDesiredChange,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_metric_type import (
+    ExperimentsMetricV2DTODataAttributesMetricType,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_numerator_aggregation import (
+    ExperimentsMetricV2DTODataAttributesNumeratorAggregation,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_percentile_aggregation import (
+    ExperimentsMetricV2DTODataAttributesPercentileAggregation,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_percentile_aggregation_datadog_metric_measure import (
+    ExperimentsMetricV2DTODataAttributesPercentileAggregationDatadogMetricMeasure,
+)
+from datadog_api_client_experiments.v2.model.experiments_metric_v2_dto_data_attributes_percentile_aggregation_warehouse_metric_measure import (
+    ExperimentsMetricV2DTODataAttributesPercentileAggregationWarehouseMetricMeasure,
+)
+from datadog_api_client_experiments.v2.model.experiments_nullable_datadog_metric_measure_input import (
+    ExperimentsNullableDatadogMetricMeasureInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_nullable_datadog_percentile_measure_input import (
+    ExperimentsNullableDatadogPercentileMeasureInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_nullable_warehouse_metric_measure_input import (
+    ExperimentsNullableWarehouseMetricMeasureInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_offset_links import ExperimentsOffsetLinks
+from datadog_api_client_experiments.v2.model.experiments_offset_meta import ExperimentsOffsetMeta
+from datadog_api_client_experiments.v2.model.experiments_offset_meta_page import ExperimentsOffsetMetaPage
+from datadog_api_client_experiments.v2.model.experiments_patch_bandit_v2_request import ExperimentsPatchBanditV2Request
+from datadog_api_client_experiments.v2.model.experiments_patch_bandit_v2_request_data import (
+    ExperimentsPatchBanditV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_bandit_v2_request_data_attributes import (
+    ExperimentsPatchBanditV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_metric_group_v2_request import (
+    ExperimentsPatchExperimentMetricGroupV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_metric_group_v2_request_data import (
+    ExperimentsPatchExperimentMetricGroupV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_metric_group_v2_request_data_attributes import (
+    ExperimentsPatchExperimentMetricGroupV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_metric_group_v2_request_data_type import (
+    ExperimentsPatchExperimentMetricGroupV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_protocol_request import (
+    ExperimentsPatchExperimentProtocolRequest,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_protocol_request_data import (
+    ExperimentsPatchExperimentProtocolRequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_protocol_request_data_attributes import (
+    ExperimentsPatchExperimentProtocolRequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_meta_dto import (
+    ExperimentsPatchExperimentV2MetaDTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_meta_dto_warnings_items import (
+    ExperimentsPatchExperimentV2MetaDTOWarningsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_request import (
+    ExperimentsPatchExperimentV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_request_data import (
+    ExperimentsPatchExperimentV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_request_data_attributes import (
+    ExperimentsPatchExperimentV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_request_data_attributes_datadog_flag_configuration import (
+    ExperimentsPatchExperimentV2RequestDataAttributesDatadogFlagConfiguration,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response import (
+    ExperimentsPatchExperimentV2Response,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes import (
+    ExperimentsPatchExperimentV2ResponseDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_conclusion import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesConclusion,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_datadog_flag_configuration import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesDatadogFlagConfiguration,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_datadog_flag_configuration_entry_point import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesDatadogFlagConfigurationEntryPoint,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_split_by_properties_items_column_type import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesSplitByPropertiesItemsColumnType,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_structured_metadata_items_field_type import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesStructuredMetadataItemsFieldType,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_traffic_exposure import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesTrafficExposure,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_attributes_warehouse_exposure_configuration import (
+    ExperimentsPatchExperimentV2ResponseDataAttributesWarehouseExposureConfiguration,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_experiment_v2_response_data_type import (
+    ExperimentsPatchExperimentV2ResponseDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_metric_collection_v2_request import (
+    ExperimentsPatchMetricCollectionV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_metric_collection_v2_request_data import (
+    ExperimentsPatchMetricCollectionV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_metric_collection_v2_request_data_attributes import (
+    ExperimentsPatchMetricCollectionV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_metric_collection_v2_request_data_type import (
+    ExperimentsPatchMetricCollectionV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_protocol_analysis_plan_input import (
+    ExperimentsPatchProtocolAnalysisPlanInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_protocol_enforcement_input import (
+    ExperimentsPatchProtocolEnforcementInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_protocol_exposure_schedule_input import (
+    ExperimentsPatchProtocolExposureScheduleInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_subject_type_v2_request import (
+    ExperimentsPatchSubjectTypeV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_subject_type_v2_request_data import (
+    ExperimentsPatchSubjectTypeV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_patch_subject_type_v2_request_data_attributes import (
+    ExperimentsPatchSubjectTypeV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_property_filter_input import ExperimentsPropertyFilterInput
+from datadog_api_client_experiments.v2.model.experiments_property_null_filter_input import (
+    ExperimentsPropertyNullFilterInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_property_null_filter_input_operation import (
+    ExperimentsPropertyNullFilterInputOperation,
+)
+from datadog_api_client_experiments.v2.model.experiments_protocol_analysis_plan_input import (
+    ExperimentsProtocolAnalysisPlanInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_protocol_condition_input import (
+    ExperimentsProtocolConditionInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_protocol_exposure_schedule_input import (
+    ExperimentsProtocolExposureScheduleInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_protocol_exposure_step_input import (
+    ExperimentsProtocolExposureStepInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_protocol_metric_group_input import (
+    ExperimentsProtocolMetricGroupInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_protocol_metric_input import ExperimentsProtocolMetricInput
+from datadog_api_client_experiments.v2.model.experiments_protocol_targeting_rule_input import (
+    ExperimentsProtocolTargetingRuleInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_list_response_array import (
+    ExperimentsPublicProtocolListResponseArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_list_response_data import (
+    ExperimentsPublicProtocolListResponseData,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_list_response_data_attributes import (
+    ExperimentsPublicProtocolListResponseDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response import (
+    ExperimentsPublicProtocolResponse,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data import (
+    ExperimentsPublicProtocolResponseData,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes import (
+    ExperimentsPublicProtocolResponseDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_analysis_plan import (
+    ExperimentsPublicProtocolResponseDataAttributesAnalysisPlan,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_assignment_source_default_properties_items import (
+    ExperimentsPublicProtocolResponseDataAttributesAssignmentSourceDefaultPropertiesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_enforcement import (
+    ExperimentsPublicProtocolResponseDataAttributesEnforcement,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_exposure_schedule import (
+    ExperimentsPublicProtocolResponseDataAttributesExposureSchedule,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_exposure_schedule_rollout_steps_items import (
+    ExperimentsPublicProtocolResponseDataAttributesExposureScheduleRolloutStepsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_metric_groups_items import (
+    ExperimentsPublicProtocolResponseDataAttributesMetricGroupsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_status import (
+    ExperimentsPublicProtocolResponseDataAttributesStatus,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_subject_type import (
+    ExperimentsPublicProtocolResponseDataAttributesSubjectType,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_targeting_rules_items import (
+    ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_attributes_targeting_rules_items_conditions_items import (
+    ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItemsConditionsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_public_protocol_response_data_type import (
+    ExperimentsPublicProtocolResponseDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_batch_meta_v2_dto import (
+    ExperimentsRefreshExperimentResultsBatchMetaV2DTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_batch_meta_v2_dto_results_items import (
+    ExperimentsRefreshExperimentResultsBatchMetaV2DTOResultsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_batch_meta_v2_dto_results_items_outcome import (
+    ExperimentsRefreshExperimentResultsBatchMetaV2DTOResultsItemsOutcome,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_v2_dto import (
+    ExperimentsRefreshExperimentResultsV2DTO,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_v2_dto_array import (
+    ExperimentsRefreshExperimentResultsV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_v2_dto_data import (
+    ExperimentsRefreshExperimentResultsV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_v2_dto_data_attributes import (
+    ExperimentsRefreshExperimentResultsV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_refresh_experiment_results_v2_dto_data_type import (
+    ExperimentsRefreshExperimentResultsV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_replace_experiment_protocol_request import (
+    ExperimentsReplaceExperimentProtocolRequest,
+)
+from datadog_api_client_experiments.v2.model.experiments_replace_experiment_protocol_request_data import (
+    ExperimentsReplaceExperimentProtocolRequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_replace_experiment_protocol_request_data_attributes import (
+    ExperimentsReplaceExperimentProtocolRequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_replace_protocol_enforcement_input import (
+    ExperimentsReplaceProtocolEnforcementInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_sql_model_property_input import (
+    ExperimentsSQLModelPropertyInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_saved_filter_condition import ExperimentsSavedFilterCondition
+from datadog_api_client_experiments.v2.model.experiments_start_experiment_v2_request import (
+    ExperimentsStartExperimentV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_start_experiment_v2_request_data import (
+    ExperimentsStartExperimentV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_start_experiment_v2_request_data_type import (
+    ExperimentsStartExperimentV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_stop_bandit_v2_request import ExperimentsStopBanditV2Request
+from datadog_api_client_experiments.v2.model.experiments_stop_bandit_v2_request_data import (
+    ExperimentsStopBanditV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_stop_bandit_v2_request_data_attributes import (
+    ExperimentsStopBanditV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_stop_bandit_v2_request_data_type import (
+    ExperimentsStopBanditV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_structured_metadata_response import (
+    ExperimentsStructuredMetadataResponse,
+)
+from datadog_api_client_experiments.v2.model.experiments_subject_type_v2_dto import ExperimentsSubjectTypeV2DTO
+from datadog_api_client_experiments.v2.model.experiments_subject_type_v2_dto_array import (
+    ExperimentsSubjectTypeV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_subject_type_v2_dto_data import ExperimentsSubjectTypeV2DTOData
+from datadog_api_client_experiments.v2.model.experiments_subject_type_v2_dto_data_attributes import (
+    ExperimentsSubjectTypeV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_subject_type_v2_dto_data_type import (
+    ExperimentsSubjectTypeV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_targeting_rule import ExperimentsTargetingRule
+from datadog_api_client_experiments.v2.model.experiments_targeting_rule_condition import (
+    ExperimentsTargetingRuleCondition,
+)
+from datadog_api_client_experiments.v2.model.experiments_targeting_rule_operator import ExperimentsTargetingRuleOperator
+from datadog_api_client_experiments.v2.model.experiments_traffic_summary_v2_dto import ExperimentsTrafficSummaryV2DTO
+from datadog_api_client_experiments.v2.model.experiments_traffic_summary_v2_dto_data import (
+    ExperimentsTrafficSummaryV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_traffic_summary_v2_dto_data_attributes import (
+    ExperimentsTrafficSummaryV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_traffic_summary_v2_dto_data_attributes_variants_items import (
+    ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_traffic_summary_v2_dto_data_type import (
+    ExperimentsTrafficSummaryV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_exposure_sql_model_v2_request_data_attributes import (
+    ExperimentsUpdateExposureSQLModelV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_exposure_sql_model_v2_request_data_type import (
+    ExperimentsUpdateExposureSQLModelV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_exposure_sql_model_v2_response import (
+    ExperimentsUpdateExposureSQLModelV2Response,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_exposure_sql_model_v2_response_meta import (
+    ExperimentsUpdateExposureSQLModelV2ResponseMeta,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_sql_model_v2_request_data_attributes import (
+    ExperimentsUpdateMetricSQLModelV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_sql_model_v2_request_data_type import (
+    ExperimentsUpdateMetricSQLModelV2RequestDataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_sql_model_v2_response import (
+    ExperimentsUpdateMetricSQLModelV2Response,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_sql_model_v2_response_meta import (
+    ExperimentsUpdateMetricSQLModelV2ResponseMeta,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_v2_request import (
+    ExperimentsUpdateMetricV2Request,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_v2_request_data import (
+    ExperimentsUpdateMetricV2RequestData,
+)
+from datadog_api_client_experiments.v2.model.experiments_update_metric_v2_request_data_attributes import (
+    ExperimentsUpdateMetricV2RequestDataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_array import (
+    ExperimentsVariantResultsV2DTOArray,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data import (
+    ExperimentsVariantResultsV2DTOData,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes import (
+    ExperimentsVariantResultsV2DTODataAttributes,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes_metrics_items import (
+    ExperimentsVariantResultsV2DTODataAttributesMetricsItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes_metrics_items_analyses_items import (
+    ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItems,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes_metrics_items_analyses_items_lift_type import (
+    ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItemsLiftType,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes_metrics_items_analyses_items_method import (
+    ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItemsMethod,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes_metrics_items_analyses_items_unreliable_reason import (
+    ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItemsUnreliableReason,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_attributes_metrics_items_coverage_summary import (
+    ExperimentsVariantResultsV2DTODataAttributesMetricsItemsCoverageSummary,
+)
+from datadog_api_client_experiments.v2.model.experiments_variant_results_v2_dto_data_type import (
+    ExperimentsVariantResultsV2DTODataType,
+)
+from datadog_api_client_experiments.v2.model.experiments_warehouse_entry_point import ExperimentsWarehouseEntryPoint
+from datadog_api_client_experiments.v2.model.experiments_warehouse_entry_point_filter_operation import (
+    ExperimentsWarehouseEntryPointFilterOperation,
+)
+from datadog_api_client_experiments.v2.model.experiments_warehouse_exposure_filter import (
+    ExperimentsWarehouseExposureFilter,
+)
+from datadog_api_client_experiments.v2.model.experiments_warehouse_filter_input import ExperimentsWarehouseFilterInput
+from datadog_api_client_experiments.v2.model.experiments_warehouse_metric_aggregation_input import (
+    ExperimentsWarehouseMetricAggregationInput,
+)
+from datadog_api_client_experiments.v2.model.experiments_warehouse_metric_measure import (
+    ExperimentsWarehouseMetricMeasure,
+)
+from datadog_api_client_experiments.v2.model.experiments_warehouse_percentile_aggregation_input import (
+    ExperimentsWarehousePercentileAggregationInput,
+)
+from datadog_api_client_experiments.v2.model.jsonapi_error_item import JSONAPIErrorItem
+from datadog_api_client_experiments.v2.model.jsonapi_error_item_source import JSONAPIErrorItemSource
+from datadog_api_client_experiments.v2.model.jsonapi_error_response import JSONAPIErrorResponse
+from datadog_api_client_experiments.v2.model.metric_type import MetricType
+
+__all__ = [
+    "APIErrorResponse",
+    "ExperimentsAnalysisPlanV2DTO",
+    "ExperimentsAnalysisPlanV2DTOData",
+    "ExperimentsAnalysisPlanV2DTODataAttributesConfidenceIntervalMethod",
+    "ExperimentsAnalysisPlanV2MutationResponse",
+    "ExperimentsAnalysisPlanV2MutationResponseDataAttributes",
+    "ExperimentsAnalysisPlanV2MutationResponseDataAttributesBayesianPrior",
+    "ExperimentsAnalysisPlanWriteV2Request",
+    "ExperimentsAnalysisPlanWriteV2RequestData",
+    "ExperimentsAnalysisPlanWriteV2RequestDataAttributes",
+    "ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior",
+    "ExperimentsAnalysisPlanWriteV2RequestDataType",
+    "ExperimentsBanditArmDataStatus",
+    "ExperimentsBanditBayesianPriorInputV2",
+    "ExperimentsBanditBayesianPriorV2",
+    "ExperimentsBanditConfidenceIntervalV2",
+    "ExperimentsBanditDailyTrafficV2",
+    "ExperimentsBanditDesiredChange",
+    "ExperimentsBanditFlagConfigurationInputV2",
+    "ExperimentsBanditFlagConfigurationV2",
+    "ExperimentsBanditNullableConfidenceIntervalV2",
+    "ExperimentsBanditObservationCountsV2",
+    "ExperimentsBanditOptimalVariantUnavailableReason",
+    "ExperimentsBanditPointEstimateV2",
+    "ExperimentsBanditPolicyHistoryV2DTOArray",
+    "ExperimentsBanditPolicyHistoryV2DTOData",
+    "ExperimentsBanditPolicyHistoryV2DTODataAttributes",
+    "ExperimentsBanditPolicyHistoryV2DTODataType",
+    "ExperimentsBanditPolicyKind",
+    "ExperimentsBanditPolicyReason",
+    "ExperimentsBanditPolicyV2",
+    "ExperimentsBanditPolicyVariantV2",
+    "ExperimentsBanditPosteriorUnavailableReason",
+    "ExperimentsBanditRefreshStatus",
+    "ExperimentsBanditRefreshV2",
+    "ExperimentsBanditRefreshV2DTO",
+    "ExperimentsBanditRefreshV2DTOData",
+    "ExperimentsBanditRefreshV2DTODataAttributes",
+    "ExperimentsBanditRefreshV2DTODataType",
+    "ExperimentsBanditResultsState",
+    "ExperimentsBanditResultsV2DTO",
+    "ExperimentsBanditResultsV2DTOData",
+    "ExperimentsBanditResultsV2DTODataAttributes",
+    "ExperimentsBanditResultsV2DTODataType",
+    "ExperimentsBanditScheduledEndFailureV2",
+    "ExperimentsBanditStatisticsStatus",
+    "ExperimentsBanditStatus",
+    "ExperimentsBanditTrafficSummaryV2DTO",
+    "ExperimentsBanditTrafficSummaryV2DTOData",
+    "ExperimentsBanditTrafficSummaryV2DTODataAttributes",
+    "ExperimentsBanditTrafficSummaryV2DTODataType",
+    "ExperimentsBanditTrafficVariantV2",
+    "ExperimentsBanditV2DTO",
+    "ExperimentsBanditV2DTOData",
+    "ExperimentsBanditV2DTODataAttributes",
+    "ExperimentsBanditV2DTODataType",
+    "ExperimentsBanditV2ListDTOArray",
+    "ExperimentsBanditV2ListDTOData",
+    "ExperimentsBanditV2ListDTODataAttributes",
+    "ExperimentsBanditV2ReadMetaDTO",
+    "ExperimentsBanditV2WarningCode",
+    "ExperimentsBanditV2WarningDTO",
+    "ExperimentsBanditVariantInputV2",
+    "ExperimentsBanditVariantResultV2",
+    "ExperimentsBanditVariantV2",
+    "ExperimentsCancelExperimentV2Request",
+    "ExperimentsCancelExperimentV2RequestData",
+    "ExperimentsCancelExperimentV2RequestDataAttributes",
+    "ExperimentsCancelExperimentV2RequestDataType",
+    "ExperimentsConcludeExperimentV2Request",
+    "ExperimentsConcludeExperimentV2RequestData",
+    "ExperimentsConcludeExperimentV2RequestDataAttributes",
+    "ExperimentsConcludeExperimentV2RequestDataType",
+    "ExperimentsConfidenceInterval",
+    "ExperimentsCreateBanditV2Request",
+    "ExperimentsCreateBanditV2RequestData",
+    "ExperimentsCreateBanditV2RequestDataAttributes",
+    "ExperimentsCreateExperimentMetricGroupV2Request",
+    "ExperimentsCreateExperimentMetricGroupV2RequestData",
+    "ExperimentsCreateExperimentMetricGroupV2RequestDataAttributes",
+    "ExperimentsCreateExperimentMetricGroupV2RequestDataAttributesMetricsItems",
+    "ExperimentsCreateExperimentProtocolRequest",
+    "ExperimentsCreateExperimentProtocolRequestData",
+    "ExperimentsCreateExperimentProtocolRequestDataAttributes",
+    "ExperimentsCreateExperimentV2Request",
+    "ExperimentsCreateExperimentV2RequestData",
+    "ExperimentsCreateExperimentV2RequestDataAttributes",
+    "ExperimentsCreateExperimentV2RequestDataAttributesDatadogFlagConfiguration",
+    "ExperimentsCreateExperimentV2RequestDataAttributesDecisionMetricsItems",
+    "ExperimentsCreateExperimentV2RequestDataAttributesRelatedLinksItems",
+    "ExperimentsCreateExperimentV2RequestDataAttributesSplitByPropertiesItems",
+    "ExperimentsCreateExperimentV2RequestDataAttributesStructuredMetadataItems",
+    "ExperimentsCreateExperimentV2RequestDataAttributesTrafficExposureMode",
+    "ExperimentsCreateExperimentV2RequestDataAttributesTrafficExposureStepsItems",
+    "ExperimentsCreateExperimentV2RequestDataAttributesVariantsItems",
+    "ExperimentsCreateExperimentV2RequestDataAttributesWarehouseExposureConfiguration",
+    "ExperimentsCreateExposureSQLModelV2Request",
+    "ExperimentsCreateExposureSQLModelV2RequestData",
+    "ExperimentsCreateExposureSQLModelV2RequestDataAttributesItemsColumnType",
+    "ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems",
+    "ExperimentsCreateMetricCollectionV2Request",
+    "ExperimentsCreateMetricCollectionV2RequestData",
+    "ExperimentsCreateMetricCollectionV2RequestDataAttributes",
+    "ExperimentsCreateMetricCollectionV2RequestDataAttributesMetricsItems",
+    "ExperimentsCreateMetricNumeratorAttributes",
+    "ExperimentsCreateMetricPercentileAttributes",
+    "ExperimentsCreateMetricSQLModelV2Request",
+    "ExperimentsCreateMetricSQLModelV2RequestData",
+    "ExperimentsCreateMetricSQLModelV2RequestDataAttributesMeasuresItems",
+    "ExperimentsCreateMetricV2Request",
+    "ExperimentsCreateMetricV2RequestData",
+    "ExperimentsCreateMetricV2RequestDataAttributes",
+    "ExperimentsCreateMetricV2RequestDataAttributesDataSourceType",
+    "ExperimentsCreateMetricV2RequestDataAttributesDesiredChange",
+    "ExperimentsCreateMetricV2RequestDataAttributesNumeratorAggregation",
+    "ExperimentsCreateMetricV2RequestDataAttributesPercentileAggregation",
+    "ExperimentsCreateSubjectTypeV2Request",
+    "ExperimentsCreateSubjectTypeV2RequestData",
+    "ExperimentsCreateSubjectTypeV2RequestDataAttributes",
+    "ExperimentsDatadogEntryPointFilter",
+    "ExperimentsDatadogEntryPointFilterColumnType",
+    "ExperimentsDatadogEntryPointFilterOperation",
+    "ExperimentsDatadogMetricAggregationInput",
+    "ExperimentsDatadogMetricMeasureInput",
+    "ExperimentsDatadogPercentileAggregationInput",
+    "ExperimentsDatadogPercentileMeasureInput",
+    "ExperimentsEVSIContext",
+    "ExperimentsEVSITrafficUnavailableReason",
+    "ExperimentsEVSIUnavailableReason",
+    "ExperimentsExperimentDiagnosticsV2DTO",
+    "ExperimentsExperimentDiagnosticsV2DTOData",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributes",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItems",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsSkippedReason",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsStatus",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsType",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributesResult",
+    "ExperimentsExperimentDiagnosticsV2DTODataAttributesState",
+    "ExperimentsExperimentDiagnosticsV2DTODataType",
+    "ExperimentsExperimentHoldoutV2DTOArray",
+    "ExperimentsExperimentHoldoutV2DTOData",
+    "ExperimentsExperimentHoldoutV2DTODataAttributes",
+    "ExperimentsExperimentHoldoutV2DTODataAttributesHoldoutType",
+    "ExperimentsExperimentHoldoutV2DTODataAttributesKind",
+    "ExperimentsExperimentHoldoutV2DTODataAttributesState",
+    "ExperimentsExperimentHoldoutV2DTODataType",
+    "ExperimentsExperimentMetricGroupMutationV2",
+    "ExperimentsExperimentMetricGroupMutationV2Data",
+    "ExperimentsExperimentMetricGroupMutationV2DataAttributesMetricsItems",
+    "ExperimentsExperimentMetricGroupV2DTOArray",
+    "ExperimentsExperimentMetricGroupV2DTODataAttributes",
+    "ExperimentsExperimentResultsV2MetaDTO",
+    "ExperimentsExperimentV2DTO",
+    "ExperimentsExperimentV2DTOData",
+    "ExperimentsExperimentV2DTODataAttributesConclusionOutcome",
+    "ExperimentsExperimentV2DTODataAttributesSplitByPropertiesItems",
+    "ExperimentsExperimentV2DTODataAttributesStatus",
+    "ExperimentsExperimentV2DTODataAttributesVariantsItems",
+    "ExperimentsExperimentV2ListDTOArray",
+    "ExperimentsExperimentV2ListDTOData",
+    "ExperimentsExperimentV2ListDTODataAttributes",
+    "ExperimentsExposureSQLModelV2DTO",
+    "ExperimentsExposureSQLModelV2DTOArray",
+    "ExperimentsExposureSQLModelV2DTOData",
+    "ExperimentsExposureSQLModelV2DTODataAttributes",
+    "ExperimentsExposureSQLModelV2DTODataAttributesItems",
+    "ExperimentsInlineCondition",
+    "ExperimentsMeasureComparisonFilterInput",
+    "ExperimentsMeasureComparisonFilterInputOperation",
+    "ExperimentsMeasureNullFilterInput",
+    "ExperimentsMeasureRangeFilterInput",
+    "ExperimentsMeasureRangeFilterInputOperation",
+    "ExperimentsMetricCollectionV2DTO",
+    "ExperimentsMetricCollectionV2DTOArray",
+    "ExperimentsMetricCollectionV2DTOData",
+    "ExperimentsMetricCollectionV2DTODataAttributes",
+    "ExperimentsMetricCollectionV2DTODataAttributesMetricsItems",
+    "ExperimentsMetricPropertyFilter",
+    "ExperimentsMetricSQLModelPropertyInput",
+    "ExperimentsMetricSQLModelV2DTO",
+    "ExperimentsMetricSQLModelV2DTOArray",
+    "ExperimentsMetricSQLModelV2DTOData",
+    "ExperimentsMetricSQLModelV2DTODataAttributes",
+    "ExperimentsMetricSQLModelV2DTODataAttributesMeasuresItems",
+    "ExperimentsMetricSQLModelV2DTODataAttributesSubjectTypesItems",
+    "ExperimentsMetricV2DTO",
+    "ExperimentsMetricV2DTOArray",
+    "ExperimentsMetricV2DTOData",
+    "ExperimentsMetricV2DTODataAttributes",
+    "ExperimentsMetricV2DTODataAttributesDataSourceType",
+    "ExperimentsMetricV2DTODataAttributesDesiredChange",
+    "ExperimentsMetricV2DTODataAttributesMetricType",
+    "ExperimentsMetricV2DTODataAttributesNumeratorAggregation",
+    "ExperimentsMetricV2DTODataAttributesPercentileAggregation",
+    "ExperimentsMetricV2DTODataAttributesPercentileAggregationDatadogMetricMeasure",
+    "ExperimentsMetricV2DTODataAttributesPercentileAggregationWarehouseMetricMeasure",
+    "ExperimentsNullableDatadogMetricMeasureInput",
+    "ExperimentsNullableDatadogPercentileMeasureInput",
+    "ExperimentsNullableWarehouseMetricMeasureInput",
+    "ExperimentsOffsetLinks",
+    "ExperimentsOffsetMeta",
+    "ExperimentsOffsetMetaPage",
+    "ExperimentsPatchBanditV2Request",
+    "ExperimentsPatchBanditV2RequestData",
+    "ExperimentsPatchBanditV2RequestDataAttributes",
+    "ExperimentsPatchExperimentMetricGroupV2Request",
+    "ExperimentsPatchExperimentMetricGroupV2RequestData",
+    "ExperimentsPatchExperimentMetricGroupV2RequestDataAttributes",
+    "ExperimentsPatchExperimentMetricGroupV2RequestDataType",
+    "ExperimentsPatchExperimentProtocolRequest",
+    "ExperimentsPatchExperimentProtocolRequestData",
+    "ExperimentsPatchExperimentProtocolRequestDataAttributes",
+    "ExperimentsPatchExperimentV2MetaDTO",
+    "ExperimentsPatchExperimentV2MetaDTOWarningsItems",
+    "ExperimentsPatchExperimentV2Request",
+    "ExperimentsPatchExperimentV2RequestData",
+    "ExperimentsPatchExperimentV2RequestDataAttributes",
+    "ExperimentsPatchExperimentV2RequestDataAttributesDatadogFlagConfiguration",
+    "ExperimentsPatchExperimentV2Response",
+    "ExperimentsPatchExperimentV2ResponseDataAttributes",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesConclusion",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesDatadogFlagConfiguration",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesDatadogFlagConfigurationEntryPoint",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesSplitByPropertiesItemsColumnType",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesStructuredMetadataItemsFieldType",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesTrafficExposure",
+    "ExperimentsPatchExperimentV2ResponseDataAttributesWarehouseExposureConfiguration",
+    "ExperimentsPatchExperimentV2ResponseDataType",
+    "ExperimentsPatchMetricCollectionV2Request",
+    "ExperimentsPatchMetricCollectionV2RequestData",
+    "ExperimentsPatchMetricCollectionV2RequestDataAttributes",
+    "ExperimentsPatchMetricCollectionV2RequestDataType",
+    "ExperimentsPatchProtocolAnalysisPlanInput",
+    "ExperimentsPatchProtocolEnforcementInput",
+    "ExperimentsPatchProtocolExposureScheduleInput",
+    "ExperimentsPatchSubjectTypeV2Request",
+    "ExperimentsPatchSubjectTypeV2RequestData",
+    "ExperimentsPatchSubjectTypeV2RequestDataAttributes",
+    "ExperimentsPropertyFilterInput",
+    "ExperimentsPropertyNullFilterInput",
+    "ExperimentsPropertyNullFilterInputOperation",
+    "ExperimentsProtocolAnalysisPlanInput",
+    "ExperimentsProtocolConditionInput",
+    "ExperimentsProtocolExposureScheduleInput",
+    "ExperimentsProtocolExposureStepInput",
+    "ExperimentsProtocolMetricGroupInput",
+    "ExperimentsProtocolMetricInput",
+    "ExperimentsProtocolTargetingRuleInput",
+    "ExperimentsPublicProtocolListResponseArray",
+    "ExperimentsPublicProtocolListResponseData",
+    "ExperimentsPublicProtocolListResponseDataAttributes",
+    "ExperimentsPublicProtocolResponse",
+    "ExperimentsPublicProtocolResponseData",
+    "ExperimentsPublicProtocolResponseDataAttributes",
+    "ExperimentsPublicProtocolResponseDataAttributesAnalysisPlan",
+    "ExperimentsPublicProtocolResponseDataAttributesAssignmentSourceDefaultPropertiesItems",
+    "ExperimentsPublicProtocolResponseDataAttributesEnforcement",
+    "ExperimentsPublicProtocolResponseDataAttributesExposureSchedule",
+    "ExperimentsPublicProtocolResponseDataAttributesExposureScheduleRolloutStepsItems",
+    "ExperimentsPublicProtocolResponseDataAttributesMetricGroupsItems",
+    "ExperimentsPublicProtocolResponseDataAttributesStatus",
+    "ExperimentsPublicProtocolResponseDataAttributesSubjectType",
+    "ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItems",
+    "ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItemsConditionsItems",
+    "ExperimentsPublicProtocolResponseDataType",
+    "ExperimentsRefreshExperimentResultsBatchMetaV2DTO",
+    "ExperimentsRefreshExperimentResultsBatchMetaV2DTOResultsItems",
+    "ExperimentsRefreshExperimentResultsBatchMetaV2DTOResultsItemsOutcome",
+    "ExperimentsRefreshExperimentResultsV2DTO",
+    "ExperimentsRefreshExperimentResultsV2DTOArray",
+    "ExperimentsRefreshExperimentResultsV2DTOData",
+    "ExperimentsRefreshExperimentResultsV2DTODataAttributes",
+    "ExperimentsRefreshExperimentResultsV2DTODataType",
+    "ExperimentsReplaceExperimentProtocolRequest",
+    "ExperimentsReplaceExperimentProtocolRequestData",
+    "ExperimentsReplaceExperimentProtocolRequestDataAttributes",
+    "ExperimentsReplaceProtocolEnforcementInput",
+    "ExperimentsSQLModelPropertyInput",
+    "ExperimentsSavedFilterCondition",
+    "ExperimentsStartExperimentV2Request",
+    "ExperimentsStartExperimentV2RequestData",
+    "ExperimentsStartExperimentV2RequestDataType",
+    "ExperimentsStopBanditV2Request",
+    "ExperimentsStopBanditV2RequestData",
+    "ExperimentsStopBanditV2RequestDataAttributes",
+    "ExperimentsStopBanditV2RequestDataType",
+    "ExperimentsStructuredMetadataResponse",
+    "ExperimentsSubjectTypeV2DTO",
+    "ExperimentsSubjectTypeV2DTOArray",
+    "ExperimentsSubjectTypeV2DTOData",
+    "ExperimentsSubjectTypeV2DTODataAttributes",
+    "ExperimentsSubjectTypeV2DTODataType",
+    "ExperimentsTargetingRule",
+    "ExperimentsTargetingRuleCondition",
+    "ExperimentsTargetingRuleOperator",
+    "ExperimentsTrafficSummaryV2DTO",
+    "ExperimentsTrafficSummaryV2DTOData",
+    "ExperimentsTrafficSummaryV2DTODataAttributes",
+    "ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems",
+    "ExperimentsTrafficSummaryV2DTODataType",
+    "ExperimentsUpdateExposureSQLModelV2RequestDataAttributes",
+    "ExperimentsUpdateExposureSQLModelV2RequestDataType",
+    "ExperimentsUpdateExposureSQLModelV2Response",
+    "ExperimentsUpdateExposureSQLModelV2ResponseMeta",
+    "ExperimentsUpdateMetricSQLModelV2RequestDataAttributes",
+    "ExperimentsUpdateMetricSQLModelV2RequestDataType",
+    "ExperimentsUpdateMetricSQLModelV2Response",
+    "ExperimentsUpdateMetricSQLModelV2ResponseMeta",
+    "ExperimentsUpdateMetricV2Request",
+    "ExperimentsUpdateMetricV2RequestData",
+    "ExperimentsUpdateMetricV2RequestDataAttributes",
+    "ExperimentsVariantResultsV2DTOArray",
+    "ExperimentsVariantResultsV2DTOData",
+    "ExperimentsVariantResultsV2DTODataAttributes",
+    "ExperimentsVariantResultsV2DTODataAttributesMetricsItems",
+    "ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItems",
+    "ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItemsLiftType",
+    "ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItemsMethod",
+    "ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItemsUnreliableReason",
+    "ExperimentsVariantResultsV2DTODataAttributesMetricsItemsCoverageSummary",
+    "ExperimentsVariantResultsV2DTODataType",
+    "ExperimentsWarehouseEntryPoint",
+    "ExperimentsWarehouseEntryPointFilterOperation",
+    "ExperimentsWarehouseExposureFilter",
+    "ExperimentsWarehouseFilterInput",
+    "ExperimentsWarehouseMetricAggregationInput",
+    "ExperimentsWarehouseMetricMeasure",
+    "ExperimentsWarehousePercentileAggregationInput",
+    "JSONAPIErrorItem",
+    "JSONAPIErrorItemSource",
+    "JSONAPIErrorResponse",
+    "MetricType",
+]

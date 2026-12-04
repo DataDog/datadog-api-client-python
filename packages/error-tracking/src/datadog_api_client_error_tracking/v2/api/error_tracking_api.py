@@ -1,0 +1,424 @@
+# Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+# This product includes software developed at Datadog (https://www.datadoghq.com/).
+# Copyright 2019-Present Datadog, Inc.
+from __future__ import annotations
+
+from typing import Any, Dict, List, Union
+
+from datadog_api_client_core.api_client import ApiClient, Endpoint as _Endpoint, package_user_agent
+from datadog_api_client_core.configuration import Configuration
+from datadog_api_client_core.model_utils import (
+    UnsetType,
+    unset,
+)
+from datadog_api_client_error_tracking.v2.model.issues_search_response import IssuesSearchResponse
+from datadog_api_client_error_tracking.v2.model.search_issues_include_query_parameter_item import (
+    SearchIssuesIncludeQueryParameterItem,
+)
+from datadog_api_client_error_tracking.v2.model.issues_search_request import IssuesSearchRequest
+from datadog_api_client_error_tracking.v2.model.issue_response import IssueResponse
+from datadog_api_client_error_tracking.v2.model.get_issue_include_query_parameter_item import (
+    GetIssueIncludeQueryParameterItem,
+)
+from datadog_api_client_error_tracking.v2.model.issue_sample_bias import IssueSampleBias
+from datadog_api_client_error_tracking.v2.model.issue_update_assignee_request import IssueUpdateAssigneeRequest
+from datadog_api_client_error_tracking.v2.model.issue_impact_response import IssueImpactResponse
+from datadog_api_client_error_tracking.v2.model.issue_snooze_request import IssueSnoozeRequest
+from datadog_api_client_error_tracking.v2.model.issue_update_state_request import IssueUpdateStateRequest
+from datadog_api_client_error_tracking.version import __version__
+
+_USER_AGENT = package_user_agent("error-tracking", __version__)
+
+
+class ErrorTrackingApi:
+    """
+    View and manage issues within Error Tracking. See the `Error Tracking page <https://docs.datadoghq.com/error_tracking/>`_ for more information.
+    """
+
+    def __init__(self, api_client=None):
+        if api_client is None:
+            api_client = ApiClient(Configuration())
+        self.api_client = api_client
+
+        self._delete_issue_assignee_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/assignee",
+                "operation_id": "delete_issue_assignee",
+                "http_method": "DELETE",
+                "version": "v2",
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_issue_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}",
+                "operation_id": "get_issue",
+                "http_method": "GET",
+                "version": "v2",
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": ([GetIssueIncludeQueryParameterItem],),
+                    "attribute": "include",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "filter_samples_biases": {
+                    "openapi_types": ([IssueSampleBias],),
+                    "attribute": "filter[samples.biases]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_issue_impact_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueImpactResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/impact",
+                "operation_id": "get_issue_impact",
+                "http_method": "GET",
+                "version": "v2",
+                "unstable": True,
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "filter_from": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[from]",
+                    "location": "query",
+                },
+                "filter_to": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[to]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._search_issues_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssuesSearchResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/search",
+                "operation_id": "search_issues",
+                "http_method": "POST",
+                "version": "v2",
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "include": {
+                    "openapi_types": ([SearchIssuesIncludeQueryParameterItem],),
+                    "attribute": "include",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IssuesSearchRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._snooze_issue_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/snooze",
+                "operation_id": "snooze_issue",
+                "http_method": "POST",
+                "version": "v2",
+                "unstable": True,
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IssueSnoozeRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_issue_assignee_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/assignee",
+                "operation_id": "update_issue_assignee",
+                "http_method": "PUT",
+                "version": "v2",
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IssueUpdateAssigneeRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_issue_state_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/state",
+                "operation_id": "update_issue_state",
+                "http_method": "PUT",
+                "version": "v2",
+                "user_agent": _USER_AGENT,
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IssueUpdateStateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+    def delete_issue_assignee(
+        self,
+        issue_id: str,
+    ) -> None:
+        """Remove the assignee of an issue.
+
+        Remove the assignee of an issue by ``issue_id``.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        return self._delete_issue_assignee_endpoint.call_with_http_info(**kwargs)
+
+    def get_issue(
+        self,
+        issue_id: str,
+        *,
+        include: Union[List[GetIssueIncludeQueryParameterItem], UnsetType] = unset,
+        filter_samples_biases: Union[List[IssueSampleBias], UnsetType] = unset,
+    ) -> IssueResponse:
+        """Get the details of an error tracking issue.
+
+        Retrieve the full details for a specific error tracking issue, including attributes and relationships.
+        Returns 403 if the caller lacks the ``error_tracking_read`` permission or does not have access to the issue's data.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param include: Comma-separated list of relationship objects that should be included in the response. Possible values are ``assignee`` , ``bits_investigation`` , ``case`` , ``pull_requests`` , ``samples`` , ``team_owners`` , and ``watches``.
+            Values must not contain spaces. ``case`` and ``assignee`` return nothing, without an error, if the caller lacks the ``cases_read`` permission.
+        :type include: [GetIssueIncludeQueryParameterItem], optional
+        :param filter_samples_biases: Comma-separated list of biases used to pick the samples returned with ``include=samples``.
+            Requires ``include=samples``. Defaults to all biases.
+        :type filter_samples_biases: [IssueSampleBias], optional
+        :rtype: IssueResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        if filter_samples_biases is not unset:
+            kwargs["filter_samples_biases"] = filter_samples_biases
+
+        return self._get_issue_endpoint.call_with_http_info(**kwargs)
+
+    def get_issue_impact(
+        self,
+        issue_id: str,
+        filter_from: int,
+        filter_to: int,
+    ) -> IssueImpactResponse:
+        """Get the impact of an error tracking issue.
+
+        Get an issue's impact over a time window: its error counts by source, and the users, sessions, accounts,
+        RUM views, and endpoints it affects most.
+        Returns 403 if the caller lacks the ``error_tracking_read`` permission or does not have access to the issue's
+        data.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param filter_from: Start of the time window, in milliseconds since the Unix epoch. Must be before ``filter[to]``.
+        :type filter_from: int
+        :param filter_to: End of the time window, in milliseconds since the Unix epoch. Use the issue's ``last_seen`` to end the window at
+            its latest error.
+        :type filter_to: int
+        :rtype: IssueImpactResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["filter_from"] = filter_from
+
+        kwargs["filter_to"] = filter_to
+
+        return self._get_issue_impact_endpoint.call_with_http_info(**kwargs)
+
+    def search_issues(
+        self,
+        body: IssuesSearchRequest,
+        *,
+        include: Union[List[SearchIssuesIncludeQueryParameterItem], UnsetType] = unset,
+    ) -> IssuesSearchResponse:
+        """Search error tracking issues.
+
+        Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.
+        Returns 400 if neither ``track`` nor ``persona`` is specified, or if a ``team_ids`` value does not match an existing team.
+
+        :param body: Search issues request payload.
+        :type body: IssuesSearchRequest
+        :param include: Comma-separated list of relationship objects that should be included in the response. Possible values are ``issue`` , ``issue.assignee`` , ``issue.bits_investigation`` , ``issue.case`` , ``issue.impacted_sessions`` , ``issue.impacted_users`` , ``issue.pull_requests`` , ``issue.team_owners`` , and ``issue.watches``.
+        :type include: [SearchIssuesIncludeQueryParameterItem], optional
+        :rtype: IssuesSearchResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._search_issues_endpoint.call_with_http_info(**kwargs)
+
+    def snooze_issue(
+        self,
+        issue_id: str,
+        body: IssueSnoozeRequest,
+    ) -> IssueResponse:
+        """Snooze an issue.
+
+        Snooze an issue by ``issue_id`` : move it to ``IGNORED`` until a condition is met, then back to ``OPEN``.
+        The condition can be a number of occurrences, a number of distinct values of an attribute such as ``@usr.id`` ,
+        an elapsed time, or any or all of several conditions.
+        Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with
+        ``UpdateIssueState`` cancels the snooze.
+        The response includes the watch that reopens the issue.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param body: Snooze issue request payload.
+        :type body: IssueSnoozeRequest
+        :rtype: IssueResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["body"] = body
+
+        return self._snooze_issue_endpoint.call_with_http_info(**kwargs)
+
+    def update_issue_assignee(
+        self,
+        issue_id: str,
+        body: IssueUpdateAssigneeRequest,
+    ) -> IssueResponse:
+        """Update the assignee of an issue.
+
+        Update the assignee of an issue by ``issue_id``.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param body: Update issue assignee request payload.
+        :type body: IssueUpdateAssigneeRequest
+        :rtype: IssueResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["body"] = body
+
+        return self._update_issue_assignee_endpoint.call_with_http_info(**kwargs)
+
+    def update_issue_state(
+        self,
+        issue_id: str,
+        body: IssueUpdateStateRequest,
+    ) -> IssueResponse:
+        """Update the state of an issue.
+
+        Update the state of an issue by ``issue_id``. Use this endpoint to move an issue between states such as ``OPEN`` , ``RESOLVED`` , or ``IGNORED``.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param body: Update issue state request payload.
+        :type body: IssueUpdateStateRequest
+        :rtype: IssueResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["body"] = body
+
+        return self._update_issue_state_endpoint.call_with_http_info(**kwargs)
