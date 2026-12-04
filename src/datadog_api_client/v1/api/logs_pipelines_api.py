@@ -280,7 +280,7 @@ class LogsPipelinesApi:
         **Note** : Using this method updates your pipeline configuration by **replacing**
         your current configuration with the new one sent to your Datadog organization.
 
-        :param pipeline_id: ID of the pipeline to delete.
+        :param pipeline_id: ID of the pipeline to update.
         :type pipeline_id: str
         :param body: New definition of the pipeline.
         :type body: LogsPipeline
