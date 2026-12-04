@@ -15,6 +15,19 @@ from datadog_api_client.model_utils import (
 
 
 class TeamHierarchyLinkTeamAttributes(ModelNormal):
+    validations = {
+        "banner": {
+            "inclusive_maximum": 15,
+            "inclusive_minimum": 0,
+        },
+        "handle": {
+            "max_length": 195,
+        },
+        "name": {
+            "max_length": 200,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         return {
@@ -57,13 +70,13 @@ class TeamHierarchyLinkTeamAttributes(ModelNormal):
         """
         Team hierarchy links connect different teams. This represents attributes from teams that are connected by the team hierarchy link.
 
-        :param avatar: The team's avatar
+        :param avatar: The team's avatar, a single grapheme of at most 64 bytes.
         :type avatar: str, none_type, optional
 
         :param banner: The team's banner
         :type banner: int, optional
 
-        :param handle: The team's handle
+        :param handle: The team's handle. Limited to 195 bytes.
         :type handle: str
 
         :param is_managed: Whether the team is managed
@@ -75,7 +88,7 @@ class TeamHierarchyLinkTeamAttributes(ModelNormal):
         :param link_count: The number of links for the team
         :type link_count: int, optional
 
-        :param name: The team's name
+        :param name: The team's name. Can't be blank.
         :type name: str
 
         :param summary: The team's summary
