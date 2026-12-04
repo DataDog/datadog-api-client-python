@@ -88,10 +88,13 @@ class ApplicationSecurityWafCustomRuleConditionParameters(ModelNormal):
         :param regex: Regex to use with the condition. Only used with match_regex and !match_regex operator.
         :type regex: str, optional
 
-        :param type: The type of the value to compare against. Only used with the equals and !equals operator.
+        :param type: The type of the value to compare against. Used only with the ``equals`` , ``!equals`` , ``greater_than`` , and
+            ``lower_than`` operators. The ``greater_than`` and ``lower_than`` operators accept only ``signed`` , ``unsigned`` , and
+            ``float``.
         :type type: ApplicationSecurityWafCustomRuleConditionParametersType, optional
 
         :param value: Store the captured value in the specified tag name. Only used with the capture_data operator.
+            With the ``equals`` , ``!equals`` , ``greater_than`` , and ``lower_than`` operators, the value to compare against.
         :type value: str, optional
         """
         if data is not unset:

@@ -12,6 +12,9 @@ from datadog_api_client.v2.model.application_security_policy_create_data import 
 from datadog_api_client.v2.model.application_security_policy_create_request import (
     ApplicationSecurityPolicyCreateRequest,
 )
+from datadog_api_client.v2.model.application_security_policy_protection_preset import (
+    ApplicationSecurityPolicyProtectionPreset,
+)
 from datadog_api_client.v2.model.application_security_policy_rule_override import ApplicationSecurityPolicyRuleOverride
 from datadog_api_client.v2.model.application_security_policy_scope import ApplicationSecurityPolicyScope
 from datadog_api_client.v2.model.application_security_policy_type import ApplicationSecurityPolicyType
@@ -24,7 +27,7 @@ body = ApplicationSecurityPolicyCreateRequest(
             is_default=False,
             name="Internal Network Policy",
             protection_presets=[
-                "attack-tools",
+                ApplicationSecurityPolicyProtectionPreset.ATTACK_TOOLS,
             ],
             rules=[
                 ApplicationSecurityPolicyRuleOverride(

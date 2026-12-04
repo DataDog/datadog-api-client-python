@@ -28,31 +28,39 @@ class ApplicationSecurityWafExclusionFilterRulesTarget(ModelNormal):
 
         return {
             "rule_id": (str,),
+            "rule_name": (str,),
             "tags": (ApplicationSecurityWafExclusionFilterRulesTargetTags,),
         }
 
     attribute_map = {
         "rule_id": "rule_id",
+        "rule_name": "rule_name",
         "tags": "tags",
     }
 
     def __init__(
         self_,
         rule_id: Union[str, UnsetType] = unset,
+        rule_name: Union[str, UnsetType] = unset,
         tags: Union[ApplicationSecurityWafExclusionFilterRulesTargetTags, UnsetType] = unset,
         **kwargs,
     ):
         """
-        Target WAF rules based either on an identifier or tags.
+        Target WAF rules based either on an identifier or tags. When ``rule_id`` is set, ``tags`` is ignored.
 
         :param rule_id: Target a single WAF rule based on its identifier.
         :type rule_id: str, optional
+
+        :param rule_name: The name of the WAF rule targeted by ``rule_id``.
+        :type rule_name: str, optional
 
         :param tags: Target multiple WAF rules based on their tags.
         :type tags: ApplicationSecurityWafExclusionFilterRulesTargetTags, optional
         """
         if rule_id is not unset:
             kwargs["rule_id"] = rule_id
+        if rule_name is not unset:
+            kwargs["rule_name"] = rule_name
         if tags is not unset:
             kwargs["tags"] = tags
         super().__init__(kwargs)

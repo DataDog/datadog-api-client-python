@@ -14,9 +14,10 @@ from typing import ClassVar
 
 class ApplicationSecurityWafCustomRuleTagsCategory(ModelSimple):
     """
-    The category of the WAF Rule, can be either `business_logic`, `attack_attempt` or `security_response`.
+    The category of the WAF rule: `business_logic`, `attack_attempt`, `security_response`, or `api_security`.
+        A `business_logic` rule cannot be blocking.
 
-    :param value: Must be one of ["attack_attempt", "business_logic", "security_response"].
+    :param value: Must be one of ["attack_attempt", "business_logic", "security_response", "api_security"].
     :type value: str
     """
 
@@ -24,10 +25,12 @@ class ApplicationSecurityWafCustomRuleTagsCategory(ModelSimple):
         "attack_attempt",
         "business_logic",
         "security_response",
+        "api_security",
     }
     ATTACK_ATTEMPT: ClassVar["ApplicationSecurityWafCustomRuleTagsCategory"]
     BUSINESS_LOGIC: ClassVar["ApplicationSecurityWafCustomRuleTagsCategory"]
     SECURITY_RESPONSE: ClassVar["ApplicationSecurityWafCustomRuleTagsCategory"]
+    API_SECURITY: ClassVar["ApplicationSecurityWafCustomRuleTagsCategory"]
 
     @cached_property
     def openapi_types(_):
@@ -45,3 +48,4 @@ ApplicationSecurityWafCustomRuleTagsCategory.BUSINESS_LOGIC = ApplicationSecurit
 ApplicationSecurityWafCustomRuleTagsCategory.SECURITY_RESPONSE = ApplicationSecurityWafCustomRuleTagsCategory(
     "security_response"
 )
+ApplicationSecurityWafCustomRuleTagsCategory.API_SECURITY = ApplicationSecurityWafCustomRuleTagsCategory("api_security")

@@ -28,12 +28,14 @@ class ApplicationSecurityWafCustomRuleActionParameters(ModelNormal):
 
     def __init__(self_, location: Union[str, UnsetType] = unset, status_code: Union[int, UnsetType] = unset, **kwargs):
         """
-        The definition of ``ApplicationSecurityWafCustomRuleActionParameters`` object.
+        The parameters of the action. Required when the action is ``block_request`` or ``redirect_request``.
 
-        :param location: The location to redirect to when the WAF custom rule triggers.
+        :param location: The location to redirect to when the WAF custom rule triggers. Used only with ``redirect_request`` ,
+            where it is required. Must be a path starting with ``/`` or an ``http`` or ``https`` URL.
         :type location: str, optional
 
         :param status_code: The status code to return when the WAF custom rule triggers.
+            With ``redirect_request`` , it must be 301, 302, 303, or 307.
         :type status_code: int, optional
         """
         if location is not unset:
