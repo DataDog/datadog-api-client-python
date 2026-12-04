@@ -2908,6 +2908,19 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityIaCCustomRule": {
+    "tag": "Code Security",
+    "undo": {
+      "operationId": "DeleteSecurityIaCCustomRule",
+      "parameters": [
+        {
+          "name": "rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityMonitoringBatchMigration": {
     "tag": "Security Monitoring",
     "undo": {
@@ -4776,6 +4789,12 @@
   },
   "DeleteSecurityFindingsAutomationTicketCreationRule": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "idempotent"
     }
@@ -7138,6 +7157,12 @@
   },
   "GetSecurityFindingsAutomationTicketCreationRule": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "safe"
     }
@@ -9515,6 +9540,18 @@
       "type": "safe"
     }
   },
+  "ListSecurityIaCCustomRuleRevisions": {
+    "tag": "Code Security",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityIaCCustomRules": {
+    "tag": "Code Security",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListSecurityMonitoringBatchMigrationResources": {
     "tag": "Security Monitoring",
     "undo": {
@@ -10157,6 +10194,12 @@
   },
   "PublishForm": {
     "tag": "Forms",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "PublishSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "idempotent"
     }
@@ -12179,6 +12222,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateSecurityIaCCustomRule": {
+    "tag": "Code Security",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateSecurityMonitoringBatchMigration": {
     "tag": "Security Monitoring",
     "undo": {
@@ -12624,6 +12673,12 @@
   },
   "ValidateQuery": {
     "tag": "Cloud Cost Management",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ValidateSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "safe"
     }

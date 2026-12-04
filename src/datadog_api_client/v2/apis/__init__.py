@@ -39,6 +39,7 @@ from datadog_api_client.v2.api.cloud_cost_management_api import CloudCostManagem
 from datadog_api_client.v2.api.cloud_network_monitoring_api import CloudNetworkMonitoringApi
 from datadog_api_client.v2.api.cloudflare_integration_api import CloudflareIntegrationApi
 from datadog_api_client.v2.api.code_coverage_api import CodeCoverageApi
+from datadog_api_client.v2.api.code_security_api import CodeSecurityApi
 from datadog_api_client.v2.api.compliance_api import ComplianceApi
 from datadog_api_client.v2.api.confluent_cloud_api import ConfluentCloudApi
 from datadog_api_client.v2.api.container_images_api import ContainerImagesApi
@@ -208,6 +209,7 @@ __all__ = [
     "CloudNetworkMonitoringApi",
     "CloudflareIntegrationApi",
     "CodeCoverageApi",
+    "CodeSecurityApi",
     "ComplianceApi",
     "ConfluentCloudApi",
     "ContainerImagesApi",
