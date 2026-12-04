@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.issue_assignee_relationship import IssueAssigneeRelationship
     from datadog_api_client.v2.model.issue_bits_investigation_relationship import IssueBitsInvestigationRelationship
     from datadog_api_client.v2.model.issue_case_relationship import IssueCaseRelationship
+    from datadog_api_client.v2.model.issue_lifecycle_relationship import IssueLifecycleRelationship
     from datadog_api_client.v2.model.issue_pull_requests_relationship import IssuePullRequestsRelationship
     from datadog_api_client.v2.model.issue_samples_relationship import IssueSamplesRelationship
     from datadog_api_client.v2.model.issue_team_owners_relationship import IssueTeamOwnersRelationship
@@ -29,6 +30,7 @@ class IssueRelationships(ModelNormal):
         from datadog_api_client.v2.model.issue_assignee_relationship import IssueAssigneeRelationship
         from datadog_api_client.v2.model.issue_bits_investigation_relationship import IssueBitsInvestigationRelationship
         from datadog_api_client.v2.model.issue_case_relationship import IssueCaseRelationship
+        from datadog_api_client.v2.model.issue_lifecycle_relationship import IssueLifecycleRelationship
         from datadog_api_client.v2.model.issue_pull_requests_relationship import IssuePullRequestsRelationship
         from datadog_api_client.v2.model.issue_samples_relationship import IssueSamplesRelationship
         from datadog_api_client.v2.model.issue_team_owners_relationship import IssueTeamOwnersRelationship
@@ -38,6 +40,7 @@ class IssueRelationships(ModelNormal):
             "assignee": (IssueAssigneeRelationship,),
             "bits_investigation": (IssueBitsInvestigationRelationship,),
             "case": (IssueCaseRelationship,),
+            "lifecycle": (IssueLifecycleRelationship,),
             "pull_requests": (IssuePullRequestsRelationship,),
             "samples": (IssueSamplesRelationship,),
             "team_owners": (IssueTeamOwnersRelationship,),
@@ -48,6 +51,7 @@ class IssueRelationships(ModelNormal):
         "assignee": "assignee",
         "bits_investigation": "bits_investigation",
         "case": "case",
+        "lifecycle": "lifecycle",
         "pull_requests": "pull_requests",
         "samples": "samples",
         "team_owners": "team_owners",
@@ -59,6 +63,7 @@ class IssueRelationships(ModelNormal):
         assignee: Union[IssueAssigneeRelationship, UnsetType] = unset,
         bits_investigation: Union[IssueBitsInvestigationRelationship, UnsetType] = unset,
         case: Union[IssueCaseRelationship, UnsetType] = unset,
+        lifecycle: Union[IssueLifecycleRelationship, UnsetType] = unset,
         pull_requests: Union[IssuePullRequestsRelationship, UnsetType] = unset,
         samples: Union[IssueSamplesRelationship, UnsetType] = unset,
         team_owners: Union[IssueTeamOwnersRelationship, UnsetType] = unset,
@@ -78,6 +83,12 @@ class IssueRelationships(ModelNormal):
         :param case: Relationship between the issue and case.
         :type case: IssueCaseRelationship, optional
 
+        :param lifecycle: Relationship between the issue and the events Error Tracking recorded on it.
+            Returned when ``lifecycle`` is included.
+            Comments and other activity on the issue's case are in the case timeline,
+            ``GET /api/v2/cases/{case_id}/timelines`` , where ``case_id`` is the ID in the ``case`` relationship.
+        :type lifecycle: IssueLifecycleRelationship, optional
+
         :param pull_requests: Relationship between the issue and its linked pull requests. Returned when ``pull_requests`` is included and the issue has linked pull requests.
         :type pull_requests: IssuePullRequestsRelationship, optional
 
@@ -96,6 +107,8 @@ class IssueRelationships(ModelNormal):
             kwargs["bits_investigation"] = bits_investigation
         if case is not unset:
             kwargs["case"] = case
+        if lifecycle is not unset:
+            kwargs["lifecycle"] = lifecycle
         if pull_requests is not unset:
             kwargs["pull_requests"] = pull_requests
         if samples is not unset:
