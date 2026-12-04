@@ -7,6 +7,9 @@ from typing import Any, Dict
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
+from datadog_api_client.model_utils import (
+    UUID,
+)
 from datadog_api_client.v2.model.rum_retention_filters_order_response import RumRetentionFiltersOrderResponse
 from datadog_api_client.v2.model.rum_retention_filters_order_request import RumRetentionFiltersOrderRequest
 from datadog_api_client.v2.model.rum_retention_filters_response import RumRetentionFiltersResponse
@@ -23,6 +26,9 @@ from datadog_api_client.v2.model.rum_permanent_retention_filter_update_request i
     RumPermanentRetentionFilterUpdateRequest,
 )
 from datadog_api_client.v2.model.rum_retention_filter_update_request import RumRetentionFilterUpdateRequest
+from datadog_api_client.v2.model.rum_retention_filter_recommendations_response import (
+    RUMRetentionFilterRecommendationsResponse,
+)
 
 
 class RumRetentionFiltersApi:
@@ -293,6 +299,29 @@ class RumRetentionFiltersApi:
                     "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_rum_retention_filter_recommendations_endpoint = _Endpoint(
+            settings={
+                "response_type": (RUMRetentionFilterRecommendationsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/rum/retention-filter-recommendations",
+                "operation_id": "list_rum_retention_filter_recommendations",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "application_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "application_id",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -634,6 +663,28 @@ class RumRetentionFiltersApi:
         kwargs["app_id"] = app_id
 
         return self._list_retention_filters_endpoint.call_with_http_info(**kwargs)
+
+    def list_rum_retention_filter_recommendations(
+        self,
+        application_id: UUID,
+    ) -> RUMRetentionFilterRecommendationsResponse:
+        """List RUM retention filter recommendations.
+
+        List the suggested retention filters for a RUM application. Suggestions include static recommendations
+        and, when available, dynamic recommendations based on the application's RUM data. The response also
+        identifies recommendations that existing filters already cover.
+
+        Use this endpoint to find retention filter suggestions. To inspect saved filters, use the
+        list retention filters endpoint. Listing recommendations does not create or modify any filters.
+
+        :param application_id: The ID of the RUM application to get recommendations for.
+        :type application_id: UUID
+        :rtype: RUMRetentionFilterRecommendationsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["application_id"] = application_id
+
+        return self._list_rum_retention_filter_recommendations_endpoint.call_with_http_info(**kwargs)
 
     def order_retention_filters(
         self,
