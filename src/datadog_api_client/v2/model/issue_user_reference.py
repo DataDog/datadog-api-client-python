@@ -32,7 +32,7 @@ class IssueUserReference(ModelNormal):
 
     def __init__(self_, id: str, type: IssueUserType, **kwargs):
         """
-        The user the issue is assigned to.
+        A reference to a user, such as the user the issue is assigned to.
 
         :param id: User identifier.
         :type id: str

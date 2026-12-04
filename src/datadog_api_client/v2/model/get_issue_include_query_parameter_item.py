@@ -16,7 +16,7 @@ class GetIssueIncludeQueryParameterItem(ModelSimple):
     """
     Relationship object that should be included in the response.
 
-    :param value: Must be one of ["assignee", "bits_investigation", "case", "pull_requests", "samples", "team_owners", "watches"].
+    :param value: Must be one of ["assignee", "bits_investigation", "case", "lifecycle", "pull_requests", "samples", "team_owners", "watches"].
     :type value: str
     """
 
@@ -24,6 +24,7 @@ class GetIssueIncludeQueryParameterItem(ModelSimple):
         "assignee",
         "bits_investigation",
         "case",
+        "lifecycle",
         "pull_requests",
         "samples",
         "team_owners",
@@ -32,6 +33,7 @@ class GetIssueIncludeQueryParameterItem(ModelSimple):
     ASSIGNEE: ClassVar["GetIssueIncludeQueryParameterItem"]
     BITS_INVESTIGATION: ClassVar["GetIssueIncludeQueryParameterItem"]
     CASE: ClassVar["GetIssueIncludeQueryParameterItem"]
+    LIFECYCLE: ClassVar["GetIssueIncludeQueryParameterItem"]
     PULL_REQUESTS: ClassVar["GetIssueIncludeQueryParameterItem"]
     SAMPLES: ClassVar["GetIssueIncludeQueryParameterItem"]
     TEAM_OWNERS: ClassVar["GetIssueIncludeQueryParameterItem"]
@@ -47,6 +49,7 @@ class GetIssueIncludeQueryParameterItem(ModelSimple):
 GetIssueIncludeQueryParameterItem.ASSIGNEE = GetIssueIncludeQueryParameterItem("assignee")
 GetIssueIncludeQueryParameterItem.BITS_INVESTIGATION = GetIssueIncludeQueryParameterItem("bits_investigation")
 GetIssueIncludeQueryParameterItem.CASE = GetIssueIncludeQueryParameterItem("case")
+GetIssueIncludeQueryParameterItem.LIFECYCLE = GetIssueIncludeQueryParameterItem("lifecycle")
 GetIssueIncludeQueryParameterItem.PULL_REQUESTS = GetIssueIncludeQueryParameterItem("pull_requests")
 GetIssueIncludeQueryParameterItem.SAMPLES = GetIssueIncludeQueryParameterItem("samples")
 GetIssueIncludeQueryParameterItem.TEAM_OWNERS = GetIssueIncludeQueryParameterItem("team_owners")
