@@ -365,6 +365,9 @@ from datadog_api_client.v1.model.idp_response import IdpResponse
 from datadog_api_client.v1.model.image_widget_definition import ImageWidgetDefinition
 from datadog_api_client.v1.model.image_widget_definition_type import ImageWidgetDefinitionType
 from datadog_api_client.v1.model.intake_payload_accepted import IntakePayloadAccepted
+from datadog_api_client.v1.model.jsonapi_error_item import JSONAPIErrorItem
+from datadog_api_client.v1.model.jsonapi_error_item_source import JSONAPIErrorItemSource
+from datadog_api_client.v1.model.jsonapi_error_response import JSONAPIErrorResponse
 from datadog_api_client.v1.model.journey_map_conversion_type import JourneyMapConversionType
 from datadog_api_client.v1.model.journey_map_counting_method import JourneyMapCountingMethod
 from datadog_api_client.v1.model.journey_map_expanded_prefix import JourneyMapExpandedPrefix
@@ -1872,6 +1875,9 @@ __all__ = [
     "ImageWidgetDefinition",
     "ImageWidgetDefinitionType",
     "IntakePayloadAccepted",
+    "JSONAPIErrorItem",
+    "JSONAPIErrorItemSource",
+    "JSONAPIErrorResponse",
     "JourneyMapConversionType",
     "JourneyMapCountingMethod",
     "JourneyMapExpandedPrefix",

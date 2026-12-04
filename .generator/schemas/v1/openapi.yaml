@@ -31,7 +31,7 @@ components:
       content:
         "application/json":
           schema:
-            $ref: "#/components/schemas/APIErrorResponse"
+            $ref: "#/components/schemas/JSONAPIErrorResponse"
       description: Too many requests
       headers:
         X-RateLimit-Limit:
@@ -6476,6 +6476,59 @@ components:
           description: The status of the intake payload.
           example: ok
           type: string
+      type: object
+    JSONAPIErrorItem:
+      description: API error response body
+      properties:
+        code:
+          description: An application-specific error code.
+          example: invalid_request
+          type: string
+        detail:
+          description: A human-readable explanation specific to this occurrence of the error.
+          example: Missing required attribute in body
+          type: string
+        meta:
+          additionalProperties: {}
+          description: Non-standard meta-information about the error
+          type: object
+        source:
+          $ref: "#/components/schemas/JSONAPIErrorItemSource"
+        status:
+          description: Status code of the response.
+          example: "400"
+          type: string
+        title:
+          description: Short human-readable summary of the error.
+          example: Bad Request
+          type: string
+      type: object
+    JSONAPIErrorItemSource:
+      description: References to the source of the error.
+      properties:
+        header:
+          description: A string indicating the name of a single request header which caused the error.
+          example: "Authorization"
+          type: string
+        parameter:
+          description: A string indicating which URI query parameter caused the error.
+          example: "limit"
+          type: string
+        pointer:
+          description: A JSON pointer to the value in the request document that caused the error.
+          example: "/data/attributes/title"
+          type: string
+      type: object
+    JSONAPIErrorResponse:
+      description: API error response.
+      properties:
+        errors:
+          description: A list of errors.
+          items:
+            $ref: "#/components/schemas/JSONAPIErrorItem"
+          type: array
+      required:
+        - errors
       type: object
     JourneyMapConversionType:
       description: Whether to show the paths that convert to the end step or drop off before it.
@@ -31332,7 +31385,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       summary: Get the list of available daily custom reports
       tags:
@@ -31396,7 +31449,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       summary: Get specified daily custom reports
       tags:
@@ -38345,7 +38398,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       summary: Get the list of available monthly custom reports
       tags:
@@ -38415,7 +38468,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       summary: Get specified monthly custom reports
       tags:
@@ -43475,7 +43528,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43544,7 +43597,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43612,7 +43665,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43682,7 +43735,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43754,7 +43807,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43827,7 +43880,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43897,7 +43950,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -43967,7 +44020,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44035,7 +44088,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44107,7 +44160,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44222,7 +44275,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44291,7 +44344,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44359,7 +44412,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44428,7 +44481,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44497,7 +44550,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44566,7 +44619,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44637,7 +44690,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44713,7 +44766,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44853,7 +44906,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44922,7 +44975,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -44989,7 +45042,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45058,7 +45111,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45128,7 +45181,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45196,7 +45249,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45270,7 +45323,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45341,7 +45394,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45410,7 +45463,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45503,7 +45556,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45570,7 +45623,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45637,7 +45690,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45704,7 +45757,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45773,7 +45826,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -45863,7 +45916,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
