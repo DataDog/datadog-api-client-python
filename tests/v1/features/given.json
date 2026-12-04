@@ -1,0 +1,309 @@
+[
+  {
+    "key": "dashboard",
+    "operationId": "CreateDashboard",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"layout_type\": \"ordered\",\n  \"title\": \"{{ unique }} with Profile Metrics Query\",\n  \"widgets\": [\n    {\n      \"definition\": {\n        \"type\": \"timeseries\",\n        \"requests\": [\n          {\n            \"profile_metrics_query\": {\n              \"compute\": {\n                \"aggregation\": \"sum\",\n                \"facet\": \"@prof_core_cpu_cores\"\n              },\n              \"search\": {\n                \"query\": \"runtime:jvm\"\n              },\n              \"group_by\": [\n                {\n                  \"facet\": \"service\",\n                  \"limit\": 10,\n                  \"sort\": {\n                    \"aggregation\": \"sum\",\n                    \"order\": \"desc\",\n                    \"facet\": \"@prof_core_cpu_cores\"\n                  }\n                }\n              ]\n            }\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "step": "there is a valid \"dashboard\" in the system",
+    "tag": "Dashboards"
+  },
+  {
+    "key": "screenboard_dashboard",
+    "operationId": "CreateDashboard",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"layout_type\": \"free\",\n  \"title\": \"{{ unique }} with Profile Metrics Query\",\n  \"widgets\": [\n    {\n      \"layout\": {\n        \"height\": 10,\n        \"width\": 10,\n        \"x\": 10,\n        \"y\": 10\n      },\n      \"definition\": {\n        \"type\": \"timeseries\",\n        \"requests\": [\n          {\n            \"profile_metrics_query\": {\n              \"compute\": {\n                \"aggregation\": \"sum\",\n                \"facet\": \"@prof_core_cpu_cores\"\n              },\n              \"search\": {\n                \"query\": \"runtime:jvm\"\n              },\n              \"group_by\": [\n                {\n                  \"facet\": \"service\",\n                  \"limit\": 10,\n                  \"sort\": {\n                    \"aggregation\": \"sum\",\n                    \"order\": \"desc\",\n                    \"facet\": \"@prof_core_cpu_cores\"\n                  }\n                }\n              ]\n            }\n          }\n        ]\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "step": "there is a valid \"screenboard_dashboard\" in the system",
+    "tag": "Dashboards"
+  },
+  {
+    "key": "dashboard_list",
+    "operationId": "CreateDashboardList",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique }}\"\n}"
+      }
+    ],
+    "step": "there is a valid \"dashboard_list\" in the system",
+    "tag": "Dashboard Lists"
+  },
+  {
+    "key": "shared_dashboard",
+    "operationId": "CreatePublicDashboard",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"dashboard_id\": \"{{ dashboard.id }}\",\n  \"dashboard_type\": \"custom_timeboard\",\n  \"share_type\": \"invite\",\n  \"share_list\": [\"{{unique_lower_alnum}}@datadoghq.com\"],\n  \"global_time\": {\n    \"live_span\": \"1h\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"shared_dashboard\" in the system",
+    "tag": "Dashboards"
+  },
+  {
+    "key": "deleted_dashboard",
+    "operationId": "DeleteDashboard",
+    "parameters": [
+      {
+        "name": "dashboard_id",
+        "source": "dashboard.id"
+      }
+    ],
+    "step": "the \"dashboard\" was deleted",
+    "tag": "Dashboards"
+  },
+  {
+    "key": "downtime",
+    "operationId": "CreateDowntime",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"message\": \"{{ unique }}\",\n  \"start\": {{ timestamp(\"now\") }},\n  \"end\": {{ timestamp(\"now + 1h\") }},\n  \"timezone\": \"Etc/UTC\",\n  \"scope\": [\"test:{{ unique_lower_alnum }}\"],\n  \"recurrence\": {\n    \"type\": \"weeks\",\n    \"period\": 1,\n    \"week_days\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"],\n    \"until_date\": {{ timestamp(\"now + 21d\")}}\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"downtime\" in the system",
+    "tag": "Downtimes"
+  },
+  {
+    "key": "downtime_monitor",
+    "operationId": "CreateDowntime",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"message\": \"{{ unique }}\",\n  \"monitor_id\": {{ monitor.id }},\n  \"start\": {{ timestamp(\"now\") }},\n  \"end\": {{ timestamp(\"now + 7d\") }},\n  \"timezone\": \"Etc/UTC\",\n  \"scope\": [\"*\"],\n  \"mute_first_recovery_notification\": true,\n  \"notify_end_states\": [\"alert\"],\n  \"notify_end_types\": [\"canceled\"]\n}"
+      }
+    ],
+    "step": "there is a valid \"downtime\" for a \"monitor\" in the system",
+    "tag": "Downtimes"
+  },
+  {
+    "key": "aws_account",
+    "operationId": "CreateAWSAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "origin": "request",
+        "value": "{\n  \"account_id\": \"{{ timestamp(\"now\") }}00\",\n  \"account_specific_namespace_rules\": {\n      \"auto_scaling\": false\n  },\n  \"cspm_resource_collection_enabled\": true,\n  \"excluded_regions\": [\n      \"us-east-1\",\n      \"us-west-2\"\n  ],\n  \"extended_resource_collection_enabled\": true,\n  \"filter_tags\": [\n      \"$KEY:$VALUE\"\n  ],\n  \"host_tags\": [\n      \"$KEY:$VALUE\"\n  ],\n  \"metrics_collection_enabled\": false,\n  \"role_name\": \"DatadogAWSIntegrationRole\"\n}"
+      }
+    ],
+    "step": "there is a valid \"aws_account\" in the system",
+    "tag": "AWS Integration"
+  },
+  {
+    "key": "azure_account",
+    "operationId": "CreateAzureIntegration",
+    "parameters": [
+      {
+        "name": "body",
+        "origin": "request",
+        "value": "{\n  \"app_service_plan_filters\": \"key:value,filter:example\",\n  \"automute\": true,\n  \"client_id\": \"{{ uuid }}\",\n  \"client_secret\": \"TestingRh2nx664kUy5dIApvM54T4AtO\",\n  \"container_app_filters\": \"key:value,filter:example\",\n  \"cspm_enabled\": true,\n  \"custom_metrics_enabled\": true,\n  \"errors\": [\"*\"],\n  \"host_filters\": \"key:value,filter:example\",\n  \"metrics_enabled\": true,\n  \"metrics_enabled_default\": true,\n  \"new_client_id\": \"{{ uuid }}\",\n  \"new_tenant_name\": \"{{ uuid }}\",\n  \"resource_collection_enabled\": true,\n  \"resource_provider_configs\": [\n    {\n      \"namespace\": \"Microsoft.Compute\",\n      \"metrics_enabled\": false\n    },\n    {\n      \"namespace\": \"Microsoft.Web\",\n      \"metrics_enabled\": false\n    }\n  ],\n  \"secretless_auth_enabled\": false,\n  \"tenant_name\": \"{{ uuid }}\",\n  \"usage_metrics_enabled\": true\n}"
+      }
+    ],
+    "step": "there is a valid \"azure_account\" in the system",
+    "tag": "Azure Integration"
+  },
+  {
+    "key": "gcp_account",
+    "operationId": "CreateGCPIntegration",
+    "parameters": [
+      {
+        "name": "body",
+        "origin": "request",
+        "value": "{\n  \"auth_provider_x509_cert_url\": \"https://www.googleapis.com/oauth2/v1/certs\",\n  \"auth_uri\": \"https://accounts.google.com/o/oauth2/auth\",\n  \"client_email\": \"{{unique_hash}}@example.com\",\n  \"client_id\": \"{{ timestamp(\"now\") }}{{ timestamp(\"now\") }}0\",\n  \"client_x509_cert_url\": \"https://www.googleapis.com/robot/v1/metadata/x509/$CLIENT_EMAIL\",\n  \"host_filters\": \"key:value,filter:example\",\n  \"is_cspm_enabled\": true,\n  \"is_security_command_center_enabled\": true,\n  \"is_resource_change_collection_enabled\": true,\n  \"private_key\": \"private_key\",\n  \"private_key_id\": \"123456789abcdefghi123456789abcdefghijklm\",\n  \"project_id\": \"datadog-apitest\",\n  \"resource_collection_enabled\": true,\n  \"token_uri\": \"https://accounts.google.com/o/oauth2/token\",\n  \"type\": \"service_account\"\n}"
+      }
+    ],
+    "step": "there is a valid \"gcp_account\" in the system",
+    "tag": "GCP Integration"
+  },
+  {
+    "key": "webhook_custom_variable",
+    "operationId": "CreateWebhooksIntegrationCustomVariable",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique_upper_alnum }}\",\n  \"value\": \"variable-value\",\n  \"is_secret\": false\n}"
+      }
+    ],
+    "step": "there is a valid \"webhook_custom_variable\" in the system",
+    "tag": "Webhooks Integration"
+  },
+  {
+    "key": "webhook",
+    "operationId": "CreateWebhooksIntegration",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique }}\",\n  \"url\": \"http://example.com/webhook\"\n}"
+      }
+    ],
+    "step": "there is a valid \"webhook\" in the system",
+    "tag": "Webhooks Integration"
+  },
+  {
+    "key": "monitor",
+    "operationId": "CreateMonitor",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique }}\",\n  \"type\": \"log alert\",\n  \"query\": \"logs(\\\"service:foo AND type:error\\\").index(\\\"main\\\").rollup(\\\"count\\\").by(\\\"source\\\").last(\\\"5m\\\") > 2\",\n  \"message\": \"some message Notify: @hipchat-channel\",\n  \"tags\": [\"test:{{ unique_lower_alnum }}\", \"env:ci\"],\n  \"priority\": 3,\n  \"options\": {\n    \"enable_logs_sample\": true,\n    \"escalation_message\": \"the situation has escalated\",\n    \"evaluation_delay\": 700,\n    \"include_tags\": true,\n    \"locked\": false,\n    \"new_host_delay\": 600,\n    \"no_data_timeframe\": null,\n    \"notify_audit\": false,\n    \"notify_no_data\": false,\n    \"on_missing_data\": \"show_and_notify_no_data\",\n    \"notification_preset_name\": \"hide_handles\",\n    \"renotify_interval\": 60,\n    \"require_full_window\": true,\n    \"timeout_h\": 24,\n    \"thresholds\": { \"critical\": 2, \"warning\": 1 }\n  }\n}\n"
+      }
+    ],
+    "step": "there is a valid \"monitor\" in the system",
+    "tag": "Monitors"
+  },
+  {
+    "key": "notebook",
+    "operationId": "CreateNotebook",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"notebooks\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"time\": { \"live_span\": \"1h\" },\n      \"cells\": [\n        {\n          \"attributes\": {\n            \"definition\": {\n              \"text\": \"# {{ unique }} notebook text\",\n              \"type\": \"markdown\"\n            }\n          },\n          \"type\": \"notebook_cells\"\n        }\n      ]\n    }\n  }\n}\n"
+      }
+    ],
+    "step": "there is a valid \"notebook\" in the system",
+    "tag": "Notebooks"
+  },
+  {
+    "key": "metric",
+    "operationId": "SubmitMetrics",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"series\": [\n    {\n      \"metric\": \"{{ unique_alnum }}\",\n      \"type\": \"gauge\",\n      \"points\": [\n        [\n          {{ timestamp(\"now\") }},\n          1.1\n        ]\n      ],\n      \"tags\": [\n        \"test:ExampleSubmitmetricsreturnsPayloadacceptedresponse\"\n      ]\n    }\n  ]\n}\n"
+      }
+    ],
+    "step": "there is a valid \"metric\" in the system",
+    "tag": "Metrics"
+  },
+  {
+    "key": "metric_static",
+    "operationId": "SubmitMetrics",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"series\": [\n    {\n      \"metric\": \"static_test_metric_donotdelete\",\n      \"type\": \"gauge\",\n      \"points\": [\n        [\n          {{ timestamp(\"now\") }},\n          1.1\n        ]\n      ],\n      \"tags\": [\n        \"test:static_test_metric_donotdelete\"\n      ]\n    }\n  ]\n}\n"
+      }
+    ],
+    "step": "there is a valid \"metric_static\" in the system",
+    "tag": "Metrics"
+  },
+  {
+    "key": "slo",
+    "operationId": "CreateSLO",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"type\": \"metric\",\n  \"name\": \"{{ unique }}\",\n  \"thresholds\": [{\n    \"timeframe\": \"7d\",\n    \"target\": 95.0,\n    \"warning\": 98.0\n  }],\n  \"query\": {\n    \"numerator\": \"sum:httpservice.hits{code:2xx}.as_count()\",\n    \"denominator\": \"sum:httpservice.hits{!code:3xx}.as_count()\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"slo\" in the system",
+    "tag": "Service Level Objectives"
+  },
+  {
+    "key": "correction",
+    "operationId": "CreateSLOCorrection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"slo_id\": \"{{ slo.data[0].id }}\",\n      \"start\": {{ timestamp(\"now\") }},\n      \"end\": {{ timestamp(\"now + 1h\") }},\n      \"category\": \"Other\",\n      \"timezone\": \"UTC\",\n      \"description\": \"Test Correction\"\n     },\n     \"type\": \"correction\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"correction\" for \"slo\"",
+    "tag": "Service Level Objective Corrections"
+  },
+  {
+    "key": "correction_with_query",
+    "operationId": "CreateSLOCorrection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"slo_query\": \"env:prod service:checkout\",\n      \"start\": {{ timestamp(\"now\") }},\n      \"end\": {{ timestamp(\"now + 1h\") }},\n      \"category\": \"Other\",\n      \"timezone\": \"UTC\",\n      \"description\": \"Test Correction\"\n     },\n     \"type\": \"correction\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"correction_with_query\" in the system",
+    "tag": "Service Level Objective Corrections"
+  },
+  {
+    "key": "synthetics_api_test",
+    "operationId": "CreateSyntheticsAPITest",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"config\": {\n    \"assertions\": [\n      {\n        \"operator\": \"is\",\n        \"property\": \"{{ '{{ PROPERTY }}' }}\",\n        \"target\": \"text/html\",\n        \"type\": \"header\"\n      },\n      {\n        \"operator\": \"lessThan\",\n        \"target\": 2000,\n        \"type\": \"responseTime\",\n        \"timingsScope\": \"withoutDNS\"\n      },\n      {\n        \"operator\": \"validatesJSONPath\",\n        \"target\": {\n          \"jsonPath\": \"topKey\",\n          \"operator\": \"isNot\",\n          \"targetValue\": \"0\"\n        },\n        \"type\": \"body\"\n      },\n      {\n        \"operator\": \"validatesJSONPath\",\n        \"target\": {\n          \"elementsOperator\": \"atLeastOneElementMatches\",\n          \"jsonPath\": \"topKey\",\n          \"operator\": \"isNot\",\n          \"targetValue\": \"0\"\n        },\n        \"type\": \"body\"\n      },\n      {\n        \"operator\": \"validatesJSONSchema\",\n        \"target\": {\n          \"metaSchema\": \"draft-07\",\n          \"jsonSchema\": \"{\\\"type\\\": \\\"object\\\", \\\"properties\\\":{\\\"slideshow\\\":{\\\"type\\\":\\\"object\\\"}}}\"\n        },\n        \"type\": \"body\"\n      },\n      {\n        \"operator\": \"validatesXPath\",\n        \"target\": {\n          \"xPath\": \"target-xpath\",\n          \"targetValue\": \"0\",\n          \"operator\": \"contains\"\n        },\n        \"type\": \"body\"\n      },\n      {\n        \"operator\": \"md5\",\n        \"target\": \"a\",\n        \"type\": \"bodyHash\"\n      },\n      {\n        \"code\": \"const hello = 'world';\",\n        \"type\": \"javascript\"\n      }\n    ],\n    \"configVariables\": [\n      {\n        \"example\": \"content-type\",\n        \"name\": \"PROPERTY\",\n        \"pattern\": \"content-type\",\n        \"type\": \"text\"\n      }\n    ],\n    \"variablesFromScript\": \"dd.variable.set(\\\"FOO\\\", \\\"foo\\\")\",\n    \"request\": {\n      \"certificate\": {\n        \"cert\": {\n          \"content\": \"cert-content\",\n          \"filename\": \"cert-filename\",\n          \"updatedAt\": \"2020-10-16T09:23:24.857Z\"\n        },\n        \"key\": {\n          \"content\": \"key-content\",\n          \"filename\": \"key-filename\",\n          \"updatedAt\": \"2020-10-16T09:23:24.857Z\"\n        }\n      },\n      \"headers\": { \"unique\": \"{{ unique_lower_alnum }}\" },\n      \"method\": \"GET\",\n      \"timeout\": 10,\n      \"url\": \"https://datadoghq.com\",\n      \"proxy\": {\n        \"url\": \"https://datadoghq.com\",\n        \"headers\": {}\n      },\n      \"basicAuth\": {\n        \"accessTokenUrl\": \"https://datadog-token.com\",\n        \"audience\": \"audience\",\n        \"clientId\": \"client-id\",\n        \"clientSecret\": \"client-secret\",\n        \"resource\": \"resource\",\n        \"scope\": \"yoyo\",\n        \"tokenApiAuthentication\": \"header\",\n        \"type\": \"oauth-client\"\n      },\n      \"persistCookies\": true\n    }\n  },\n  \"locations\": [\"aws:us-east-2\"],\n  \"message\": \"BDD test payload: synthetics_api_http_test_payload.json\",\n  \"name\": \"{{ unique }}\",\n  \"options\": {\n    \"accept_self_signed\": false,\n    \"allow_insecure\": true,\n    \"bits_ai_auto_investigate\": true,\n    \"follow_redirects\": true,\n    \"min_failure_duration\": 10,\n    \"min_location_failed\": 1,\n    \"monitor_name\": \"{{ unique }}\",\n    \"monitor_priority\": 5,\n    \"retry\": { \"count\": 3, \"interval\": 10 },\n    \"tick_every\": 60,\n    \"httpVersion\": \"http2\"\n  },\n  \"subtype\": \"http\",\n  \"tags\": [\"testing:api\"],\n  \"type\": \"api\"\n}\n"
+      }
+    ],
+    "step": "there is a valid \"synthetics_api_test\" in the system",
+    "tag": "Synthetics"
+  },
+  {
+    "key": "synthetics_api_test_multi_step",
+    "operationId": "CreateSyntheticsAPITest",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"config\": {\n    \"configVariables\": [\n      {\n        \"example\": \"content-type\",\n        \"name\": \"PROPERTY\",\n        \"pattern\": \"content-type\",\n        \"type\": \"text\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"allowFailure\": true,\n        \"assertions\": [\n          {\n            \"operator\": \"is\",\n            \"type\": \"statusCode\",\n            \"target\": 200\n          }\n        ],\n        \"exitIfSucceed\": true,\n        \"extractedValues\": [\n          {\n            \"field\": \"server\",\n            \"name\": \"EXTRACTED_VALUE\",\n            \"parser\": {\n              \"type\": \"raw\"\n            },\n            \"type\": \"http_header\",\n            \"secure\": true\n          }\n        ],\n        \"isCritical\": true,\n        \"name\": \"request is sent\",\n        \"request\": {\n          \"method\": \"GET\",\n          \"timeout\": 10,\n          \"url\": \"https://datadoghq.com\",\n          \"httpVersion\": \"http2\"\n        },\n        \"retry\": {\n          \"count\": 5,\n          \"interval\": 1000\n        },\n        \"subtype\": \"http\",\n        \"extractedValuesFromScript\": \"dd.variable.set('STATUS_CODE', dd.response.statusCode);\"\n      },\n      {\n        \"name\": \"Wait\",\n        \"subtype\": \"wait\",\n        \"value\": 1\n      },\n      {\n        \"name\": \"GRPC CALL\",\n        \"subtype\": \"grpc\",\n        \"extractedValues\": [],\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"lessThan\",\n            \"type\": \"responseTime\",\n            \"target\": 1000\n          }\n        ],\n        \"request\": {\n          \"host\": \"grpcbin.test.k6.io\",\n          \"port\": 9000,\n          \"service\": \"grpcbin.GRPCBin\",\n          \"method\": \"Index\",\n          \"message\": \"{}\",\n          \"compressedJsonDescriptor\": \"eJy1lU1z2yAQhv+Lzj74I3ETH506bQ7OZOSm1w4Wa4epBARQppqM/3v5koCJJdvtxCdW77vPssCO3zMKUgHOFu/ZXvBiS6hZho/f8qe7pftYgXphWJrlA8XwxywEvNba+6PhkC2yVcVVswYp0R6ykRYlZ1SCV21SDrxsssPIeS9FJKqGfK2rqnmmSBwhWa2XlKgtaQPiDcRGCUDVfwGD2sKUqKEtc1cSoOrsMlaMOec1sySYCCgUYRSVLv2zSva2u+FQkB0pVkIw8bFuIudOOn3pOaKYVT3Iy97Pd0AYhOx5QcMsnxvRHlnuLf8ETDd3CNtrv2nejkDpRnANCmGkkFn/hsYzpBKE7jVbufgnKnV9HRM9zRPDDKPttYT61n0TdWkAAjggk9AhuxIeaXd69CYTcsGw7cBTakLVbNpRzGEgyWjkSOpMbZXkhGL6oX30R49qt3GoHrap7i0XdD41WQ+2icCNm5p1hmFqnHNlcla0riKmDZ183crDxChjbnurtxHPRE784sVhWvDfGP+SsTKibU3o5NtWHuZFGZOxP6P5VXqIOvaOSec4eYohyd7NslHuJbd1bewds85xYrNxkr2d+5IhFWF3NvaO684xjE2S5ulY+tu64Pna0fCPJgzw6vF5/WucLcYjt5xoq19O3UDptOg/OamJQRaCcPPnMTQ2QDFn+uhPvUfnCrMc99upyQY4Ui9Dlc/YoG3R/v4Cs9YE+g==\",\n          \"metadata\": {},\n          \"callType\": \"unary\"\n        }\n      },\n      {\n        \"name\": \"SSL step\",\n        \"subtype\": \"ssl\",\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"isInMoreThan\",\n            \"type\": \"certificate\",\n            \"target\": 10\n          }\n        ],\n        \"request\": {\n          \"checkCertificateRevocation\": true,\n          \"disableAiaIntermediateFetching\": true,\n          \"host\": \"example.org\",\n          \"port\": 443\n        }\n      },\n      {\n        \"name\": \"DNS step\",\n        \"subtype\": \"dns\",\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"lessThan\",\n            \"type\": \"responseTime\",\n            \"target\": 1000\n          }\n        ],\n        \"request\": {\n          \"host\": \"troisdizaines.com\",\n          \"dnsServer\": \"8.8.8.8\",\n          \"dnsServerPort\": \"53\"\n        }\n      },\n      {\n        \"name\": \"TCP step\",\n        \"subtype\": \"tcp\",\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"lessThan\",\n            \"type\": \"responseTime\",\n            \"target\": 1000\n          }\n        ],\n        \"request\": {\n          \"host\": \"34.95.79.70\",\n          \"port\": 80,\n          \"shouldTrackHops\": true,\n          \"timeout\": 32\n        }\n      },\n      {\n        \"name\": \"ICMP step\",\n        \"subtype\": \"icmp\",\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"is\",\n            \"target\": 0,\n            \"type\": \"packetLossPercentage\"\n          }\n        ],\n        \"request\": {\n          \"host\": \"34.95.79.70\",\n          \"numberOfPackets\": 4,\n          \"shouldTrackHops\": true,\n          \"timeout\": 38\n        }\n      },\n      {\n        \"name\": \"Websocket step\",\n        \"subtype\": \"websocket\",\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"lessThan\",\n            \"type\": \"responseTime\",\n            \"target\": 1000\n          }\n        ],\n        \"request\": {\n          \"url\": \"ws://34.95.79.70/web-socket\",\n          \"message\": \"My message\",\n          \"isMessageBase64Encoded\": true,\n          \"headers\": {\n            \"f\": \"g\"\n          },\n          \"basicAuth\": {\n            \"type\": \"web\",\n            \"username\": \"user\",\n            \"password\": \"password\"\n          }\n        }\n      },\n      {\n        \"name\": \"UDP step\",\n        \"subtype\": \"udp\",\n        \"allowFailure\": false,\n        \"isCritical\": true,\n        \"retry\": {\n          \"count\": 0,\n          \"interval\": 300\n        },\n        \"assertions\": [\n          {\n            \"operator\": \"lessThan\",\n            \"type\": \"responseTime\",\n            \"target\": 1000\n          }\n        ],\n        \"request\": {\n          \"host\": \"8.8.8.8\",\n          \"port\": 53,\n          \"message\": \"A image.google.com\"\n        }\n      }\n    ]\n  },\n  \"locations\": [\n    \"aws:us-east-2\"\n  ],\n  \"message\": \"BDD test payload: synthetics_api_test_multi_step_payload.json\",\n  \"name\": \"{{ unique }}\",\n  \"options\": {\n    \"accept_self_signed\": false,\n    \"allow_insecure\": true,\n    \"follow_redirects\": true,\n    \"min_failure_duration\": 10,\n    \"min_location_failed\": 1,\n    \"monitor_name\": \"{{ unique }}\",\n    \"monitor_priority\": 5,\n    \"retry\": {\n      \"count\": 3,\n      \"interval\": 1000\n    },\n    \"tick_every\": 60\n  },\n  \"subtype\": \"multi\",\n  \"tags\": [\n    \"testing:api\"\n  ],\n  \"type\": \"api\"\n}"
+      }
+    ],
+    "step": "there is a valid \"synthetics_api_test_multi_step\" in the system",
+    "tag": "Synthetics"
+  },
+  {
+    "key": "synthetics_api_test_with_wrong_dns",
+    "operationId": "CreateSyntheticsAPITest",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"message\": \"Testing wrong DNS error\",\n  \"name\": \"{{ unique }}\",\n  \"tags\": [],\n  \"type\": \"api\",\n  \"subtype\": \"http\",\n  \"locations\": [\"aws:eu-west-3\"],\n  \"config\": {\n    \"assertions\": [\n      {\n        \"operator\": \"lessThan\",\n        \"type\": \"responseTime\",\n        \"target\": 1000\n      }\n    ],\n    \"request\": {\n      \"method\": \"GET\",\n      \"url\": \"https://app.datadfoghq.com\"\n    }\n  },\n  \"options\": {\n    \"tick_every\": 86400,\n    \"monitor_options\": {\n      \"renotify_interval\": 0\n    },\n    \"min_failure_duration\": 0,\n    \"min_location_failed\": 1\n  }\n}\n"
+      }
+    ],
+    "step": "there is a \"synthetics_api_test_with_wrong_dns\" in the system",
+    "tag": "Synthetics"
+  },
+  {
+    "key": "synthetics_mobile_test",
+    "operationId": "CreateSyntheticsMobileTest",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n    \"name\": \"{{ unique }}\",\n    \"status\": \"paused\",\n    \"type\": \"mobile\",\n    \"config\": {\n        \"variables\": []\n    },\n    \"message\": \"\",\n    \"options\": {\n        \"device_ids\": [\n            \"synthetics:mobile:device:iphone_15_ios_17\"\n        ],\n        \"mobileApplication\": {\n            \"applicationId\": \"ab0e0aed-536d-411a-9a99-5428c27d8f8e\",\n            \"referenceId\": \"6115922a-5f5d-455e-bc7e-7955a57f3815\",\n            \"referenceType\": \"version\"\n        },\n        \"tick_every\": 3600\n    },\n    \"steps\": []\n}"
+      }
+    ],
+    "step": "there is a valid \"synthetics_mobile_test\" in the system",
+    "tag": "Synthetics"
+  },
+  {
+    "key": "synthetics_api_test_with_wrong_dns_result",
+    "operationId": "TriggerTests",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"tests\": [{\"public_id\": \"{{ synthetics_api_test_with_wrong_dns.public_id }}\"}]}"
+      }
+    ],
+    "step": "the \"synthetics_api_test_with_wrong_dns\" is triggered",
+    "tag": "Synthetics"
+  },
+  {
+    "key": "monthly_usage_attribution",
+    "operationId": "GetMonthlyUsageAttribution",
+    "parameters": [
+      {
+        "name": "start_month",
+        "value": "\"{{ timeISO('now - 3d') }}\""
+      },
+      {
+        "name": "fields",
+        "value": "\"infra_host_usage\""
+      }
+    ],
+    "step": "there is a valid \"monthly_usage_attribution\" response",
+    "tag": "Usage Metering"
+  }
+]

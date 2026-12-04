@@ -18,10 +18,10 @@ repos:
   rev: v0.1.4
   hooks:
   - id: ruff
-    entry: ruff --fix --quiet --exit-zero --fixable I001,F401 --ignore E501 packages
+    entry: ruff --fix --quiet --exit-zero --fixable I001,F401 --ignore E501 packages tests
     pass_filenames: false
   - id: ruff-format
-    entry: ruff format packages
+    entry: ruff format packages tests
     pass_filenames: false
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
