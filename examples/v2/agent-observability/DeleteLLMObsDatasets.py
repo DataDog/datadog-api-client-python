@@ -25,7 +25,6 @@ body = LLMObsDeleteDatasetsRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["delete_llm_obs_datasets"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     api_instance.delete_llm_obs_datasets(project_id="project_id", body=body)

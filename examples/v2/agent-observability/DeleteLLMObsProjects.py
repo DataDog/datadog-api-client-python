@@ -25,7 +25,6 @@ body = LLMObsDeleteProjectsRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["delete_llm_obs_projects"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     api_instance.delete_llm_obs_projects(body=body)

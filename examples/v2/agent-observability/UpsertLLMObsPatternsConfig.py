@@ -36,7 +36,6 @@ body = LLMObsPatternsConfigUpsertRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["upsert_llm_obs_patterns_config"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.upsert_llm_obs_patterns_config(body=body)

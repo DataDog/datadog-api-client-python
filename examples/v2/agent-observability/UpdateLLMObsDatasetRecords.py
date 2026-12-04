@@ -32,7 +32,6 @@ body = LLMObsDatasetRecordsUpdateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["update_llm_obs_dataset_records"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.update_llm_obs_dataset_records(project_id="project_id", dataset_id="dataset_id", body=body)

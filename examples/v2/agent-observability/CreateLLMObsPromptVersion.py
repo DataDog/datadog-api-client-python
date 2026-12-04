@@ -32,7 +32,6 @@ body = LLMObsCreatePromptVersionRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["create_llm_obs_prompt_version"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.create_llm_obs_prompt_version(prompt_id="prompt_id", body=body)

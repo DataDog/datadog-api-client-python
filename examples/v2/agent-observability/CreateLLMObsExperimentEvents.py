@@ -63,7 +63,6 @@ body = LLMObsExperimentEventsRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["create_llm_obs_experiment_events"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     api_instance.create_llm_obs_experiment_events(experiment_id="experiment_id", body=body)

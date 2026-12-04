@@ -59,7 +59,6 @@ body = LLMObsExperimentationSimpleSearchRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["simple_search_llm_obs_experimentation"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.simple_search_llm_obs_experimentation(body=body)

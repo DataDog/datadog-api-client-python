@@ -21,7 +21,6 @@ body = LLMObsProjectUpdateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["update_llm_obs_project"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AgentObservabilityApi(api_client)
     response = api_instance.update_llm_obs_project(project_id="project_id", body=body)
