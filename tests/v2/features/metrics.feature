@@ -1144,6 +1144,16 @@ Feature: Metrics
     Then the response status is 200 OK
     And the response "data.type" is equal to "timeseries_response"
 
+  @team:ddoghq/timeseries-query
+  Scenario: Timeseries query with top function metadata returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And new "QueryTimeseriesData" request
+    And body with value {"data": {"attributes": {"formulas": [{"formula": "top(a, 1, 'max', 'desc')"}], "from": {{ timestamp('now - 1h') }}000, "queries": [{"data_source": "metrics", "query": "avg:system.cpu.user{*} by {host}", "name": "a"}], "to": {{ timestamp('now') }}000}, "type": "timeseries_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "timeseries_response"
+    And the response "data.attributes.series[0].query_index" is equal to 0
+
   @team:ddoghq/metrics-experience
   Scenario: Update a derived metric returns "Bad Request" response
     Given a valid "appKeyAuth" key in the system
