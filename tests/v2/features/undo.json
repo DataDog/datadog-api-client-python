@@ -10595,6 +10595,12 @@
       "type": "safe"
     }
   },
+  "SearchCSMThreatsAgentEvents": {
+    "tag": "CSM Threats",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "SearchCases": {
     "tag": "Case Management",
     "undo": {
