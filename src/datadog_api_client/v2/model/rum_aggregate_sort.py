@@ -60,7 +60,7 @@ class RUMAggregateSort(ModelNormal):
         :param order: The order to use, ascending or descending.
         :type order: RUMSortOrder, optional
 
-        :param type: The type of sorting algorithm. ``alphabetical`` sorts buckets by the facet value. ``measure`` sorts them by a computed aggregation.
+        :param type: The type of sorting algorithm. ``alphabetical`` sorts buckets by the facet value, while ``measure`` sorts them by a computed aggregation. A sort that sets ``aggregation`` or ``metric`` must use ``measure``.
         :type type: RUMAggregateSortType, optional
         """
         if aggregation is not unset:
