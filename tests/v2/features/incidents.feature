@@ -1227,7 +1227,7 @@ Feature: Incidents
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/incident-app
+  @skip-terraform-config @team:ddoghq/incident-app
   Scenario: List incident notification templates returns "OK" response
     Given operation "ListIncidentNotificationTemplates" enabled
     And new "ListIncidentNotificationTemplates" request
