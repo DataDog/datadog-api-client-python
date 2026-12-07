@@ -231,6 +231,75 @@
     },
     {
       "feature": "Error Tracking",
+      "frozen_at": "2026-12-02T07:45:07.193Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "from": 1794901507000,
+                    "query": "service:synthetics-browser",
+                    "to": 1796197507000,
+                    "track": "rum"
+                  },
+                  "type": "search_request"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/error-tracking/issues/search",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"d3ab59c6-84ee-11f0-87bb-da7ad0900002\",\"type\":\"error_tracking_search_result\",\"attributes\":{\"impacted_sessions\":4266,\"impacted_users\":4373,\"total_count\":8618},\"relationships\":{\"issue\":{\"data\":{\"id\":\"d3ab59c6-84ee-11f0-87bb-da7ad0900002\",\"type\":\"issue\"}}}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/error-tracking/issues/d3ab59c6-84ee-11f0-87bb-da7ad0900002",
+            "query": [
+              [
+                "include",
+                "lifecycle"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"d3ab59c6-84ee-11f0-87bb-da7ad0900002\",\"type\":\"issue\",\"attributes\":{\"error_message\":\"Expected unhandled error\",\"error_type\":\"Error\",\"file_path\":\"\",\"first_seen\":1756482172021,\"first_seen_version\":\"1.2.4\",\"function_name\":\"\",\"is_crash\":false,\"languages\":[\"JAVASCRIPT\"],\"last_seen\":1796197372206,\"last_seen_version\":\"1.2.4\",\"platform\":\"BROWSER\",\"service\":\"synthetics-browser\",\"state\":\"RESOLVED\"},\"relationships\":{\"case\":{\"data\":{\"id\":\"7afc10c8-4096-4af1-9ccf-ec0df3a2f63b\",\"type\":\"case\"}},\"lifecycle\":{\"data\":[{\"id\":\"aab68efa-8804-11f0-a766-da7ad0900002\",\"type\":\"error_tracking_issue_state_change\"}]}}},\"included\":[{\"id\":\"aab68efa-8804-11f0-a766-da7ad0900002\",\"type\":\"error_tracking_issue_state_change\",\"attributes\":{\"created_at\":\"2025-09-02T13:56:47.380792Z\",\"next\":\"RESOLVED\",\"previous\":\"OPEN\",\"reason\":\"USER\"},\"relationships\":{\"author\":{\"data\":{\"id\":\"3ad549bf-eba0-11e9-a77a-0705486660d0\",\"type\":\"user\"}}}},{\"id\":\"3ad549bf-eba0-11e9-a77a-0705486660d0\",\"type\":\"user\",\"attributes\":{\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\",\"name\":\"frog\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Get the details of an error tracking issue with lifecycle returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Error Tracking",
       "frozen_at": "2026-10-22T13:29:57.649Z",
       "interactions": [
         {

@@ -6482,6 +6482,9 @@ from datadog_api_client.v2.model.issue_impact_view_counts import IssueImpactView
 from datadog_api_client.v2.model.issue_impact_views import IssueImpactViews
 from datadog_api_client.v2.model.issue_included import IssueIncluded
 from datadog_api_client.v2.model.issue_language import IssueLanguage
+from datadog_api_client.v2.model.issue_lifecycle_event_reference import IssueLifecycleEventReference
+from datadog_api_client.v2.model.issue_lifecycle_event_type import IssueLifecycleEventType
+from datadog_api_client.v2.model.issue_lifecycle_relationship import IssueLifecycleRelationship
 from datadog_api_client.v2.model.issue_platform import IssuePlatform
 from datadog_api_client.v2.model.issue_pull_request import IssuePullRequest
 from datadog_api_client.v2.model.issue_pull_request_attributes import IssuePullRequestAttributes
@@ -6511,6 +6514,80 @@ from datadog_api_client.v2.model.issue_snooze_request_data import IssueSnoozeReq
 from datadog_api_client.v2.model.issue_snooze_request_data_attributes import IssueSnoozeRequestDataAttributes
 from datadog_api_client.v2.model.issue_snooze_request_data_type import IssueSnoozeRequestDataType
 from datadog_api_client.v2.model.issue_state import IssueState
+from datadog_api_client.v2.model.issue_state_change import IssueStateChange
+from datadog_api_client.v2.model.issue_state_change_attributes import IssueStateChangeAttributes
+from datadog_api_client.v2.model.issue_state_change_author_relationship import IssueStateChangeAuthorRelationship
+from datadog_api_client.v2.model.issue_state_change_by_assignment_attributes import (
+    IssueStateChangeByAssignmentAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_assignment_reason import IssueStateChangeByAssignmentReason
+from datadog_api_client.v2.model.issue_state_change_by_auto_resolve_naive_attributes import (
+    IssueStateChangeByAutoResolveNaiveAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_auto_resolve_naive_reason import (
+    IssueStateChangeByAutoResolveNaiveReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_auto_resolve_undetected_recommendations_attributes import (
+    IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_auto_resolve_undetected_recommendations_reason import (
+    IssueStateChangeByAutoResolveUndetectedRecommendationsReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_auto_resolve_version_aware_attributes import (
+    IssueStateChangeByAutoResolveVersionAwareAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_auto_resolve_version_aware_reason import (
+    IssueStateChangeByAutoResolveVersionAwareReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_bits_error_tracking_attributes import (
+    IssueStateChangeByBitsErrorTrackingAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_bits_error_tracking_reason import (
+    IssueStateChangeByBitsErrorTrackingReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_case_creation_attributes import (
+    IssueStateChangeByCaseCreationAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_case_creation_reason import IssueStateChangeByCaseCreationReason
+from datadog_api_client.v2.model.issue_state_change_by_case_sync_attributes import IssueStateChangeByCaseSyncAttributes
+from datadog_api_client.v2.model.issue_state_change_by_case_sync_reason import IssueStateChangeByCaseSyncReason
+from datadog_api_client.v2.model.issue_state_change_by_issue_watch_attributes import (
+    IssueStateChangeByIssueWatchAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_issue_watch_reason import IssueStateChangeByIssueWatchReason
+from datadog_api_client.v2.model.issue_state_change_by_public_api_attributes import (
+    IssueStateChangeByPublicApiAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_public_api_reason import IssueStateChangeByPublicApiReason
+from datadog_api_client.v2.model.issue_state_change_by_pull_request_link_attributes import (
+    IssueStateChangeByPullRequestLinkAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_pull_request_link_reason import (
+    IssueStateChangeByPullRequestLinkReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_regression_naive_attributes import (
+    IssueStateChangeByRegressionNaiveAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_regression_naive_reason import (
+    IssueStateChangeByRegressionNaiveReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_regression_version_aware_attributes import (
+    IssueStateChangeByRegressionVersionAwareAttributes,
+)
+from datadog_api_client.v2.model.issue_state_change_by_regression_version_aware_reason import (
+    IssueStateChangeByRegressionVersionAwareReason,
+)
+from datadog_api_client.v2.model.issue_state_change_by_unknown_attributes import IssueStateChangeByUnknownAttributes
+from datadog_api_client.v2.model.issue_state_change_by_unknown_reason import IssueStateChangeByUnknownReason
+from datadog_api_client.v2.model.issue_state_change_by_user_attributes import IssueStateChangeByUserAttributes
+from datadog_api_client.v2.model.issue_state_change_by_user_reason import IssueStateChangeByUserReason
+from datadog_api_client.v2.model.issue_state_change_pull_request import IssueStateChangePullRequest
+from datadog_api_client.v2.model.issue_state_change_pull_request_event import IssueStateChangePullRequestEvent
+from datadog_api_client.v2.model.issue_state_change_regression import IssueStateChangeRegression
+from datadog_api_client.v2.model.issue_state_change_relationships import IssueStateChangeRelationships
+from datadog_api_client.v2.model.issue_state_change_type import IssueStateChangeType
+from datadog_api_client.v2.model.issue_state_change_watch_condition import IssueStateChangeWatchCondition
+from datadog_api_client.v2.model.issue_state_change_watch_condition_kind import IssueStateChangeWatchConditionKind
 from datadog_api_client.v2.model.issue_team import IssueTeam
 from datadog_api_client.v2.model.issue_team_attributes import IssueTeamAttributes
 from datadog_api_client.v2.model.issue_team_owners_relationship import IssueTeamOwnersRelationship
@@ -19393,6 +19470,9 @@ __all__ = [
     "IssueImpactViews",
     "IssueIncluded",
     "IssueLanguage",
+    "IssueLifecycleEventReference",
+    "IssueLifecycleEventType",
+    "IssueLifecycleRelationship",
     "IssuePlatform",
     "IssuePullRequest",
     "IssuePullRequestAttributes",
@@ -19422,6 +19502,44 @@ __all__ = [
     "IssueSnoozeRequestDataAttributes",
     "IssueSnoozeRequestDataType",
     "IssueState",
+    "IssueStateChange",
+    "IssueStateChangeAttributes",
+    "IssueStateChangeAuthorRelationship",
+    "IssueStateChangeByAssignmentAttributes",
+    "IssueStateChangeByAssignmentReason",
+    "IssueStateChangeByAutoResolveNaiveAttributes",
+    "IssueStateChangeByAutoResolveNaiveReason",
+    "IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes",
+    "IssueStateChangeByAutoResolveUndetectedRecommendationsReason",
+    "IssueStateChangeByAutoResolveVersionAwareAttributes",
+    "IssueStateChangeByAutoResolveVersionAwareReason",
+    "IssueStateChangeByBitsErrorTrackingAttributes",
+    "IssueStateChangeByBitsErrorTrackingReason",
+    "IssueStateChangeByCaseCreationAttributes",
+    "IssueStateChangeByCaseCreationReason",
+    "IssueStateChangeByCaseSyncAttributes",
+    "IssueStateChangeByCaseSyncReason",
+    "IssueStateChangeByIssueWatchAttributes",
+    "IssueStateChangeByIssueWatchReason",
+    "IssueStateChangeByPublicApiAttributes",
+    "IssueStateChangeByPublicApiReason",
+    "IssueStateChangeByPullRequestLinkAttributes",
+    "IssueStateChangeByPullRequestLinkReason",
+    "IssueStateChangeByRegressionNaiveAttributes",
+    "IssueStateChangeByRegressionNaiveReason",
+    "IssueStateChangeByRegressionVersionAwareAttributes",
+    "IssueStateChangeByRegressionVersionAwareReason",
+    "IssueStateChangeByUnknownAttributes",
+    "IssueStateChangeByUnknownReason",
+    "IssueStateChangeByUserAttributes",
+    "IssueStateChangeByUserReason",
+    "IssueStateChangePullRequest",
+    "IssueStateChangePullRequestEvent",
+    "IssueStateChangeRegression",
+    "IssueStateChangeRelationships",
+    "IssueStateChangeType",
+    "IssueStateChangeWatchCondition",
+    "IssueStateChangeWatchConditionKind",
     "IssueTeam",
     "IssueTeamAttributes",
     "IssueTeamOwnersRelationship",

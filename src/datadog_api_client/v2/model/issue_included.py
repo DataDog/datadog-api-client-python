@@ -44,6 +44,7 @@ class IssueIncluded(ModelComposed):
         from datadog_api_client.v2.model.issue_pull_request import IssuePullRequest
         from datadog_api_client.v2.model.issue_watch import IssueWatch
         from datadog_api_client.v2.model.issue_sample import IssueSample
+        from datadog_api_client.v2.model.issue_state_change import IssueStateChange
 
         return {
             "oneOf": [
@@ -53,5 +54,6 @@ class IssueIncluded(ModelComposed):
                 IssuePullRequest,
                 IssueWatch,
                 IssueSample,
+                IssueStateChange,
             ],
         }
