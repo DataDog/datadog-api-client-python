@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -13,12 +13,19 @@ from datadog_api_client.model_utils import (
 )
 
 
+if TYPE_CHECKING:
+    from datadog_api_client.v2.model.gcp_cud_metadata_config import GCPCudMetadataConfig
+
+
 class GCPUsageCostConfigPostRequestAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.gcp_cud_metadata_config import GCPCudMetadataConfig
+
         return {
             "billing_account_id": (str,),
             "bucket_name": (str,),
+            "cud_metadata_config": (GCPCudMetadataConfig,),
             "export_dataset_name": (str,),
             "export_prefix": (str,),
             "export_project_name": (str,),
@@ -28,6 +35,7 @@ class GCPUsageCostConfigPostRequestAttributes(ModelNormal):
     attribute_map = {
         "billing_account_id": "billing_account_id",
         "bucket_name": "bucket_name",
+        "cud_metadata_config": "cud_metadata_config",
         "export_dataset_name": "export_dataset_name",
         "export_prefix": "export_prefix",
         "export_project_name": "export_project_name",
@@ -41,6 +49,7 @@ class GCPUsageCostConfigPostRequestAttributes(ModelNormal):
         export_dataset_name: str,
         export_project_name: str,
         service_account: str,
+        cud_metadata_config: Union[GCPCudMetadataConfig, UnsetType] = unset,
         export_prefix: Union[str, UnsetType] = unset,
         **kwargs,
     ):
@@ -52,6 +61,9 @@ class GCPUsageCostConfigPostRequestAttributes(ModelNormal):
 
         :param bucket_name: The Google Cloud bucket name used to store the Usage Cost export.
         :type bucket_name: str
+
+        :param cud_metadata_config: The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
+        :type cud_metadata_config: GCPCudMetadataConfig, optional
 
         :param export_dataset_name: The export dataset name used for the Google Cloud Usage Cost report.
         :type export_dataset_name: str
@@ -65,6 +77,8 @@ class GCPUsageCostConfigPostRequestAttributes(ModelNormal):
         :param service_account: The unique Google Cloud service account email.
         :type service_account: str
         """
+        if cud_metadata_config is not unset:
+            kwargs["cud_metadata_config"] = cud_metadata_config
         if export_prefix is not unset:
             kwargs["export_prefix"] = export_prefix
         super().__init__(kwargs)
