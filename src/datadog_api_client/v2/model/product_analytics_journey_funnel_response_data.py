@@ -53,7 +53,8 @@ class ProductAnalyticsJourneyFunnelResponseData(ModelNormal):
         The single JSON:API resource holding a computed funnel. Its attributes contain the number of
         entities that entered, the end-to-end conversion, and one entry per funnel step.
 
-        :param attributes: Attributes of a journey funnel response.
+        :param attributes: Attributes of a journey funnel response. ``end_to_end_elapsed_time`` is omitted when no entity converts, for
+            example for a one-step funnel or when conversion is 0.
         :type attributes: ProductAnalyticsJourneyFunnelResponseAttributes
 
         :param id: Identifier of this result.
