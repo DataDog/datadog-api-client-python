@@ -174,6 +174,10 @@ class LogsArchiveSearchesApi:
         matched. With one, the matched logs are also indexed into a retained historical view, which
         requires the ``logs_write_historical_view`` permission.
 
+        The public API does not provide a scan-size estimate before creating an Archive Search.
+        After the search completes, use the `Get an Archive Search <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>`_
+        endpoint to retrieve the final ``bytes_scanned`` and ``events_scanned`` totals, which report the actual data scanned.
+
         :type body: ArchiveSearchCreateRequest
         :rtype: ArchiveSearchResponse
         """
