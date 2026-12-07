@@ -8613,6 +8613,13 @@
     {
       "feature": "Metrics",
       "feature_file": "../../v2/features/metrics.feature",
+      "file": "v2/metrics/scalar-query-with-grouped-row-count-metadata-returns-ok-response.json",
+      "scenario": "Scalar query with grouped row count metadata returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Metrics",
+      "feature_file": "../../v2/features/metrics.feature",
       "file": "v2/metrics/submit-metrics-returns-payload-accepted-response.json",
       "scenario": "Submit metrics returns \"Payload accepted\" response",
       "version": "v2"
@@ -8762,6 +8769,13 @@
       "feature_file": "../../v2/features/metrics.feature",
       "file": "v2/metrics/timeseries-cross-product-query-with-spans-data-source-returns-ok-response.json",
       "scenario": "Timeseries cross product query with spans data source returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Metrics",
+      "feature_file": "../../v2/features/metrics.feature",
+      "file": "v2/metrics/timeseries-query-with-top-function-metadata-returns-ok-response.json",
+      "scenario": "Timeseries query with top function metadata returns \"OK\" response",
       "version": "v2"
     },
     {
