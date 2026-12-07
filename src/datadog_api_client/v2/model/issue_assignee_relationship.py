@@ -32,7 +32,7 @@ class IssueAssigneeRelationship(ModelNormal):
         """
         Relationship between the issue and assignee.
 
-        :param data: The user the issue is assigned to.
+        :param data: A reference to a user, such as the user the issue is assigned to.
         :type data: IssueUserReference
         """
         super().__init__(kwargs)

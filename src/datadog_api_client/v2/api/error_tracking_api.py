@@ -261,7 +261,9 @@ class ErrorTrackingApi:
 
         :param issue_id: The identifier of the issue.
         :type issue_id: str
-        :param include: Comma-separated list of relationship objects that should be included in the response. Possible values are ``assignee`` , ``bits_investigation`` , ``case`` , ``pull_requests`` , ``samples`` , ``team_owners`` , and ``watches``.
+        :param include: Comma-separated list of relationship objects that should be included in the response.
+            Possible values are ``assignee`` , ``bits_investigation`` , ``case`` , ``lifecycle`` , ``pull_requests`` , ``samples`` ,
+            ``team_owners`` , and ``watches``.
             Values must not contain spaces. ``case`` and ``assignee`` return nothing, without an error, if the caller lacks the ``cases_read`` permission.
         :type include: [GetIssueIncludeQueryParameterItem], optional
         :param filter_samples_biases: Comma-separated list of biases used to pick the samples returned with ``include=samples``.
