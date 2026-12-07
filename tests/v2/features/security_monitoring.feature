@@ -1255,13 +1255,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 404 Not Found
 
-  @replay-only @skip-terraform-config @team:ddoghq/cloud-siem
+  @replay-only @skip-terraform-config @team:ddoghq/cloud-siem @validate-error-response
   Scenario: Create or update an indicator triage state returns "Bad Request" response
     Given operation "CreateIoCTriageState" enabled
     And new "CreateIoCTriageState" request
     And body with value {"data": {"attributes": {"indicator": "192.0.2.1", "triage_state": "invalid_state"}, "type": "ioc_triage_state"}}
     When the request is sent
     Then the response status is 400 Bad Request
+    And the response "errors[0].detail" is equal to "invalid triage_state"
 
   @replay-only @skip-terraform-config @team:ddoghq/cloud-siem
   Scenario: Create or update an indicator triage state returns "Created" response
@@ -2531,13 +2532,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @replay-only @skip-terraform-config @team:ddoghq/cloud-siem
+  @replay-only @skip-terraform-config @team:ddoghq/cloud-siem @validate-error-response
   Scenario: Get an indicator of compromise returns "Not Found" response
     Given operation "GetIndicatorOfCompromise" enabled
     And new "GetIndicatorOfCompromise" request
     And request contains "indicator" parameter with value "this-indicator-does-not-exist.invalid"
     When the request is sent
     Then the response status is 404 Not Found
+    And the response "errors[0].detail" is equal to "indicator not found"
 
   @replay-only @skip-terraform-config @team:ddoghq/cloud-siem
   Scenario: Get an indicator of compromise returns "OK" response
@@ -3110,13 +3112,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @replay-only @skip-terraform-config @team:ddoghq/cloud-siem
+  @replay-only @skip-terraform-config @team:ddoghq/cloud-siem @validate-error-response
   Scenario: List indicators of compromise returns "Bad Request" response
     Given operation "ListIndicatorsOfCompromise" enabled
     And new "ListIndicatorsOfCompromise" request
     And request contains "query" parameter with value "invalid:::query"
     When the request is sent
     Then the response status is 400 Bad Request
+    And the response "errors[0]" has field "detail"
 
   @replay-only @skip-terraform-config @team:ddoghq/cloud-siem
   Scenario: List indicators of compromise returns "OK" response
