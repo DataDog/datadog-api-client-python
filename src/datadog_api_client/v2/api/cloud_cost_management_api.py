@@ -3784,7 +3784,7 @@ class CloudCostManagementApi:
     ) -> GCPUsageCostConfigResponse:
         """Update Google Cloud Usage Cost config.
 
-        Update the status of an Google Cloud Usage Cost config (active/archived).
+        Update the status of a Google Cloud Usage Cost config (active or archived), or its committed use discount (CUD) metadata export. To set CUD metadata, send ``cud_metadata_config`` with ``is_enabled: true``. To turn the CUD metadata export off, send an empty ``cud_metadata_config`` object with ``is_enabled: true``. A CUD metadata update does not change the account status. ``cud_metadata_config`` is not available on the Government sites (US1-FED and US2-FED).
 
         :param cloud_account_id: Cloud Account id.
         :type cloud_account_id: int
