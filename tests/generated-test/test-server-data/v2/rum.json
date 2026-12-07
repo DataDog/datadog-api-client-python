@@ -3,6 +3,49 @@
   "recordings": [
     {
       "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:05.183Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "compute": [
+                  {
+                    "aggregation": "count",
+                    "type": "total"
+                  }
+                ],
+                "filter": {
+                  "from": "invalid_date",
+                  "query": "@type:view",
+                  "to": "now"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/analytics/aggregate",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[\"input_validation_error(Field 'input' is invalid: invalid argument)\"]}"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Aggregate RUM events returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
       "frozen_at": "2024-12-10T15:40:39.451Z",
       "interactions": [
         {
@@ -56,6 +99,46 @@
         }
       ],
       "scenario": "Aggregate RUM events returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:07.609Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "test-rum-2b24355f21f7d9fb",
+                    "rum_event_processing_state": "INVALID_STATE",
+                    "type": "browser"
+                  },
+                  "type": "rum_application_create"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/applications",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"invalid value for rum_event_processing_state: INVALID_STATE\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a new RUM application returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -355,6 +438,102 @@
     },
     {
       "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:07.776Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/sourcemaps",
+            "query": [
+              [
+                "dry_run",
+                "true"
+              ],
+              [
+                "mapkind",
+                "js"
+              ],
+              [
+                "symbol_type",
+                "sourcemap"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"symbol_type is only supported for mapkind=wasm\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Delete source maps returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:07.958Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/sourcemaps",
+            "query": [
+              [
+                "dry_run",
+                "false"
+              ],
+              [
+                "filter[service]",
+                "nonexistent-svc-testdeletesourcemapsreturnsnotfoundresponse1796640967"
+              ],
+              [
+                "filter[version]",
+                "0.0.0-none"
+              ],
+              [
+                "mapkind",
+                "wasm"
+              ],
+              [
+                "symbol_type",
+                "sourcemap"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"no sourcemaps found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Delete source maps returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
       "frozen_at": "2026-10-27T21:41:28.057Z",
       "interactions": [
         {
@@ -403,6 +582,37 @@
         }
       ],
       "scenario": "Delete source maps returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:08.144Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/sourcemaps",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Missing Parameter\",\"detail\":\"missing parameter \\\"filename\\\" in \\\"query\\\"\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Get a JavaScript source map returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -553,6 +763,42 @@
         }
       ],
       "scenario": "Get a RUM application returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:08.313Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/events",
+            "query": [
+              [
+                "filter[from]",
+                "invalid_date"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[\"input_validation_error(Field 'input' is invalid: invalid argument)\"]}"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Get a list of RUM events returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -764,6 +1010,42 @@
     },
     {
       "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:08.502Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/applications",
+            "query": [
+              [
+                "filter[rum_event_processing_state]",
+                "INVALID_STATE"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"invalid value for filter[rum_event_processing_state]: INVALID_STATE\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "List all the RUM applications returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
       "frozen_at": "2026-10-26T09:30:04.707Z",
       "interactions": [
         {
@@ -935,6 +1217,102 @@
     },
     {
       "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:08.682Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "PATCH",
+            "path": "/api/v2/sourcemaps/restore",
+            "query": [
+              [
+                "dry_run",
+                "true"
+              ],
+              [
+                "mapkind",
+                "js"
+              ],
+              [
+                "symbol_type",
+                "sourcemap"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"symbol_type is only supported for mapkind=wasm\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Restore source maps returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:08.838Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "PATCH",
+            "path": "/api/v2/sourcemaps/restore",
+            "query": [
+              [
+                "dry_run",
+                "false"
+              ],
+              [
+                "filter[service]",
+                "nonexistent-svc-testrestoresourcemapsreturnsnotfoundresponse1796640968"
+              ],
+              [
+                "filter[version]",
+                "0.0.0-none"
+              ],
+              [
+                "mapkind",
+                "wasm"
+              ],
+              [
+                "symbol_type",
+                "sourcemap"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"no sourcemaps found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Restore source maps returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
       "frozen_at": "2026-10-27T21:41:30.450Z",
       "interactions": [
         {
@@ -983,6 +1361,47 @@
         }
       ],
       "scenario": "Restore source maps returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:09.002Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "filter": {
+                  "from": "invalid_date",
+                  "query": "@type:session",
+                  "to": "now"
+                },
+                "page": {
+                  "limit": 25
+                },
+                "sort": "timestamp"
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/events/search",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[\"input_validation_error(Field 'input' is invalid: invalid argument)\"]}"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Search RUM events returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -1153,6 +1572,136 @@
     },
     {
       "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:09.165Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "test-rum-ab62302abe59cb05",
+                    "type": "ios"
+                  },
+                  "type": "rum_application_create"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/applications",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"ac41e7a8-a133-4004-9100-ec975f6a5f3c\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2453756,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"ac41e7a8-a133-4004-9100-ec975f6a5f3c\",\"client_token\":\"pubc623b1c4e760d8589459ab62e7f6eac0\",\"created_at\":1796640969490,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-ab62302abe59cb05\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796640969490},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796640969490}},\"short_name\":\"test_rum_ab62302abe59cb05\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796640969490,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "rum_event_processing_state": "INVALID_STATE"
+                  },
+                  "id": "ac41e7a8-a133-4004-9100-ec975f6a5f3c",
+                  "type": "rum_application_update"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PATCH",
+            "path": "/api/v2/rum/applications/ac41e7a8-a133-4004-9100-ec975f6a5f3c",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"invalid value for rum_event_processing_state: INVALID_STATE\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/applications/ac41e7a8-a133-4004-9100-ec975f6a5f3c",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a RUM application returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-07T10:56:10.006Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "updated_name_for_my_existing_rum_application"
+                  },
+                  "id": "abcd1234-0000-0000-abcd-1234abcd5678",
+                  "type": "rum_application_update"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PATCH",
+            "path": "/api/v2/rum/applications/abcd1234-0000-0000-abcd-1234abcd5678",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Application not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Update a RUM application returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
       "frozen_at": "2026-10-26T09:30:06.198Z",
       "interactions": [
         {
@@ -1245,7 +1794,7 @@
     },
     {
       "feature": "RUM",
-      "frozen_at": "2026-10-26T09:30:07.386Z",
+      "frozen_at": "2026-12-07T10:56:10.183Z",
       "interactions": [
         {
           "request": {
@@ -1254,7 +1803,7 @@
               "value": {
                 "data": {
                   "attributes": {
-                    "name": "test-rum-63ec7597cb3cdf4a",
+                    "name": "test-rum-a4a9f29f760bcde5",
                     "type": "ios"
                   },
                   "type": "rum_application_create"
@@ -1269,7 +1818,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"655e7b50-4d53-4850-a763-1d6815f7f79d\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2246045,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"655e7b50-4d53-4850-a763-1d6815f7f79d\",\"client_token\":\"pubef428560192d6bce9442b2a37d73d3dd\",\"created_at\":1793007007817,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-63ec7597cb3cdf4a\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1793007007817},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1793007007817}},\"short_name\":\"test_rum_63ec7597cb3cdf4a\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1793007007817,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
+              "value": "{\"data\":{\"id\":\"cc3f0724-ac64-4b57-8fac-f387c903a812\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2453758,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"cc3f0724-ac64-4b57-8fac-f387c903a812\",\"client_token\":\"puba984faf0df4da11f48b4bd45e3b2abdb\",\"created_at\":1796640970485,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-a4a9f29f760bcde5\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796640970485},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796640970485}},\"short_name\":\"test_rum_a4a9f29f760bcde5\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796640970485,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1291,7 +1840,7 @@
             },
             "content_type": "application/json",
             "method": "PATCH",
-            "path": "/api/v2/rum/applications/655e7b50-4d53-4850-a763-1d6815f7f79d",
+            "path": "/api/v2/rum/applications/cc3f0724-ac64-4b57-8fac-f387c903a812",
             "query": []
           },
           "response": {
@@ -1314,7 +1863,7 @@
             },
             "content_type": "",
             "method": "DELETE",
-            "path": "/api/v2/rum/applications/655e7b50-4d53-4850-a763-1d6815f7f79d",
+            "path": "/api/v2/rum/applications/cc3f0724-ac64-4b57-8fac-f387c903a812",
             "query": []
           },
           "response": {
@@ -1328,7 +1877,7 @@
           }
         }
       ],
-      "scenario": "Update a RUM application returns \"Unprocessable Entity.\" response",
+      "scenario": "Update a RUM application returns \"Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter.\" response",
       "version": "v2"
     },
     {
