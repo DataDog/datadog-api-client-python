@@ -15,18 +15,18 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.jira_issue_template_data import JiraIssueTemplateData
-    from datadog_api_client.v2.model.jira_account_data import JiraAccountData
+    from datadog_api_client.v2.model.jira_account_reference import JiraAccountReference
 
 
 class JiraIssueTemplatesResponse(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.jira_issue_template_data import JiraIssueTemplateData
-        from datadog_api_client.v2.model.jira_account_data import JiraAccountData
+        from datadog_api_client.v2.model.jira_account_reference import JiraAccountReference
 
         return {
             "data": ([JiraIssueTemplateData],),
-            "included": ([JiraAccountData],),
+            "included": ([JiraAccountReference],),
         }
 
     attribute_map = {
@@ -35,7 +35,10 @@ class JiraIssueTemplatesResponse(ModelNormal):
     }
 
     def __init__(
-        self_, data: List[JiraIssueTemplateData], included: Union[List[JiraAccountData], UnsetType] = unset, **kwargs
+        self_,
+        data: List[JiraIssueTemplateData],
+        included: Union[List[JiraAccountReference], UnsetType] = unset,
+        **kwargs,
     ):
         """
         Response containing Jira issue templates
@@ -43,8 +46,8 @@ class JiraIssueTemplatesResponse(ModelNormal):
         :param data: Array of Jira issue template data objects
         :type data: [JiraIssueTemplateData]
 
-        :param included: Array of Jira account data objects
-        :type included: [JiraAccountData], optional
+        :param included: Array of Jira account references included in the response
+        :type included: [JiraAccountReference], optional
         """
         if included is not unset:
             kwargs["included"] = included
