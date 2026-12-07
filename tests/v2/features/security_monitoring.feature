@@ -927,16 +927,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a due date rule returns "Bad Request" response
-    Given operation "CreateSecurityFindingsAutomationDueDateRule" enabled
-    And new "CreateSecurityFindingsAutomationDueDateRule" request
+    Given new "CreateSecurityFindingsAutomationDueDateRule" request
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen", "reason_description": "Applied for production findings only"}, "enabled": true, "name": "Critical findings due in 7 days", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "due_date_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Create a due date rule returns "Successfully created the due date rule" response
-    Given operation "CreateSecurityFindingsAutomationDueDateRule" enabled
-    And new "CreateSecurityFindingsAutomationDueDateRule" request
+    Given new "CreateSecurityFindingsAutomationDueDateRule" request
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen"}, "enabled": true, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "type": "due_date_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the due date rule
@@ -946,24 +944,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a due date rule returns "Unprocessable Entity" response
-    Given operation "CreateSecurityFindingsAutomationDueDateRule" enabled
-    And new "CreateSecurityFindingsAutomationDueDateRule" request
+    Given new "CreateSecurityFindingsAutomationDueDateRule" request
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen", "reason_description": "Applied for production findings only"}, "enabled": true, "name": "Critical findings due in 7 days", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "due_date_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a mute rule returns "Bad Request" response
-    Given operation "CreateSecurityFindingsAutomationMuteRule" enabled
-    And new "CreateSecurityFindingsAutomationMuteRule" request
+    Given new "CreateSecurityFindingsAutomationMuteRule" request
     And body with value {"data": {"attributes": {"action": {"expire_at": 4070908800000, "reason": "risk_accepted", "reason_description": "Accepted for dev environments only"}, "enabled": true, "name": "Mute accepted risks in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "mute_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Create a mute rule returns "Successfully created the mute rule" response
-    Given operation "CreateSecurityFindingsAutomationMuteRule" enabled
-    And new "CreateSecurityFindingsAutomationMuteRule" request
+    Given new "CreateSecurityFindingsAutomationMuteRule" request
     And body with value {"data": {"attributes": {"action": {"reason": "risk_accepted"}, "enabled": true, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "type": "mute_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the mute rule
@@ -973,8 +968,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a mute rule returns "Unprocessable Entity" response
-    Given operation "CreateSecurityFindingsAutomationMuteRule" enabled
-    And new "CreateSecurityFindingsAutomationMuteRule" request
+    Given new "CreateSecurityFindingsAutomationMuteRule" request
     And body with value {"data": {"attributes": {"action": {"expire_at": 4070908800000, "reason": "risk_accepted", "reason_description": "Accepted for dev environments only"}, "enabled": true, "name": "Mute accepted risks in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "mute_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -1060,24 +1054,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a severity modifier rule returns "Bad Request" response
-    Given operation "CreateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "CreateSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "CreateSecurityFindingsAutomationSeverityModifierRule" request
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "severity_modifier_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Create a severity modifier rule returns "Successfully created the severity modifier rule" response
-    Given operation "CreateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "CreateSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "CreateSecurityFindingsAutomationSeverityModifierRule" request
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "severity_modifier_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the severity modifier rule
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a severity modifier rule returns "Unprocessable Entity" response
-    Given operation "CreateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "CreateSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "CreateSecurityFindingsAutomationSeverityModifierRule" request
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "severity_modifier_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -1119,16 +1110,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a ticket creation rule returns "Bad Request" response
-    Given operation "CreateSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "CreateSecurityFindingsAutomationTicketCreationRule" request
+    Given new "CreateSecurityFindingsAutomationTicketCreationRule" request
     And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "ticket_creation_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Create a ticket creation rule returns "Successfully created the ticket creation rule" response
-    Given operation "CreateSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "CreateSecurityFindingsAutomationTicketCreationRule" request
+    Given new "CreateSecurityFindingsAutomationTicketCreationRule" request
     And body with value {"data": {"attributes": {"action": {"max_tickets_per_day": 10, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "type": "ticket_creation_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the ticket creation rule
@@ -1138,8 +1127,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a ticket creation rule returns "Unprocessable Entity" response
-    Given operation "CreateSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "CreateSecurityFindingsAutomationTicketCreationRule" request
+    Given new "CreateSecurityFindingsAutomationTicketCreationRule" request
     And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "ticket_creation_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -1162,16 +1150,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create an inbox rule returns "Bad Request" response
-    Given operation "CreateSecurityFindingsAutomationInboxRule" enabled
-    And new "CreateSecurityFindingsAutomationInboxRule" request
+    Given new "CreateSecurityFindingsAutomationInboxRule" request
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": true, "name": "Triage production misconfigurations", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "inbox_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Create an inbox rule returns "Successfully created the inbox rule" response
-    Given operation "CreateSecurityFindingsAutomationInboxRule" enabled
-    And new "CreateSecurityFindingsAutomationInboxRule" request
+    Given new "CreateSecurityFindingsAutomationInboxRule" request
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": true, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "type": "inbox_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the inbox rule
@@ -1181,8 +1167,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create an inbox rule returns "Unprocessable Entity" response
-    Given operation "CreateSecurityFindingsAutomationInboxRule" enabled
-    And new "CreateSecurityFindingsAutomationInboxRule" request
+    Given new "CreateSecurityFindingsAutomationInboxRule" request
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": true, "name": "Triage production misconfigurations", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "inbox_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -1394,16 +1379,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a due date rule returns "Not Found" response
-    Given operation "DeleteSecurityFindingsAutomationDueDateRule" enabled
-    And new "DeleteSecurityFindingsAutomationDueDateRule" request
+    Given new "DeleteSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Delete a due date rule returns "Rule successfully deleted." response
-    Given operation "DeleteSecurityFindingsAutomationDueDateRule" enabled
-    And there is a valid "valid_due_date_rule" in the system
+    Given there is a valid "valid_due_date_rule" in the system
     And new "DeleteSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "valid_due_date_rule.data.id"
     When the request is sent
@@ -1411,24 +1394,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a due date rule returns "Successfully deleted the due date rule" response
-    Given operation "DeleteSecurityFindingsAutomationDueDateRule" enabled
-    And new "DeleteSecurityFindingsAutomationDueDateRule" request
+    Given new "DeleteSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Successfully deleted the due date rule
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a mute rule returns "Not Found" response
-    Given operation "DeleteSecurityFindingsAutomationMuteRule" enabled
-    And new "DeleteSecurityFindingsAutomationMuteRule" request
+    Given new "DeleteSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Delete a mute rule returns "Rule successfully deleted." response
-    Given operation "DeleteSecurityFindingsAutomationMuteRule" enabled
-    And there is a valid "valid_mute_rule" in the system
+    Given there is a valid "valid_mute_rule" in the system
     And new "DeleteSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "valid_mute_rule.data.id"
     When the request is sent
@@ -1436,8 +1416,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a mute rule returns "Successfully deleted the mute rule" response
-    Given operation "DeleteSecurityFindingsAutomationMuteRule" enabled
-    And new "DeleteSecurityFindingsAutomationMuteRule" request
+    Given new "DeleteSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Successfully deleted the mute rule
@@ -1473,16 +1452,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a severity modifier rule returns "Not Found" response
-    Given operation "DeleteSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Delete a severity modifier rule returns "Rule successfully deleted" response
-    Given operation "DeleteSecurityFindingsAutomationSeverityModifierRule" enabled
-    And there is a valid "valid_severity_modifier_rule" in the system
+    Given there is a valid "valid_severity_modifier_rule" in the system
     And new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "valid_severity_modifier_rule.data.id"
     When the request is sent
@@ -1490,16 +1467,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a severity modifier rule returns "Successfully deleted the severity modifier rule" response
-    Given operation "DeleteSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Successfully deleted the severity modifier rule
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a severity modifier rule returns "Unprocessable Entity" response
-    Given operation "DeleteSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "DeleteSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -1536,16 +1511,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a ticket creation rule returns "Not Found" response
-    Given operation "DeleteSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "DeleteSecurityFindingsAutomationTicketCreationRule" request
+    Given new "DeleteSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Delete a ticket creation rule returns "Rule successfully deleted." response
-    Given operation "DeleteSecurityFindingsAutomationTicketCreationRule" enabled
-    And there is a valid "valid_ticket_creation_rule" in the system
+    Given there is a valid "valid_ticket_creation_rule" in the system
     And new "DeleteSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "valid_ticket_creation_rule.data.id"
     When the request is sent
@@ -1553,8 +1526,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a ticket creation rule returns "Successfully deleted the ticket creation rule" response
-    Given operation "DeleteSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "DeleteSecurityFindingsAutomationTicketCreationRule" request
+    Given new "DeleteSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Successfully deleted the ticket creation rule
@@ -1639,16 +1611,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete an inbox rule returns "Not Found" response
-    Given operation "DeleteSecurityFindingsAutomationInboxRule" enabled
-    And new "DeleteSecurityFindingsAutomationInboxRule" request
+    Given new "DeleteSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Delete an inbox rule returns "Successfully deleted the inbox rule" response
-    Given operation "DeleteSecurityFindingsAutomationInboxRule" enabled
-    And there is a valid "valid_inbox_rule" in the system
+    Given there is a valid "valid_inbox_rule" in the system
     And new "DeleteSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "valid_inbox_rule.data.id"
     When the request is sent
@@ -1715,16 +1685,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Disable a default inbox rule returns "Not Found" response
-    Given operation "DisableSecurityFindingsAutomationDefaultInboxRule" enabled
-    And new "DisableSecurityFindingsAutomationDefaultInboxRule" request
+    Given new "DisableSecurityFindingsAutomationDefaultInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Disable a default inbox rule returns "Successfully disabled the default inbox rule" response
-    Given operation "DisableSecurityFindingsAutomationDefaultInboxRule" enabled
-    And new "DisableSecurityFindingsAutomationDefaultInboxRule" request
+    Given new "DisableSecurityFindingsAutomationDefaultInboxRule" request
     And request contains "rule_id" parameter with value "secret_default_rule"
     When the request is sent
     Then the response status is 200 Successfully disabled the default inbox rule
@@ -1734,16 +1702,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Enable a default inbox rule returns "Not Found" response
-    Given operation "EnableSecurityFindingsAutomationDefaultInboxRule" enabled
-    And new "EnableSecurityFindingsAutomationDefaultInboxRule" request
+    Given new "EnableSecurityFindingsAutomationDefaultInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Enable a default inbox rule returns "Successfully enabled the default inbox rule" response
-    Given operation "EnableSecurityFindingsAutomationDefaultInboxRule" enabled
-    And new "EnableSecurityFindingsAutomationDefaultInboxRule" request
+    Given new "EnableSecurityFindingsAutomationDefaultInboxRule" request
     And request contains "rule_id" parameter with value "secret_default_rule"
     When the request is sent
     Then the response status is 200 Successfully enabled the default inbox rule
@@ -1975,16 +1941,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get a default inbox rule returns "Not Found" response
-    Given operation "GetSecurityFindingsAutomationDefaultInboxRule" enabled
-    And new "GetSecurityFindingsAutomationDefaultInboxRule" request
+    Given new "GetSecurityFindingsAutomationDefaultInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get a default inbox rule returns "Successfully retrieved the default inbox rule" response
-    Given operation "GetSecurityFindingsAutomationDefaultInboxRule" enabled
-    And new "GetSecurityFindingsAutomationDefaultInboxRule" request
+    Given new "GetSecurityFindingsAutomationDefaultInboxRule" request
     And request contains "rule_id" parameter with value "secret_default_rule"
     When the request is sent
     Then the response status is 200 Successfully retrieved the default inbox rule
@@ -1993,16 +1957,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get a due date rule returns "Not Found" response
-    Given operation "GetSecurityFindingsAutomationDueDateRule" enabled
-    And new "GetSecurityFindingsAutomationDueDateRule" request
+    Given new "GetSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get a due date rule returns "Successfully retrieved the due date rule" response
-    Given operation "GetSecurityFindingsAutomationDueDateRule" enabled
-    And there is a valid "valid_due_date_rule" in the system
+    Given there is a valid "valid_due_date_rule" in the system
     And new "GetSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "valid_due_date_rule.data.id"
     When the request is sent
@@ -2136,16 +2098,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get a mute rule returns "Not Found" response
-    Given operation "GetSecurityFindingsAutomationMuteRule" enabled
-    And new "GetSecurityFindingsAutomationMuteRule" request
+    Given new "GetSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get a mute rule returns "Successfully retrieved the mute rule" response
-    Given operation "GetSecurityFindingsAutomationMuteRule" enabled
-    And there is a valid "valid_mute_rule" in the system
+    Given there is a valid "valid_mute_rule" in the system
     And new "GetSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "valid_mute_rule.data.id"
     When the request is sent
@@ -2260,16 +2220,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get a severity modifier rule returns "Not Found" response
-    Given operation "GetSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "GetSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "GetSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get a severity modifier rule returns "Successfully retrieved the severity modifier rule" response
-    Given operation "GetSecurityFindingsAutomationSeverityModifierRule" enabled
-    And there is a valid "valid_severity_modifier_rule" in the system
+    Given there is a valid "valid_severity_modifier_rule" in the system
     And new "GetSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "valid_severity_modifier_rule.data.id"
     When the request is sent
@@ -2279,8 +2237,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get a severity modifier rule returns "Unprocessable Entity" response
-    Given operation "GetSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "GetSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "GetSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -2357,16 +2314,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get a ticket creation rule returns "Not Found" response
-    Given operation "GetSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "GetSecurityFindingsAutomationTicketCreationRule" request
+    Given new "GetSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get a ticket creation rule returns "Successfully retrieved the ticket creation rule" response
-    Given operation "GetSecurityFindingsAutomationTicketCreationRule" enabled
-    And there is a valid "valid_ticket_creation_rule" in the system
+    Given there is a valid "valid_ticket_creation_rule" in the system
     And new "GetSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "valid_ticket_creation_rule.data.id"
     When the request is sent
@@ -2382,16 +2337,14 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Get all default inbox rules returns "Successfully retrieved the list of default inbox rules" response
-    Given operation "ListSecurityFindingsAutomationDefaultInboxRules" enabled
-    And new "ListSecurityFindingsAutomationDefaultInboxRules" request
+    Given new "ListSecurityFindingsAutomationDefaultInboxRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of default inbox rules
     And the response "data" has item with field "id" with value "secret_default_rule"
 
   @team:ddoghq/k9-automation
   Scenario: Get all due date rules returns "Successfully retrieved the list of due date rules" response
-    Given operation "ListSecurityFindingsAutomationDueDateRules" enabled
-    And there is a valid "valid_due_date_rule" in the system
+    Given there is a valid "valid_due_date_rule" in the system
     And new "ListSecurityFindingsAutomationDueDateRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of due date rules
@@ -2399,8 +2352,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Get all inbox rules returns "Successfully retrieved the list of inbox rules" response
-    Given operation "ListSecurityFindingsAutomationInboxRules" enabled
-    And there is a valid "valid_inbox_rule" in the system
+    Given there is a valid "valid_inbox_rule" in the system
     And new "ListSecurityFindingsAutomationInboxRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of inbox rules
@@ -2408,8 +2360,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Get all mute rules returns "Successfully retrieved the list of mute rules" response
-    Given operation "ListSecurityFindingsAutomationMuteRules" enabled
-    And there is a valid "valid_mute_rule" in the system
+    Given there is a valid "valid_mute_rule" in the system
     And new "ListSecurityFindingsAutomationMuteRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of mute rules
@@ -2425,15 +2376,13 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get all severity modifier rules returns "Not Found" response
-    Given operation "ListSecurityFindingsAutomationSeverityModifierRules" enabled
-    And new "ListSecurityFindingsAutomationSeverityModifierRules" request
+    Given new "ListSecurityFindingsAutomationSeverityModifierRules" request
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get all severity modifier rules returns "Successfully retrieved the list of severity modifier rules" response
-    Given operation "ListSecurityFindingsAutomationSeverityModifierRules" enabled
-    And there is a valid "valid_severity_modifier_rule" in the system
+    Given there is a valid "valid_severity_modifier_rule" in the system
     And new "ListSecurityFindingsAutomationSeverityModifierRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of severity modifier rules
@@ -2481,8 +2430,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Get all ticket creation rules returns "Successfully retrieved the list of ticket creation rules" response
-    Given operation "ListSecurityFindingsAutomationTicketCreationRules" enabled
-    And there is a valid "valid_ticket_creation_rule" in the system
+    Given there is a valid "valid_ticket_creation_rule" in the system
     And new "ListSecurityFindingsAutomationTicketCreationRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of ticket creation rules
@@ -2506,16 +2454,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Get an inbox rule returns "Not Found" response
-    Given operation "GetSecurityFindingsAutomationInboxRule" enabled
-    And new "GetSecurityFindingsAutomationInboxRule" request
+    Given new "GetSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Get an inbox rule returns "Successfully retrieved the inbox rule" response
-    Given operation "GetSecurityFindingsAutomationInboxRule" enabled
-    And there is a valid "valid_inbox_rule" in the system
+    Given there is a valid "valid_inbox_rule" in the system
     And new "GetSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "valid_inbox_rule.data.id"
     When the request is sent
@@ -3479,16 +3425,14 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder due date rules returns "Bad Request" response
-    Given operation "ReorderSecurityFindingsAutomationDueDateRules" enabled
-    And new "ReorderSecurityFindingsAutomationDueDateRules" request
+    Given new "ReorderSecurityFindingsAutomationDueDateRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "due_date_rules"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Reorder due date rules returns "Successfully reordered the due date rules" response
-    Given operation "ReorderSecurityFindingsAutomationDueDateRules" enabled
-    And there is a valid "valid_due_date_rule" in the system
+    Given there is a valid "valid_due_date_rule" in the system
     And new "ReorderSecurityFindingsAutomationDueDateRules" request
     And body with value {"data": [{"id": "{{ valid_due_date_rule.data.id }}", "type": "due_date_rules"}]}
     When the request is sent
@@ -3496,24 +3440,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder due date rules returns "Unprocessable Entity" response
-    Given operation "ReorderSecurityFindingsAutomationDueDateRules" enabled
-    And new "ReorderSecurityFindingsAutomationDueDateRules" request
+    Given new "ReorderSecurityFindingsAutomationDueDateRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "due_date_rules"}]}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder inbox rules returns "Bad Request" response
-    Given operation "ReorderSecurityFindingsAutomationInboxRules" enabled
-    And new "ReorderSecurityFindingsAutomationInboxRules" request
+    Given new "ReorderSecurityFindingsAutomationInboxRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "inbox_rules"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Reorder inbox rules returns "Successfully reordered the inbox rules" response
-    Given operation "ReorderSecurityFindingsAutomationInboxRules" enabled
-    And there is a valid "valid_inbox_rule" in the system
+    Given there is a valid "valid_inbox_rule" in the system
     And new "ReorderSecurityFindingsAutomationInboxRules" request
     And body with value {"data": [{"id": "{{ valid_inbox_rule.data.id }}", "type": "inbox_rules"}]}
     When the request is sent
@@ -3521,24 +3462,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder inbox rules returns "Unprocessable Entity" response
-    Given operation "ReorderSecurityFindingsAutomationInboxRules" enabled
-    And new "ReorderSecurityFindingsAutomationInboxRules" request
+    Given new "ReorderSecurityFindingsAutomationInboxRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "inbox_rules"}]}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder mute rules returns "Bad Request" response
-    Given operation "ReorderSecurityFindingsAutomationMuteRules" enabled
-    And new "ReorderSecurityFindingsAutomationMuteRules" request
+    Given new "ReorderSecurityFindingsAutomationMuteRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "mute_rules"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Reorder mute rules returns "Successfully reordered the mute rules" response
-    Given operation "ReorderSecurityFindingsAutomationMuteRules" enabled
-    And there is a valid "valid_mute_rule" in the system
+    Given there is a valid "valid_mute_rule" in the system
     And new "ReorderSecurityFindingsAutomationMuteRules" request
     And body with value {"data": [{"id": "{{ valid_mute_rule.data.id }}", "type": "mute_rules"}]}
     When the request is sent
@@ -3546,24 +3484,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder mute rules returns "Unprocessable Entity" response
-    Given operation "ReorderSecurityFindingsAutomationMuteRules" enabled
-    And new "ReorderSecurityFindingsAutomationMuteRules" request
+    Given new "ReorderSecurityFindingsAutomationMuteRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "mute_rules"}]}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder severity modifier rules returns "Bad Request" response
-    Given operation "ReorderSecurityFindingsAutomationSeverityModifierRules" enabled
-    And new "ReorderSecurityFindingsAutomationSeverityModifierRules" request
+    Given new "ReorderSecurityFindingsAutomationSeverityModifierRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "severity_modifier_rules"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Reorder severity modifier rules returns "Successfully reordered the severity modifier rules" response
-    Given operation "ReorderSecurityFindingsAutomationSeverityModifierRules" enabled
-    And there is a valid "valid_severity_modifier_rule" in the system
+    Given there is a valid "valid_severity_modifier_rule" in the system
     And new "ReorderSecurityFindingsAutomationSeverityModifierRules" request
     And body with value {"data": [{"id": "{{ valid_severity_modifier_rule.data.id }}", "type": "severity_modifier_rules"}]}
     When the request is sent
@@ -3571,24 +3506,21 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder severity modifier rules returns "Unprocessable Entity" response
-    Given operation "ReorderSecurityFindingsAutomationSeverityModifierRules" enabled
-    And new "ReorderSecurityFindingsAutomationSeverityModifierRules" request
+    Given new "ReorderSecurityFindingsAutomationSeverityModifierRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "severity_modifier_rules"}]}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder ticket creation rules returns "Bad Request" response
-    Given operation "ReorderSecurityFindingsAutomationTicketCreationRules" enabled
-    And new "ReorderSecurityFindingsAutomationTicketCreationRules" request
+    Given new "ReorderSecurityFindingsAutomationTicketCreationRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-automation
   Scenario: Reorder ticket creation rules returns "Successfully reordered the ticket creation rules" response
-    Given operation "ReorderSecurityFindingsAutomationTicketCreationRules" enabled
-    And there is a valid "valid_ticket_creation_rule" in the system
+    Given there is a valid "valid_ticket_creation_rule" in the system
     And new "ReorderSecurityFindingsAutomationTicketCreationRules" request
     And body with value {"data": [{"id": "{{ valid_ticket_creation_rule.data.id }}", "type": "ticket_creation_rules"}]}
     When the request is sent
@@ -3596,8 +3528,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder ticket creation rules returns "Unprocessable Entity" response
-    Given operation "ReorderSecurityFindingsAutomationTicketCreationRules" enabled
-    And new "ReorderSecurityFindingsAutomationTicketCreationRules" request
+    Given new "ReorderSecurityFindingsAutomationTicketCreationRules" request
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}]}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -4086,8 +4017,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a due date rule returns "Bad Request" response
-    Given operation "UpdateSecurityFindingsAutomationDueDateRule" enabled
-    And new "UpdateSecurityFindingsAutomationDueDateRule" request
+    Given new "UpdateSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen", "reason_description": "Applied for production findings only"}, "enabled": true, "name": "Critical findings due in 7 days", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "due_date_rules"}}
     When the request is sent
@@ -4095,8 +4025,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a due date rule returns "Not Found" response
-    Given operation "UpdateSecurityFindingsAutomationDueDateRule" enabled
-    And new "UpdateSecurityFindingsAutomationDueDateRule" request
+    Given new "UpdateSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen", "reason_description": "Applied for production findings only"}, "enabled": true, "name": "Critical findings due in 7 days", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "due_date_rules"}}
     When the request is sent
@@ -4104,8 +4033,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Update a due date rule returns "Successfully updated the due date rule" response
-    Given operation "UpdateSecurityFindingsAutomationDueDateRule" enabled
-    And there is a valid "valid_due_date_rule" in the system
+    Given there is a valid "valid_due_date_rule" in the system
     And new "UpdateSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "valid_due_date_rule.data.id"
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 14, "severity": "critical"}], "due_from": "first_seen"}, "enabled": false, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "id": "{{ valid_due_date_rule.data.id }}", "type": "due_date_rules"}}
@@ -4116,8 +4044,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a due date rule returns "Unprocessable Entity" response
-    Given operation "UpdateSecurityFindingsAutomationDueDateRule" enabled
-    And new "UpdateSecurityFindingsAutomationDueDateRule" request
+    Given new "UpdateSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen", "reason_description": "Applied for production findings only"}, "enabled": true, "name": "Critical findings due in 7 days", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "due_date_rules"}}
     When the request is sent
@@ -4125,8 +4052,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a mute rule returns "Bad Request" response
-    Given operation "UpdateSecurityFindingsAutomationMuteRule" enabled
-    And new "UpdateSecurityFindingsAutomationMuteRule" request
+    Given new "UpdateSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"expire_at": 4070908800000, "reason": "risk_accepted", "reason_description": "Accepted for dev environments only"}, "enabled": true, "name": "Mute accepted risks in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "mute_rules"}}
     When the request is sent
@@ -4134,8 +4060,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a mute rule returns "Not Found" response
-    Given operation "UpdateSecurityFindingsAutomationMuteRule" enabled
-    And new "UpdateSecurityFindingsAutomationMuteRule" request
+    Given new "UpdateSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"expire_at": 4070908800000, "reason": "risk_accepted", "reason_description": "Accepted for dev environments only"}, "enabled": true, "name": "Mute accepted risks in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "mute_rules"}}
     When the request is sent
@@ -4143,8 +4068,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Update a mute rule returns "Successfully updated the mute rule" response
-    Given operation "UpdateSecurityFindingsAutomationMuteRule" enabled
-    And there is a valid "valid_mute_rule" in the system
+    Given there is a valid "valid_mute_rule" in the system
     And new "UpdateSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "valid_mute_rule.data.id"
     And body with value {"data": {"attributes": {"action": {"reason": "false_positive"}, "enabled": false, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "id": "{{ valid_mute_rule.data.id }}", "type": "mute_rules"}}
@@ -4155,8 +4079,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a mute rule returns "Unprocessable Entity" response
-    Given operation "UpdateSecurityFindingsAutomationMuteRule" enabled
-    And new "UpdateSecurityFindingsAutomationMuteRule" request
+    Given new "UpdateSecurityFindingsAutomationMuteRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"expire_at": 4070908800000, "reason": "risk_accepted", "reason_description": "Accepted for dev environments only"}, "enabled": true, "name": "Mute accepted risks in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "mute_rules"}}
     When the request is sent
@@ -4200,8 +4123,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a severity modifier rule returns "Bad Request" response
-    Given operation "UpdateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "severity_modifier_rules"}}
     When the request is sent
@@ -4209,8 +4131,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a severity modifier rule returns "Not Found" response
-    Given operation "UpdateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "severity_modifier_rules"}}
     When the request is sent
@@ -4218,8 +4139,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Update a severity modifier rule returns "Successfully updated the severity modifier rule" response
-    Given operation "UpdateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And there is a valid "valid_severity_modifier_rule" in the system
+    Given there is a valid "valid_severity_modifier_rule" in the system
     And new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "valid_severity_modifier_rule.data.id"
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "{{ valid_severity_modifier_rule.data.id }}", "type": "severity_modifier_rules"}}
@@ -4228,8 +4148,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a severity modifier rule returns "Unprocessable Entity" response
-    Given operation "UpdateSecurityFindingsAutomationSeverityModifierRule" enabled
-    And new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
+    Given new "UpdateSecurityFindingsAutomationSeverityModifierRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"description": "Lower severity for dev environment noise", "severity": "low", "type": "set"}, "enabled": true, "name": "Downgrade misconfigurations in dev", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "severity_modifier_rules"}}
     When the request is sent
@@ -4273,8 +4192,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a ticket creation rule returns "Bad Request" response
-    Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
+    Given new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
     When the request is sent
@@ -4282,8 +4200,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a ticket creation rule returns "Not Found" response
-    Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
+    Given new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
     When the request is sent
@@ -4291,8 +4208,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Update a ticket creation rule returns "Successfully updated the ticket creation rule" response
-    Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
-    And there is a valid "valid_ticket_creation_rule" in the system
+    Given there is a valid "valid_ticket_creation_rule" in the system
     And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "valid_ticket_creation_rule.data.id"
     And body with value {"data": {"attributes": {"action": {"max_tickets_per_day": 5, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": false, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "id": "{{ valid_ticket_creation_rule.data.id }}", "type": "ticket_creation_rules"}}
@@ -4303,8 +4219,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update a ticket creation rule returns "Unprocessable Entity" response
-    Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
-    And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
+    Given new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
     When the request is sent
@@ -4367,8 +4282,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update an inbox rule returns "Bad Request" response
-    Given operation "UpdateSecurityFindingsAutomationInboxRule" enabled
-    And new "UpdateSecurityFindingsAutomationInboxRule" request
+    Given new "UpdateSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": true, "name": "Triage production misconfigurations", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "inbox_rules"}}
     When the request is sent
@@ -4376,8 +4290,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update an inbox rule returns "Not Found" response
-    Given operation "UpdateSecurityFindingsAutomationInboxRule" enabled
-    And new "UpdateSecurityFindingsAutomationInboxRule" request
+    Given new "UpdateSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": true, "name": "Triage production misconfigurations", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "inbox_rules"}}
     When the request is sent
@@ -4385,8 +4298,7 @@ Feature: Security Monitoring
 
   @team:ddoghq/k9-automation
   Scenario: Update an inbox rule returns "Successfully updated the inbox rule" response
-    Given operation "UpdateSecurityFindingsAutomationInboxRule" enabled
-    And there is a valid "valid_inbox_rule" in the system
+    Given there is a valid "valid_inbox_rule" in the system
     And new "UpdateSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "valid_inbox_rule.data.id"
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": false, "name": "{{ unique }}", "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "id": "{{ valid_inbox_rule.data.id }}", "type": "inbox_rules"}}
@@ -4397,8 +4309,7 @@ Feature: Security Monitoring
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Update an inbox rule returns "Unprocessable Entity" response
-    Given operation "UpdateSecurityFindingsAutomationInboxRule" enabled
-    And new "UpdateSecurityFindingsAutomationInboxRule" request
+    Given new "UpdateSecurityFindingsAutomationInboxRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"description": "Needs triage"}, "enabled": true, "name": "Triage production misconfigurations", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "inbox_rules"}}
     When the request is sent
