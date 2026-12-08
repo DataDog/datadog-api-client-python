@@ -27,6 +27,10 @@ from datadog_api_client.v2.model.rum_events_response import RUMEventsResponse
 from datadog_api_client.v2.model.rum_sort import RUMSort
 from datadog_api_client.v2.model.rum_event import RUMEvent
 from datadog_api_client.v2.model.rum_search_events_request import RUMSearchEventsRequest
+from datadog_api_client.v2.model.rum_timeseries_response import RUMTimeseriesResponse
+from datadog_api_client.v2.model.rum_timeseries_name import RUMTimeseriesName
+from datadog_api_client.v2.model.rum_timeseries_aggregate_response import RUMTimeseriesAggregateResponse
+from datadog_api_client.v2.model.rum_timeseries_aggregation import RUMTimeseriesAggregation
 from datadog_api_client.v2.model.sourcemaps_response import SourcemapsResponse
 from datadog_api_client.v2.model.sourcemap_map_kind import SourcemapMapKind
 from datadog_api_client.v2.model.sourcemap_symbol_type import SourcemapSymbolType
@@ -64,6 +68,63 @@ class RUMApi:
                 },
             },
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._aggregate_rum_timeseries_endpoint = _Endpoint(
+            settings={
+                "response_type": (RUMTimeseriesAggregateResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/rum/query/timeseries/aggregate",
+                "operation_id": "aggregate_rum_timeseries",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "session_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "session_id",
+                    "location": "query",
+                },
+                "application_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "application_id",
+                    "location": "query",
+                },
+                "timeseries_name": {
+                    "required": True,
+                    "openapi_types": (RUMTimeseriesName,),
+                    "attribute": "timeseries_name",
+                    "location": "query",
+                },
+                "_from": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "from",
+                    "location": "query",
+                },
+                "to": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "to",
+                    "location": "query",
+                },
+                "aggregations": {
+                    "required": True,
+                    "validation": {
+                        "min_items": 1,
+                    },
+                    "openapi_types": ([RUMTimeseriesAggregation],),
+                    "attribute": "aggregations",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
             api_client=api_client,
         )
 
@@ -582,6 +643,53 @@ class RUMApi:
             api_client=api_client,
         )
 
+        self._query_rum_timeseries_endpoint = _Endpoint(
+            settings={
+                "response_type": (RUMTimeseriesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/rum/query/timeseries",
+                "operation_id": "query_rum_timeseries",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "session_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "session_id",
+                    "location": "query",
+                },
+                "application_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "application_id",
+                    "location": "query",
+                },
+                "timeseries_name": {
+                    "required": True,
+                    "openapi_types": (RUMTimeseriesName,),
+                    "attribute": "timeseries_name",
+                    "location": "query",
+                },
+                "_from": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "from",
+                    "location": "query",
+                },
+                "to": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "to",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._restore_sourcemaps_endpoint = _Endpoint(
             settings={
                 "response_type": (SourcemapsResponse,),
@@ -783,6 +891,48 @@ class RUMApi:
         kwargs["body"] = body
 
         return self._aggregate_rum_events_endpoint.call_with_http_info(**kwargs)
+
+    def aggregate_rum_timeseries(
+        self,
+        session_id: UUID,
+        application_id: UUID,
+        timeseries_name: RUMTimeseriesName,
+        _from: int,
+        to: int,
+        aggregations: List[RUMTimeseriesAggregation],
+    ) -> RUMTimeseriesAggregateResponse:
+        """Aggregate RUM session timeseries.
+
+        Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the ``errors`` array.
+
+        :param session_id: Identifier of the RUM session.
+        :type session_id: UUID
+        :param application_id: Identifier of the RUM application.
+        :type application_id: UUID
+        :param timeseries_name: Name of the ``object-v2`` timeseries to query.
+        :type timeseries_name: RUMTimeseriesName
+        :param _from: Inclusive window start in Unix milliseconds.
+        :type _from: int
+        :param to: Inclusive window end in Unix milliseconds. Must be greater than or equal to ``from``.
+        :type to: int
+        :param aggregations: Comma-separated operations per value column. Surrounding spaces and empty entries are ignored.
+        :type aggregations: [RUMTimeseriesAggregation]
+        :rtype: RUMTimeseriesAggregateResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["session_id"] = session_id
+
+        kwargs["application_id"] = application_id
+
+        kwargs["timeseries_name"] = timeseries_name
+
+        kwargs["_from"] = _from
+
+        kwargs["to"] = to
+
+        kwargs["aggregations"] = aggregations
+
+        return self._aggregate_rum_timeseries_endpoint.call_with_http_info(**kwargs)
 
     def create_rum_application(
         self,
@@ -1501,6 +1651,43 @@ class RUMApi:
             kwargs["filter_file_hash"] = filter_file_hash
 
         return self._list_sourcemaps_endpoint.call_with_http_info(**kwargs)
+
+    def query_rum_timeseries(
+        self,
+        session_id: UUID,
+        application_id: UUID,
+        timeseries_name: RUMTimeseriesName,
+        _from: int,
+        to: int,
+    ) -> RUMTimeseriesResponse:
+        """Query RUM session timeseries.
+
+        Return ``object-v2`` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the ``errors`` array.
+
+        :param session_id: Identifier of the RUM session.
+        :type session_id: UUID
+        :param application_id: Identifier of the RUM application.
+        :type application_id: UUID
+        :param timeseries_name: Name of the ``object-v2`` timeseries to query.
+        :type timeseries_name: RUMTimeseriesName
+        :param _from: Inclusive window start in Unix milliseconds.
+        :type _from: int
+        :param to: Inclusive window end in Unix milliseconds. Must be greater than or equal to ``from``.
+        :type to: int
+        :rtype: RUMTimeseriesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["session_id"] = session_id
+
+        kwargs["application_id"] = application_id
+
+        kwargs["timeseries_name"] = timeseries_name
+
+        kwargs["_from"] = _from
+
+        kwargs["to"] = to
+
+        return self._query_rum_timeseries_endpoint.call_with_http_info(**kwargs)
 
     def restore_sourcemaps(
         self,

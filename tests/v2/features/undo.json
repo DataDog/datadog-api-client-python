@@ -166,6 +166,12 @@
       "type": "safe"
     }
   },
+  "AggregateRUMTimeseries": {
+    "tag": "RUM",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "AggregateSpans": {
     "tag": "Spans",
     "undo": {
@@ -10308,6 +10314,12 @@
   },
   "QueryProductAnalyticsTimeseries": {
     "tag": "Product Analytics",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "QueryRUMTimeseries": {
+    "tag": "RUM",
     "undo": {
       "type": "safe"
     }

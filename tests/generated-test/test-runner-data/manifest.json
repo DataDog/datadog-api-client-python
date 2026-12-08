@@ -10454,6 +10454,13 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/aggregate-rum-session-timeseries-returns-successful-response-response.json",
+      "scenario": "Aggregate RUM session timeseries returns \"Successful response\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
       "file": "v2/rum/create-a-new-rum-application-returns-bad-request-response.json",
       "scenario": "Create a new RUM application returns \"Bad Request\" response",
       "version": "v2"
@@ -10603,6 +10610,13 @@
       "feature_file": "../../v2/features/rum.feature",
       "file": "v2/rum/list-source-maps-returns-ok-response.json",
       "scenario": "List source maps returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/query-rum-session-timeseries-returns-successful-response-response.json",
+      "scenario": "Query RUM session timeseries returns \"Successful response\" response",
       "version": "v2"
     },
     {

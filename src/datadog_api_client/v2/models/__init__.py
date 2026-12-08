@@ -10670,6 +10670,20 @@ from datadog_api_client.v2.model.rum_response_status import RUMResponseStatus
 from datadog_api_client.v2.model.rum_search_events_request import RUMSearchEventsRequest
 from datadog_api_client.v2.model.rum_sort import RUMSort
 from datadog_api_client.v2.model.rum_sort_order import RUMSortOrder
+from datadog_api_client.v2.model.rum_timeseries_aggregate_attributes import RUMTimeseriesAggregateAttributes
+from datadog_api_client.v2.model.rum_timeseries_aggregate_resource import RUMTimeseriesAggregateResource
+from datadog_api_client.v2.model.rum_timeseries_aggregate_response import RUMTimeseriesAggregateResponse
+from datadog_api_client.v2.model.rum_timeseries_aggregate_type import RUMTimeseriesAggregateType
+from datadog_api_client.v2.model.rum_timeseries_aggregation import RUMTimeseriesAggregation
+from datadog_api_client.v2.model.rum_timeseries_aggregation_values import RUMTimeseriesAggregationValues
+from datadog_api_client.v2.model.rum_timeseries_aggregations import RUMTimeseriesAggregations
+from datadog_api_client.v2.model.rum_timeseries_attributes import RUMTimeseriesAttributes
+from datadog_api_client.v2.model.rum_timeseries_columns import RUMTimeseriesColumns
+from datadog_api_client.v2.model.rum_timeseries_name import RUMTimeseriesName
+from datadog_api_client.v2.model.rum_timeseries_resource import RUMTimeseriesResource
+from datadog_api_client.v2.model.rum_timeseries_response import RUMTimeseriesResponse
+from datadog_api_client.v2.model.rum_timeseries_type import RUMTimeseriesType
+from datadog_api_client.v2.model.rum_timeseries_value_columns import RUMTimeseriesValueColumns
 from datadog_api_client.v2.model.rum_warning import RUMWarning
 from datadog_api_client.v2.model.raw_error_budget_remaining import RawErrorBudgetRemaining
 from datadog_api_client.v2.model.react_native_sourcemap_attributes import ReactNativeSourcemapAttributes
@@ -22036,6 +22050,20 @@ __all__ = [
     "RUMSearchEventsRequest",
     "RUMSort",
     "RUMSortOrder",
+    "RUMTimeseriesAggregateAttributes",
+    "RUMTimeseriesAggregateResource",
+    "RUMTimeseriesAggregateResponse",
+    "RUMTimeseriesAggregateType",
+    "RUMTimeseriesAggregation",
+    "RUMTimeseriesAggregationValues",
+    "RUMTimeseriesAggregations",
+    "RUMTimeseriesAttributes",
+    "RUMTimeseriesColumns",
+    "RUMTimeseriesName",
+    "RUMTimeseriesResource",
+    "RUMTimeseriesResponse",
+    "RUMTimeseriesType",
+    "RUMTimeseriesValueColumns",
     "RUMWarning",
     "RawErrorBudgetRemaining",
     "ReactNativeSourcemapAttributes",

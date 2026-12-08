@@ -26,6 +26,33 @@ Feature: RUM
     And the response "meta.status" is equal to "done"
     And the response "data.buckets" has length 0
 
+  @generated @skip @team:ddoghq/rum-backend
+  Scenario: Aggregate RUM session timeseries returns "Bad Request" response
+    Given new "AggregateRUMTimeseries" request
+    And request contains "session_id" parameter from "REPLACE.ME"
+    And request contains "application_id" parameter from "REPLACE.ME"
+    And request contains "timeseries_name" parameter from "REPLACE.ME"
+    And request contains "from" parameter from "REPLACE.ME"
+    And request contains "to" parameter from "REPLACE.ME"
+    And request contains "aggregations" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/rum-backend
+  Scenario: Aggregate RUM session timeseries returns "Successful response" response
+    Given new "AggregateRUMTimeseries" request
+    And request contains "session_id" parameter with value "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+    And request contains "application_id" parameter with value "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+    And request contains "timeseries_name" parameter with value "cpu"
+    And request contains "from" parameter with value 1785924000000
+    And request contains "to" parameter with value 1785924001000
+    And request contains "aggregations" parameter with value ["min", "max"]
+    When the request is sent
+    Then the response status is 200 Successful response
+    And the response "data.type" is equal to "timeseries_aggregate"
+    And the response "data.attributes.schema" is equal to "object-v2"
+    And the response "data.attributes.count" is equal to 0
+
   @team:ddoghq/rum-backend
   Scenario: Create a new RUM application returns "Bad Request" response
     Given new "CreateRUMApplication" request
@@ -257,6 +284,31 @@ Feature: RUM
     And new "ListSourcemaps" request
     When the request is sent
     Then the response status is 413 Request Entity Too Large
+
+  @generated @skip @team:ddoghq/rum-backend
+  Scenario: Query RUM session timeseries returns "Bad Request" response
+    Given new "QueryRUMTimeseries" request
+    And request contains "session_id" parameter from "REPLACE.ME"
+    And request contains "application_id" parameter from "REPLACE.ME"
+    And request contains "timeseries_name" parameter from "REPLACE.ME"
+    And request contains "from" parameter from "REPLACE.ME"
+    And request contains "to" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/rum-backend
+  Scenario: Query RUM session timeseries returns "Successful response" response
+    Given new "QueryRUMTimeseries" request
+    And request contains "session_id" parameter with value "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+    And request contains "application_id" parameter with value "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+    And request contains "timeseries_name" parameter with value "cpu"
+    And request contains "from" parameter with value 1785924000000
+    And request contains "to" parameter with value 1785924001000
+    When the request is sent
+    Then the response status is 200 Successful response
+    And the response "data.type" is equal to "timeseries"
+    And the response "data.attributes.schema" is equal to "object-v2"
+    And the response "data.attributes.data.timestamps" has length 0
 
   @team:ddoghq/rum-backend
   Scenario: Restore source maps returns "Bad Request" response
