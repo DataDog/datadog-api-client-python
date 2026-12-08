@@ -5195,6 +5195,41 @@ from datadog_api_client.v2.model.fleet_tracers_response_meta import FleetTracers
 from datadog_api_client.v2.model.flutter_sourcemap_attributes import FlutterSourcemapAttributes
 from datadog_api_client.v2.model.flutter_sourcemap_data import FlutterSourcemapData
 from datadog_api_client.v2.model.flutter_sourcemap_map_kind import FlutterSourcemapMapKind
+from datadog_api_client.v2.model.folder_attributes import FolderAttributes
+from datadog_api_client.v2.model.folder_author import FolderAuthor
+from datadog_api_client.v2.model.folder_breadcrumb import FolderBreadcrumb
+from datadog_api_client.v2.model.folder_create_attributes import FolderCreateAttributes
+from datadog_api_client.v2.model.folder_create_data import FolderCreateData
+from datadog_api_client.v2.model.folder_create_relationships import FolderCreateRelationships
+from datadog_api_client.v2.model.folder_create_request import FolderCreateRequest
+from datadog_api_client.v2.model.folder_data import FolderData
+from datadog_api_client.v2.model.folder_detail_data import FolderDetailData
+from datadog_api_client.v2.model.folder_detail_response import FolderDetailResponse
+from datadog_api_client.v2.model.folder_include import FolderInclude
+from datadog_api_client.v2.model.folder_item_data import FolderItemData
+from datadog_api_client.v2.model.folder_item_parent_add_request import FolderItemParentAddRequest
+from datadog_api_client.v2.model.folder_item_parent_request import FolderItemParentRequest
+from datadog_api_client.v2.model.folder_item_parent_response import FolderItemParentResponse
+from datadog_api_client.v2.model.folder_item_relationship import FolderItemRelationship
+from datadog_api_client.v2.model.folder_item_resource_identifier import FolderItemResourceIdentifier
+from datadog_api_client.v2.model.folder_items_request import FolderItemsRequest
+from datadog_api_client.v2.model.folder_items_response import FolderItemsResponse
+from datadog_api_client.v2.model.folder_list_meta import FolderListMeta
+from datadog_api_client.v2.model.folder_list_response import FolderListResponse
+from datadog_api_client.v2.model.folder_notebook_attributes import FolderNotebookAttributes
+from datadog_api_client.v2.model.folder_notebook_data import FolderNotebookData
+from datadog_api_client.v2.model.folder_notebook_resource_identifier import FolderNotebookResourceIdentifier
+from datadog_api_client.v2.model.folder_notebook_type import FolderNotebookType
+from datadog_api_client.v2.model.folder_nullable_resource_identifier import FolderNullableResourceIdentifier
+from datadog_api_client.v2.model.folder_page import FolderPage
+from datadog_api_client.v2.model.folder_query import FolderQuery
+from datadog_api_client.v2.model.folder_relationships import FolderRelationships
+from datadog_api_client.v2.model.folder_resource_identifier import FolderResourceIdentifier
+from datadog_api_client.v2.model.folder_response import FolderResponse
+from datadog_api_client.v2.model.folder_type import FolderType
+from datadog_api_client.v2.model.folder_update_attributes import FolderUpdateAttributes
+from datadog_api_client.v2.model.folder_update_data import FolderUpdateData
+from datadog_api_client.v2.model.folder_update_request import FolderUpdateRequest
 from datadog_api_client.v2.model.form_data import FormData
 from datadog_api_client.v2.model.form_data_attributes import FormDataAttributes
 from datadog_api_client.v2.model.form_data_definition import FormDataDefinition
@@ -18553,6 +18588,41 @@ __all__ = [
     "FlutterSourcemapAttributes",
     "FlutterSourcemapData",
     "FlutterSourcemapMapKind",
+    "FolderAttributes",
+    "FolderAuthor",
+    "FolderBreadcrumb",
+    "FolderCreateAttributes",
+    "FolderCreateData",
+    "FolderCreateRelationships",
+    "FolderCreateRequest",
+    "FolderData",
+    "FolderDetailData",
+    "FolderDetailResponse",
+    "FolderInclude",
+    "FolderItemData",
+    "FolderItemParentAddRequest",
+    "FolderItemParentRequest",
+    "FolderItemParentResponse",
+    "FolderItemRelationship",
+    "FolderItemResourceIdentifier",
+    "FolderItemsRequest",
+    "FolderItemsResponse",
+    "FolderListMeta",
+    "FolderListResponse",
+    "FolderNotebookAttributes",
+    "FolderNotebookData",
+    "FolderNotebookResourceIdentifier",
+    "FolderNotebookType",
+    "FolderNullableResourceIdentifier",
+    "FolderPage",
+    "FolderQuery",
+    "FolderRelationships",
+    "FolderResourceIdentifier",
+    "FolderResponse",
+    "FolderType",
+    "FolderUpdateAttributes",
+    "FolderUpdateData",
+    "FolderUpdateRequest",
     "FormData",
     "FormDataAttributes",
     "FormDataDefinition",

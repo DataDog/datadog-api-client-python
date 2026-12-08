@@ -700,6 +700,70 @@
     "tag": "Fleet Automation"
   },
   {
+    "key": "destination_folder",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"{{ unique }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"destination_folder\" in the system",
+    "tag": "Notebook Folders"
+  },
+  {
+    "key": "folder",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"{{ unique }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"folder\" in the system",
+    "tag": "Notebook Folders"
+  },
+  {
+    "key": "folder_with_initial_contents",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"{{ unique }}\", \"description\": \"Created by the API BDD suite\"}, \"relationships\": {\"items\": {\"data\": [{\"type\": \"folders\", \"id\": \"{{ destination_folder.data.id }}\"}]}}}}"
+      }
+    ],
+    "step": "there is a valid \"folder_with_initial_contents\" in the system",
+    "tag": "Notebook Folders"
+  },
+  {
+    "key": "target_folder",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"{{ unique }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"target_folder\" in the system",
+    "tag": "Notebook Folders"
+  },
+  {
+    "key": "folder_membership",
+    "operationId": "AddFolderItems",
+    "parameters": [
+      {
+        "name": "folder_id",
+        "source": "folder.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": [{\"type\": \"folders\", \"id\": \"{{ destination_folder.data.id }}\"}]}"
+      }
+    ],
+    "step": "the \"folder\" contains the \"destination_folder\"",
+    "tag": "Notebook Folders"
+  },
+  {
     "key": "form",
     "operationId": "CreateForm",
     "parameters": [
