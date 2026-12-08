@@ -4165,8 +4165,12 @@ from datadog_api_client.v2.model.events_sort_type import EventsSortType
 from datadog_api_client.v2.model.events_timeseries_query import EventsTimeseriesQuery
 from datadog_api_client.v2.model.events_warning import EventsWarning
 from datadog_api_client.v2.model.execution_limit import ExecutionLimit
+from datadog_api_client.v2.model.execution_policy_aws_scope import ExecutionPolicyAWSScope
+from datadog_api_client.v2.model.execution_policy_aws_scope_rule import ExecutionPolicyAWSScopeRule
 from datadog_api_client.v2.model.execution_policy_action_pattern import ExecutionPolicyActionPattern
 from datadog_api_client.v2.model.execution_policy_attributes import ExecutionPolicyAttributes
+from datadog_api_client.v2.model.execution_policy_azure_scope import ExecutionPolicyAzureScope
+from datadog_api_client.v2.model.execution_policy_azure_scope_rule import ExecutionPolicyAzureScopeRule
 from datadog_api_client.v2.model.execution_policy_create_request import ExecutionPolicyCreateRequest
 from datadog_api_client.v2.model.execution_policy_create_request_data import ExecutionPolicyCreateRequestData
 from datadog_api_client.v2.model.execution_policy_effect import ExecutionPolicyEffect
@@ -17973,8 +17977,12 @@ __all__ = [
     "EventsTimeseriesQuery",
     "EventsWarning",
     "ExecutionLimit",
+    "ExecutionPolicyAWSScope",
+    "ExecutionPolicyAWSScopeRule",
     "ExecutionPolicyActionPattern",
     "ExecutionPolicyAttributes",
+    "ExecutionPolicyAzureScope",
+    "ExecutionPolicyAzureScopeRule",
     "ExecutionPolicyCreateRequest",
     "ExecutionPolicyCreateRequestData",
     "ExecutionPolicyEffect",

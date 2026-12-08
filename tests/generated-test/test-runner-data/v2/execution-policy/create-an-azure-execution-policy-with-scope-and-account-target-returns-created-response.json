@@ -1,0 +1,60 @@
+{
+  "api": "ExecutionPolicy",
+  "expected_status": 201,
+  "feature": "Execution Policy",
+  "id": "v2/Execution Policy/Create an Azure execution policy with scope and account target returns \"Created\" response",
+  "operation_id": "CreateExecutionPolicy",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ExecutionPolicyCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "action_pattern": {
+              "action_fqns": [
+                "com.datadoghq.azure.*"
+              ],
+              "integration": "INTEGRATION_AZURE"
+            },
+            "effect": "deny",
+            "name": "Cassette Azure Execution Policy {{ unique_lower_alnum }}",
+            "scope": {
+              "azure": {
+                "rules": [
+                  {
+                    "target_subscriptions": [
+                      "11111111-1111-1111-1111-111111111111"
+                    ]
+                  }
+                ]
+              }
+            },
+            "targets": [
+              {
+                "agent_tags": [
+                  "azure_client_id:33333333-3333-3333-3333-333333333333",
+                  "azure_tenant_id:22222222-2222-2222-2222-222222222222"
+                ],
+                "name": "Test Azure account"
+              }
+            ]
+          },
+          "type": "execution_policy"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/actions/execution-policies"
+  },
+  "scenario": "Create an Azure execution policy with scope and account target returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
