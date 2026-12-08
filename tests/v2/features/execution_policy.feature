@@ -47,6 +47,28 @@ Feature: Execution Policy
     And the response "data.attributes.targets" is equal to [{"name": "Incident workspace", "agent_tags": ["slack_workspace_id:T01234567"]}]
 
   @team:ddoghq/action-platform
+  Scenario: Create an AWS execution policy with scope and account target returns "Created" response
+    Given operation "CreateExecutionPolicy" enabled
+    And new "CreateExecutionPolicy" request
+    And body with value {"data": {"type": "execution_policy", "attributes": {"name": "Cassette AWS Execution Policy {{ unique_lower_alnum }}", "effect": "deny", "action_pattern": {"integration": "INTEGRATION_AWS", "action_fqns": ["com.datadoghq.aws.s3.listS3Buckets"]}, "scope": {"aws": {"rules": [{"target_regions": ["us-east-1"]}]}}, "targets": [{"name": "Test AWS account", "agent_tags": ["aws_integration_id:34d69378-e778-4bfc-a513-4c8b49ca2676"]}]}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.action_pattern.integration" is equal to "INTEGRATION_AWS"
+    And the response "data.attributes.scope.aws.rules" is equal to [{"target_regions": ["us-east-1"]}]
+    And the response "data.attributes.targets" is equal to [{"name": "Test AWS account", "agent_tags": ["aws_integration_id:34d69378-e778-4bfc-a513-4c8b49ca2676"]}]
+
+  @team:ddoghq/action-platform
+  Scenario: Create an Azure execution policy with scope and account target returns "Created" response
+    Given operation "CreateExecutionPolicy" enabled
+    And new "CreateExecutionPolicy" request
+    And body with value {"data": {"type": "execution_policy", "attributes": {"name": "Cassette Azure Execution Policy {{ unique_lower_alnum }}", "effect": "deny", "action_pattern": {"integration": "INTEGRATION_AZURE", "action_fqns": ["com.datadoghq.azure.*"]}, "scope": {"azure": {"rules": [{"target_subscriptions": ["11111111-1111-1111-1111-111111111111"]}]}}, "targets": [{"name": "Test Azure account", "agent_tags": ["azure_client_id:33333333-3333-3333-3333-333333333333", "azure_tenant_id:22222222-2222-2222-2222-222222222222"]}]}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.action_pattern.integration" is equal to "INTEGRATION_AZURE"
+    And the response "data.attributes.scope.azure.rules" is equal to [{"target_subscriptions": ["11111111-1111-1111-1111-111111111111"]}]
+    And the response "data.attributes.targets" is equal to [{"name": "Test Azure account", "agent_tags": ["azure_client_id:33333333-3333-3333-3333-333333333333", "azure_tenant_id:22222222-2222-2222-2222-222222222222"]}]
+
+  @team:ddoghq/action-platform
   Scenario: Create an execution policy returns "Bad Request" response
     Given operation "CreateExecutionPolicy" enabled
     And new "CreateExecutionPolicy" request

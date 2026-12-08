@@ -16,7 +16,7 @@ class CaseInsightType(ModelSimple):
     """
     The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident).
 
-    :param value: Must be one of ["SECURITY_SIGNAL", "MONITOR", "EVENT_CORRELATION", "ERROR_TRACKING", "CLOUD_COST_RECOMMENDATION", "INCIDENT", "SENSITIVE_DATA_SCANNER_ISSUE", "EVENT", "WATCHDOG_STORY", "WIDGET", "SECURITY_FINDING", "INSIGHT_SCORECARD_CAMPAIGN", "RESOURCE_POLICY", "APM_RECOMMENDATION", "SCM_URL", "PROFILING_DOWNSIZING_EXPERIMENT"].
+    :param value: Must be one of ["SECURITY_SIGNAL", "MONITOR", "EVENT_CORRELATION", "ERROR_TRACKING", "CLOUD_COST_RECOMMENDATION", "INCIDENT", "SENSITIVE_DATA_SCANNER_ISSUE", "EVENT", "WATCHDOG_STORY", "WIDGET", "SECURITY_FINDING", "INSIGHT_SCORECARD_CAMPAIGN", "RESOURCE_POLICY", "APM_RECOMMENDATION", "SCM_URL", "PROFILING_DOWNSIZING_EXPERIMENT", "EXTERNAL_URL"].
     :type value: str
     """
 
@@ -37,6 +37,7 @@ class CaseInsightType(ModelSimple):
         "APM_RECOMMENDATION",
         "SCM_URL",
         "PROFILING_DOWNSIZING_EXPERIMENT",
+        "EXTERNAL_URL",
     }
     SECURITY_SIGNAL: ClassVar["CaseInsightType"]
     MONITOR: ClassVar["CaseInsightType"]
@@ -54,6 +55,7 @@ class CaseInsightType(ModelSimple):
     APM_RECOMMENDATION: ClassVar["CaseInsightType"]
     SCM_URL: ClassVar["CaseInsightType"]
     PROFILING_DOWNSIZING_EXPERIMENT: ClassVar["CaseInsightType"]
+    EXTERNAL_URL: ClassVar["CaseInsightType"]
 
     @cached_property
     def openapi_types(_):
@@ -78,3 +80,4 @@ CaseInsightType.RESOURCE_POLICY = CaseInsightType("RESOURCE_POLICY")
 CaseInsightType.APM_RECOMMENDATION = CaseInsightType("APM_RECOMMENDATION")
 CaseInsightType.SCM_URL = CaseInsightType("SCM_URL")
 CaseInsightType.PROFILING_DOWNSIZING_EXPERIMENT = CaseInsightType("PROFILING_DOWNSIZING_EXPERIMENT")
+CaseInsightType.EXTERNAL_URL = CaseInsightType("EXTERNAL_URL")

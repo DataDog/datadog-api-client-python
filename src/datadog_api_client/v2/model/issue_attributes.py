@@ -89,7 +89,8 @@ class IssueAttributes(ModelNormal):
         :param error_type: Type of the error that matches the issue.
         :type error_type: str, optional
 
-        :param file_path: Path of the file where the issue occurred.
+        :param file_path: Path of the file where the issue occurred. The value is empty when the stack trace is missing, obfuscated,
+            or can't be parsed.
         :type file_path: str, optional
 
         :param first_seen: Timestamp of the first seen error in milliseconds since the Unix epoch.
@@ -98,7 +99,8 @@ class IssueAttributes(ModelNormal):
         :param first_seen_version: The application version (for example, git commit hash) where the issue was first observed.
         :type first_seen_version: str, optional
 
-        :param function_name: Name of the function where the issue occurred.
+        :param function_name: Name of the function where the issue occurred. The value is empty when the stack trace is missing,
+            obfuscated, or can't be parsed.
         :type function_name: str, optional
 
         :param is_crash: Error is a crash.
@@ -116,7 +118,8 @@ class IssueAttributes(ModelNormal):
         :param platform: Platform associated with the issue.
         :type platform: IssuePlatform, optional
 
-        :param regression: Regression information for an issue that was previously resolved and then reopened.
+        :param regression: Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+            have this field.
         :type regression: IssueRegression, optional
 
         :param service: Service name.

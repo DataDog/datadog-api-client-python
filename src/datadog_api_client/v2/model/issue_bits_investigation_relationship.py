@@ -30,8 +30,7 @@ class IssueBitsInvestigationRelationship(ModelNormal):
 
     def __init__(self_, data: IssueBitsInvestigationReference, **kwargs):
         """
-        Bits AI investigation linked to the issue, returned when ``bits_investigation`` is requested
-        in the ``include`` query parameter.
+        Bits AI investigation linked to the issue.
 
         :param data: The Bits AI investigation linked to the issue.
         :type data: IssueBitsInvestigationReference

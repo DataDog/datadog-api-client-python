@@ -58,6 +58,8 @@ class UpdateAppsDatastoreItemRequestDataAttributes(ModelNormal):
         :type id: str, optional
 
         :param item_changes: Changes to apply to a datastore item using set operations.
+            Top-level keys other than ``ops_set`` are treated as implicit set operations, so ``{"status": "active"}`` is equivalent to ``{"ops_set": {"status": "active"}}``.
+            Keys starting with ``ops_`` other than ``ops_set`` are rejected.
         :type item_changes: UpdateAppsDatastoreItemRequestDataAttributesItemChanges
 
         :param item_key: The primary key that identifies the item to update. Cannot exceed 256 characters.

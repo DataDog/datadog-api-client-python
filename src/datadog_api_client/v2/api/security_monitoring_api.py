@@ -92,6 +92,7 @@ from datadog_api_client.v2.model.severity_override_response import SeverityOverr
 from datadog_api_client.v2.model.severity_override_request import SeverityOverrideRequest
 from datadog_api_client.v2.model.search_remediation_groups_response import SearchRemediationGroupsResponse
 from datadog_api_client.v2.model.remediation_group_finding_type import RemediationGroupFindingType
+from datadog_api_client.v2.model.remediation_group_status import RemediationGroupStatus
 from datadog_api_client.v2.model.remediation_group_include import RemediationGroupInclude
 from datadog_api_client.v2.model.remediation_group_data import RemediationGroupData
 from datadog_api_client.v2.model.list_assets_sbo_ms_response import ListAssetsSBOMsResponse
@@ -4888,6 +4889,21 @@ class SecurityMonitoringApi:
                     "openapi_types": (str,),
                     "attribute": "filter[query]",
                     "location": "query",
+                },
+                "filter_status": {
+                    "openapi_types": ([RemediationGroupStatus],),
+                    "attribute": "filter[status]",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "filter_assignee_id": {
+                    "validation": {
+                        "max_items": 50,
+                    },
+                    "openapi_types": ([str],),
+                    "attribute": "filter[assignee_id]",
+                    "location": "query",
+                    "collection_format": "multi",
                 },
                 "sort": {
                     "openapi_types": (str,),
@@ -10355,6 +10371,8 @@ class SecurityMonitoringApi:
         *,
         filter_finding_type: Union[List[RemediationGroupFindingType], UnsetType] = unset,
         filter_query: Union[str, UnsetType] = unset,
+        filter_status: Union[List[RemediationGroupStatus], UnsetType] = unset,
+        filter_assignee_id: Union[List[str], UnsetType] = unset,
         sort: Union[str, UnsetType] = unset,
         page_size: Union[int, UnsetType] = unset,
         page_number: Union[int, UnsetType] = unset,
@@ -10363,29 +10381,32 @@ class SecurityMonitoringApi:
         """Search remediation groups.
 
         Search the remediation groups of your organization. A remediation group gathers the open security findings
-        that one change fixes, such as updating a package in a repository.
+        that one change fixes, such as updating a package in a repository or upgrading an image.
 
-        Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
-        group returns:
+        Each group comes from a grouping definition, which sets the finding type it covers and the remediation kind
+        object the group returns:
 
         .. list-table::
            :header-rows: 1
 
            * - Grouping definition
              - Finding type
-             - Kind object
+             - Remediation kind object
            * - ``sca.package_update``
              - ``library_vulnerability``
              - ``package_update``
+           * - ``cloudvm.image_update``
+             - ``host_and_container_vulnerability``
+             - ``image_update``
 
         Groups are computed from the attributes of security findings, described in the
         `security findings schema <https://docs.datadoghq.com/security/guide/findings-schema/>`_. The description of
-        each kind object lists the findings its grouping definition reads and the attribute each field comes from.
+        each remediation kind object lists the findings its grouping definition reads and the attribute each field
+        comes from.
 
-        The search includes all open findings, regardless of when they were first detected.
+        For a closed group with no open findings, the counts and query cover its auto-closed findings.
 
-        This endpoint requires the ``cases_read`` permission and either the ``security_monitoring_findings_read`` or
-        ``appsec_vm_read`` permission.
+        In addition to one of the permissions listed below, this endpoint requires the ``cases_read`` permission.
 
         :param filter_finding_type: Returns only groups whose grouping definition covers this ``@finding_type`` value. To match more than one
             finding type, repeat the parameter.
@@ -10397,10 +10418,19 @@ class SecurityMonitoringApi:
             The group's counts still include every finding in the group. The query can be at most 2048 bytes after
             JSON encoding, and the parameter can appear only once.
         :type filter_query: str, optional
+        :param filter_status: Returns only groups with this status. To match more than one status, repeat the parameter. Without it,
+            groups of every status are returned. A closed group with neither open nor auto-closed findings is
+            returned with zero counts, unless the request has ``filter[query]``.
+        :type filter_status: [RemediationGroupStatus], optional
+        :param filter_assignee_id: Returns only groups whose case is assigned to this user, given as a user UUID. ``unassigned`` returns the
+            groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat
+            the parameter, with at most 50 distinct values.
+        :type filter_assignee_id: [str], optional
         :param sort: Comma-separated list of sort fields. Prefix a field with ``-`` to sort in descending order.
             ``findings.by_severity`` sorts by the critical count, then high, medium, low, info, none, and unknown.
             ``findings.total`` sorts by the total finding count. By default, groups are sorted by critical count,
-            then high count, then total finding count, all in descending order.
+            then high count, then total finding count, all in descending order. Closed groups with no open findings
+            come after the other groups, the group whose case changed most recently first.
         :type sort: str, optional
         :param page_size: Number of groups in a page.
         :type page_size: int, optional
@@ -10416,6 +10446,12 @@ class SecurityMonitoringApi:
 
         if filter_query is not unset:
             kwargs["filter_query"] = filter_query
+
+        if filter_status is not unset:
+            kwargs["filter_status"] = filter_status
+
+        if filter_assignee_id is not unset:
+            kwargs["filter_assignee_id"] = filter_assignee_id
 
         if sort is not unset:
             kwargs["sort"] = sort
@@ -10436,6 +10472,8 @@ class SecurityMonitoringApi:
         *,
         filter_finding_type: Union[List[RemediationGroupFindingType], UnsetType] = unset,
         filter_query: Union[str, UnsetType] = unset,
+        filter_status: Union[List[RemediationGroupStatus], UnsetType] = unset,
+        filter_assignee_id: Union[List[str], UnsetType] = unset,
         sort: Union[str, UnsetType] = unset,
         page_size: Union[int, UnsetType] = unset,
         page_number: Union[int, UnsetType] = unset,
@@ -10455,10 +10493,19 @@ class SecurityMonitoringApi:
             The group's counts still include every finding in the group. The query can be at most 2048 bytes after
             JSON encoding, and the parameter can appear only once.
         :type filter_query: str, optional
+        :param filter_status: Returns only groups with this status. To match more than one status, repeat the parameter. Without it,
+            groups of every status are returned. A closed group with neither open nor auto-closed findings is
+            returned with zero counts, unless the request has ``filter[query]``.
+        :type filter_status: [RemediationGroupStatus], optional
+        :param filter_assignee_id: Returns only groups whose case is assigned to this user, given as a user UUID. ``unassigned`` returns the
+            groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat
+            the parameter, with at most 50 distinct values.
+        :type filter_assignee_id: [str], optional
         :param sort: Comma-separated list of sort fields. Prefix a field with ``-`` to sort in descending order.
             ``findings.by_severity`` sorts by the critical count, then high, medium, low, info, none, and unknown.
             ``findings.total`` sorts by the total finding count. By default, groups are sorted by critical count,
-            then high count, then total finding count, all in descending order.
+            then high count, then total finding count, all in descending order. Closed groups with no open findings
+            come after the other groups, the group whose case changed most recently first.
         :type sort: str, optional
         :param page_size: Number of groups in a page.
         :type page_size: int, optional
@@ -10476,6 +10523,12 @@ class SecurityMonitoringApi:
 
         if filter_query is not unset:
             kwargs["filter_query"] = filter_query
+
+        if filter_status is not unset:
+            kwargs["filter_status"] = filter_status
+
+        if filter_assignee_id is not unset:
+            kwargs["filter_assignee_id"] = filter_assignee_id
 
         if sort is not unset:
             kwargs["sort"] = sort

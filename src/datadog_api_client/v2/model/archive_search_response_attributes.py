@@ -37,6 +37,7 @@ class ArchiveSearchResponseAttributes(ModelNormal):
             "name": (str,),
             "query": (str,),
             "rehydration": (ArchiveSearchRehydration,),
+            "results_url": (str,),
             "status": (ArchiveSearchStatus,),
             "to": (datetime,),
         }
@@ -53,6 +54,7 @@ class ArchiveSearchResponseAttributes(ModelNormal):
         "name": "name",
         "query": "query",
         "rehydration": "rehydration",
+        "results_url": "results_url",
         "status": "status",
         "to": "to",
     }
@@ -72,6 +74,7 @@ class ArchiveSearchResponseAttributes(ModelNormal):
         description: Union[str, UnsetType] = unset,
         expected_duration: Union[int, UnsetType] = unset,
         rehydration: Union[ArchiveSearchRehydration, UnsetType] = unset,
+        results_url: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -112,6 +115,12 @@ class ArchiveSearchResponseAttributes(ModelNormal):
             without indexing the results.
         :type rehydration: ArchiveSearchRehydration, optional
 
+        :param results_url: Link to the results of the Archive Search in Datadog. Only returned when the search is
+            retrieved or listed, and only when ``status`` is ``COMPLETED`` , ``QUOTA_REACHED`` or
+            ``CANCELLED``. It points to the Log Explorer for a search with ``rehydration`` , and to the
+            Archive Search results page otherwise.
+        :type results_url: str, optional
+
         :param status: Current state of an Archive Search.
         :type status: ArchiveSearchStatus
 
@@ -126,6 +135,8 @@ class ArchiveSearchResponseAttributes(ModelNormal):
             kwargs["expected_duration"] = expected_duration
         if rehydration is not unset:
             kwargs["rehydration"] = rehydration
+        if results_url is not unset:
+            kwargs["results_url"] = results_url
         super().__init__(kwargs)
 
         self_.archive_id = archive_id

@@ -3839,6 +3839,13 @@
     {
       "feature": "Case Management",
       "feature_file": "../../v2/features/case_management.feature",
+      "file": "v2/case-management/create-a-case-with-insights-returns-created-response.json",
+      "scenario": "Create a case with insights returns \"CREATED\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
+      "feature_file": "../../v2/features/case_management.feature",
       "file": "v2/case-management/delete-case-comment-returns-not-found-response.json",
       "scenario": "Delete case comment returns \"Not Found\" response",
       "version": "v2"
@@ -5976,6 +5983,20 @@
       "feature_file": "../../v2/features/execution_policy.feature",
       "file": "v2/execution-policy/create-a-slack-execution-policy-with-scope-and-targets-returns-created-response.json",
       "scenario": "Create a Slack execution policy with scope and targets returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Execution Policy",
+      "feature_file": "../../v2/features/execution_policy.feature",
+      "file": "v2/execution-policy/create-an-aws-execution-policy-with-scope-and-account-target-returns-created-response.json",
+      "scenario": "Create an AWS execution policy with scope and account target returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Execution Policy",
+      "feature_file": "../../v2/features/execution_policy.feature",
+      "file": "v2/execution-policy/create-an-azure-execution-policy-with-scope-and-account-target-returns-created-response.json",
+      "scenario": "Create an Azure execution policy with scope and account target returns \"Created\" response",
       "version": "v2"
     },
     {
@@ -12528,6 +12549,20 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/run-a-historical-job-returns-status-created-response.json",
       "scenario": "Run a historical job returns \"Status created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/search-remediation-groups-filtered-by-host-and-container-vulnerabilities-returns-ok-response.json",
+      "scenario": "Search remediation groups filtered by host and container vulnerabilities returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/search-remediation-groups-filtered-by-status-and-assignee-returns-ok-response.json",
+      "scenario": "Search remediation groups filtered by status and assignee returns \"OK\" response",
       "version": "v2"
     },
     {

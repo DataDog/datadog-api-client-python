@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Dict, Union, TYPE_CHECKING
+from typing import Dict, List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -15,18 +15,27 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.custom_attribute_value import CustomAttributeValue
+    from datadog_api_client.v2.model.case_insight import CaseInsight
     from datadog_api_client.v2.model.case_priority import CasePriority
 
 
 class CaseCreateAttributes(ModelNormal):
+    validations = {
+        "insights": {
+            "max_items": 500,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.custom_attribute_value import CustomAttributeValue
+        from datadog_api_client.v2.model.case_insight import CaseInsight
         from datadog_api_client.v2.model.case_priority import CasePriority
 
         return {
             "custom_attributes": ({str: (CustomAttributeValue,)},),
             "description": (str,),
+            "insights": ([CaseInsight],),
             "priority": (CasePriority,),
             "status_name": (str,),
             "title": (str,),
@@ -36,6 +45,7 @@ class CaseCreateAttributes(ModelNormal):
     attribute_map = {
         "custom_attributes": "custom_attributes",
         "description": "description",
+        "insights": "insights",
         "priority": "priority",
         "status_name": "status_name",
         "title": "title",
@@ -48,6 +58,7 @@ class CaseCreateAttributes(ModelNormal):
         type_id: str,
         custom_attributes: Union[Dict[str, CustomAttributeValue], UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
+        insights: Union[List[CaseInsight], UnsetType] = unset,
         priority: Union[CasePriority, UnsetType] = unset,
         status_name: Union[str, UnsetType] = unset,
         **kwargs,
@@ -60,6 +71,9 @@ class CaseCreateAttributes(ModelNormal):
 
         :param description: Description
         :type description: str, optional
+
+        :param insights: Insights attached to the work item when it is created.
+        :type insights: [CaseInsight], optional
 
         :param priority: Work item priority
         :type priority: CasePriority, optional
@@ -77,6 +91,8 @@ class CaseCreateAttributes(ModelNormal):
             kwargs["custom_attributes"] = custom_attributes
         if description is not unset:
             kwargs["description"] = description
+        if insights is not unset:
+            kwargs["insights"] = insights
         if priority is not unset:
             kwargs["priority"] = priority
         if status_name is not unset:

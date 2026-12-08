@@ -1,0 +1,55 @@
+{
+  "api": "CaseManagement",
+  "expected_status": 201,
+  "feature": "Case Management",
+  "id": "v2/Case Management/Create a case with insights returns \"CREATED\" response",
+  "operation_id": "CreateCase",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CaseCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "insights": [
+              {
+                "ref": "/security/signals?event=AQAAAYvzExampleSignalId",
+                "resource_id": "AQAAAYvzExampleSignalId",
+                "type": "SECURITY_SIGNAL"
+              },
+              {
+                "ref": "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5",
+                "resource_id": "2841440d-e780-4fe2-96cd-6a8c1d194da5",
+                "type": "ERROR_TRACKING"
+              }
+            ],
+            "priority": "NOT_DEFINED",
+            "title": "Case with insights in {{ unique_hash }}",
+            "type_id": "00000000-0000-0000-0000-000000000001"
+          },
+          "relationships": {
+            "project": {
+              "data": {
+                "id": "d4bbe1af-f36e-42f1-87c1-493ca35c320e",
+                "type": "project"
+              }
+            }
+          },
+          "type": "case"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/cases"
+  },
+  "scenario": "Create a case with insights returns \"CREATED\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

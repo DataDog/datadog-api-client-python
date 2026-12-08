@@ -2277,7 +2277,10 @@ components:
         $ref: "#/components/schemas/ServiceDefinitionSchemaVersions"
     SearchIssuesIncludeQueryParameter:
       description: |-
-        Comma-separated list of relationship objects that should be included in the response. Possible values are `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`, `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+        Comma-separated list of relationship objects that should be included in the response. Possible values are
+        `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`,
+        `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+        Search results don't include curated samples.
       explode: false
       in: query
       name: include
@@ -18605,6 +18608,14 @@ components:
           type: string
         rehydration:
           $ref: "#/components/schemas/ArchiveSearchRehydration"
+        results_url:
+          description: |-
+            Link to the results of the Archive Search in Datadog. Only returned when the search is
+            retrieved or listed, and only when `status` is `COMPLETED`, `QUOTA_REACHED` or
+            `CANCELLED`. It points to the Log Explorer for a search with `rehydration`, and to the
+            Archive Search results page otherwise.
+          example: "https://app.datadoghq.com/logs?index=checkout-latency-investigation&from_ts=1767225600000&to_ts=1767312000000&live=false"
+          type: string
         status:
           $ref: "#/components/schemas/ArchiveSearchStatus"
         to:
@@ -24171,6 +24182,11 @@ components:
         description:
           description: Description
           type: string
+        insights:
+          description: Insights attached to the work item.
+          items:
+            $ref: "#/components/schemas/CaseInsight"
+          type: array
         jira_issue:
           $ref: "#/components/schemas/JiraIssue"
         key:
@@ -24422,6 +24438,12 @@ components:
         description:
           description: Description
           type: string
+        insights:
+          description: Insights attached to the work item when it is created.
+          items:
+            $ref: "#/components/schemas/CaseInsight"
+          maxItems: 500
+          type: array
         priority:
           $ref: "#/components/schemas/CasePriority"
         status_name:
@@ -24482,15 +24504,24 @@ components:
         - data
       type: object
     CaseInsight:
-      description: A reference to an external Datadog resource that provides investigative context for a work item, such as a security signal, monitor alert, error tracking issue, or incident.
+      description: |-
+        A link from a work item to a related resource, in Datadog or at an external URL, which gives the work item
+        its context.
+        The `type` and `resource_id` pair identifies the insight, so a work item holds each resource at most once.
       properties:
         ref:
-          description: "The URL path or deep link to the insight resource within Datadog (for example, `/monitors/12345?q=total`)."
-          example: "/monitors/12345?q=total"
+          description: |-
+            The path of the resource in Datadog (for example, `/security/signals?event=<signal_id>`,
+            `/error-tracking/issue/<issue_id>`, or `/monitors/<monitor_id>`), or an absolute URL
+            for `EXTERNAL_URL` insights.
+          example: "/security/signals?event=AQAAAYvzExampleSignalId"
           type: string
         resource_id:
-          description: The unique identifier of the referenced Datadog resource (for example, a monitor ID, incident ID, or signal ID).
-          example: "12345"
+          description: |-
+            The ID of the resource in its own product, for example a security signal ID, an Error Tracking issue ID,
+            or a monitor ID.
+            Products that link their resources back to the work item find it through this ID.
+          example: "AQAAAYvzExampleSignalId"
           type: string
         type:
           $ref: "#/components/schemas/CaseInsightType"
@@ -24518,6 +24549,7 @@ components:
         - APM_RECOMMENDATION
         - SCM_URL
         - PROFILING_DOWNSIZING_EXPERIMENT
+        - EXTERNAL_URL
       example: SECURITY_SIGNAL
       type: string
       x-enum-varnames:
@@ -24537,6 +24569,7 @@ components:
         - APM_RECOMMENDATION
         - SCM_URL
         - PROFILING_DOWNSIZING_EXPERIMENT
+        - EXTERNAL_URL
     CaseInsightsAttributes:
       description: Attributes for adding or removing insights from a work item.
       properties:
@@ -47142,8 +47175,6 @@ components:
           $ref: "#/components/schemas/DowntimeNotifyEndStates"
         notify_end_types:
           $ref: "#/components/schemas/DowntimeNotifyEndTypes"
-        run_as:
-          $ref: "#/components/schemas/DowntimeRunAs"
         schedule:
           $ref: "#/components/schemas/DowntimeScheduleCreateRequest"
         scope:
@@ -47424,33 +47455,47 @@ components:
         - $ref: "#/components/schemas/DowntimeMonitorIncludedItem"
     DowntimeRunAs:
       description: |-
-        The user the downtime runs as. The downtime only silences monitors this user can mute. On update, omitting
-        `run_as` resets it to the user making the update.
+        The principals (users, roles, or teams) allowed to act on behalf of the downtime.
 
         **Note**: This feature is currently in Preview and may not be available for all organizations.
       items:
         $ref: "#/components/schemas/DowntimeRunAsItem"
-      maxItems: 1
-      minItems: 1
+      readOnly: true
       type: array
     DowntimeRunAsItem:
-      description: A set of principals the downtime runs as.
+      description: A set of principals allowed to act on behalf of the downtime.
       properties:
         principals:
-          description: The principal the downtime runs as. Only one user is supported.
-          example:
-            - "user:00000000-0000-1234-0000-000000000000"
+          description: List of principals allowed to act on behalf of the downtime.
           items:
-            description: The principal identifier, formatted as `user:uuid`.
-            example: "user:00000000-0000-1234-0000-000000000000"
-            pattern: "^user:"
-            type: string
-          maxItems: 1
-          minItems: 1
+            $ref: "#/components/schemas/DowntimeRunAsPrincipal"
           type: array
-      required:
-        - principals
       type: object
+    DowntimeRunAsPrincipal:
+      description: A principal (user, role, or team) allowed to act on behalf of the downtime.
+      properties:
+        id:
+          description: The ID of the principal.
+          example: "00000000-0000-1234-0000-000000000000"
+          type: string
+        type:
+          $ref: "#/components/schemas/DowntimeRunAsPrincipalType"
+      required:
+        - id
+        - type
+      type: object
+    DowntimeRunAsPrincipalType:
+      description: The type of principal allowed to act on behalf of the downtime.
+      enum:
+        - user
+        - role
+        - team
+      example: "user"
+      type: string
+      x-enum-varnames:
+        - USER
+        - ROLE
+        - TEAM
     DowntimeScheduleCreateRequest:
       description: Schedule for the downtime.
       oneOf:
@@ -47667,8 +47712,6 @@ components:
           $ref: "#/components/schemas/DowntimeNotifyEndStates"
         notify_end_types:
           $ref: "#/components/schemas/DowntimeNotifyEndTypes"
-        run_as:
-          $ref: "#/components/schemas/DowntimeRunAs"
         schedule:
           $ref: "#/components/schemas/DowntimeScheduleUpdateRequest"
         scope:
@@ -51242,18 +51285,19 @@ components:
         from:
           default: "now-15m"
           description: |-
-            The minimum time for the requested events. Supports date math and regular timestamps in milliseconds.
+            The minimum time for the requested events. Supports date math, ISO 8601, and timestamps in milliseconds.
+            Set an earlier time than the default to search beyond the last 15 minutes.
           example: "now-15m"
           type: string
         query:
           default: "*"
-          description: The search query following the event search syntax.
-          example: "service:web* AND @http.status_code:[200 TO 299]"
+          description: The search query following the event search syntax. Attributes take `@` (`@evt.category:alert`); tags and reserved fields don't (`service:web`).
+          example: "@evt.integration_id:kubernetes @evt.category:alert"
           type: string
         to:
           default: "now"
           description: |-
-            The maximum time for the requested events. Supports date math and regular timestamps in milliseconds.
+            The maximum time for the requested events. Supports date math, ISO 8601, and timestamps in milliseconds.
           example: "now"
           type: string
       type: object
@@ -51367,7 +51411,9 @@ components:
           type: string
       type: object
     EventsSort:
-      description: The sort parameters when querying events.
+      description: |-
+        The sort order of events. `-timestamp` (the default) returns the newest events first, and `timestamp` returns
+        the oldest first. The client libraries reject any other value.
       enum:
         - timestamp
         - -timestamp
@@ -51442,6 +51488,30 @@ components:
       required:
         - count
       type: object
+    ExecutionPolicyAWSScope:
+      description: Restricts the policy to specific AWS regions.
+      properties:
+        rules:
+          description: The AWS scope rules.
+          items:
+            $ref: "#/components/schemas/ExecutionPolicyAWSScopeRule"
+          type: array
+      required:
+        - rules
+      type: object
+    ExecutionPolicyAWSScopeRule:
+      description: A rule restricting an AWS scope to specific regions.
+      properties:
+        target_regions:
+          description: The AWS regions this rule applies to.
+          example:
+            - "us-east-1"
+          items:
+            type: string
+          type: array
+      required:
+        - target_regions
+      type: object
     ExecutionPolicyActionPattern:
       description: The set of actions this policy applies to.
       properties:
@@ -51514,6 +51584,30 @@ components:
         - created_by
         - updated_by
       type: object
+    ExecutionPolicyAzureScope:
+      description: Restricts the policy to specific Azure subscriptions.
+      properties:
+        rules:
+          description: The Azure scope rules.
+          items:
+            $ref: "#/components/schemas/ExecutionPolicyAzureScopeRule"
+          type: array
+      required:
+        - rules
+      type: object
+    ExecutionPolicyAzureScopeRule:
+      description: A rule restricting an Azure scope to specific subscriptions.
+      properties:
+        target_subscriptions:
+          description: The Azure subscription IDs this rule applies to.
+          example:
+            - "11111111-1111-1111-1111-111111111111"
+          items:
+            type: string
+          type: array
+      required:
+        - target_subscriptions
+      type: object
     ExecutionPolicyCreateRequest:
       description: Request object that includes the execution policy to create.
       properties:
@@ -51550,6 +51644,8 @@ components:
         - INTEGRATION_SCRIPT
         - INTEGRATION_REMOTE_ACTION
         - INTEGRATION_SLACK
+        - INTEGRATION_AWS
+        - INTEGRATION_AZURE
       example: INTEGRATION_SCRIPT
       type: string
       x-enum-varnames:
@@ -51557,6 +51653,8 @@ components:
         - INTEGRATION_SCRIPT
         - INTEGRATION_REMOTE_ACTION
         - INTEGRATION_SLACK
+        - INTEGRATION_AWS
+        - INTEGRATION_AZURE
     ExecutionPolicyKubernetesScope:
       description: Restricts the policy to specific Kubernetes namespaces.
       properties:
@@ -51683,6 +51781,10 @@ components:
         and it must match the action pattern's integration. An empty object means
         the policy has no scope restriction.
       properties:
+        aws:
+          $ref: "#/components/schemas/ExecutionPolicyAWSScope"
+        azure:
+          $ref: "#/components/schemas/ExecutionPolicyAzureScope"
         kubernetes:
           $ref: "#/components/schemas/ExecutionPolicyKubernetesScope"
         remote_action_rshell:
@@ -51752,7 +51854,11 @@ components:
       description: A target this policy is scoped to, expressed as a set of tags.
       properties:
         agent_tags:
-          description: The tags identifying the target.
+          description: |-
+            The tags identifying the resource target. For on-premises actions,
+            such as Kubernetes actions, use agent tags to select the target Agents.
+            For AWS, use `aws_integration_id:<account-integration-uuid>`. For Azure,
+            use `azure_tenant_id:<tenant-id>` and `azure_client_id:<client-id>`.
           example:
             - "env:prod"
           items:
@@ -79128,7 +79234,9 @@ components:
           example: "builtins.TypeError"
           type: string
         file_path:
-          description: Path of the file where the issue occurred.
+          description: |-
+            Path of the file where the issue occurred. The value is empty when the stack trace is missing, obfuscated,
+            or can't be parsed.
           example: "/django-email/conduit/apps/core/utils.py"
           type: string
         first_seen:
@@ -79141,7 +79249,9 @@ components:
           example: "aaf65cd0"
           type: string
         function_name:
-          description: Name of the function where the issue occurred.
+          description: |-
+            Name of the function where the issue occurred. The value is empty when the stack trace is missing,
+            obfuscated, or can't be parsed.
           example: "filter_forbidden_tags"
           type: string
         is_crash:
@@ -79188,9 +79298,7 @@ components:
         - type
       type: object
     IssueBitsInvestigationRelationship:
-      description: |-
-        Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-        in the `include` query parameter.
+      description: Bits AI investigation linked to the issue.
       properties:
         data:
           $ref: "#/components/schemas/IssueBitsInvestigationReference"
@@ -79948,7 +80056,7 @@ components:
       x-enum-varnames:
         - ERROR_TRACKING_PULL_REQUEST
     IssuePullRequestsRelationship:
-      description: Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+      description: Relationship between the issue and its linked pull requests.
       properties:
         data:
           description: Array of pull requests linked to the issue.
@@ -79972,7 +80080,9 @@ components:
         - type
       type: object
     IssueRegression:
-      description: Regression information for an issue that was previously resolved and then reopened.
+      description: |-
+        Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+        have this field.
       properties:
         regressed_at:
           description: Timestamp when the issue was reopened (regressed).
@@ -79993,7 +80103,10 @@ components:
         - regressed_at
       type: object
     IssueRelationships:
-      description: Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+      description: |-
+        Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+        Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+        empty when the issue has no curated samples.
       properties:
         assignee:
           $ref: "#/components/schemas/IssueAssigneeRelationship"
@@ -81291,7 +81404,7 @@ components:
       x-enum-varnames:
         - ERROR_TRACKING_ISSUE_WATCH
     IssueWatchesRelationship:
-      description: Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+      description: Relationship between the issue and its active watches.
       properties:
         data:
           description: Array of active watches on the issue.
@@ -81346,7 +81459,9 @@ components:
           example: "service:orders-* AND @language:go"
           type: string
         states:
-          description: Filter issues by state. Multiple values are combined with OR logic.
+          description: |-
+            States to filter issues by. The search returns issues in any of the listed states, and in all states
+            if you omit this field.
           example:
             - "OPEN"
             - "ACKNOWLEDGED"
@@ -81394,10 +81509,11 @@ components:
         - IMPACTED_ACCOUNTS
     IssuesSearchRequestDataAttributesPersona:
       description: |-
-        Persona for the search. Either `track` or `persona` must be specified.
-        Ignored if `track` is specified.
+        Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+        or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+        Specify `track` or `persona`. If you specify both, the search uses `track`.
       enum: ["ALL", "BROWSER", "MOBILE", "BACKEND", "AGENT"]
-      example: "BACKEND"
+      example: "ALL"
       type: string
       x-enum-varnames:
         - ALL
@@ -113622,7 +113738,7 @@ components:
           description: The templated content of the postmortem, supporting Markdown and incident template variables.
           example: "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items"
           type: string
-        createdAt:
+        created:
           description: When the template was created.
           example: "2026-01-13T17:15:53.208340Z"
           format: date-time
@@ -113637,7 +113753,7 @@ components:
           type: string
         location:
           $ref: "#/components/schemas/PostmortemTemplateLocation"
-        modifiedAt:
+        modified:
           description: When the template was last modified.
           example: "2026-01-13T17:15:53.208340Z"
           format: date-time
@@ -113651,8 +113767,8 @@ components:
         - content
         - is_default
         - location
-        - createdAt
-        - modifiedAt
+        - created
+        - modified
       type: object
     PostmortemTemplateCreateRelationships:
       description: Relationships for a postmortem template. `incident_type` is required when creating a template and is immutable afterwards.
@@ -121141,18 +121257,28 @@ components:
       type: object
     RemediationGroupAttributes:
       description: |-
-        Attributes of a remediation group. Each group includes one kind object, depending on its grouping definition.
+        Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
+        `image_update`, depending on its grouping definition.
       properties:
+        assignee_id:
+          description: UUID of the user assigned to the group's case. Omitted when the group has no case or no assignee.
+          example: 6a1f0c3e-8b2d-4e5f-9a7c-1d2e3f4a5b6c
+          type: string
         findings:
           $ref: "#/components/schemas/RemediationGroupFindings"
         grouping_definition_id:
-          description: Grouping definition that formed the group, such as `sca.package_update`.
+          description: |-
+            Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.
           example: sca.package_update
           type: string
+        image_update:
+          $ref: "#/components/schemas/RemediationGroupImageUpdate"
         owners:
           $ref: "#/components/schemas/RemediationGroupOwners"
         package_update:
           $ref: "#/components/schemas/RemediationGroupPackageUpdate"
+        status:
+          $ref: "#/components/schemas/RemediationGroupStatus"
         title:
           description: Title of the group, which describes the change to make.
           example: Update lodash to 4.17.21 in github.com/acme/api
@@ -121160,6 +121286,7 @@ components:
       required:
         - grouping_definition_id
         - title
+        - status
         - findings
         - owners
       type: object
@@ -121210,25 +121337,40 @@ components:
       description: Value of the findings' `@finding_type` attribute that a grouping definition covers.
       enum:
         - library_vulnerability
+        - host_and_container_vulnerability
       example: library_vulnerability
       type: string
       x-enum-varnames:
         - LIBRARY_VULNERABILITY
+        - HOST_AND_CONTAINER_VULNERABILITY
     RemediationGroupFindings:
       description: |-
-        Counts of the group's open findings. The counts include every finding in the group, including findings that
-        don't match `filter[query]`.
+        The group's findings details.
       properties:
         by_severity:
           $ref: "#/components/schemas/RemediationGroupFindingsBySeverity"
+        query:
+          description: |-
+            Query that selects exactly the findings that the counts cover, to use with the
+            [search security findings endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings).
+            It contains the grouping definition's search, the `@finding_type` it covers, and one exact term for each
+            field that identifies the group, such as `repository_id`, `ecosystem`, and `package_name` for
+            `package_update`. It searches for `@status:auto_closed` findings when the counts are of auto-closed
+            findings. For `cloudvm.image_update`, it matches findings with no `@git.repository_id` when
+            `repository_id` is `unknown`, and matches `grouping_location` against `@code_location.filename`, or
+            against `@container_image.repository` for findings with no file.
+          example: >-
+            @package.dependency_type:direct @remediation.is_available:true @advisory.type:component_with_known_vulnerability -@git.is_default_branch:false @status:open @git.repository_id:* @remediation.recommended.name:* @package.declaration.block.filename:* @finding_type:(library_vulnerability) @git.repository_id:"github.com/acme/api" @vulnerability.stack.ecosystem:"npm" @remediation.recommended.name:"lodash"
+          type: string
         total:
-          description: Number of open findings in the group.
+          description: Number of findings in the group.
           example: 12
           format: int64
           type: integer
       required:
         - total
         - by_severity
+        - query
       type: object
     RemediationGroupFindingsBySeverity:
       description: |-
@@ -121278,6 +121420,83 @@ components:
         - info
         - none
         - unknown
+      type: object
+    RemediationGroupImageUpdate:
+      description: |-
+        A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
+        (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
+        a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+      properties:
+        action:
+          description: |-
+            Name of the container image, base image, or package to upgrade. The value comes from the first of these
+            attributes that the findings have: `@remediation.container_image.latest_major.name`,
+            `@remediation.base_image.latest_major.name`, or `@remediation.recommended.name`.
+          example: alpine
+          type: string
+        advisory_count:
+          description: Number of distinct values of `@advisory.id` across the group's findings.
+          example: 25
+          format: int64
+          type: integer
+        exploitable_cve_count:
+          description: |-
+            Number of distinct values of `@advisory.id` across the group's findings that have
+            `@risk.has_exploit_available` set to `true`.
+          example: 2
+          format: int64
+          type: integer
+        file_count:
+          description: |-
+            Number of distinct values of `@code_location.filename` across the group's findings. The count is 0 when
+            `grouping_location` is an image repository.
+          example: 1
+          format: int64
+          type: integer
+        grouping_location:
+          description: |-
+            File that contains the findings, from their `@code_location.filename` attribute. When no file is known,
+            the value is the findings' `@container_image.repository`, which is the image reference without its
+            registry and digest. The same image pulled from different registries or at different digests is in one
+            group. Findings that have neither attribute are not in any group.
+          example: Dockerfile
+          type: string
+        location_is_filename:
+          description: |-
+            Whether `grouping_location` is a `@code_location.filename` rather than a `@container_image.repository`.
+          example: true
+          type: boolean
+        remediation_kind:
+          description: |-
+            Kind of upgrade: `image_update` when the findings have a `@remediation.container_image.latest_major.name`,
+            `base_image_bump` when they have `@vulnerability.is_inherited_from_base_image` set to `true`, and
+            `package_update` otherwise.
+          example: image_update
+          type: string
+        repository_id:
+          description: |-
+            Repository of the findings, from their `@git.repository_id` attribute. The value is `unknown` when the
+            findings have no repository, so findings without a repository share a group when their
+            `grouping_location`, `remediation_kind`, and `action` match.
+          example: github.com/acme/api
+          type: string
+        target_version:
+          description: |-
+            Version to upgrade to: the `@remediation.container_image.latest_major.tag` or
+            `@remediation.base_image.latest_major.tag` of the image in `action`, or else the highest
+            `@remediation.recommended.version` across the group's findings. Omitted when no version is recommended
+            or when the recommended versions can't be ordered.
+          example: 3.20.3
+          type: string
+      required:
+        - repository_id
+        - grouping_location
+        - location_is_filename
+        - remediation_kind
+        - action
+        - advisory_count
+        - exploitable_cve_count
+        - file_count
       type: object
     RemediationGroupInclude:
       description: Related resource to add to `included`.
@@ -121381,6 +121600,22 @@ components:
       required:
         - case
       type: object
+    RemediationGroupStatus:
+      description: |-
+        Status of the remediation group: `triage` when the group has no case, or `open`, `in_progress`, or `closed`,
+        following the status of its case.
+      enum:
+        - triage
+        - open
+        - in_progress
+        - closed
+      example: in_progress
+      type: string
+      x-enum-varnames:
+        - TRIAGE
+        - OPEN
+        - IN_PROGRESS
+        - CLOSED
     RemediationGroupType:
       default: remediation_groups
       description: Remediation groups resource type.
@@ -160201,7 +160436,11 @@ components:
         - item_key
       type: object
     UpdateAppsDatastoreItemRequestDataAttributesItemChanges:
-      description: Changes to apply to a datastore item using set operations.
+      additionalProperties: {}
+      description: |-
+        Changes to apply to a datastore item using set operations.
+        Top-level keys other than `ops_set` are treated as implicit set operations, so `{"status": "active"}` is equivalent to `{"ops_set": {"status": "active"}}`.
+        Keys starting with `ops_` other than `ops_set` are rejected.
       properties:
         ops_set:
           additionalProperties: {}
@@ -173339,7 +173578,10 @@ paths:
         - $ref: "#/components/parameters/PageSize"
         - $ref: "#/components/parameters/PageNumber"
         - $ref: "#/components/parameters/CaseSortableFieldParameter"
-        - description: Search query
+        - description: |-
+            Search query, in the syntax of the Work Management search bar. Insight filters match work items of any type
+            that hold a given resource, for example `security_signal_id:<signal_id>` or
+            `error_tracking_issue_id:<issue_id>`.
           in: query
           name: filter
           required: false
@@ -173417,6 +173659,13 @@ paths:
                 value:
                   data:
                     attributes:
+                      insights:
+                        - ref: "/security/signals?event=AQAAAYvzExampleSignalId"
+                          resource_id: "AQAAAYvzExampleSignalId"
+                          type: SECURITY_SIGNAL
+                        - ref: "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                          resource_id: "2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                          type: ERROR_TRACKING
                       priority: NOT_DEFINED
                       status_name: Open
                       title: Security breach investigation
@@ -173445,6 +173694,13 @@ paths:
                     data:
                       attributes:
                         created_at: "2024-01-01T00:00:00+00:00"
+                        insights:
+                          - ref: "/security/signals?event=AQAAAYvzExampleSignalId"
+                            resource_id: "AQAAAYvzExampleSignalId"
+                            type: SECURITY_SIGNAL
+                          - ref: "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                            resource_id: "2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                            type: ERROR_TRACKING
                         key: CASEM-1234
                         priority: NOT_DEFINED
                         status: OPEN
@@ -175312,6 +175568,13 @@ paths:
                     data:
                       attributes:
                         created_at: "2024-01-01T00:00:00+00:00"
+                        insights:
+                          - ref: "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                            resource_id: "2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                            type: ERROR_TRACKING
+                          - ref: "/monitors/12345"
+                            resource_id: "12345"
+                            type: MONITOR
                         key: CASEM-1234
                         priority: NOT_DEFINED
                         status: OPEN
@@ -175903,7 +176166,9 @@ paths:
         - Case Management
   /api/v2/cases/{case_id}/insights:
     delete:
-      description: Removes one or more previously added insights from a work item by specifying their type and resource identifier in the request body.
+      description: |-
+        Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the
+        server ignores `ref`.
       operationId: RemoveCaseInsights
       parameters:
         - $ref: "#/components/parameters/CaseIDPathParameter"
@@ -175916,9 +176181,12 @@ paths:
                   data:
                     attributes:
                       insights:
-                        - ref: "/monitors/12345?q=total"
+                        - ref: "/monitors/12345"
                           resource_id: "12345"
-                          type: SECURITY_SIGNAL
+                          type: MONITOR
+                        - ref: "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                          resource_id: "2841440d-e780-4fe2-96cd-6a8c1d194da5"
+                          type: ERROR_TRACKING
                     type: case
             schema:
               $ref: "#/components/schemas/CaseInsightsRequest"
@@ -175984,8 +176252,10 @@ paths:
       tags:
         - Case Management
     put:
-      description: >-
-        Adds one or more insights to a work item. Insights are references to related Datadog resources (such as monitors, security signals, incidents, or error tracking issues) that provide investigative context. Up to 100 insights can be added per request. Each insight requires a type (see `CaseInsightType` for allowed values), a ref (URL path to the resource), and a resource_id.
+      description: |-
+        Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,
+        that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up
+        to 500.
       operationId: AddCaseInsights
       parameters:
         - $ref: "#/components/parameters/CaseIDPathParameter"
@@ -175998,9 +176268,12 @@ paths:
                   data:
                     attributes:
                       insights:
-                        - ref: "/monitors/12345?q=total"
-                          resource_id: "12345"
+                        - ref: "/security/signals?event=AQAAAYvzExampleSignalId"
+                          resource_id: "AQAAAYvzExampleSignalId"
                           type: SECURITY_SIGNAL
+                        - ref: "/monitors/12345"
+                          resource_id: "12345"
+                          type: MONITOR
                     type: case
             schema:
               $ref: "#/components/schemas/CaseInsightsRequest"
@@ -190970,9 +191243,6 @@ paths:
                         notify_end_types:
                           - canceled
                           - expired
-                        run_as:
-                          - principals:
-                              - "user:00000000-0000-1234-0000-000000000000"
                         scope: env:(staging OR prod) AND datacenter:us-east-1
                         status: active
                       id: "00000000-0000-1234-0000-000000000000"
@@ -191072,7 +191342,8 @@ paths:
             example: "created_by,monitor"
             type: string
         - description: |-
-            If `true`, include the `run_as` attribute in the response, which lists the user the downtime runs as.
+            If `true`, include the `run_as` attribute in the response, which lists the principals allowed to
+            act on behalf of the downtime.
 
             **Note**: This feature is currently in Preview and may not be available for all organizations.
           in: query
@@ -191104,9 +191375,6 @@ paths:
                         notify_end_types:
                           - canceled
                           - expired
-                        run_as:
-                          - principals:
-                              - "user:00000000-0000-1234-0000-000000000000"
                         scope: env:(staging OR prod) AND datacenter:us-east-1
                         status: active
                       id: "00000000-0000-1234-0000-000000000000"
@@ -191208,9 +191476,6 @@ paths:
                         notify_end_types:
                           - canceled
                           - expired
-                        run_as:
-                          - principals:
-                              - "user:00000000-0000-1234-0000-000000000000"
                         scope: env:(staging OR prod) AND datacenter:us-east-1
                         status: active
                       id: "00000000-0000-1234-0000-000000000000"
@@ -191865,21 +192130,33 @@ paths:
         [Results are paginated similarly to logs](https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).
 
         Use this endpoint to see your latest events.
+
+        Query syntax: Attributes take `@` (`@evt.integration_id:kubernetes`, `@evt.category:alert`), while tags and
+        reserved fields don't (`kube_cluster_name:gizmo`, `service:web`, `source:oom_kill`). A name that needs `@`
+        matches nothing without it. To filter by integration, prefer `@evt.integration_id`, whose values use hyphens
+        (`oom-kill`), over `source`, whose values use underscores (`oom_kill`). Bare words search the event text.
+        Quoted phrases, `OR`, `-` negation, and value wildcards are supported. Wildcards in attribute names, such as
+        `@*.name`, are not supported.
+
+        Without `filter[from]`, the endpoint searches only the last 15 minutes. Widen the time window before concluding that no event exists.
+        Each event's own fields are under `data[].attributes.attributes`, for example `evt.integration_id`, `evt.category`,
+        `title`, and `service`. To fetch one event with `GetEvent`, use its `evt.id` or `evt.uid`, not the top-level `data[].id`.
       operationId: ListEvents
       parameters:
-        - description: Search query following events syntax.
+        - description: Search query following events syntax. Attributes take `@` (`@evt.category:alert`); tags and reserved fields don't (`service:web`).
+          example: "@evt.integration_id:kubernetes @evt.category:alert"
           in: query
           name: filter[query]
           required: false
           schema:
             type: string
-        - description: Minimum timestamp for requested events, in milliseconds.
+        - description: Minimum time for requested events, as date math (`now-1h`), ISO 8601, or a timestamp in milliseconds. Defaults to `now-15m`.
           in: query
           name: filter[from]
           required: false
           schema:
             type: string
-        - description: Maximum timestamp for requested events, in milliseconds.
+        - description: Maximum time for requested events, as date math, ISO 8601, or a timestamp in milliseconds. Defaults to `now`.
           in: query
           name: filter[to]
           required: false
@@ -192109,23 +192386,52 @@ paths:
         [Results are paginated similarly to logs](https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).
 
         Use this endpoint to build complex events filtering and search.
+
+        Query syntax: Attributes take `@` (`@evt.integration_id:kubernetes`, `@evt.category:alert`), while tags and
+        reserved fields don't (`kube_cluster_name:gizmo`, `service:web`, `source:oom_kill`). A name that needs `@`
+        matches nothing without it. To filter by integration, prefer `@evt.integration_id`, whose values use hyphens
+        (`oom-kill`), over `source`, whose values use underscores (`oom_kill`). Bare words search the event text.
+        Quoted phrases, `OR`, `-` negation, and value wildcards are supported. Wildcards in attribute names, such as
+        `@*.name`, are not supported.
+
+        Without `filter.from`, the endpoint searches only the last 15 minutes. Widen the time window before concluding that no event exists.
+        Each event's own fields are under `data[].attributes.attributes`, for example `evt.integration_id`, `evt.category`,
+        `title`, and `service`. To fetch one event with `GetEvent`, use its `evt.id` or `evt.uid`, not the top-level `data[].id`.
       operationId: SearchEvents
       requestBody:
         content:
           "application/json":
             examples:
               default:
+                summary: Alert events from an integration at a cluster, newest first
                 value:
                   filter:
-                    from: now-15m
-                    query: service:web* AND @http.status_code:[200 TO 299]
+                    from: now-1h
+                    query: "@evt.integration_id:kubernetes @evt.category:alert kube_cluster_name:prod-cluster"
                     to: now
-                  options:
-                    timezone: GMT
                   page:
-                    cursor: eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==
-                    limit: 25
-                  sort: timestamp
+                    limit: 100
+                  sort: -timestamp
+              impacted_resource_changes:
+                summary: Changes that name an impacted resource
+                value:
+                  filter:
+                    from: now-24h
+                    query: '@evt.integration_id:change-tracking @impacted_resources.name:"checkout-api"'
+                    to: now
+                  page:
+                    limit: 100
+                  sort: -timestamp
+              service_changes:
+                summary: Changes to a service over the last day
+                value:
+                  filter:
+                    from: now-24h
+                    query: "@evt.category:change service:checkout"
+                    to: now
+                  page:
+                    limit: 100
+                  sort: -timestamp
             schema:
               $ref: "#/components/schemas/EventsListRequest"
         required: false
@@ -192181,7 +192487,7 @@ paths:
         Get the details of an event by `event_id`.
       operationId: GetEvent
       parameters:
-        - description: The UID of the event.
+        - description: The event's `evt.id` or `evt.uid`, read from `data[].attributes.attributes.evt` in `ListEvents` or `SearchEvents` results. The top-level `data[].id` is not accepted.
           in: path
           name: event_id
           required: true
@@ -207051,10 +207357,10 @@ paths:
                     data:
                       - attributes:
                           content: "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items"
-                          createdAt: "2024-01-01T00:00:00+00:00"
+                          created: "2024-01-01T00:00:00+00:00"
                           is_default: "2024-01-01T00:00:00+00:00"
                           location: datadog_notebooks
-                          modifiedAt: "2024-01-01T00:00:00+00:00"
+                          modified: "2024-01-01T00:00:00+00:00"
                           name: Standard Postmortem Template
                         id: 00000000-0000-0000-0000-000000000001
                         relationships:
@@ -207112,10 +207418,10 @@ paths:
                     data:
                       attributes:
                         content: "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items"
-                        createdAt: "2024-01-01T00:00:00+00:00"
+                        created: "2024-01-01T00:00:00+00:00"
                         is_default:
                         location: datadog_notebooks
-                        modifiedAt: "2024-01-01T00:00:00+00:00"
+                        modified: "2024-01-01T00:00:00+00:00"
                         name: Standard Postmortem Template
                       id: 00000000-0000-0000-0000-000000000002
                       relationships:
@@ -207191,10 +207497,10 @@ paths:
                     data:
                       attributes:
                         content: "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items"
-                        createdAt: "2024-01-01T00:00:00+00:00"
+                        created: "2024-01-01T00:00:00+00:00"
                         is_default:
                         location: datadog_notebooks
-                        modifiedAt: "2024-01-01T00:00:00+00:00"
+                        modified: "2024-01-01T00:00:00+00:00"
                         name: Standard Postmortem Template
                       id: 00000000-0000-0000-0000-000000000003
                       relationships:
@@ -207255,10 +207561,10 @@ paths:
                     data:
                       attributes:
                         content: "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items"
-                        createdAt: "2024-01-01T00:00:00+00:00"
+                        created: "2024-01-01T00:00:00+00:00"
                         is_default:
                         location: datadog_notebooks
-                        modifiedAt: "2024-01-01T00:00:00+00:00"
+                        modified: "2024-01-01T00:00:00+00:00"
                         name: Standard Postmortem Template
                       id: 00000000-0000-0000-0000-000000000004
                       relationships:
@@ -225961,6 +226267,7 @@ paths:
                           max_rehydrated_events: 1000000
                           retention_days: 15
                           tier: standard
+                        results_url: "https://app.datadoghq.com/logs?index=checkout-latency-investigation&from_ts=1767225600000&to_ts=1767312000000&live=false"
                         status: COMPLETED
                         to: "2026-01-02T00:00:00Z"
                       id: nv2eu4srgyzdkulggjzg2zkmmzifa2rum5iq
@@ -260971,23 +261278,24 @@ paths:
     get:
       description: |-
         Search the remediation groups of your organization. A remediation group gathers the open security findings
-        that one change fixes, such as updating a package in a repository.
+        that one change fixes, such as updating a package in a repository or upgrading an image.
 
-        Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
-        group returns:
+        Each group comes from a grouping definition, which sets the finding type it covers and the remediation kind
+        object the group returns:
 
-        | Grouping definition  | Finding type            | Kind object      |
-        | -------------------- | ----------------------- | ---------------- |
-        | `sca.package_update` | `library_vulnerability` | `package_update` |
+        | Grouping definition    | Finding type                       | Remediation kind object |
+        | ---------------------- | ---------------------------------- | ----------------------- |
+        | `sca.package_update`   | `library_vulnerability`            | `package_update`        |
+        | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`          |
 
         Groups are computed from the attributes of security findings, described in the
         [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of
-        each kind object lists the findings its grouping definition reads and the attribute each field comes from.
+        each remediation kind object lists the findings its grouping definition reads and the attribute each field
+        comes from.
 
-        The search includes all open findings, regardless of when they were first detected.
+        For a closed group with no open findings, the counts and query cover its auto-closed findings.
 
-        This endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or
-        `appsec_vm_read` permission.
+        In addition to one of the permissions listed below, this endpoint requires the `cases_read` permission.
       operationId: SearchRemediationGroups
       parameters:
         - description: |-
@@ -261015,10 +261323,36 @@ paths:
           schema:
             type: string
         - description: |-
+            Returns only groups with this status. To match more than one status, repeat the parameter. Without it,
+            groups of every status are returned. A closed group with neither open nor auto-closed findings is
+            returned with zero counts, unless the request has `filter[query]`.
+          example: ["triage", "open"]
+          in: query
+          name: filter[status]
+          required: false
+          schema:
+            items:
+              $ref: "#/components/schemas/RemediationGroupStatus"
+            type: array
+        - description: |-
+            Returns only groups whose case is assigned to this user, given as a user UUID. `unassigned` returns the
+            groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat
+            the parameter, with at most 50 distinct values.
+          example: ["6a1f0c3e-8b2d-4e5f-9a7c-1d2e3f4a5b6c", "unassigned"]
+          in: query
+          name: filter[assignee_id]
+          required: false
+          schema:
+            items:
+              type: string
+            maxItems: 50
+            type: array
+        - description: |-
             Comma-separated list of sort fields. Prefix a field with `-` to sort in descending order.
             `findings.by_severity` sorts by the critical count, then high, medium, low, info, none, and unknown.
             `findings.total` sorts by the total finding count. By default, groups are sorted by critical count,
-            then high count, then total finding count, all in descending order.
+            then high count, then total finding count, all in descending order. Closed groups with no open findings
+            come after the other groups, the group whose case changed most recently first.
           example: "-findings.by_severity,-findings.total"
           in: query
           name: sort
@@ -261058,11 +261392,61 @@ paths:
           content:
             application/json:
               examples:
+                cloud_vm_group_without_case:
+                  summary: A host and container vulnerability group without a case
+                  value:
+                    data:
+                      - attributes:
+                          findings:
+                            by_severity:
+                              critical: 1
+                              high: 9
+                              info: 0
+                              low: 10
+                              medium: 20
+                              none: 0
+                              unknown: 0
+                            query: >-
+                              @status:open @remediation.is_available:true @risk.is_production:true @risk.is_image_running:true @resource_type:image @finding_type:(host_and_container_vulnerability) @git.repository_id:"github.com/acme/api" (@code_location.filename:"Dockerfile" OR (-@code_location.filename:* @container_image.repository:"Dockerfile")) @remediation.container_image.latest_major.name:"alpine"
+                            total: 40
+                          grouping_definition_id: cloudvm.image_update
+                          image_update:
+                            action: alpine
+                            advisory_count: 25
+                            exploitable_cve_count: 2
+                            file_count: 1
+                            grouping_location: Dockerfile
+                            location_is_filename: true
+                            remediation_kind: image_update
+                            repository_id: github.com/acme/api
+                            target_version: 3.20.3
+                          owners:
+                            codeowners:
+                              items:
+                                - "@acme/platform"
+                              total: 1
+                            teams:
+                              items:
+                                - platform
+                              total: 1
+                          status: triage
+                          title: Upgrade alpine to 3.20.3
+                        id: cloudvm.image_update:eyJhY3Rpb24iOiJhbHBpbmUiLCJncm91cGluZ19sb2NhdGlvbiI6IkRvY2tlcmZpbGUiLCJyZW1lZGlhdGlvbl9raW5kIjoiaW1hZ2VfdXBkYXRlIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ
+                        relationships:
+                          case:
+                            data:
+                        type: remediation_groups
+                    meta:
+                      page:
+                        number: 1
+                        size: 50
+                        total_filtered_count: 134
                 default:
                   summary: A library vulnerability group with a case, with include=case
                   value:
                     data:
                       - attributes:
+                          assignee_id: 6a1f0c3e-8b2d-4e5f-9a7c-1d2e3f4a5b6c
                           findings:
                             by_severity:
                               critical: 2
@@ -261072,6 +261456,8 @@ paths:
                               medium: 4
                               none: 0
                               unknown: 0
+                            query: >-
+                              @package.dependency_type:direct @remediation.is_available:true @advisory.type:component_with_known_vulnerability -@git.is_default_branch:false @status:open @git.repository_id:* @remediation.recommended.name:* @package.declaration.block.filename:* @finding_type:(library_vulnerability) @git.repository_id:"github.com/acme/api" @vulnerability.stack.ecosystem:"npm" @remediation.recommended.name:"lodash"
                             total: 12
                           grouping_definition_id: sca.package_update
                           owners:
@@ -261092,6 +261478,7 @@ paths:
                             package_name: lodash
                             repository_id: github.com/acme/api
                             target_version: 4.17.21
+                          status: in_progress
                           title: Update lodash to 4.17.21 in github.com/acme/api
                         id: sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibG9kYXNoIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ
                         relationships:
