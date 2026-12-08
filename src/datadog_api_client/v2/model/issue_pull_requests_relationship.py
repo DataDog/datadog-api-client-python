@@ -30,7 +30,7 @@ class IssuePullRequestsRelationship(ModelNormal):
 
     def __init__(self_, data: List[IssuePullRequestReference], **kwargs):
         """
-        Relationship between the issue and its linked pull requests. Returned when ``pull_requests`` is included and the issue has linked pull requests.
+        Relationship between the issue and its linked pull requests.
 
         :param data: Array of pull requests linked to the issue.
         :type data: [IssuePullRequestReference]

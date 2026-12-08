@@ -326,7 +326,10 @@ class ErrorTrackingApi:
 
         :param body: Search issues request payload.
         :type body: IssuesSearchRequest
-        :param include: Comma-separated list of relationship objects that should be included in the response. Possible values are ``issue`` , ``issue.assignee`` , ``issue.bits_investigation`` , ``issue.case`` , ``issue.impacted_sessions`` , ``issue.impacted_users`` , ``issue.pull_requests`` , ``issue.team_owners`` , and ``issue.watches``.
+        :param include: Comma-separated list of relationship objects that should be included in the response. Possible values are
+            ``issue`` , ``issue.assignee`` , ``issue.bits_investigation`` , ``issue.case`` , ``issue.impacted_sessions`` ,
+            ``issue.impacted_users`` , ``issue.pull_requests`` , ``issue.team_owners`` , and ``issue.watches``.
+            Search results don't include curated samples.
         :type include: [SearchIssuesIncludeQueryParameterItem], optional
         :rtype: IssuesSearchResponse
         """

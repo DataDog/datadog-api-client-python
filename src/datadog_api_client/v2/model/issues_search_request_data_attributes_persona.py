@@ -14,8 +14,9 @@ from typing import ClassVar
 
 class IssuesSearchRequestDataAttributesPersona(ModelSimple):
     """
-    Persona for the search. Either `track` or `persona` must be specified.
-        Ignored if `track` is specified.
+    Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+        or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+        Specify `track` or `persona`. If you specify both, the search uses `track`.
 
     :param value: Must be one of ["ALL", "BROWSER", "MOBILE", "BACKEND", "AGENT"].
     :type value: str
