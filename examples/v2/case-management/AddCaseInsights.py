@@ -17,8 +17,8 @@ body = CaseInsightsRequest(
         attributes=CaseInsightsAttributes(
             insights=[
                 CaseInsight(
-                    ref="/monitors/12345?q=total",
-                    resource_id="12345",
+                    ref="/security/signals?event=AQAAAYvzExampleSignalId",
+                    resource_id="AQAAAYvzExampleSignalId",
                     type=CaseInsightType.SECURITY_SIGNAL,
                 ),
             ],

@@ -3839,6 +3839,13 @@
     {
       "feature": "Case Management",
       "feature_file": "../../v2/features/case_management.feature",
+      "file": "v2/case-management/create-a-case-with-insights-returns-created-response.json",
+      "scenario": "Create a case with insights returns \"CREATED\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
+      "feature_file": "../../v2/features/case_management.feature",
       "file": "v2/case-management/delete-case-comment-returns-not-found-response.json",
       "scenario": "Delete case comment returns \"Not Found\" response",
       "version": "v2"

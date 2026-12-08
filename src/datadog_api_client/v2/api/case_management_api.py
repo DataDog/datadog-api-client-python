@@ -1784,7 +1784,9 @@ class CaseManagementApi:
     ) -> CaseResponse:
         """Add insights to a case.
 
-        Adds one or more insights to a work item. Insights are references to related Datadog resources (such as monitors, security signals, incidents, or error tracking issues) that provide investigative context. Up to 100 insights can be added per request. Each insight requires a type (see ``CaseInsightType`` for allowed values), a ref (URL path to the resource), and a resource_id.
+        Adds insights to a work item. If the work item already has an insight with the same ``type`` and ``resource_id`` ,
+        that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up
+        to 500.
 
         :param case_id: Work item's UUID or key
         :type case_id: str
@@ -2657,7 +2659,8 @@ class CaseManagementApi:
     ) -> CaseResponse:
         """Remove insights from a case.
 
-        Removes one or more previously added insights from a work item by specifying their type and resource identifier in the request body.
+        Removes insights from a work item. Each insight in the request matches on its ``type`` and ``resource_id`` , and the
+        server ignores ``ref``.
 
         :param case_id: Work item's UUID or key
         :type case_id: str
@@ -2691,7 +2694,9 @@ class CaseManagementApi:
         :type page_number: int, optional
         :param sort_field: Specify which field to sort
         :type sort_field: CaseSortableField, optional
-        :param filter: Search query
+        :param filter: Search query, in the syntax of the Work Management search bar. Insight filters match work items of any type
+            that hold a given resource, for example ``security_signal_id:<signal_id>`` or
+            ``error_tracking_issue_id:<issue_id>``.
         :type filter: str, optional
         :param sort_asc: Specify if order is ascending or not
         :type sort_asc: bool, optional
@@ -2734,7 +2739,9 @@ class CaseManagementApi:
         :type page_number: int, optional
         :param sort_field: Specify which field to sort
         :type sort_field: CaseSortableField, optional
-        :param filter: Search query
+        :param filter: Search query, in the syntax of the Work Management search bar. Insight filters match work items of any type
+            that hold a given resource, for example ``security_signal_id:<signal_id>`` or
+            ``error_tracking_issue_id:<issue_id>``.
         :type filter: str, optional
         :param sort_asc: Specify if order is ascending or not
         :type sort_asc: bool, optional
