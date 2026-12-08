@@ -12533,6 +12533,20 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/search-remediation-groups-filtered-by-host-and-container-vulnerabilities-returns-ok-response.json",
+      "scenario": "Search remediation groups filtered by host and container vulnerabilities returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/search-remediation-groups-filtered-by-status-and-assignee-returns-ok-response.json",
+      "scenario": "Search remediation groups filtered by status and assignee returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/search-remediation-groups-returns-bad-request-response.json",
       "scenario": "Search remediation groups returns \"Bad Request\" response",
       "version": "v2"

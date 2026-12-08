@@ -3733,6 +3733,8 @@ from datadog_api_client.v2.model.downtime_response_attributes import DowntimeRes
 from datadog_api_client.v2.model.downtime_response_data import DowntimeResponseData
 from datadog_api_client.v2.model.downtime_response_included_item import DowntimeResponseIncludedItem
 from datadog_api_client.v2.model.downtime_run_as_item import DowntimeRunAsItem
+from datadog_api_client.v2.model.downtime_run_as_principal import DowntimeRunAsPrincipal
+from datadog_api_client.v2.model.downtime_run_as_principal_type import DowntimeRunAsPrincipalType
 from datadog_api_client.v2.model.downtime_schedule_create_request import DowntimeScheduleCreateRequest
 from datadog_api_client.v2.model.downtime_schedule_current_downtime_response import (
     DowntimeScheduleCurrentDowntimeResponse,
@@ -10774,11 +10776,13 @@ from datadog_api_client.v2.model.remediation_group_data import RemediationGroupD
 from datadog_api_client.v2.model.remediation_group_finding_type import RemediationGroupFindingType
 from datadog_api_client.v2.model.remediation_group_findings import RemediationGroupFindings
 from datadog_api_client.v2.model.remediation_group_findings_by_severity import RemediationGroupFindingsBySeverity
+from datadog_api_client.v2.model.remediation_group_image_update import RemediationGroupImageUpdate
 from datadog_api_client.v2.model.remediation_group_include import RemediationGroupInclude
 from datadog_api_client.v2.model.remediation_group_owner_list import RemediationGroupOwnerList
 from datadog_api_client.v2.model.remediation_group_owners import RemediationGroupOwners
 from datadog_api_client.v2.model.remediation_group_package_update import RemediationGroupPackageUpdate
 from datadog_api_client.v2.model.remediation_group_relationships import RemediationGroupRelationships
+from datadog_api_client.v2.model.remediation_group_status import RemediationGroupStatus
 from datadog_api_client.v2.model.remediation_group_type import RemediationGroupType
 from datadog_api_client.v2.model.remediation_groups_meta import RemediationGroupsMeta
 from datadog_api_client.v2.model.remediation_groups_page_meta import RemediationGroupsPageMeta
@@ -17697,6 +17701,8 @@ __all__ = [
     "DowntimeResponseData",
     "DowntimeResponseIncludedItem",
     "DowntimeRunAsItem",
+    "DowntimeRunAsPrincipal",
+    "DowntimeRunAsPrincipalType",
     "DowntimeScheduleCreateRequest",
     "DowntimeScheduleCurrentDowntimeResponse",
     "DowntimeScheduleOneTimeCreateUpdateRequest",
@@ -22116,11 +22122,13 @@ __all__ = [
     "RemediationGroupFindingType",
     "RemediationGroupFindings",
     "RemediationGroupFindingsBySeverity",
+    "RemediationGroupImageUpdate",
     "RemediationGroupInclude",
     "RemediationGroupOwnerList",
     "RemediationGroupOwners",
     "RemediationGroupPackageUpdate",
     "RemediationGroupRelationships",
+    "RemediationGroupStatus",
     "RemediationGroupType",
     "RemediationGroupsMeta",
     "RemediationGroupsPageMeta",

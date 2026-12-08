@@ -24,27 +24,39 @@ class RemediationGroupFindings(ModelNormal):
 
         return {
             "by_severity": (RemediationGroupFindingsBySeverity,),
+            "query": (str,),
             "total": (int,),
         }
 
     attribute_map = {
         "by_severity": "by_severity",
+        "query": "query",
         "total": "total",
     }
 
-    def __init__(self_, by_severity: RemediationGroupFindingsBySeverity, total: int, **kwargs):
+    def __init__(self_, by_severity: RemediationGroupFindingsBySeverity, query: str, total: int, **kwargs):
         """
-        Counts of the group's open findings. The counts include every finding in the group, including findings that
-        don't match ``filter[query]``.
+        The group's findings details.
 
         :param by_severity: Number of the group's findings for each value of their ``@severity`` attribute. The response includes every
             level, including levels with a count of zero.
         :type by_severity: RemediationGroupFindingsBySeverity
 
-        :param total: Number of open findings in the group.
+        :param query: Query that selects exactly the findings that the counts cover, to use with the
+            `search security findings endpoint <https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings>`_.
+            It contains the grouping definition's search, the ``@finding_type`` it covers, and one exact term for each
+            field that identifies the group, such as ``repository_id`` , ``ecosystem`` , and ``package_name`` for
+            ``package_update``. It searches for ``@status:auto_closed`` findings when the counts are of auto-closed
+            findings. For ``cloudvm.image_update`` , it matches findings with no ``@git.repository_id`` when
+            ``repository_id`` is ``unknown`` , and matches ``grouping_location`` against ``@code_location.filename`` , or
+            against ``@container_image.repository`` for findings with no file.
+        :type query: str
+
+        :param total: Number of findings in the group.
         :type total: int
         """
         super().__init__(kwargs)
 
         self_.by_severity = by_severity
+        self_.query = query
         self_.total = total
