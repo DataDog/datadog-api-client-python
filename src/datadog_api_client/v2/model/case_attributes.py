@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Dict, Union, TYPE_CHECKING
+from typing import Dict, List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -18,6 +18,7 @@ from datadog_api_client.model_utils import (
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.case_object_attributes import CaseObjectAttributes
     from datadog_api_client.v2.model.custom_attribute_value import CustomAttributeValue
+    from datadog_api_client.v2.model.case_insight import CaseInsight
     from datadog_api_client.v2.model.jira_issue import JiraIssue
     from datadog_api_client.v2.model.case_priority import CasePriority
     from datadog_api_client.v2.model.service_now_ticket import ServiceNowTicket
@@ -31,6 +32,7 @@ class CaseAttributes(ModelNormal):
     def openapi_types(_):
         from datadog_api_client.v2.model.case_object_attributes import CaseObjectAttributes
         from datadog_api_client.v2.model.custom_attribute_value import CustomAttributeValue
+        from datadog_api_client.v2.model.case_insight import CaseInsight
         from datadog_api_client.v2.model.jira_issue import JiraIssue
         from datadog_api_client.v2.model.case_priority import CasePriority
         from datadog_api_client.v2.model.service_now_ticket import ServiceNowTicket
@@ -45,6 +47,7 @@ class CaseAttributes(ModelNormal):
             "created_at": (datetime,),
             "custom_attributes": ({str: (CustomAttributeValue,)},),
             "description": (str,),
+            "insights": ([CaseInsight],),
             "jira_issue": (JiraIssue,),
             "key": (str,),
             "modified_at": (datetime, none_type),
@@ -65,6 +68,7 @@ class CaseAttributes(ModelNormal):
         "created_at": "created_at",
         "custom_attributes": "custom_attributes",
         "description": "description",
+        "insights": "insights",
         "jira_issue": "jira_issue",
         "key": "key",
         "modified_at": "modified_at",
@@ -94,6 +98,7 @@ class CaseAttributes(ModelNormal):
         created_at: Union[datetime, UnsetType] = unset,
         custom_attributes: Union[Dict[str, CustomAttributeValue], UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
+        insights: Union[List[CaseInsight], UnsetType] = unset,
         jira_issue: Union[JiraIssue, none_type, UnsetType] = unset,
         key: Union[str, UnsetType] = unset,
         modified_at: Union[datetime, none_type, UnsetType] = unset,
@@ -127,6 +132,9 @@ class CaseAttributes(ModelNormal):
 
         :param description: Description
         :type description: str, optional
+
+        :param insights: Insights attached to the work item.
+        :type insights: [CaseInsight], optional
 
         :param jira_issue: Jira issue attached to work item
         :type jira_issue: JiraIssue, none_type, optional
@@ -173,6 +181,8 @@ class CaseAttributes(ModelNormal):
             kwargs["custom_attributes"] = custom_attributes
         if description is not unset:
             kwargs["description"] = description
+        if insights is not unset:
+            kwargs["insights"] = insights
         if jira_issue is not unset:
             kwargs["jira_issue"] = jira_issue
         if key is not unset:
