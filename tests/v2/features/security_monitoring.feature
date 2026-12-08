@@ -108,7 +108,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Apply a severity override to security findings returns "Accepted" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set", "description": "Database contains sensitive data.", "value": "high"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwMC0wYmd-MDE4NjcyMDJkMzE4MDE5ODY5MGE4ZmQ2MmFlMjg0Y2M=", "type": "findings"}]}}, "type": "severity_override"}}
@@ -116,42 +116,42 @@ Feature: Security Monitoring
     Then the response status is 202 Accepted
     And the response "data.type" is equal to "severity_override"
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Apply a severity override to security findings returns "Not Found" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set", "value": "high"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "severity_override"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip-validation @team:ddoghq/k9-investigation
+  @skip-validation @team:ddoghq/k9-automation
   Scenario: Apply a severity override to security findings returns "Unprocessable Entity" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "severity_override"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Assign or unassign security findings returns "Accepted" response
     Given new "UpdateFindingsAssignee" request
     And body with value {"data": {"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0"}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "assignee"}}
     When the request is sent
     Then the response status is 202 Accepted
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Assign or unassign security findings returns "Bad Request" response
     Given new "UpdateFindingsAssignee" request
     And body with value {"data": {"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0"}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "assignee"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Assign or unassign security findings returns "Not Found" response
     Given new "UpdateFindingsAssignee" request
     And body with value {"data": {"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0"}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "assignee"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Attach security finding to a Jira issue returns "OK" response
     Given new "AttachJiraIssue" request
     And body with value {"data": {"attributes": {"jira_issue_url": "https://datadoghq-sandbox-538.atlassian.net/browse/CSMSEC-105476"}, "relationships": {"findings": {"data": [{"id": "OTQ3NjJkMmYwMTIzMzMxNTc1Y2Q4MTA5NWU0NTBmMDl-ZjE3NjMxZWVkYzBjZGI1NDY2NWY2OGQxZDk4MDY4MmI=", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}}
@@ -161,7 +161,7 @@ Feature: Security Monitoring
     And the response "data.attributes.insights" has item with field "resource_id" with value "OTQ3NjJkMmYwMTIzMzMxNTc1Y2Q4MTA5NWU0NTBmMDl-ZjE3NjMxZWVkYzBjZGI1NDY2NWY2OGQxZDk4MDY4MmI="
     And the response "data.attributes.jira_issue.result.issue_url" is equal to "https://datadoghq-sandbox-538.atlassian.net/browse/CSMSEC-105476"
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Attach security finding to a case returns "OK" response
     Given new "AttachCase" request
     And request contains "case_id" parameter with value "7d16945b-baf8-411e-ab2a-20fe43af1ea3"
@@ -172,21 +172,21 @@ Feature: Security Monitoring
     And the response "data.attributes.status_group" is equal to "SG_OPEN"
     And the response "data.attributes.insights" has item with field "resource_id" with value "ZGZhMDI3ZjdjMDM3YjJmNzcxNTlhZGMwMjdmZWNiNTZ-MTVlYTNmYWU3NjNlOTNlYTE2YjM4N2JmZmI4Yjk5N2Y="
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Attach security findings to a Jira issue returns "Bad Request" response
     Given new "AttachJiraIssue" request
     And body with value {"data": {"attributes": {"jira_issue_url": "https://datadoghq-sandbox-538.atlassian.net/browse/CSMSEC-105476"}, "relationships": {"findings": {"data": []}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Attach security findings to a Jira issue returns "Not Found" response
     Given new "AttachJiraIssue" request
     And body with value {"data": {"attributes": {"jira_issue_url": "https://datadoghq-sandbox-538.atlassian.net/browse/CSMSEC-105476"}, "relationships": {"findings": {"data": [{"id": "wrong-finding-id", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Attach security findings to a Jira issue returns "OK" response
     Given new "AttachJiraIssue" request
     And body with value {"data": {"attributes": {"jira_issue_url": "https://datadoghq-sandbox-538.atlassian.net/browse/CSMSEC-105476"}, "relationships": {"findings": {"data": [{"id": "OTQ3NjJkMmYwMTIzMzMxNTc1Y2Q4MTA5NWU0NTBmMDl-ZjE3NjMxZWVkYzBjZGI1NDY2NWY2OGQxZDk4MDY4MmI=", "type": "findings"}, {"id": "MTNjN2ZmYWMzMDIxYmU1ZDFiZDRjNWUwN2I1NzVmY2F-YTA3MzllMTUzNWM3NmEyZjdiNzEzOWM5YmViZTMzOGM=", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}}
@@ -197,49 +197,49 @@ Feature: Security Monitoring
     And the response "data.attributes.insights" has item with field "resource_id" with value "MTNjN2ZmYWMzMDIxYmU1ZDFiZDRjNWUwN2I1NzVmY2F-YTA3MzllMTUzNWM3NmEyZjdiNzEzOWM5YmViZTMzOGM="
     And the response "data.attributes.jira_issue.result.issue_url" is equal to "https://datadoghq-sandbox-538.atlassian.net/browse/CSMSEC-105476"
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Attach security findings to a Linear issue returns "Bad Request" response
     Given new "AttachLinearIssue" request
     And body with value {"data": {"attributes": {"linear_issue_url": "https://linear.app/your-workspace/issue/ENG-123"}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "linear_issues"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Attach security findings to a Linear issue returns "Not Found" response
     Given new "AttachLinearIssue" request
     And body with value {"data": {"attributes": {"linear_issue_url": "https://linear.app/your-workspace/issue/ENG-123"}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "linear_issues"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Attach security findings to a Linear issue returns "OK" response
     Given new "AttachLinearIssue" request
     And body with value {"data": {"attributes": {"linear_issue_url": "https://linear.app/your-workspace/issue/ENG-123"}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "linear_issues"}}
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Attach security findings to a ServiceNow ticket returns "Bad Request" response
     Given new "AttachServiceNowTicket" request
     And body with value {"data": {"attributes": {"servicenow_ticket_url": "https://example.service-now.com/now/nav/ui/classic/params/target/incident.do?sys_id=abcdef0123456789abcdef0123456789"}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "servicenow_tickets"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Attach security findings to a ServiceNow ticket returns "Not Found" response
     Given new "AttachServiceNowTicket" request
     And body with value {"data": {"attributes": {"servicenow_ticket_url": "https://example.service-now.com/now/nav/ui/classic/params/target/incident.do?sys_id=abcdef0123456789abcdef0123456789"}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "servicenow_tickets"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Attach security findings to a ServiceNow ticket returns "OK" response
     Given new "AttachServiceNowTicket" request
     And body with value {"data": {"attributes": {"servicenow_ticket_url": "https://example.service-now.com/now/nav/ui/classic/params/target/incident.do?sys_id=abcdef0123456789abcdef0123456789"}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "servicenow_tickets"}}
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Attach security findings to a case returns "Bad Request" response
     Given new "AttachCase" request
     And request contains "case_id" parameter with value "7d16945b-baf8-411e-ab2a-20fe43af1ea3"
@@ -247,7 +247,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Attach security findings to a case returns "Not Found" response
     Given new "AttachCase" request
     And request contains "case_id" parameter with value "wrong-case-id"
@@ -255,7 +255,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 404 Not Found
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Attach security findings to a case returns "OK" response
     Given new "AttachCase" request
     And request contains "case_id" parameter with value "7d16945b-baf8-411e-ab2a-20fe43af1ea3"
@@ -505,7 +505,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Clear the severity override of security findings returns "Accepted" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "clear"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwMC0wYmd-MDE4NjcyMDJkMzE4MDE5ODY5MGE4ZmQ2MmFlMjg0Y2M=", "type": "findings"}]}}, "type": "severity_override"}}
@@ -602,7 +602,7 @@ Feature: Security Monitoring
     And the response "data.attributes.type_name" is equal to "datadog_security_monitoring_suppression"
     And the response "data.attributes.resource_id" is equal to "abc-123"
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Create Jira issue for security finding returns "Created" response
     Given new "CreateJiraIssues" request
     And body with value {"data": [{"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "YmNlZmJhYTcyMDU5ZDk0ZDhiNjRmNGI0NDk4MDdiNzN-MDJlMjg0NzNmYzJiODY2MzJkNjU0OTI4NmVhZTUyY2U=", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}]}
@@ -618,7 +618,7 @@ Feature: Security Monitoring
     And the response "data[0].attributes.insights[0].type" is equal to "SECURITY_FINDING"
     And the response "data[0].attributes.jira_issue.status" is equal to "COMPLETED"
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Create Jira issue for security findings returns "Created" response
     Given new "CreateJiraIssues" request
     And body with value {"data": [{"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "a3ZoLXNjbS14eXV-aS0wNWY5MGYwMGE4NDg2ODdlOA==", "type": "findings"}, {"id": "eWswLWJsdC1hZm5-aS0wMjRlYTgwMzVkZTU1MGIwYQ==", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}]}
@@ -636,14 +636,14 @@ Feature: Security Monitoring
     And the response "data[0].attributes.insights[0].type" is equal to "SECURITY_FINDING"
     And the response "data[0].attributes.jira_issue.status" is equal to "COMPLETED"
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Create Jira issues for security findings returns "Bad Request" response
     Given new "CreateJiraIssues" request
     And body with value {"data": [{"attributes": {}, "relationships": {"findings": {"data": []}, "project": {"data": {"id": "7f198869-c7ef-4afc-97cf-da5cdc13b5c3", "type": "projects"}}}, "type": "jira_issues"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Create Jira issues for security findings returns "Created" response
     Given new "CreateJiraIssues" request
     And body with value {"data": [{"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "eWswLWJsdC1hZm5-aS0wMjRlYTgwMzVkZTU1MGIwYQ==", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}, {"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "a3ZoLXNjbS14eXV-aS0wNWY5MGYwMGE4NDg2ODdlOA==", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "jira_issues"}]}
@@ -667,49 +667,49 @@ Feature: Security Monitoring
     And the response "data[1].attributes.insights[0].type" is equal to "SECURITY_FINDING"
     And the response "data[1].attributes.jira_issue.status" is equal to "COMPLETED"
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Create Jira issues for security findings returns "Not Found" response
     Given new "CreateJiraIssues" request
     And body with value {"data": [{"attributes": {}, "relationships": {"findings": {"data": [{"id": "ZGZhMDI3ZjdjMDM3YjJmNzcxNTlhZGMwMjdmZWNiNTZ-MTVlYTNmYWU3NjNlOTNlYTE2YjM4N2JmZmI4Yjk5N2Y=", "type": "findings"}]}, "project": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "projects"}}}, "type": "jira_issues"}]}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create Linear issues for security findings returns "Bad Request" response
     Given new "CreateLinearIssues" request
     And body with value {"data": [{"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0", "description": "A description of the Linear issue.", "label_ids": ["a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"], "linear_project_id": "d4c3b2a1-6f5e-8b7a-0d9c-2f1e4a3b6c5d", "priority": "NOT_DEFINED", "title": "A title for the Linear issue."}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "linear_issues"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create Linear issues for security findings returns "Created" response
     Given new "CreateLinearIssues" request
     And body with value {"data": [{"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0", "description": "A description of the Linear issue.", "label_ids": ["a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"], "linear_project_id": "d4c3b2a1-6f5e-8b7a-0d9c-2f1e4a3b6c5d", "priority": "NOT_DEFINED", "title": "A title for the Linear issue."}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "linear_issues"}]}
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create Linear issues for security findings returns "Not Found" response
     Given new "CreateLinearIssues" request
     And body with value {"data": [{"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0", "description": "A description of the Linear issue.", "label_ids": ["a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"], "linear_project_id": "d4c3b2a1-6f5e-8b7a-0d9c-2f1e4a3b6c5d", "priority": "NOT_DEFINED", "title": "A title for the Linear issue."}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "linear_issues"}]}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create ServiceNow tickets for security findings returns "Bad Request" response
     Given new "CreateServiceNowTickets" request
     And body with value {"data": [{"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0", "description": "A description of the ServiceNow ticket.", "priority": "NOT_DEFINED", "title": "A title for the ServiceNow ticket."}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "servicenow_tickets"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create ServiceNow tickets for security findings returns "Created" response
     Given new "CreateServiceNowTickets" request
     And body with value {"data": [{"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0", "description": "A description of the ServiceNow ticket.", "priority": "NOT_DEFINED", "title": "A title for the ServiceNow ticket."}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "servicenow_tickets"}]}
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create ServiceNow tickets for security findings returns "Not Found" response
     Given new "CreateServiceNowTickets" request
     And body with value {"data": [{"attributes": {"assignee_id": "f315bdaf-9ee7-4808-a9c1-99c15bf0f4d0", "description": "A description of the ServiceNow ticket.", "priority": "NOT_DEFINED", "title": "A title for the ServiceNow ticket."}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}, "project": {"data": {"id": "aeadc05e-98a8-11ec-ac2c-da7ad0900001", "type": "projects"}}}, "type": "servicenow_tickets"}]}
@@ -1187,7 +1187,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Create case for security finding returns "Created" response
     Given new "CreateCases" request
     And body with value {"data": [{"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "YjdhNDM3N2QyNTFjYmUwYTY3NDdhMTg0YTk2Yjg5MDl-ZjNmMzAwOTFkZDNhNGQzYzI0MzgxNTk4MjRjZmE2NzE=", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "cases"}]}
@@ -1202,7 +1202,7 @@ Feature: Security Monitoring
     And the response "data[0].attributes.insights[0].resource_id" is equal to "YjdhNDM3N2QyNTFjYmUwYTY3NDdhMTg0YTk2Yjg5MDl-ZjNmMzAwOTFkZDNhNGQzYzI0MzgxNTk4MjRjZmE2NzE="
     And the response "data[0].attributes.insights[0].type" is equal to "SECURITY_FINDING"
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Create case for security findings returns "Created" response
     Given new "CreateCases" request
     And body with value {"data": [{"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "ZTd5LWNuYi1seWV-aS0wMjI2NGZjZjRmZWQ5ODMyMg==", "type": "findings"}, {"id": "c2FuLXhyaS1kZnN-aS0wODM3MjVhMTM2MDExNzNkOQ==", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "cases"}]}
@@ -1219,14 +1219,14 @@ Feature: Security Monitoring
     And the response "data[0].attributes.insights[0].resource_id" is equal to "ZTd5LWNuYi1seWV-aS0wMjI2NGZjZjRmZWQ5ODMyMg=="
     And the response "data[0].attributes.insights[0].type" is equal to "SECURITY_FINDING"
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Create cases for security findings returns "Bad Request" response
     Given new "CreateCases" request
     And body with value {"data": [{"attributes": {}, "relationships": {"findings": {"data": []}, "project": {"data": {"id": "7f198869-c7ef-4afc-97cf-da5cdc13b5c3", "type": "projects"}}}, "type": "cases"}]}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Create cases for security findings returns "Created" response
     Given new "CreateCases" request
     And body with value {"data": [{"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "YjdhNDM3N2QyNTFjYmUwYTY3NDdhMTg0YTk2Yjg5MDl-ZjNmMzAwOTFkZDNhNGQzYzI0MzgxNTk4MjRjZmE2NzE=", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "cases"}, {"attributes": {"title": "A title", "description": "A description"}, "relationships": {"findings": {"data": [{"id": "OGRlMDIwYzk4MjFmZTZiNTQwMzk2ZjUxNzg0MDc0NjR-MTk3Yjk4MDI4ZDQ4YzI2ZGZiMWJmMTNhNDEwZGZkYWI=", "type": "findings"}]}, "project": {"data": {"id": "959a6f71-bac8-4027-b1d3-2264f569296f", "type": "projects"}}}, "type": "cases"}]}
@@ -1248,7 +1248,7 @@ Feature: Security Monitoring
     And the response "data[1].attributes.insights[0].resource_id" is equal to "OGRlMDIwYzk4MjFmZTZiNTQwMzk2ZjUxNzg0MDc0NjR-MTk3Yjk4MDI4ZDQ4YzI2ZGZiMWJmMTNhNDEwZGZkYWI="
     And the response "data[1].attributes.insights[0].type" is equal to "SECURITY_FINDING"
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Create cases for security findings returns "Not Found" response
     Given new "CreateCases" request
     And body with value {"data": [{"attributes": {}, "relationships": {"findings": {"data": [{"id": "ZGZhMDI3ZjdjMDM3YjJmNzcxNTlhZGMwMjdmZWNiNTZ-MTVlYTNmYWU3NjNlOTNlYTE2YjM4N2JmZmI4Yjk5N2Y=", "type": "findings"}]}, "project": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "projects"}}}, "type": "cases"}]}
@@ -1693,21 +1693,21 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Detach security findings from their case returns "Bad Request" response
     Given new "DetachCase" request
     And body with value {"data": {"relationships": {"findings": {"data": []}}, "type": "cases"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Detach security findings from their case returns "No Content" response
     Given new "DetachCase" request
     And body with value {"data": {"relationships": {"findings": {"data": [{"id": "YzM2MTFjYzcyNmY0Zjg4MTAxZmRlNjQ1MWU1ZGQwYzR-YzI5NzE5Y2Y4MzU4ZjliNzhkNjYxNTY0ODIzZDQ2YTM=", "type": "findings"}]}}, "type": "cases"}}
     When the request is sent
     Then the response status is 204 No Content
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Detach security findings from their case returns "Not Found" response
     Given new "DetachCase" request
     And body with value {"data": {"relationships": {"findings": {"data": [{"id": "wrong-finding-id", "type": "findings"}]}}, "type": "cases"}}
@@ -3299,77 +3299,77 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Mute or unmute security findings returns "Accepted" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1778721573794, "is_muted": true, "reason": "PENDING_FIX"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 202 Accepted
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Mute or unmute security findings returns "Bad Request" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1778721573794, "is_muted": true, "reason": "PENDING_FIX"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Mute or unmute security findings returns "Not Found" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1778721573794, "is_muted": true, "reason": "PENDING_FIX"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Mute or unmute security findings returns "Unprocessable Entity" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1778721573794, "is_muted": true, "reason": "PENDING_FIX"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Mute security findings returns "Accepted" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1778721573794, "is_muted": true, "reason": "RISK_ACCEPTED"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwMC0wYmd-MDE4NjcyMDJkMzE4MDE5ODY5MGE4ZmQ2MmFlMjg0Y2M=", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 202 Accepted
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Mute security findings returns "Not Found" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1778721573794, "is_muted": true, "reason": "RISK_ACCEPTED"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Mute security findings returns "Unprocessable Entity" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "To be resolved later.", "expire_at": 1, "is_muted": true, "reason": "RISK_ACCEPTED"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Override the severity of security findings returns "Accepted" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set", "description": "Database contains sensitive data.", "value": "high"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "severity_override"}}
     When the request is sent
     Then the response status is 202 Accepted
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Override the severity of security findings returns "Bad Request" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set", "description": "Database contains sensitive data.", "value": "high"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "severity_override"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Override the severity of security findings returns "Not Found" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set", "description": "Database contains sensitive data.", "value": "high"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "severity_override"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/k9-investigation
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Override the severity of security findings returns "Unprocessable Entity" response
     Given new "UpdateFindingsSeverity" request
     And body with value {"data": {"attributes": {"severity": {"action": "set", "description": "Database contains sensitive data.", "value": "high"}}, "id": "00000000-0000-0000-0000-000000000001", "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "severity_override"}}
@@ -3698,7 +3698,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Search remediation groups filtered by host and container vulnerabilities returns "OK" response
     Given operation "SearchRemediationGroups" enabled
     And new "SearchRemediationGroups" request
@@ -3709,7 +3709,7 @@ Feature: Security Monitoring
     And the response "data[0].attributes.image_update.repository_id" is equal to "github.com/acme/api"
     And the response "data[1].attributes.image_update.repository_id" is equal to "unknown"
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Search remediation groups filtered by status and assignee returns "OK" response
     Given operation "SearchRemediationGroups" enabled
     And new "SearchRemediationGroups" request
@@ -3721,7 +3721,7 @@ Feature: Security Monitoring
     And the response "data[1].attributes.status" is equal to "triage"
     And the response "data[1].attributes.findings.query" is equal to "@package.dependency_type:direct @remediation.is_available:true @advisory.type:component_with_known_vulnerability -@git.is_default_branch:false @status:open @git.repository_id:* @remediation.recommended.name:* @package.declaration.block.filename:* @finding_type:(library_vulnerability) @git.repository_id:\"github.com/acme/web\" @vulnerability.stack.ecosystem:\"npm\" @remediation.recommended.name:\"minimist\""
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Search remediation groups returns "Bad Request" response
     Given operation "SearchRemediationGroups" enabled
     And new "SearchRemediationGroups" request
@@ -3729,14 +3729,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @replay-only @team:ddoghq/k9-investigation
+  @replay-only @team:ddoghq/k9-automation
   Scenario: Search remediation groups returns "OK" response
     Given operation "SearchRemediationGroups" enabled
     And new "SearchRemediationGroups" request
     When the request is sent
     Then the response status is 200 OK
 
-  @replay-only @team:ddoghq/k9-investigation @with-pagination
+  @replay-only @team:ddoghq/k9-automation @with-pagination
   Scenario: Search remediation groups returns "OK" response with pagination
     Given operation "SearchRemediationGroups" enabled
     And new "SearchRemediationGroups" request
@@ -3895,21 +3895,21 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Unmute security findings returns "Accepted" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "Resolved.", "is_muted": false, "reason": "NO_PENDING_FIX"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwMC0wYmd-MDE4NjcyMDJkMzE4MDE5ODY5MGE4ZmQ2MmFlMjg0Y2M=", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 202 Accepted
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Unmute security findings returns "Not Found" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "Resolved.", "is_muted": false, "reason": "NO_PENDING_FIX"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/k9-investigation
+  @team:ddoghq/k9-automation
   Scenario: Unmute security findings returns "Unprocessable Entity" response
     Given new "MuteSecurityFindings" request
     And body with value {"data": {"attributes": {"mute": {"description": "Resolved.", "is_muted": false, "reason": "RISK_ACCEPTED"}}, "relationships": {"findings": {"data": [{"id": "ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==", "type": "findings"}]}}, "type": "mute"}}
