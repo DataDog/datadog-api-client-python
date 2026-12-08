@@ -30,7 +30,7 @@ class IssueWatchesRelationship(ModelNormal):
 
     def __init__(self_, data: List[IssueWatchReference], **kwargs):
         """
-        Relationship between the issue and its active watches. Returned when ``watches`` is included and the issue has an active watch.
+        Relationship between the issue and its active watches.
 
         :param data: Array of active watches on the issue.
         :type data: [IssueWatchReference]

@@ -71,13 +71,14 @@ class IssueRelationships(ModelNormal):
         **kwargs,
     ):
         """
-        Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+        Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+        Bits AI investigation. The response omits a relationship the issue doesn't have, except ``samples`` , which is
+        empty when the issue has no curated samples.
 
         :param assignee: Relationship between the issue and assignee.
         :type assignee: IssueAssigneeRelationship, optional
 
-        :param bits_investigation: Bits AI investigation linked to the issue, returned when ``bits_investigation`` is requested
-            in the ``include`` query parameter.
+        :param bits_investigation: Bits AI investigation linked to the issue.
         :type bits_investigation: IssueBitsInvestigationRelationship, optional
 
         :param case: Relationship between the issue and case.
@@ -89,7 +90,7 @@ class IssueRelationships(ModelNormal):
             ``GET /api/v2/cases/{case_id}/timelines`` , where ``case_id`` is the ID in the ``case`` relationship.
         :type lifecycle: IssueLifecycleRelationship, optional
 
-        :param pull_requests: Relationship between the issue and its linked pull requests. Returned when ``pull_requests`` is included and the issue has linked pull requests.
+        :param pull_requests: Relationship between the issue and its linked pull requests.
         :type pull_requests: IssuePullRequestsRelationship, optional
 
         :param samples: Relationship between the issue and its curated error samples.
@@ -98,7 +99,7 @@ class IssueRelationships(ModelNormal):
         :param team_owners: Relationship between the issue and teams.
         :type team_owners: IssueTeamOwnersRelationship, optional
 
-        :param watches: Relationship between the issue and its active watches. Returned when ``watches`` is included and the issue has an active watch.
+        :param watches: Relationship between the issue and its active watches.
         :type watches: IssueWatchesRelationship, optional
         """
         if assignee is not unset:
