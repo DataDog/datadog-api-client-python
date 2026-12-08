@@ -732,7 +732,7 @@ class CloudAuthenticationApi:
     ) -> AWSCloudAuthIntakeMappingResponse:
         """Create an AWS cloud authentication intake mapping.
 
-        Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog. Patterns that conflict with existing intake or persona mappings are rejected.
+        Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog, and managed API key rotation must be enabled for the organization. Patterns that conflict with existing intake or persona mappings are rejected.
 
         :type body: AWSCloudAuthIntakeMappingCreateRequest
         :rtype: AWSCloudAuthIntakeMappingResponse
@@ -797,8 +797,8 @@ class CloudAuthenticationApi:
         """Create a Custom OIDC intake mapping.
 
         Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC
-        provider submit telemetry when their claims match the mapping. Custom OIDC authentication
-        must be enabled for the organization.
+        provider submit telemetry when their claims match the mapping. Both Custom OIDC authentication
+        and managed API key rotation must be enabled for the organization.
 
         :type body: OIDCCloudAuthIntakeMappingCreateRequest
         :rtype: OIDCCloudAuthIntakeMappingResponse
