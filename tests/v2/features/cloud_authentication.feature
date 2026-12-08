@@ -160,7 +160,7 @@ Feature: Cloud Authentication
     When the request is sent
     Then the response status is 409 Conflict
 
-  @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
+  @skip-terraform-config @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Create an AWS cloud authentication intake mapping returns "Created" response
     Given there is an integrated AWS test account for WIF
     And operation "CreateAWSCloudAuthIntakeMapping" enabled
