@@ -103,6 +103,62 @@
     },
     {
       "feature": "RUM",
+      "frozen_at": "2026-12-04T16:56:19.745Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/query/timeseries/aggregate",
+            "query": [
+              [
+                "aggregations",
+                "min,max"
+              ],
+              [
+                "application_id",
+                "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+              ],
+              [
+                "from",
+                "1785924000000"
+              ],
+              [
+                "session_id",
+                "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+              ],
+              [
+                "timeseries_name",
+                "cpu"
+              ],
+              [
+                "to",
+                "1785924001000"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"976c28dcf17a5aa7\",\"type\":\"timeseries_aggregate\",\"attributes\":{\"aggregations\":{},\"count\":0,\"name\":\"cpu\",\"schema\":\"object-v2\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Aggregate RUM session timeseries returns \"Successful response\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
       "frozen_at": "2026-12-07T10:56:07.609Z",
       "interactions": [
         {
@@ -1213,6 +1269,58 @@
         }
       ],
       "scenario": "List source maps returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "frozen_at": "2026-12-04T16:56:22.673Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/query/timeseries",
+            "query": [
+              [
+                "application_id",
+                "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+              ],
+              [
+                "from",
+                "1785924000000"
+              ],
+              [
+                "session_id",
+                "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+              ],
+              [
+                "timeseries_name",
+                "cpu"
+              ],
+              [
+                "to",
+                "1785924001000"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"43ee4d82e15353d0\",\"type\":\"timeseries\",\"attributes\":{\"data\":{\"timestamps\":[],\"values\":{}},\"name\":\"cpu\",\"schema\":\"object-v2\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Query RUM session timeseries returns \"Successful response\" response",
       "version": "v2"
     },
     {
