@@ -14,7 +14,7 @@ from typing import ClassVar
 
 class TeamHierarchyMemberTeamType(ModelSimple):
     """
-    Requested team resource type.
+    Team resource type.
 
     :param value: If omitted defaults to "teams". Must be one of ["teams"].
     :type value: str

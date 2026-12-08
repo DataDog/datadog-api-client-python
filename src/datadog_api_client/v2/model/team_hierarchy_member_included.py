@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class TeamHierarchyMemberIncluded(ModelComposed):
     def __init__(self, **kwargs):
         """
-        An included user or the requested team, distinguished by resource type.
+        An included user or team, distinguished by resource type.
 
         :param attributes: Attributes of user object returned by the API.
         :type attributes: UserAttributes

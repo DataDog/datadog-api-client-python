@@ -60,7 +60,7 @@ class TeamHierarchyMembersResponse(ModelNormal):
         :param data: Membership relationships for users who belong to the requested team or inherit membership through its descendant teams. Each user appears once, even if they belong to multiple teams in the hierarchy. Each relationship identifies the user and requested team, and indicates whether the user is a direct member of the requested team.
         :type data: [TeamHierarchyMember]
 
-        :param included: Requested users and the team. May be absent when the result is empty, even if requested.
+        :param included: Requested users and the requested team. The team is included at most once, and descendant teams are not included. May be absent when the result is empty, even if requested.
         :type included: [TeamHierarchyMemberIncluded], optional
 
         :param links: Page navigation links. Unavailable links are omitted.

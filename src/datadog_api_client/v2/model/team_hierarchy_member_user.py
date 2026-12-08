@@ -37,7 +37,7 @@ class TeamHierarchyMemberUser(ModelNormal):
 
     def __init__(self_, attributes: UserAttributes, id: UUID, type: UsersType, **kwargs):
         """
-        A user included in the hierarchy members response.
+        An included user.
 
         :param attributes: Attributes of user object returned by the API.
         :type attributes: UserAttributes
