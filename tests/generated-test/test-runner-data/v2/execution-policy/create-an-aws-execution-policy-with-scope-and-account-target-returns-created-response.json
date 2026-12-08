@@ -1,0 +1,59 @@
+{
+  "api": "ExecutionPolicy",
+  "expected_status": 201,
+  "feature": "Execution Policy",
+  "id": "v2/Execution Policy/Create an AWS execution policy with scope and account target returns \"Created\" response",
+  "operation_id": "CreateExecutionPolicy",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ExecutionPolicyCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "action_pattern": {
+              "action_fqns": [
+                "com.datadoghq.aws.s3.listS3Buckets"
+              ],
+              "integration": "INTEGRATION_AWS"
+            },
+            "effect": "deny",
+            "name": "Cassette AWS Execution Policy {{ unique_lower_alnum }}",
+            "scope": {
+              "aws": {
+                "rules": [
+                  {
+                    "target_regions": [
+                      "us-east-1"
+                    ]
+                  }
+                ]
+              }
+            },
+            "targets": [
+              {
+                "agent_tags": [
+                  "aws_integration_id:34d69378-e778-4bfc-a513-4c8b49ca2676"
+                ],
+                "name": "Test AWS account"
+              }
+            ]
+          },
+          "type": "execution_policy"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/actions/execution-policies"
+  },
+  "scenario": "Create an AWS execution policy with scope and account target returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
