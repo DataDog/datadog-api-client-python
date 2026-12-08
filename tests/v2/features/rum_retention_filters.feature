@@ -165,6 +165,30 @@ Feature: Rum Retention Filters
     Then the response status is 200 OK
 
   @team:ddoghq/rum-backend
+  Scenario: List RUM retention filter recommendations returns "Bad Request" response
+    Given new "ListRUMRetentionFilterRecommendations" request
+    And request contains "application_id" parameter with value "invalid-application-id"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/rum-backend
+  Scenario: List RUM retention filter recommendations returns "Not Found" response
+    Given new "ListRUMRetentionFilterRecommendations" request
+    And request contains "application_id" parameter with value "{{ uuid }}"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/rum-backend
+  Scenario: List RUM retention filter recommendations returns "OK" response
+    Given there is a valid "rum_application" in the system
+    And new "ListRUMRetentionFilterRecommendations" request
+    And request contains "application_id" parameter from "rum_application.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].type" is equal to "rum_retention_filter_recommendation"
+    And the response "data[0].attributes.source" is equal to "static"
+
+  @team:ddoghq/rum-backend
   Scenario: Order RUM retention filters returns "Bad Request" response
     Given new "OrderRetentionFilters" request
     And request contains "app_id" parameter with value "1d4b9c34-7ac4-423a-91cf-9902d926e9b3"
