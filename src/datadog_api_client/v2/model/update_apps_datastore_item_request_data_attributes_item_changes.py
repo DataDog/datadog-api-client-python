@@ -46,6 +46,8 @@ class UpdateAppsDatastoreItemRequestDataAttributesItemChanges(ModelNormal):
     def __init__(self_, ops_set: Union[Dict[str, Any], UnsetType] = unset, **kwargs):
         """
         Changes to apply to a datastore item using set operations.
+        Top-level keys other than ``ops_set`` are treated as implicit set operations, so ``{"status": "active"}`` is equivalent to ``{"ops_set": {"status": "active"}}``.
+        Keys starting with ``ops_`` other than ``ops_set`` are rejected.
 
         :param ops_set: Set operation that contains key-value pairs to set on the datastore item.
         :type ops_set: {str: (bool, date, datetime, dict, float, int, list, str, UUID, none_type,)}, optional
