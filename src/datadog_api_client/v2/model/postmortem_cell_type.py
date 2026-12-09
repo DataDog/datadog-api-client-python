@@ -16,14 +16,14 @@ class PostmortemCellType(ModelSimple):
     """
     The postmortem cell resource type.
 
-    :param value: If omitted defaults to "markdown". Must be one of ["markdown"].
+    :param value: If omitted defaults to "notebook_cells". Must be one of ["notebook_cells"].
     :type value: str
     """
 
     allowed_values = {
-        "markdown",
+        "notebook_cells",
     }
-    MARKDOWN: ClassVar["PostmortemCellType"]
+    NOTEBOOK_CELLS: ClassVar["PostmortemCellType"]
 
     @cached_property
     def openapi_types(_):
@@ -32,4 +32,4 @@ class PostmortemCellType(ModelSimple):
         }
 
 
-PostmortemCellType.MARKDOWN = PostmortemCellType("markdown")
+PostmortemCellType.NOTEBOOK_CELLS = PostmortemCellType("notebook_cells")

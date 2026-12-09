@@ -3,34 +3,44 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
-    unset,
-    UnsetType,
 )
+
+
+if TYPE_CHECKING:
+    from datadog_api_client.v2.model.postmortem_cell_definition_type import PostmortemCellDefinitionType
 
 
 class PostmortemCellDefinition(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.postmortem_cell_definition_type import PostmortemCellDefinitionType
+
         return {
-            "content": (str,),
+            "text": (str,),
+            "type": (PostmortemCellDefinitionType,),
         }
 
     attribute_map = {
-        "content": "content",
+        "text": "text",
+        "type": "type",
     }
 
-    def __init__(self_, content: Union[str, UnsetType] = unset, **kwargs):
+    def __init__(self_, text: str, type: PostmortemCellDefinitionType, **kwargs):
         """
-        Definition of a postmortem cell
+        Definition of a postmortem Markdown cell
 
-        :param content: The content of the cell in markdown format
-        :type content: str, optional
+        :param text: The content of the cell in Markdown format
+        :type text: str
+
+        :param type: The type of the postmortem cell's content.
+        :type type: PostmortemCellDefinitionType
         """
-        if content is not unset:
-            kwargs["content"] = content
         super().__init__(kwargs)
+
+        self_.text = text
+        self_.type = type
