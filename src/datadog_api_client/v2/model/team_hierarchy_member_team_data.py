@@ -38,7 +38,7 @@ class TeamHierarchyMemberTeamData(ModelNormal):
         :param id: UUID of the team.
         :type id: UUID
 
-        :param type: Requested team resource type.
+        :param type: Team resource type.
         :type type: TeamHierarchyMemberTeamType
         """
         super().__init__(kwargs)

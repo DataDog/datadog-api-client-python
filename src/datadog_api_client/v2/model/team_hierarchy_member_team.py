@@ -45,15 +45,15 @@ class TeamHierarchyMemberTeam(ModelNormal):
         **kwargs,
     ):
         """
-        The requested team, included at most once. Descendant teams are not included.
+        An included team.
 
-        :param attributes: Available attributes of the requested team.
+        :param attributes: Available attributes of the team.
         :type attributes: TeamHierarchyMemberTeamAttributes, optional
 
-        :param id: UUID of the requested team.
+        :param id: UUID of the team.
         :type id: UUID
 
-        :param type: Requested team resource type.
+        :param type: Team resource type.
         :type type: TeamHierarchyMemberTeamType
         """
         if attributes is not unset:

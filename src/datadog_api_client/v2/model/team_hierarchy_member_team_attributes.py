@@ -28,7 +28,7 @@ class TeamHierarchyMemberTeamAttributes(ModelNormal):
 
     def __init__(self_, handle: Union[str, UnsetType] = unset, name: Union[str, UnsetType] = unset, **kwargs):
         """
-        Available attributes of the requested team.
+        Available attributes of the team.
 
         :param handle: Handle of the team.
         :type handle: str, optional
