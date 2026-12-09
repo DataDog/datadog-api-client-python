@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_input_type import (
         SecurityMonitoringBatchMigrationResourceInputType,
     )
+    from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_log_coverage import (
+        SecurityMonitoringBatchMigrationResourceLogCoverage,
+    )
     from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_output import (
         SecurityMonitoringBatchMigrationResourceOutput,
     )
@@ -33,6 +36,9 @@ class SecurityMonitoringBatchMigrationResourceAttributes(ModelNormal):
     def openapi_types(_):
         from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_input_type import (
             SecurityMonitoringBatchMigrationResourceInputType,
+        )
+        from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_log_coverage import (
+            SecurityMonitoringBatchMigrationResourceLogCoverage,
         )
         from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_output import (
             SecurityMonitoringBatchMigrationResourceOutput,
@@ -50,6 +56,7 @@ class SecurityMonitoringBatchMigrationResourceAttributes(ModelNormal):
             "input_type": (SecurityMonitoringBatchMigrationResourceInputType,),
             "last_updated_at": (datetime,),
             "last_updated_by": (str,),
+            "log_coverage": (SecurityMonitoringBatchMigrationResourceLogCoverage,),
             "name": (str,),
             "output": (SecurityMonitoringBatchMigrationResourceOutput,),
             "output_type": (str,),
@@ -66,6 +73,7 @@ class SecurityMonitoringBatchMigrationResourceAttributes(ModelNormal):
         "input_type": "inputType",
         "last_updated_at": "lastUpdatedAt",
         "last_updated_by": "lastUpdatedBy",
+        "log_coverage": "logCoverage",
         "name": "name",
         "output": "output",
         "output_type": "outputType",
@@ -87,6 +95,7 @@ class SecurityMonitoringBatchMigrationResourceAttributes(ModelNormal):
         created_by: Union[str, UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
         last_updated_by: Union[str, UnsetType] = unset,
+        log_coverage: Union[SecurityMonitoringBatchMigrationResourceLogCoverage, none_type, UnsetType] = unset,
         rule_id: Union[str, UnsetType] = unset,
         **kwargs,
     ):
@@ -120,6 +129,9 @@ class SecurityMonitoringBatchMigrationResourceAttributes(ModelNormal):
             or the name of a system actor.
         :type last_updated_by: str, optional
 
+        :param log_coverage: How many of the logs the translated rule matches are analyzed by Cloud SIEM.
+        :type log_coverage: SecurityMonitoringBatchMigrationResourceLogCoverage, none_type, optional
+
         :param name: The name of the resource.
         :type name: str
 
@@ -146,6 +158,8 @@ class SecurityMonitoringBatchMigrationResourceAttributes(ModelNormal):
             kwargs["description"] = description
         if last_updated_by is not unset:
             kwargs["last_updated_by"] = last_updated_by
+        if log_coverage is not unset:
+            kwargs["log_coverage"] = log_coverage
         if rule_id is not unset:
             kwargs["rule_id"] = rule_id
         super().__init__(kwargs)
