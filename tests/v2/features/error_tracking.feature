@@ -8,6 +8,27 @@ Feature: Error Tracking
     And a valid "appKeyAuth" key in the system
     And an instance of "ErrorTracking" API
 
+  @skip @team:ddoghq/error-tracking
+  Scenario: Get the Error Tracking ingestion summary returns "Bad Request" response
+    Given operation "GetErrorTrackingIngestionSummary" enabled
+    And new "GetErrorTrackingIngestionSummary" request
+    And request contains "filter[from]" parameter with value {{ timestamp("now") }}000
+    And request contains "filter[to]" parameter with value {{ timestamp("now - 1h") }}000
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Get the Error Tracking ingestion summary returns "OK" response
+    Given operation "GetErrorTrackingIngestionSummary" enabled
+    And new "GetErrorTrackingIngestionSummary" request
+    And request contains "filter[from]" parameter with value {{ timestamp("now - 1h") }}000
+    And request contains "filter[to]" parameter with value {{ timestamp("now") }}000
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "error_tracking_ingestion_summary"
+    And the response "data.attributes" has field "tracked_errors"
+    And the response "data.attributes" has field "skipped_errors"
+
   @team:ddoghq/error-tracking
   Scenario: Get the details of an error tracking issue returns "Bad Request" response
     Given new "GetIssue" request
@@ -98,6 +119,22 @@ Feature: Error Tracking
     And the response "data.id" is equal to "{{ issue.id }}"
     And the response "data.type" is equal to "error_tracking_issue_impact"
     And the response "data.attributes" has field "error_counts"
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: List Error Tracking skip reasons returns "Bad Request" response
+    Given operation "ListErrorTrackingSkipReasons" enabled
+    And new "ListErrorTrackingSkipReasons" request
+    And request contains "filter[source]" parameter with value ["invalid-source"]
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: List Error Tracking skip reasons returns "OK" response
+    Given operation "ListErrorTrackingSkipReasons" enabled
+    And new "ListErrorTrackingSkipReasons" request
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].type" is equal to "error_tracking_skip_reason"
 
   @generated @skip @team:ddoghq/error-tracking
   Scenario: Remove the assignee of an issue returns "Bad Request" response

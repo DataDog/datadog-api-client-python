@@ -11,6 +11,9 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
+from datadog_api_client.v2.model.error_tracking_skip_reasons_response import ErrorTrackingSkipReasonsResponse
+from datadog_api_client.v2.model.error_tracking_ingestion_source import ErrorTrackingIngestionSource
+from datadog_api_client.v2.model.error_tracking_ingestion_summary_response import ErrorTrackingIngestionSummaryResponse
 from datadog_api_client.v2.model.issues_search_response import IssuesSearchResponse
 from datadog_api_client.v2.model.search_issues_include_query_parameter_item import SearchIssuesIncludeQueryParameterItem
 from datadog_api_client.v2.model.issues_search_request import IssuesSearchRequest
@@ -52,6 +55,46 @@ class ErrorTrackingApi:
             },
             headers_map={
                 "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_error_tracking_ingestion_summary_endpoint = _Endpoint(
+            settings={
+                "response_type": (ErrorTrackingIngestionSummaryResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/ingestion/summary",
+                "operation_id": "get_error_tracking_ingestion_summary",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_from": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[from]",
+                    "location": "query",
+                },
+                "filter_to": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[to]",
+                    "location": "query",
+                },
+                "filter_query": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[query]",
+                    "location": "query",
+                },
+                "filter_source": {
+                    "openapi_types": ([ErrorTrackingIngestionSource],),
+                    "attribute": "filter[source]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
             },
             api_client=api_client,
         )
@@ -118,6 +161,35 @@ class ErrorTrackingApi:
                     "openapi_types": (int,),
                     "attribute": "filter[to]",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_error_tracking_skip_reasons_endpoint = _Endpoint(
+            settings={
+                "response_type": (ErrorTrackingSkipReasonsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/ingestion/skip_reasons",
+                "operation_id": "list_error_tracking_skip_reasons",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_id": {
+                    "openapi_types": ([str],),
+                    "attribute": "filter[id]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "filter_source": {
+                    "openapi_types": ([ErrorTrackingIngestionSource],),
+                    "attribute": "filter[source]",
+                    "location": "query",
+                    "collection_format": "csv",
                 },
             },
             headers_map={
@@ -247,6 +319,43 @@ class ErrorTrackingApi:
 
         return self._delete_issue_assignee_endpoint.call_with_http_info(**kwargs)
 
+    def get_error_tracking_ingestion_summary(
+        self,
+        filter_from: int,
+        filter_to: int,
+        *,
+        filter_query: Union[str, UnsetType] = unset,
+        filter_source: Union[List[ErrorTrackingIngestionSource], UnsetType] = unset,
+    ) -> ErrorTrackingIngestionSummaryResponse:
+        """Get the Error Tracking ingestion summary.
+
+        Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event
+        search queries for each entry.
+        The response omits sources that you don't have read access to.
+
+        :param filter_from: Start of the time window, in milliseconds since the Unix epoch. Must be before ``filter[to]``.
+        :type filter_from: int
+        :param filter_to: End of the time window, in milliseconds since the Unix epoch.
+        :type filter_to: int
+        :param filter_query: Event search query to scope the ingestion summary.
+        :type filter_query: str, optional
+        :param filter_source: Comma-separated list of sources to include. Allowed values are ``apm`` , ``logs`` , ``rum`` , and ``llmobs``.
+        :type filter_source: [ErrorTrackingIngestionSource], optional
+        :rtype: ErrorTrackingIngestionSummaryResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["filter_from"] = filter_from
+
+        kwargs["filter_to"] = filter_to
+
+        if filter_query is not unset:
+            kwargs["filter_query"] = filter_query
+
+        if filter_source is not unset:
+            kwargs["filter_source"] = filter_source
+
+        return self._get_error_tracking_ingestion_summary_endpoint.call_with_http_info(**kwargs)
+
     def get_issue(
         self,
         issue_id: str,
@@ -312,6 +421,32 @@ class ErrorTrackingApi:
         kwargs["filter_to"] = filter_to
 
         return self._get_issue_impact_endpoint.call_with_http_info(**kwargs)
+
+    def list_error_tracking_skip_reasons(
+        self,
+        *,
+        filter_id: Union[List[str], UnsetType] = unset,
+        filter_source: Union[List[ErrorTrackingIngestionSource], UnsetType] = unset,
+    ) -> ErrorTrackingSkipReasonsResponse:
+        """List Error Tracking skip reasons.
+
+        List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page
+        where it's managed, and per-source explanations, resolutions, and links.
+
+        :param filter_id: Comma-separated list of skip reason IDs to return.
+        :type filter_id: [str], optional
+        :param filter_source: Comma-separated list of sources to include. Allowed values are ``apm`` , ``logs`` , ``rum`` , and ``llmobs``.
+        :type filter_source: [ErrorTrackingIngestionSource], optional
+        :rtype: ErrorTrackingSkipReasonsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_id is not unset:
+            kwargs["filter_id"] = filter_id
+
+        if filter_source is not unset:
+            kwargs["filter_source"] = filter_source
+
+        return self._list_error_tracking_skip_reasons_endpoint.call_with_http_info(**kwargs)
 
     def search_issues(
         self,
