@@ -35,7 +35,6 @@ body = ExecutionPolicyUpdateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["update_execution_policy"] = True
 with ApiClient(configuration) as api_client:
     api_instance = ExecutionPolicyApi(api_client)
     response = api_instance.update_execution_policy(policy_id=EXECUTION_POLICY_DATA_ID, body=body)
