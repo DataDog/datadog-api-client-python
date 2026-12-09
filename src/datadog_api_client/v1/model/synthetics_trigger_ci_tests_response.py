@@ -50,7 +50,7 @@ class SyntheticsTriggerCITestsResponse(ModelNormal):
         """
         Object containing information about the tests triggered.
 
-        :param batch_id: The public ID of the batch triggered.
+        :param batch_id: The CI batch ID, or ``null`` if no CI batch was created.
         :type batch_id: str, none_type, optional
 
         :param locations: List of Synthetic locations.

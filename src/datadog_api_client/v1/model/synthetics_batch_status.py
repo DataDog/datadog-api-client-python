@@ -14,9 +14,10 @@ from typing import ClassVar
 
 class SyntheticsBatchStatus(ModelSimple):
     """
-    Determines whether the batch has passed, failed, or is in progress.
+    Status of a CI batch or an individual run. A batch status is `in_progress`,
+        `passed`, or `failed`. An individual run status can also be `skipped`.
 
-    :param value: Must be one of ["passed", "skipped", "failed"].
+    :param value: Must be one of ["passed", "skipped", "failed", "in_progress"].
     :type value: str
     """
 
@@ -24,10 +25,12 @@ class SyntheticsBatchStatus(ModelSimple):
         "passed",
         "skipped",
         "failed",
+        "in_progress",
     }
     PASSED: ClassVar["SyntheticsBatchStatus"]
     SKIPPED: ClassVar["SyntheticsBatchStatus"]
     FAILED: ClassVar["SyntheticsBatchStatus"]
+    IN_PROGRESS: ClassVar["SyntheticsBatchStatus"]
 
     @cached_property
     def openapi_types(_):
@@ -39,3 +42,4 @@ class SyntheticsBatchStatus(ModelSimple):
 SyntheticsBatchStatus.PASSED = SyntheticsBatchStatus("passed")
 SyntheticsBatchStatus.SKIPPED = SyntheticsBatchStatus("skipped")
 SyntheticsBatchStatus.FAILED = SyntheticsBatchStatus("failed")
+SyntheticsBatchStatus.IN_PROGRESS = SyntheticsBatchStatus("in_progress")

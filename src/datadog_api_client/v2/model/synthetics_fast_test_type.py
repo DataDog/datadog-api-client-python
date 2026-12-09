@@ -16,16 +16,20 @@ class SyntheticsFastTestType(ModelSimple):
     """
     Type of the Synthetic fast test that produced this result.
 
-    :param value: Must be one of ["fast-api", "fast-browser"].
+    :param value: Must be one of ["fast-api", "fast-browser", "api", "network"].
     :type value: str
     """
 
     allowed_values = {
         "fast-api",
         "fast-browser",
+        "api",
+        "network",
     }
     FAST_API: ClassVar["SyntheticsFastTestType"]
     FAST_BROWSER: ClassVar["SyntheticsFastTestType"]
+    API: ClassVar["SyntheticsFastTestType"]
+    NETWORK: ClassVar["SyntheticsFastTestType"]
 
     @cached_property
     def openapi_types(_):
@@ -36,3 +40,5 @@ class SyntheticsFastTestType(ModelSimple):
 
 SyntheticsFastTestType.FAST_API = SyntheticsFastTestType("fast-api")
 SyntheticsFastTestType.FAST_BROWSER = SyntheticsFastTestType("fast-browser")
+SyntheticsFastTestType.API = SyntheticsFastTestType("api")
+SyntheticsFastTestType.NETWORK = SyntheticsFastTestType("network")
