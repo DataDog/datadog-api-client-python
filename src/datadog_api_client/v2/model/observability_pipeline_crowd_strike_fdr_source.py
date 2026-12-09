@@ -116,7 +116,7 @@ class ObservabilityPipelineCrowdStrikeFdrSource(ModelNormal):
         :param url_key: Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
         :type url_key: str, optional
 
-        :param visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. Defaults to 300.
+        :param visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. ``0`` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to ``600`` (10 minutes) for Worker version 2.27.0 and later, and ``300`` (5 minutes) for earlier supported versions.
         :type visibility_timeout_secs: int, optional
         """
         if access_key_id_key is not unset:
