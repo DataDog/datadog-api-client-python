@@ -1,8 +1,9 @@
 @endpoint(bits-security-analyst) @endpoint(bits-security-analyst-v2)
 Feature: Bits Security Analyst
   Use the Bits Security Analyst endpoints to find the investigations of your
-  Cloud SIEM signals, read an investigation's verdict and findings, and
-  count investigations.
+  Cloud SIEM signals, read an investigation's verdict and findings, count
+  investigations, and manage organization context, guidance, and analyst
+  configuration.
 
   Background:
     Given a valid "apiKeyAuth" key in the system
@@ -42,6 +43,22 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
     And the response "data.type" is equal to "outreach_policy"
 
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Bulk update detection rule activations returns "Bad Request" response
+    Given operation "UpdateSecurityAgentRuleActivations" enabled
+    And new "UpdateSecurityAgentRuleActivations" request
+    And body with value {"data": {"attributes": {"rules": [{"enabled": true, "rule_id": "abc-def-ghi"}]}, "type": "rule_activations_bulk_update"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Bulk update detection rule activations returns "OK" response
+    Given operation "UpdateSecurityAgentRuleActivations" enabled
+    And new "UpdateSecurityAgentRuleActivations" request
+    And body with value {"data": {"attributes": {"rules": [{"enabled": true, "rule_id": "abc-def-ghi"}]}, "type": "rule_activations_bulk_update"}}
+    When the request is sent
+    Then the response status is 200 OK
+
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Count Bits Security Analyst investigations returns "Bad Request" response
     Given operation "CountSecurityAgentInvestigations" enabled
@@ -62,6 +79,45 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
     And the response "data.id" is equal to "verdict"
     And the response "data.type" is equal to "investigation_counts"
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Deactivate a detection rule returns "No Content" response
+    Given operation "DeleteSecurityAgentRuleActivation" enabled
+    And new "DeleteSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Deactivate a detection rule returns "Not Found" response
+    Given operation "DeleteSecurityAgentRuleActivation" enabled
+    And new "DeleteSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete an action connection binding returns "No Content" response
+    Given operation "DeleteSecurityAgentActionConnection" enabled
+    And new "DeleteSecurityAgentActionConnection" request
+    And request contains "source_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete an action connection binding returns "Not Found" response
+    Given operation "DeleteSecurityAgentActionConnection" enabled
+    And new "DeleteSecurityAgentActionConnection" request
+    And request contains "source_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get Bits Security Analyst settings returns "OK" response
+    Given operation "GetSecurityAgentSettings" enabled
+    And new "GetSecurityAgentSettings" request
+    When the request is sent
+    Then the response status is 200 OK
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
@@ -85,6 +141,38 @@ Feature: Bits Security Analyst
     Given operation "GetSecurityAgentInvestigation" enabled
     And new "GetSecurityAgentInvestigation" request
     And request contains "investigation_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a detection rule activation returns "Not Found" response
+    Given operation "GetSecurityAgentRuleActivation" enabled
+    And new "GetSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a detection rule activation returns "OK" response
+    Given operation "GetSecurityAgentRuleActivation" enabled
+    And new "GetSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get an action connection binding returns "Not Found" response
+    Given operation "GetSecurityAgentActionConnection" enabled
+    And new "GetSecurityAgentActionConnection" request
+    And request contains "source_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get an action connection binding returns "OK" response
+    Given operation "GetSecurityAgentActionConnection" enabled
+    And new "GetSecurityAgentActionConnection" request
+    And request contains "source_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
@@ -121,6 +209,27 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List action connection bindings returns "OK" response
+    Given operation "ListSecurityAgentActionConnections" enabled
+    And new "ListSecurityAgentActionConnections" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List detection rule activations returns "Bad Request" response
+    Given operation "ListSecurityAgentRuleActivations" enabled
+    And new "ListSecurityAgentRuleActivations" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List detection rule activations returns "OK" response
+    Given operation "ListSecurityAgentRuleActivations" enabled
+    And new "ListSecurityAgentRuleActivations" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Remove an allowed outreach domain returns "Bad Request" response
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
     And new "RemoveSecurityAgentOutreachPolicyDomain" request
@@ -149,6 +258,67 @@ Feature: Bits Security Analyst
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
     And new "RemoveSecurityAgentOutreachPolicyDomain" request
     And request contains "domain" parameter with value "acme.com"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set a detection rule activation returns "Bad Request" response
+    Given operation "UpdateSecurityAgentRuleActivation" enabled
+    And new "UpdateSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true}, "type": "rule_activation"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set a detection rule activation returns "Not Found" response
+    Given operation "UpdateSecurityAgentRuleActivation" enabled
+    And new "UpdateSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true}, "type": "rule_activation"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set a detection rule activation returns "OK" response
+    Given operation "UpdateSecurityAgentRuleActivation" enabled
+    And new "UpdateSecurityAgentRuleActivation" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true}, "type": "rule_activation"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set an action connection binding returns "Bad Request" response
+    Given operation "UpdateSecurityAgentActionConnection" enabled
+    And new "UpdateSecurityAgentActionConnection" request
+    And request contains "source_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"connection_id": "3f2504e0-4f89-11d3-9a0c-0305e82c3301"}, "type": "action_connection_binding"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set an action connection binding returns "OK" response
+    Given operation "UpdateSecurityAgentActionConnection" enabled
+    And new "UpdateSecurityAgentActionConnection" request
+    And request contains "source_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"connection_id": "3f2504e0-4f89-11d3-9a0c-0305e82c3301"}, "type": "action_connection_binding"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update Bits Security Analyst settings returns "Bad Request" response
+    Given operation "UpdateSecurityAgentSettings" enabled
+    And new "UpdateSecurityAgentSettings" request
+    And body with value {"data": {"attributes": {"activated": true, "benign_noise_threshold": 30, "filter_query": "env:prod", "grouping_settings": {"strategies": [{"on_match": {"action": "dedupe"}, "strategy_id": "strat-abc-123"}], "version": 1}, "is_standalone": false, "min_filtered_pct": 5, "min_severity": 2}, "type": "security_agent_settings"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update Bits Security Analyst settings returns "OK" response
+    Given operation "UpdateSecurityAgentSettings" enabled
+    And new "UpdateSecurityAgentSettings" request
+    And body with value {"data": {"attributes": {"activated": true, "benign_noise_threshold": 30, "filter_query": "env:prod", "grouping_settings": {"strategies": [{"on_match": {"action": "dedupe"}, "strategy_id": "strat-abc-123"}], "version": 1}, "is_standalone": false, "min_filtered_pct": 5, "min_severity": 2}, "type": "security_agent_settings"}}
     When the request is sent
     Then the response status is 200 OK
 
