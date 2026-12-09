@@ -1139,6 +1139,14 @@ Feature: Feature Flags
     When the request is sent
     Then the response status is 400 Bad Request
 
+  @generated @skip @team:ddoghq/feature-flags
+  Scenario: Update a feature flag returns "Conflict" response
+    Given new "UpdateFeatureFlag" request
+    And request contains "feature_flag_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "Updated description for feature flag XYZ789", "distribution_channel": "ALL", "json_schema": "{\"type\": \"object\", \"properties\": {\"enabled\": {\"type\": \"boolean\"}}}", "name": "Updated Feature Flag XYZ789", "require_approval": false, "tags": ["team:feature-flagging"], "variants": [{"key": "variant-abc123", "name": "Variant ABC123", "value": "true"}]}, "type": "feature-flags"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
   @skip @team:ddoghq/feature-flags
   Scenario: Update a feature flag returns "Not Found" response
     Given new "UpdateFeatureFlag" request

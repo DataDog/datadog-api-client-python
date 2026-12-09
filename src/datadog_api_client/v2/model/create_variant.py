@@ -35,7 +35,8 @@ class CreateVariant(ModelNormal):
         :param name: The name of the variant.
         :type name: str
 
-        :param value: The value of the variant as a string.
+        :param value: The variant value. For a STRING flag, an explicit empty string is valid.
+            Omitting the value or sending null returns 400.
         :type value: str
         """
         super().__init__(kwargs)

@@ -19,6 +19,7 @@ from datadog_api_client.v2.model.feature_flag_distribution_channel import Featur
 from datadog_api_client.v2.model.value_type import ValueType
 from datadog_api_client.v2.model.feature_flag_staleness_status import FeatureFlagStalenessStatus
 from datadog_api_client.v2.model.feature_flag_response import FeatureFlagResponse
+from datadog_api_client.v2.model.feature_flag_creation_source import FeatureFlagCreationSource
 from datadog_api_client.v2.model.create_feature_flag_request import CreateFeatureFlagRequest
 from datadog_api_client.v2.model.list_environments_response import ListEnvironmentsResponse
 from datadog_api_client.v2.model.environment_response import EnvironmentResponse
@@ -58,6 +59,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "feature_flag_id": {
                     "required": True,
                     "openapi_types": (UUID,),
@@ -113,6 +119,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "body": {
                     "required": True,
                     "openapi_types": (CreateFeatureFlagRequest,),
@@ -153,6 +164,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "feature_flag_id": {
                     "required": True,
                     "openapi_types": (UUID,),
@@ -202,6 +218,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "feature_flag_id": {
                     "required": True,
                     "openapi_types": (UUID,),
@@ -746,6 +767,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "feature_flag_id": {
                     "required": True,
                     "openapi_types": (UUID,),
@@ -801,6 +827,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "feature_flag_id": {
                     "required": True,
                     "openapi_types": (UUID,),
@@ -879,6 +910,11 @@ class FeatureFlagsApi:
                 "version": "v2",
             },
             params_map={
+                "creation_source": {
+                    "openapi_types": (FeatureFlagCreationSource,),
+                    "attribute": "creation_source",
+                    "location": "query",
+                },
                 "feature_flag_id": {
                     "required": True,
                     "openapi_types": (UUID,),
@@ -904,17 +940,30 @@ class FeatureFlagsApi:
     def archive_feature_flag(
         self,
         feature_flag_id: UUID,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> FeatureFlagResponse:
         """Archive a feature flag.
 
         Archives a feature flag. Archived flags are
         hidden from the main list but remain accessible and can be unarchived.
+        If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+        has the Feature Flag Approvals Override permission.
 
         :param feature_flag_id: The ID of the feature flag.
         :type feature_flag_id: UUID
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: FeatureFlagResponse
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["feature_flag_id"] = feature_flag_id
 
         return self._archive_feature_flag_endpoint.call_with_http_info(**kwargs)
@@ -948,15 +997,26 @@ class FeatureFlagsApi:
     def create_feature_flag(
         self,
         body: CreateFeatureFlagRequest,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> FeatureFlagResponse:
         """Create a feature flag.
 
         Creates a new feature flag with variants.
 
         :type body: CreateFeatureFlagRequest
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: FeatureFlagResponse
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["body"] = body
 
         return self._create_feature_flag_endpoint.call_with_http_info(**kwargs)
@@ -983,6 +1043,8 @@ class FeatureFlagsApi:
         self,
         feature_flag_id: UUID,
         body: CreateVariantRequest,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> VariantResponse:
         """Add a variant to a feature flag.
 
@@ -997,9 +1059,18 @@ class FeatureFlagsApi:
         :param feature_flag_id: The ID of the feature flag.
         :type feature_flag_id: UUID
         :type body: CreateVariantRequest
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: VariantResponse
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["feature_flag_id"] = feature_flag_id
 
         kwargs["body"] = body
@@ -1027,6 +1098,8 @@ class FeatureFlagsApi:
         self,
         feature_flag_id: UUID,
         variant_id: UUID,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> None:
         """Delete a variant.
 
@@ -1038,9 +1111,18 @@ class FeatureFlagsApi:
         :type feature_flag_id: UUID
         :param variant_id: The ID of the variant.
         :type variant_id: UUID
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: None
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["feature_flag_id"] = feature_flag_id
 
         kwargs["variant_id"] = variant_id
@@ -1511,17 +1593,30 @@ class FeatureFlagsApi:
     def unarchive_feature_flag(
         self,
         feature_flag_id: UUID,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> FeatureFlagResponse:
         """Unarchive a feature flag.
 
         Unarchives a previously archived feature flag,
         making it visible in the main list again.
+        If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+        has the Feature Flag Approvals Override permission.
 
         :param feature_flag_id: The ID of the feature flag.
         :type feature_flag_id: UUID
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: FeatureFlagResponse
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["feature_flag_id"] = feature_flag_id
 
         return self._unarchive_feature_flag_endpoint.call_with_http_info(**kwargs)
@@ -1557,6 +1652,8 @@ class FeatureFlagsApi:
         self,
         feature_flag_id: UUID,
         body: UpdateFeatureFlagRequest,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> FeatureFlagResponse:
         """Update a feature flag.
 
@@ -1568,12 +1665,34 @@ class FeatureFlagsApi:
         existing tag set (including any ``team:`` tag), so include every tag you
         want to keep, not just the ones you're adding.
 
+        When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+        Approvals Override permission, even for a metadata-only edit. Without that permission
+        the request returns 403.
+
+        Include ``variants`` to replace the flag's variants in the same transaction as the other changes.
+        If the flag requires approval and a request with ``variants`` edits or deletes existing
+        variants or changes ``distribution_channel`` , the request returns 403 unless the caller has the
+        Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+        returns 409 when a pending suggestion exists for a changed ``distribution_channel`` , or when a
+        variant suggestion is pending and the request edits or deletes any existing variant. For
+        non-Terraform requests, adding variants needs no approval and does not conflict with pending
+        suggestions, the same as creating a single variant.
+
         :param feature_flag_id: The ID of the feature flag.
         :type feature_flag_id: UUID
         :type body: UpdateFeatureFlagRequest
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: FeatureFlagResponse
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["feature_flag_id"] = feature_flag_id
 
         kwargs["body"] = body
@@ -1640,6 +1759,8 @@ class FeatureFlagsApi:
         feature_flag_id: UUID,
         variant_id: UUID,
         body: UpdateVariantRequest,
+        *,
+        creation_source: Union[FeatureFlagCreationSource, UnsetType] = unset,
     ) -> None:
         """Update a variant.
 
@@ -1652,9 +1773,18 @@ class FeatureFlagsApi:
         :param variant_id: The ID of the variant.
         :type variant_id: UUID
         :type body: UpdateVariantRequest
+        :param creation_source: Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+            ``terraform-provider-datadog/`` are attributed to ``TF``. Other requests with no explicit source
+            have no source recorded. A flag created, updated, or archived with ``TF`` attribution is marked
+            as managed by Terraform. Values are case-sensitive.
+            Empty, unrecognized, or repeated values return a 400 Bad Request response.
+        :type creation_source: FeatureFlagCreationSource, optional
         :rtype: None
         """
         kwargs: Dict[str, Any] = {}
+        if creation_source is not unset:
+            kwargs["creation_source"] = creation_source
+
         kwargs["feature_flag_id"] = feature_flag_id
 
         kwargs["variant_id"] = variant_id

@@ -2966,6 +2966,18 @@ components:
         example: "550e8400-e29b-41d4-a716-446655440010"
         format: uuid
         type: string
+    feature_flag_creation_source:
+      description: |-
+        Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+        `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+        have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+        as managed by Terraform. Values are case-sensitive.
+        Empty, unrecognized, or repeated values return a 400 Bad Request response.
+      in: query
+      name: creation_source
+      required: false
+      schema:
+        $ref: "#/components/schemas/FeatureFlagCreationSource"
     feature_flag_history_end_date:
       description: Only include changes made before this time, for example `2026-02-01T00:00:00Z`. The bound is exclusive, so a change made exactly at this time is not included. Omit for no upper bound. Must be after `start_date` when both are set.
       in: query
@@ -36771,7 +36783,9 @@ components:
           example: "Variant ABC123"
           type: string
         value:
-          description: The value of the variant as a string.
+          description: |-
+            The variant value. For a STRING flag, an explicit empty string is valid.
+            Omitting the value or sending null returns 400.
           example: "true"
           type: string
       required:
@@ -62405,6 +62419,11 @@ components:
             description: A tag associated with the feature flag.
             type: string
           type: array
+        terraform_managed:
+          description: Whether the flag is marked as managed by Terraform. The marker does not change permissions or approval requirements.
+          example: true
+          readOnly: true
+          type: boolean
         updated_at:
           description: The timestamp when the feature flag was last updated.
           example: "2023-01-01T00:00:00Z"
@@ -62535,16 +62554,18 @@ components:
         - feature_flag
       type: object
     FeatureFlagChangeEventCreationSource:
-      description: "Where the change was made: `UI` for the Datadog app, or `MCP` for a Model Context Protocol (MCP) client."
+      description: "Reported source of the change: `UI` for the Datadog app, `MCP` for a Model Context Protocol (MCP) client, or `TF` for Terraform. Null when no source was recorded."
       enum:
         - UI
         - MCP
+        - TF
       example: "UI"
       nullable: true
       type: string
       x-enum-varnames:
         - UI
         - MCP
+        - TF
     FeatureFlagChangeEventEnvironment:
       description: The environment the change applies to. Null for a change to the flag itself rather than to one environment.
       nullable: true
@@ -62688,6 +62709,18 @@ components:
       type: string
       x-enum-varnames:
         - CHANGE_EVENTS
+    FeatureFlagCreationSource:
+      description: "Caller-reported source of a feature flag change: `UI` for the Datadog app, `MCP` for a Model Context Protocol (MCP) client, or `TF` for Terraform."
+      enum:
+        - UI
+        - MCP
+        - TF
+      example: TF
+      type: string
+      x-enum-varnames:
+        - UI
+        - MCP
+        - TF
     FeatureFlagDistributionChannel:
       description: The distribution channel for the feature flag.
       enum:
@@ -62999,6 +63032,11 @@ components:
             description: A tag associated with the feature flag.
             type: string
           type: array
+        terraform_managed:
+          description: Whether the flag is marked as managed by Terraform. The marker does not change permissions or approval requirements.
+          example: true
+          readOnly: true
+          type: boolean
         updated_at:
           description: The timestamp when the feature flag was last updated.
           example: "2023-01-01T00:00:00Z"
@@ -161887,6 +161925,8 @@ components:
           description: The description of the feature flag.
           example: "Updated description for feature flag XYZ789"
           type: string
+        distribution_channel:
+          $ref: "#/components/schemas/FeatureFlagDistributionChannel"
         json_schema:
           description: JSON schema for validation when value_type is JSON.
           example: '{"type": "object", "properties": {"enabled": {"type": "boolean"}}}'
@@ -161896,6 +161936,12 @@ components:
           description: The name of the feature flag.
           example: "Updated Feature Flag XYZ789"
           type: string
+        require_approval:
+          description: |-
+            Whether changes to this feature flag require approval. Setting it to `false` requires the
+            Feature Flag Approvals Override permission.
+          example: false
+          type: boolean
         tags:
           description: |-
             Tags associated with the feature flag. This field replaces the full set of
@@ -161908,6 +161954,18 @@ components:
             maxLength: 200
             type: string
           maxItems: 100
+          type: array
+        variants:
+          description: |-
+            The complete set of variants of the feature flag. Omit it to leave variants unchanged.
+            Variants are matched by `key`: stored variants missing from the array are deleted, new keys
+            are created, and existing variants keep their IDs. Moving a name from one surviving variant
+            to another surviving variant in one request (such as swapping or chaining renames) is not
+            supported and returns 409; names freed by variants omitted from the array can be reused in
+            the same request. Must contain at least one variant.
+          items:
+            $ref: "#/components/schemas/CreateVariant"
+          minItems: 1
           type: array
       type: object
     UpdateFeatureFlagData:
@@ -162709,7 +162767,9 @@ components:
           example: "Variant ABC123 Updated"
           type: string
         value:
-          description: The value of the variant as a string.
+          description: |-
+            The new variant value. On an individual variant update, omitting the value or sending
+            an empty string keeps the current value.
           example: "new_value"
           type: string
       type: object
@@ -201169,6 +201229,8 @@ paths:
       description: |-
         Creates a new feature flag with variants.
       operationId: CreateFeatureFlag
+      parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
       requestBody:
         content:
           application/json:
@@ -202336,8 +202398,22 @@ paths:
         `team:<team-handle>` in the array. `tags` is a full replacement of the
         existing tag set (including any `team:` tag), so include every tag you
         want to keep, not just the ones you're adding.
+
+        When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+        Approvals Override permission, even for a metadata-only edit. Without that permission
+        the request returns 403.
+
+        Include `variants` to replace the flag's variants in the same transaction as the other changes.
+        If the flag requires approval and a request with `variants` edits or deletes existing
+        variants or changes `distribution_channel`, the request returns 403 unless the caller has the
+        Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+        returns 409 when a pending suggestion exists for a changed `distribution_channel`, or when a
+        variant suggestion is pending and the request edits or deletes any existing variant. For
+        non-Terraform requests, adding variants needs no approval and does not conflict with pending
+        suggestions, the same as creating a single variant.
       operationId: UpdateFeatureFlag
       parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
         - $ref: "#/components/parameters/feature_flag_id"
       requestBody:
         content:
@@ -202348,9 +202424,23 @@ paths:
                   data:
                     attributes:
                       description: Updated description for the feature flag
-                      enabled: true
                       name: Updated Feature Flag XYZ789
                       tags: ["team:feature-flagging"]
+                    type: feature-flags
+              variants:
+                value:
+                  data:
+                    attributes:
+                      description: Theme served on the checkout page
+                      name: Checkout theme
+                      tags: ["team:checkout"]
+                      variants:
+                        - key: control
+                          name: Control
+                          value: blue
+                        - key: treatment
+                          name: Treatment
+                          value: green
                     type: feature-flags
             schema:
               $ref: "#/components/schemas/UpdateFeatureFlagRequest"
@@ -202402,6 +202492,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Conflict
         "429":
           $ref: "#/components/responses/TooManyRequestsResponse"
       security:
@@ -202423,8 +202519,11 @@ paths:
       description: |-
         Archives a feature flag. Archived flags are
         hidden from the main list but remain accessible and can be unarchived.
+        If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+        has the Feature Flag Approvals Override permission.
       operationId: ArchiveFeatureFlag
       parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
         - $ref: "#/components/parameters/feature_flag_id"
       responses:
         "200":
@@ -202801,8 +202900,11 @@ paths:
       description: |-
         Unarchives a previously archived feature flag,
         making it visible in the main list again.
+        If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+        has the Feature Flag Approvals Override permission.
       operationId: UnarchiveFeatureFlag
       parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
         - $ref: "#/components/parameters/feature_flag_id"
       responses:
         "200":
@@ -202878,6 +202980,7 @@ paths:
         the new variant in subsequent allocation syncs.
       operationId: CreateVariantForFeatureFlag
       parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
         - $ref: "#/components/parameters/feature_flag_id"
       requestBody:
         content:
@@ -202960,6 +203063,7 @@ paths:
         When backend approvals are enabled and the flag requires approval, this endpoint creates and returns a `FlagSuggestion` with `201 Created` instead of deleting the variant immediately. If a pending suggestion already exists for this flag's variant property, the endpoint returns `409 Conflict`.
       operationId: DeleteVariantFromFeatureFlag
       parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
         - $ref: "#/components/parameters/feature_flag_id"
         - $ref: "#/components/parameters/variant_id"
       responses:
@@ -203011,6 +203115,7 @@ paths:
         When backend approvals are enabled and the flag requires approval, this endpoint creates and returns a `FlagSuggestion` with `201 Created` instead of applying the change immediately. Use the returned suggestion `id` to approve or reject the change. If a pending suggestion already exists for this flag's variant property, the endpoint returns `409 Conflict`.
       operationId: UpdateVariantForFeatureFlag
       parameters:
+        - $ref: "#/components/parameters/feature_flag_creation_source"
         - $ref: "#/components/parameters/feature_flag_id"
         - $ref: "#/components/parameters/variant_id"
       requestBody:

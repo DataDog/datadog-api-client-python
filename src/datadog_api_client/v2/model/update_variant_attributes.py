@@ -33,7 +33,8 @@ class UpdateVariantAttributes(ModelNormal):
         :param name: The display name of the variant.
         :type name: str, optional
 
-        :param value: The value of the variant as a string.
+        :param value: The new variant value. On an individual variant update, omitting the value or sending
+            an empty string keeps the current value.
         :type value: str, optional
         """
         if name is not unset:
