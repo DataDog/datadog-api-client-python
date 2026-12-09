@@ -3224,7 +3224,7 @@ components:
       content:
         "application/json":
           schema:
-            $ref: "#/components/schemas/APIErrorResponse"
+            $ref: "#/components/schemas/JSONAPIErrorResponse"
       description: Too many requests
       headers:
         X-RateLimit-Limit:
@@ -185481,7 +185481,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -185606,7 +185606,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -229170,11 +229170,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Gone
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -230366,11 +230362,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       summary: List active tags and aggregations
       tags:
         - Metrics
@@ -230485,11 +230477,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -230565,11 +230553,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: API error response.
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -230685,11 +230669,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: API error response.
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Tag Configuration Cardinality Estimator
       tags:
         - Metrics
@@ -231102,11 +231082,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Not found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Delete a tag configuration
       tags:
         - Metrics
@@ -231168,11 +231144,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: No tag configuration exists for the metric
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -231253,11 +231225,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Unprocessable Entity
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Update a tag configuration
       tags:
         - Metrics
@@ -231335,11 +231303,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Conflict
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Create a tag configuration
       tags:
         - Metrics
@@ -231406,11 +231370,7 @@ paths:
                 $ref: "#/components/schemas/APIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       summary: List distinct metric volumes by metric name
       tags:
         - Metrics
@@ -251373,11 +251333,7 @@ paths:
                 $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
           description: Forbidden
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -251431,11 +251387,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -251504,11 +251456,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -251600,11 +251548,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -253776,11 +253720,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -253915,11 +253855,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -253932,7 +253868,7 @@ paths:
           - rum_rehydration_index
     post:
       description: >-
-        Start targeted or query-based batch recovery. Use the returned `data.id` to poll the recovery request for progress. Batch creation checks a fresh recoverable-session estimate against the configured maximum (100,000 by default), accepting estimates equal to the maximum. Use the count operation to check the current maximum; creation can still reject a changed estimate. Narrow the query or time range if the maximum is exceeded.
+        Start targeted or query-based batch recovery. Use the returned `data.id` to poll the recovery request for progress. Batch creation checks a fresh recoverable-session estimate against the configured maximum (100,000 by default), accepting estimates equal to the maximum. Use the count operation to check the current maximum; creation can still reject a changed estimate. Narrow the query or time range if the maximum is exceeded. Returns `429` when rate limited or when the batch recovery queue is full.
 
 
         Creation is not idempotent. After an uncertain response, check session search or batch listing before retrying.
@@ -254070,12 +254006,7 @@ paths:
           description: >-
             Conflict. Targeted sessions are already retained, in flight, or previously failed, or a concurrent batch was created.
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: >-
-            Too many requests, or the batch recovery queue is full.
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -254169,11 +254100,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Not Found
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -254265,11 +254192,7 @@ paths:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Conflict
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -254397,11 +254320,7 @@ paths:
                 $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
           description: Forbidden
         "429":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/RumManagedArchiveErrorResponse"
-          description: Too Many Requests
+          $ref: "#/components/responses/TooManyRequestsResponse"
       security:
         - apiKeyAuth: []
           appKeyAuth: []
@@ -285961,7 +285880,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286025,7 +285944,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286093,7 +286012,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286194,7 +286113,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286273,7 +286192,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286400,7 +286319,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286465,7 +286384,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286623,7 +286542,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286688,7 +286607,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -286751,7 +286670,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
@@ -287435,7 +287354,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests.
       security:
         - apiKeyAuth: []
@@ -287874,7 +287793,7 @@ paths:
           content:
             application/json;datetime-format=rfc3339:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Too many requests
       security:
         - apiKeyAuth: []
