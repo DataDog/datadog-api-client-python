@@ -11883,6 +11883,18 @@ from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_da
 from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_input_type import (
     SecurityMonitoringBatchMigrationResourceInputType,
 )
+from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_log_coverage import (
+    SecurityMonitoringBatchMigrationResourceLogCoverage,
+)
+from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_log_coverage_error import (
+    SecurityMonitoringBatchMigrationResourceLogCoverageError,
+)
+from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_log_coverage_query import (
+    SecurityMonitoringBatchMigrationResourceLogCoverageQuery,
+)
+from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_log_coverage_scope import (
+    SecurityMonitoringBatchMigrationResourceLogCoverageScope,
+)
 from datadog_api_client.v2.model.security_monitoring_batch_migration_resource_output import (
     SecurityMonitoringBatchMigrationResourceOutput,
 )
@@ -22962,6 +22974,10 @@ __all__ = [
     "SecurityMonitoringBatchMigrationResourceCreateItem",
     "SecurityMonitoringBatchMigrationResourceData",
     "SecurityMonitoringBatchMigrationResourceInputType",
+    "SecurityMonitoringBatchMigrationResourceLogCoverage",
+    "SecurityMonitoringBatchMigrationResourceLogCoverageError",
+    "SecurityMonitoringBatchMigrationResourceLogCoverageQuery",
+    "SecurityMonitoringBatchMigrationResourceLogCoverageScope",
     "SecurityMonitoringBatchMigrationResourceOutput",
     "SecurityMonitoringBatchMigrationResourceResponse",
     "SecurityMonitoringBatchMigrationResourceStatus",
