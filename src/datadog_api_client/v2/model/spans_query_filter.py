@@ -39,6 +39,8 @@ class SpansQueryFilter(ModelNormal):
         The search and filter query settings.
 
         :param _from: The minimum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+            Pass a string, such as ``"now-15m"`` or an ISO8601 timestamp. In JavaScript, use
+            ``startDate.toISOString()`` to convert the start ``Date`` to a string before passing it.
         :type _from: str, optional
 
         :param query: The search query, following the
@@ -53,6 +55,8 @@ class SpansQueryFilter(ModelNormal):
         :type query: str, optional
 
         :param to: The maximum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+            Pass a string, such as ``"now"`` or an ISO8601 timestamp. In JavaScript, use
+            ``endDate.toISOString()`` to convert the end ``Date`` to a string before passing it.
         :type to: str, optional
         """
         if _from is not unset:

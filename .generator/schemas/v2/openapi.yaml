@@ -147207,7 +147207,7 @@ components:
           type: string
         limit:
           default: 10
-          description: Maximum number of spans in the response.
+          description: Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
           example: 25
           format: int32
           maximum: 1000
@@ -147479,7 +147479,10 @@ components:
       properties:
         from:
           default: "now-15m"
-          description: The minimum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+          description: |-
+            The minimum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+            Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+            `startDate.toISOString()` to convert the start `Date` to a string before passing it.
           example: "now-15m"
           type: string
         query:
@@ -147498,7 +147501,10 @@ components:
           type: string
         to:
           default: "now"
-          description: The maximum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+          description: |-
+            The maximum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+            Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+            `endDate.toISOString()` to convert the end `Date` to a string before passing it.
           example: "now"
           type: string
       type: object
@@ -275784,6 +275790,8 @@ paths:
         [Results are paginated][1].
 
         Use this endpoint to see your latest spans.
+        Omit `page[cursor]` for the first page. For subsequent pages, pass the response
+        `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
         This endpoint is rate limited to `50` requests per minute per organization.
 
         [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -275799,27 +275807,34 @@ paths:
             for example `@http.route:"/api/v1/users/{id}"` or `resource_name:"GET /api/v1/users"`.
             Wildcards do not work inside quotes, so to combine a wildcard with special characters, escape each one
             with `\` instead, for example `resource_name:Clients\:\:*`.
-          example: "@datacenter:us @role:db"
+          example: "*"
           in: query
           name: filter[query]
           required: false
           schema:
             type: string
-        - description: Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
-          example: "2023-01-02T09:42:36.320Z"
+        - description: |-
+            Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+            Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+            `startDate.toISOString()` to convert the start `Date` to a string before passing it.
+          example: "now-15m"
           in: query
           name: filter[from]
           required: false
           schema:
             type: string
-        - description: Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
-          example: "2023-01-03T09:42:36.320Z"
+        - description: |-
+            Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+            Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+            `endDate.toISOString()` to convert the end `Date` to a string before passing it.
+          example: "now"
           in: query
           name: filter[to]
           required: false
           schema:
             type: string
-        - description: Order of spans in results.
+        - description: Sort by `timestamp` for oldest first or `-timestamp` for newest first.
+          example: "-timestamp"
           in: query
           name: sort
           required: false
@@ -275827,13 +275842,12 @@ paths:
             $ref: "#/components/schemas/SpansSort"
         - description: |-
             List following results with a cursor provided in the previous query.
-          example: "eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ=="
           in: query
           name: page[cursor]
           required: false
           schema:
             type: string
-        - description: Maximum number of spans in the response.
+        - description: Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
           example: 25
           in: query
           name: page[limit]
@@ -275885,6 +275899,9 @@ paths:
         [Results are paginated][1].
 
         Use this endpoint to build complex spans filtering and search.
+        Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
+        Omit `page.cursor` for the first page. For subsequent pages, pass the response
+        `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
         This endpoint is rate limited to `50` requests per minute per organization.
 
         [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -275904,7 +275921,6 @@ paths:
                       options:
                         timezone: GMT
                       page:
-                        cursor: eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==
                         limit: 25
                       sort: timestamp
                     type: search_request

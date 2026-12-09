@@ -39,7 +39,7 @@ class SpansListRequestPage(ModelNormal):
         :param cursor: List following results with a cursor provided in the previous query.
         :type cursor: str, optional
 
-        :param limit: Maximum number of spans in the response.
+        :param limit: Maximum number of spans in the response. Use an integer, such as ``25`` , not a quoted number or a fractional value.
         :type limit: int, optional
         """
         if cursor is not unset:
