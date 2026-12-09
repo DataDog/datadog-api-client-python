@@ -118,6 +118,8 @@ class SpansAttributes(ModelNormal):
         :type attributes: {str: (bool, date, datetime, dict, float, int, list, str, UUID, none_type,)}, optional
 
         :param custom: JSON object of custom spans data.
+            When the span carries error details, they are under ``custom.error``. These may include ``message`` , ``type`` ,
+            ``stack`` , and ``handling_stack`` , depending on the tracing library and the span.
         :type custom: {str: (bool, date, datetime, dict, float, int, list, str, UUID, none_type,)}, optional
 
         :param end_timestamp: End timestamp of your span.
