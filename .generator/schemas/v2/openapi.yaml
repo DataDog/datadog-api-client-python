@@ -146314,7 +146314,10 @@ components:
           type: object
         custom:
           additionalProperties: {}
-          description: JSON object of custom spans data.
+          description: |-
+            JSON object of custom spans data.
+            When the span carries error details, they are under `custom.error`. These may include `message`, `type`,
+            `stack`, and `handling_stack`, depending on the tracing library and the span.
           type: object
         end_timestamp:
           description: End timestamp of your span.
@@ -146396,6 +146399,11 @@ components:
         All computes in a request must have the same `type` (defaults to `total` when omitted),
         and `timeseries` computes must use the same `interval`.
         To get both totals and timeseries, send separate requests.
+        In a timeseries compute, time buckets with no matching spans are omitted rather than returned as zero,
+        and a query that matches nothing returns no bucket.
+        A measure compute over spans that do not carry the measure, including a misspelled measure name,
+        returns no bucket and no error. To tell the two cases apart, add a `count` compute.
+        Buckets then come back with their count, and the measure's value is left out of `compute` for groups that lack it.
       properties:
         aggregation:
           $ref: "#/components/schemas/SpansAggregationFunction"
@@ -146496,7 +146504,11 @@ components:
         - max
       type: object
     SpansGroupByMissing:
-      description: The value to use for spans that don't have the facet used to group by.
+      description: |-
+        The value to use for spans that don't have the facet used to group by.
+        Spans that lack the facet are left out of the results unless this is set.
+        With several group-by entries, only spans that carry every facet without a `missing` value are counted,
+        so a combined grouping can come back empty.
       oneOf:
         - $ref: "#/components/schemas/SpansGroupByMissingString"
         - $ref: "#/components/schemas/SpansGroupByMissingNumber"
@@ -146883,7 +146895,12 @@ components:
           type: string
       type: object
     SpansSort:
-      description: Sort parameters when querying spans.
+      description: |-
+        Sort parameters when querying spans.
+        The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+        so one page may not reach the end of the time range.
+        Spans are ordered by their end time (`end_timestamp`), the same time that `filter.from`
+        and `filter.to` apply to.
       enum:
         - timestamp
         - -timestamp

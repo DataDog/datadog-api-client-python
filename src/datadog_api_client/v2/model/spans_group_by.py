@@ -74,6 +74,9 @@ class SpansGroupBy(ModelNormal):
         :type limit: int, optional
 
         :param missing: The value to use for spans that don't have the facet used to group by.
+            Spans that lack the facet are left out of the results unless this is set.
+            With several group-by entries, only spans that carry every facet without a ``missing`` value are counted,
+            so a combined grouping can come back empty.
         :type missing: SpansGroupByMissing, optional
 
         :param sort: A sort rule. With ``type: alphabetical`` (the default), buckets are sorted by facet value

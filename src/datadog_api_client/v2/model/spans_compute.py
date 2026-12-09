@@ -51,6 +51,11 @@ class SpansCompute(ModelNormal):
         All computes in a request must have the same ``type`` (defaults to ``total`` when omitted),
         and ``timeseries`` computes must use the same ``interval``.
         To get both totals and timeseries, send separate requests.
+        In a timeseries compute, time buckets with no matching spans are omitted rather than returned as zero,
+        and a query that matches nothing returns no bucket.
+        A measure compute over spans that do not carry the measure, including a misspelled measure name,
+        returns no bucket and no error. To tell the two cases apart, add a ``count`` compute.
+        Buckets then come back with their count, and the measure's value is left out of ``compute`` for groups that lack it.
 
         :param aggregation: An aggregation function.
         :type aggregation: SpansAggregationFunction

@@ -14,6 +14,9 @@ class SpansGroupByMissing(ModelComposed):
     def __init__(self, **kwargs):
         """
         The value to use for spans that don't have the facet used to group by.
+        Spans that lack the facet are left out of the results unless this is set.
+        With several group-by entries, only spans that carry every facet without a ``missing`` value are counted,
+        so a combined grouping can come back empty.
         """
         super().__init__(kwargs)
 
