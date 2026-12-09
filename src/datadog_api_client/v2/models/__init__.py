@@ -2424,13 +2424,19 @@ from datadog_api_client.v2.model.cost_orchestrator import CostOrchestrator
 from datadog_api_client.v2.model.cost_orchestrator_type import CostOrchestratorType
 from datadog_api_client.v2.model.cost_orchestrators_response import CostOrchestratorsResponse
 from datadog_api_client.v2.model.cost_recommendation_array import CostRecommendationArray
+from datadog_api_client.v2.model.cost_recommendation_custom import CostRecommendationCustom
 from datadog_api_client.v2.model.cost_recommendation_data import CostRecommendationData
 from datadog_api_client.v2.model.cost_recommendation_data_attributes import CostRecommendationDataAttributes
+from datadog_api_client.v2.model.cost_recommendation_data_attributes_daily_cost import (
+    CostRecommendationDataAttributesDailyCost,
+)
 from datadog_api_client.v2.model.cost_recommendation_data_attributes_potential_daily_savings import (
     CostRecommendationDataAttributesPotentialDailySavings,
 )
 from datadog_api_client.v2.model.cost_recommendation_data_type import CostRecommendationDataType
 from datadog_api_client.v2.model.cost_recommendation_extra_field import CostRecommendationExtraField
+from datadog_api_client.v2.model.cost_recommendation_tag import CostRecommendationTag
+from datadog_api_client.v2.model.cost_recommendation_window import CostRecommendationWindow
 from datadog_api_client.v2.model.cost_tag import CostTag
 from datadog_api_client.v2.model.cost_tag_attributes import CostTagAttributes
 from datadog_api_client.v2.model.cost_tag_description import CostTagDescription
@@ -16842,11 +16848,15 @@ __all__ = [
     "CostOrchestratorType",
     "CostOrchestratorsResponse",
     "CostRecommendationArray",
+    "CostRecommendationCustom",
     "CostRecommendationData",
     "CostRecommendationDataAttributes",
+    "CostRecommendationDataAttributesDailyCost",
     "CostRecommendationDataAttributesPotentialDailySavings",
     "CostRecommendationDataType",
     "CostRecommendationExtraField",
+    "CostRecommendationTag",
+    "CostRecommendationWindow",
     "CostTag",
     "CostTagAttributes",
     "CostTagDescription",
