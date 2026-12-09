@@ -113849,7 +113849,7 @@ components:
       description: Postmortem attachment attributes
       properties:
         cells:
-          description: The cells of the postmortem
+          description: The cells of a postmortem stored in Datadog Notebooks
           items:
             $ref: "#/components/schemas/PostmortemCell"
           type: array
@@ -113864,7 +113864,7 @@ components:
           example: "93645509-874e-45c4-adfa-623bfeaead89-123"
           type: string
         title:
-          description: The title of the postmortem
+          description: "The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named `Postmortem IR-<number>: <incident title>`."
           example: Postmortem-IR-123
           type: string
       type: object
@@ -113880,41 +113880,57 @@ components:
         - attributes
       type: object
     PostmortemCell:
-      description: A cell in the postmortem
+      description: A cell in the postmortem, in the format of a Notebooks API cell
       properties:
         attributes:
           $ref: "#/components/schemas/PostmortemCellAttributes"
-        id:
-          description: The unique identifier of the cell
-          example: "cell-1"
-          type: string
         type:
           $ref: "#/components/schemas/PostmortemCellType"
+      required:
+        - type
+        - attributes
       type: object
     PostmortemCellAttributes:
       description: Attributes of a postmortem cell
       properties:
         definition:
           $ref: "#/components/schemas/PostmortemCellDefinition"
+      required:
+        - definition
       type: object
     PostmortemCellDefinition:
-      description: Definition of a postmortem cell
+      description: Definition of a postmortem Markdown cell
       properties:
-        content:
-          description: The content of the cell in markdown format
+        text:
+          description: The content of the cell in Markdown format
           example: |-
             ## Incident Summary
             This incident was caused by...
           type: string
+        type:
+          $ref: "#/components/schemas/PostmortemCellDefinitionType"
+      required:
+        - type
+        - text
       type: object
-    PostmortemCellType:
-      description: The postmortem cell resource type.
+    PostmortemCellDefinitionType:
+      default: markdown
+      description: The type of the postmortem cell's content.
       enum:
         - markdown
       example: markdown
       type: string
       x-enum-varnames:
         - MARKDOWN
+    PostmortemCellType:
+      default: notebook_cells
+      description: The postmortem cell resource type.
+      enum:
+        - notebook_cells
+      example: notebook_cells
+      type: string
+      x-enum-varnames:
+        - NOTEBOOK_CELLS
     PostmortemTemplateAttributesRequest:
       description: Attributes for creating or updating a postmortem template.
       properties:
@@ -209916,9 +209932,10 @@ paths:
       description: |-
         Create a postmortem attachment for an incident.
 
-        The endpoint accepts markdown for notebooks created in Confluence or Google Docs.
-        Postmortems created from notebooks need to be formatted using frontend notebook cells,
-        in addition to markdown format.
+        For a template stored in Confluence or Google Docs, send the postmortem as Markdown in `content`.
+        For a template stored in Datadog Notebooks, send the postmortem as `cells`, in the cell format
+        of the [Notebooks API](https://docs.datadoghq.com/api/latest/notebooks/). This schema models
+        Markdown cells. `content` is still read to detect AI template variables.
       operationId: CreateIncidentPostmortemAttachment
       parameters:
         - description: The ID of the incident
@@ -209937,8 +209954,11 @@ paths:
                   data:
                     attributes:
                       cells:
-                        - id: cell-1
-                          type: markdown
+                        - attributes:
+                            definition:
+                              text: "## Incident Summary\nThis incident was caused by..."
+                              type: markdown
+                          type: notebook_cells
                       content: "# Incident Report - IR-123\n[...]"
                       postmortem_template_id: 93645509-874e-45c4-adfa-623bfeaead89-123
                       title: Postmortem-IR-123

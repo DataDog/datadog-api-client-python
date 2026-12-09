@@ -10055,6 +10055,7 @@ from datadog_api_client.v2.model.postmortem_attachment_request_data import Postm
 from datadog_api_client.v2.model.postmortem_cell import PostmortemCell
 from datadog_api_client.v2.model.postmortem_cell_attributes import PostmortemCellAttributes
 from datadog_api_client.v2.model.postmortem_cell_definition import PostmortemCellDefinition
+from datadog_api_client.v2.model.postmortem_cell_definition_type import PostmortemCellDefinitionType
 from datadog_api_client.v2.model.postmortem_cell_type import PostmortemCellType
 from datadog_api_client.v2.model.postmortem_template_attributes_request import PostmortemTemplateAttributesRequest
 from datadog_api_client.v2.model.postmortem_template_attributes_response import PostmortemTemplateAttributesResponse
@@ -21657,6 +21658,7 @@ __all__ = [
     "PostmortemCell",
     "PostmortemCellAttributes",
     "PostmortemCellDefinition",
+    "PostmortemCellDefinitionType",
     "PostmortemCellType",
     "PostmortemTemplateAttributesRequest",
     "PostmortemTemplateAttributesResponse",

@@ -3,13 +3,11 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union, TYPE_CHECKING
+from typing import TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
-    unset,
-    UnsetType,
 )
 
 
@@ -26,39 +24,25 @@ class PostmortemCell(ModelNormal):
 
         return {
             "attributes": (PostmortemCellAttributes,),
-            "id": (str,),
             "type": (PostmortemCellType,),
         }
 
     attribute_map = {
         "attributes": "attributes",
-        "id": "id",
         "type": "type",
     }
 
-    def __init__(
-        self_,
-        attributes: Union[PostmortemCellAttributes, UnsetType] = unset,
-        id: Union[str, UnsetType] = unset,
-        type: Union[PostmortemCellType, UnsetType] = unset,
-        **kwargs,
-    ):
+    def __init__(self_, attributes: PostmortemCellAttributes, type: PostmortemCellType, **kwargs):
         """
-        A cell in the postmortem
+        A cell in the postmortem, in the format of a Notebooks API cell
 
         :param attributes: Attributes of a postmortem cell
-        :type attributes: PostmortemCellAttributes, optional
-
-        :param id: The unique identifier of the cell
-        :type id: str, optional
+        :type attributes: PostmortemCellAttributes
 
         :param type: The postmortem cell resource type.
-        :type type: PostmortemCellType, optional
+        :type type: PostmortemCellType
         """
-        if attributes is not unset:
-            kwargs["attributes"] = attributes
-        if id is not unset:
-            kwargs["id"] = id
-        if type is not unset:
-            kwargs["type"] = type
         super().__init__(kwargs)
+
+        self_.attributes = attributes
+        self_.type = type

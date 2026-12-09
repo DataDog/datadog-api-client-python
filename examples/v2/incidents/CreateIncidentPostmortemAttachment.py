@@ -12,6 +12,7 @@ from datadog_api_client.v2.model.postmortem_attachment_request_data import Postm
 from datadog_api_client.v2.model.postmortem_cell import PostmortemCell
 from datadog_api_client.v2.model.postmortem_cell_attributes import PostmortemCellAttributes
 from datadog_api_client.v2.model.postmortem_cell_definition import PostmortemCellDefinition
+from datadog_api_client.v2.model.postmortem_cell_definition_type import PostmortemCellDefinitionType
 from datadog_api_client.v2.model.postmortem_cell_type import PostmortemCellType
 
 body = PostmortemAttachmentRequest(
@@ -21,11 +22,11 @@ body = PostmortemAttachmentRequest(
                 PostmortemCell(
                     attributes=PostmortemCellAttributes(
                         definition=PostmortemCellDefinition(
-                            content="## Incident Summary\nThis incident was caused by...",
+                            text="## Incident Summary\nThis incident was caused by...",
+                            type=PostmortemCellDefinitionType.MARKDOWN,
                         ),
                     ),
-                    id="cell-1",
-                    type=PostmortemCellType.MARKDOWN,
+                    type=PostmortemCellType.NOTEBOOK_CELLS,
                 ),
             ],
             content="# Incident Report - IR-123\n[...]",

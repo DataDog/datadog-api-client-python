@@ -3,13 +3,11 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union, TYPE_CHECKING
+from typing import TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
-    unset,
-    UnsetType,
 )
 
 
@@ -30,13 +28,13 @@ class PostmortemCellAttributes(ModelNormal):
         "definition": "definition",
     }
 
-    def __init__(self_, definition: Union[PostmortemCellDefinition, UnsetType] = unset, **kwargs):
+    def __init__(self_, definition: PostmortemCellDefinition, **kwargs):
         """
         Attributes of a postmortem cell
 
-        :param definition: Definition of a postmortem cell
-        :type definition: PostmortemCellDefinition, optional
+        :param definition: Definition of a postmortem Markdown cell
+        :type definition: PostmortemCellDefinition
         """
-        if definition is not unset:
-            kwargs["definition"] = definition
         super().__init__(kwargs)
+
+        self_.definition = definition

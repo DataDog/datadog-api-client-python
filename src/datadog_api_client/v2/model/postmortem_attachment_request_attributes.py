@@ -47,7 +47,7 @@ class PostmortemAttachmentRequestAttributes(ModelNormal):
         """
         Postmortem attachment attributes
 
-        :param cells: The cells of the postmortem
+        :param cells: The cells of a postmortem stored in Datadog Notebooks
         :type cells: [PostmortemCell], optional
 
         :param content: The content of the postmortem
@@ -56,7 +56,7 @@ class PostmortemAttachmentRequestAttributes(ModelNormal):
         :param postmortem_template_id: The ID of the postmortem template
         :type postmortem_template_id: str, optional
 
-        :param title: The title of the postmortem
+        :param title: The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named ``Postmortem IR-<number>: <incident title>``.
         :type title: str, optional
         """
         if cells is not unset:
