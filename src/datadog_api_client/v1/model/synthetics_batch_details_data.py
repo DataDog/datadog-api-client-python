@@ -54,7 +54,8 @@ class SyntheticsBatchDetailsData(ModelNormal):
         :param results: List of results for the batch.
         :type results: [SyntheticsBatchResult], optional
 
-        :param status: Determines whether the batch has passed, failed, or is in progress.
+        :param status: Status of a CI batch or an individual run. A batch status is ``in_progress`` ,
+            ``passed`` , or ``failed``. An individual run status can also be ``skipped``.
         :type status: SyntheticsBatchStatus, optional
         """
         if metadata is not unset:

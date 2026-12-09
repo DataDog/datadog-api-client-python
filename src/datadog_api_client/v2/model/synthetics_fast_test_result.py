@@ -34,8 +34,8 @@ class SyntheticsFastTestResult(ModelNormal):
 
     def __init__(self_, data: Union[SyntheticsFastTestResultData, UnsetType] = unset, **kwargs):
         """
-        Fast test result response. Returns ``null`` if the result is not yet available
-        (the test is still running or timed out before completing).
+        Fast test result response. Returns ``null`` if no result is available by the
+        end of the lookup.
 
         :param data: Fast test result data object (JSON:API format).
         :type data: SyntheticsFastTestResultData, optional
