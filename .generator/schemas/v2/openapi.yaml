@@ -50124,6 +50124,11 @@ components:
           type: string
         subject_authorization_state:
           $ref: "#/components/schemas/EnvironmentSubjectAuthorizationState"
+        terraform_managed:
+          description: Indicates whether this environment is managed by Terraform.
+          example: true
+          readOnly: true
+          type: boolean
         updated_at:
           description: The timestamp when the environment was last updated.
           example: "2023-01-01T00:00:00Z"
@@ -200846,6 +200851,7 @@ paths:
                         require_feature_flag_approval: false
                         subject_authorization_oidc_provider_id:
                         subject_authorization_state: disabled
+                        terraform_managed: false
                       id: 00000000-0000-0000-0000-000000000017
                       type: environments
               schema:
@@ -200942,6 +200948,7 @@ paths:
                         require_feature_flag_approval: false
                         subject_authorization_oidc_provider_id:
                         subject_authorization_state: disabled
+                        terraform_managed: false
                       id: 00000000-0000-0000-0000-000000000018
                       type: environments
               schema:
@@ -201026,6 +201033,7 @@ paths:
                         require_feature_flag_approval: true
                         subject_authorization_oidc_provider_id:
                         subject_authorization_state: disabled
+                        terraform_managed: false
                       id: 00000000-0000-0000-0000-000000000019
                       type: environments
               schema:

@@ -42,6 +42,7 @@ class EnvironmentAttributes(ModelNormal):
             "require_feature_flag_approval": (bool,),
             "subject_authorization_oidc_provider_id": (UUID, none_type),
             "subject_authorization_state": (EnvironmentSubjectAuthorizationState,),
+            "terraform_managed": (bool,),
             "updated_at": (datetime,),
         }
 
@@ -54,7 +55,11 @@ class EnvironmentAttributes(ModelNormal):
         "require_feature_flag_approval": "require_feature_flag_approval",
         "subject_authorization_oidc_provider_id": "subject_authorization_oidc_provider_id",
         "subject_authorization_state": "subject_authorization_state",
+        "terraform_managed": "terraform_managed",
         "updated_at": "updated_at",
+    }
+    read_only_vars = {
+        "terraform_managed",
     }
 
     def __init__(
@@ -67,6 +72,7 @@ class EnvironmentAttributes(ModelNormal):
         require_feature_flag_approval: Union[bool, UnsetType] = unset,
         subject_authorization_oidc_provider_id: Union[UUID, none_type, UnsetType] = unset,
         subject_authorization_state: Union[EnvironmentSubjectAuthorizationState, UnsetType] = unset,
+        terraform_managed: Union[bool, UnsetType] = unset,
         updated_at: Union[datetime, UnsetType] = unset,
         **kwargs,
     ):
@@ -97,6 +103,9 @@ class EnvironmentAttributes(ModelNormal):
         :param subject_authorization_state: Whether assignment requests for this environment require subject authorization. Allowed values are ``disabled`` and ``enabled``. Enabling requires a provider ID formatted as a nonzero UUID. If omitted on create, defaults to ``disabled``. If omitted on update, the stored state is preserved. ``null`` is not accepted. This setting applies only to the current Datadog site and is not copied to other sites. Before you enable it, configure an eligible Custom OIDC provider in the same organization and site, and verify that the provider's keys are published. Assignment requests fail when the required verification configuration is unavailable.
         :type subject_authorization_state: EnvironmentSubjectAuthorizationState, optional
 
+        :param terraform_managed: Indicates whether this environment is managed by Terraform.
+        :type terraform_managed: bool, optional
+
         :param updated_at: The timestamp when the environment was last updated.
         :type updated_at: datetime, optional
         """
@@ -114,6 +123,8 @@ class EnvironmentAttributes(ModelNormal):
             kwargs["subject_authorization_oidc_provider_id"] = subject_authorization_oidc_provider_id
         if subject_authorization_state is not unset:
             kwargs["subject_authorization_state"] = subject_authorization_state
+        if terraform_managed is not unset:
+            kwargs["terraform_managed"] = terraform_managed
         if updated_at is not unset:
             kwargs["updated_at"] = updated_at
         super().__init__(kwargs)
