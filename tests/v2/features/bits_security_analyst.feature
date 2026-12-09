@@ -1,8 +1,8 @@
 @endpoint(bits-security-analyst) @endpoint(bits-security-analyst-v2)
 Feature: Bits Security Analyst
-  Use the Bits Security Analyst endpoints to find the investigations of your
-  Cloud SIEM signals, read an investigation's verdict and findings, and
-  count investigations.
+  Use the Bits Security Analyst endpoints to start investigations of your
+  Cloud SIEM signals, find their investigations, read an investigation's
+  verdict and findings, and count investigations.
 
   Background:
     Given a valid "apiKeyAuth" key in the system
@@ -62,6 +62,48 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
     And the response "data.id" is equal to "verdict"
     And the response "data.type" is equal to "investigation_counts"
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a Bits Security Analyst investigation returns "Bad Request" response
+    Given operation "CreateSecurityAgentInvestigation" enabled
+    And new "CreateSecurityAgentInvestigation" request
+    And body with value {"data": {"type": "investigations", "attributes": {"signal_id": ""}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors" has length 1
+    And the response "errors[0].source.pointer" is equal to "/data/attributes/signal_id"
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a Bits Security Analyst investigation returns "Conflict" response
+    Given operation "CreateSecurityAgentInvestigation" enabled
+    And new "CreateSecurityAgentInvestigation" request
+    And body with value {"data": {"attributes": {"rerun": false, "signal_id": "AQAAAaGNHjq4XzqcIQAAAABBWm8xY0wybUFBQmNYSjl1QUFBQUFBQUE"}, "type": "investigations"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a Bits Security Analyst investigation returns "Not Found" response
+    Given operation "CreateSecurityAgentInvestigation" enabled
+    And new "CreateSecurityAgentInvestigation" request
+    And body with value {"data": {"type": "investigations", "attributes": {"signal_id": "AQAAAaGNHjq4AAAAAAAAAABBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a Bits Security Analyst investigation returns "OK" response
+    Given operation "CreateSecurityAgentInvestigation" enabled
+    And new "CreateSecurityAgentInvestigation" request
+    And body with value {"data": {"attributes": {"rerun": false, "signal_id": "AQAAAaGNHjq4XzqcIQAAAABBWm8xY0wybUFBQmNYSjl1QUFBQUFBQUE"}, "type": "investigations"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a Bits Security Analyst investigation returns "Unprocessable Entity" response
+    Given operation "CreateSecurityAgentInvestigation" enabled
+    And new "CreateSecurityAgentInvestigation" request
+    And body with value {"data": {"attributes": {"rerun": false, "signal_id": "AQAAAaGNHjq4XzqcIQAAAABBWm8xY0wybUFBQmNYSjl1QUFBQUFBQUE"}, "type": "investigations"}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
