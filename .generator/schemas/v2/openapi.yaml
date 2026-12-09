@@ -30970,6 +30970,9 @@ components:
           format: int64
           type: integer
         tags:
+          additionalProperties:
+            description: Tag value for the group key.
+            type: string
           description: Tags from the group name parsed in key/value format.
           type: object
       type: object
@@ -31168,6 +31171,9 @@ components:
           description: Name of the Container Image group.
           type: string
         tags:
+          additionalProperties:
+            description: Tag value for the group key.
+            type: string
           description: Tags from the group name parsed in key/value format.
           type: object
       type: object
@@ -180746,7 +180752,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Bad Request
         "403":
           content:
@@ -180891,7 +180897,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Bad Request
         "403":
           content:
@@ -241923,7 +241929,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/APIErrorResponse"
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
           description: Bad Request
         "403":
           content:

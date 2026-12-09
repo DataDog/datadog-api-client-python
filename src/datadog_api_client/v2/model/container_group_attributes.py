@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import Dict, Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -18,7 +18,7 @@ class ContainerGroupAttributes(ModelNormal):
     def openapi_types(_):
         return {
             "count": (int,),
-            "tags": (dict,),
+            "tags": ({str: (str,)},),
         }
 
     attribute_map = {
@@ -26,7 +26,7 @@ class ContainerGroupAttributes(ModelNormal):
         "tags": "tags",
     }
 
-    def __init__(self_, count: Union[int, UnsetType] = unset, tags: Union[dict, UnsetType] = unset, **kwargs):
+    def __init__(self_, count: Union[int, UnsetType] = unset, tags: Union[Dict[str, str], UnsetType] = unset, **kwargs):
         """
         Attributes for a container group.
 
@@ -34,7 +34,7 @@ class ContainerGroupAttributes(ModelNormal):
         :type count: int, optional
 
         :param tags: Tags from the group name parsed in key/value format.
-        :type tags: dict, optional
+        :type tags: {str: (str,)}, optional
         """
         if count is not unset:
             kwargs["count"] = count
