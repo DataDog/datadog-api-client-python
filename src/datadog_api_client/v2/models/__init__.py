@@ -10926,6 +10926,18 @@ from datadog_api_client.v2.model.restriction_query_without_relationships import 
 from datadog_api_client.v2.model.restriction_query_without_relationships_response import (
     RestrictionQueryWithoutRelationshipsResponse,
 )
+from datadog_api_client.v2.model.resume_investigation_request import ResumeInvestigationRequest
+from datadog_api_client.v2.model.resume_investigation_request_data import ResumeInvestigationRequestData
+from datadog_api_client.v2.model.resume_investigation_request_data_attributes import (
+    ResumeInvestigationRequestDataAttributes,
+)
+from datadog_api_client.v2.model.resume_investigation_request_type import ResumeInvestigationRequestType
+from datadog_api_client.v2.model.resume_investigation_response import ResumeInvestigationResponse
+from datadog_api_client.v2.model.resume_investigation_response_data import ResumeInvestigationResponseData
+from datadog_api_client.v2.model.resume_investigation_response_data_attributes import (
+    ResumeInvestigationResponseDataAttributes,
+)
+from datadog_api_client.v2.model.resume_investigation_response_type import ResumeInvestigationResponseType
 from datadog_api_client.v2.model.retention_filter import RetentionFilter
 from datadog_api_client.v2.model.retention_filter_all import RetentionFilterAll
 from datadog_api_client.v2.model.retention_filter_all_attributes import RetentionFilterAllAttributes
@@ -13513,6 +13525,18 @@ from datadog_api_client.v2.model.statuspage_url_setting_update_attributes import
 from datadog_api_client.v2.model.statuspage_url_setting_update_data import StatuspageUrlSettingUpdateData
 from datadog_api_client.v2.model.statuspage_url_setting_update_request import StatuspageUrlSettingUpdateRequest
 from datadog_api_client.v2.model.statuspage_url_settings_response import StatuspageUrlSettingsResponse
+from datadog_api_client.v2.model.steer_investigation_request import SteerInvestigationRequest
+from datadog_api_client.v2.model.steer_investigation_request_data import SteerInvestigationRequestData
+from datadog_api_client.v2.model.steer_investigation_request_data_attributes import (
+    SteerInvestigationRequestDataAttributes,
+)
+from datadog_api_client.v2.model.steer_investigation_request_type import SteerInvestigationRequestType
+from datadog_api_client.v2.model.steer_investigation_response import SteerInvestigationResponse
+from datadog_api_client.v2.model.steer_investigation_response_data import SteerInvestigationResponseData
+from datadog_api_client.v2.model.steer_investigation_response_data_attributes import (
+    SteerInvestigationResponseDataAttributes,
+)
+from datadog_api_client.v2.model.steer_investigation_response_type import SteerInvestigationResponseType
 from datadog_api_client.v2.model.stegadography_get_widgets_request import StegadographyGetWidgetsRequest
 from datadog_api_client.v2.model.stegadography_get_widgets_response import StegadographyGetWidgetsResponse
 from datadog_api_client.v2.model.stegadography_widget import StegadographyWidget
@@ -22266,6 +22290,14 @@ __all__ = [
     "RestrictionQueryWithRelationshipsResponse",
     "RestrictionQueryWithoutRelationships",
     "RestrictionQueryWithoutRelationshipsResponse",
+    "ResumeInvestigationRequest",
+    "ResumeInvestigationRequestData",
+    "ResumeInvestigationRequestDataAttributes",
+    "ResumeInvestigationRequestType",
+    "ResumeInvestigationResponse",
+    "ResumeInvestigationResponseData",
+    "ResumeInvestigationResponseDataAttributes",
+    "ResumeInvestigationResponseType",
     "RetentionFilter",
     "RetentionFilterAll",
     "RetentionFilterAllAttributes",
@@ -23843,6 +23875,14 @@ __all__ = [
     "StatuspageUrlSettingUpdateData",
     "StatuspageUrlSettingUpdateRequest",
     "StatuspageUrlSettingsResponse",
+    "SteerInvestigationRequest",
+    "SteerInvestigationRequestData",
+    "SteerInvestigationRequestDataAttributes",
+    "SteerInvestigationRequestType",
+    "SteerInvestigationResponse",
+    "SteerInvestigationResponseData",
+    "SteerInvestigationResponseDataAttributes",
+    "SteerInvestigationResponseType",
     "StegadographyGetWidgetsRequest",
     "StegadographyGetWidgetsResponse",
     "StegadographyWidget",
