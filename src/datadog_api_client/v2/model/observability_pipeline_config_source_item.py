@@ -58,7 +58,7 @@ class ObservabilityPipelineConfigSourceItem(ModelComposed):
         :param secret_access_key_key: Name of the environment variable or secret that holds the AWS secret access key that CrowdStrike generated for the FDR feed.
         :type secret_access_key_key: str, optional
 
-        :param visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. Defaults to 300.
+        :param visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
         :type visibility_timeout_secs: int, optional
 
         :param decoding: The decoding format used to interpret incoming logs.
