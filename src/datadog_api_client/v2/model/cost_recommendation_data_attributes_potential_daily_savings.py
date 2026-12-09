@@ -28,12 +28,16 @@ class CostRecommendationDataAttributesPotentialDailySavings(ModelNormal):
 
     def __init__(self_, amount: Union[float, UnsetType] = unset, currency: Union[str, UnsetType] = unset, **kwargs):
         """
-        Estimated daily savings if the recommendation is applied.
+        Estimated daily savings if the recommendation is applied, the same amount as the
+        ``@potential_daily_savings`` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
+        amount. For the amount in the currency of the cloud bill, add
+        ``@potential_daily_savings_details.bill.*`` to the search ``projection``.
 
         :param amount: Numeric amount of the potential daily savings.
         :type amount: float, optional
 
-        :param currency: ISO 4217 currency code for the savings amount.
+        :param currency: ISO 4217 currency code for the amount, the organization's Cloud Cost Management display currency
+            (the ``@potential_daily_savings_currency`` attribute). It is the same currency as ``daily_cost``.
         :type currency: str, optional
         """
         if amount is not unset:
