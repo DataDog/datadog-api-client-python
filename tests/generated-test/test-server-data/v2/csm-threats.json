@@ -31,7 +31,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"uaq-ecd-4oz\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testcreateaworkloadprotectionagentrulereturnsbadrequestresponse1791891555\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891556363,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"uaq-ecd-4oz\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testcreateaworkloadprotectionagentrulereturnsbadrequestresponse1791891555\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891556363,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -131,7 +131,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"3bd-rhe-gjp\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":260,\"name\":\"testcreateaworkloadprotectionagentrulereturnsokresponse1791891557\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":260,\"updateDate\":1791891557906,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"3bd-rhe-gjp\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":260,\"name\":\"testcreateaworkloadprotectionagentrulereturnsokresponse1791891557\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":260,\"updateDate\":1791891557906,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -168,7 +168,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"itu-ua4-aha\",\"type\":\"agent_rule\",\"attributes\":{\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891558603,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"3bd-rhe-gjp\"],\"name\":\"testcreateaworkloadprotectionagentrulereturnsokresponse1791891557\",\"product_tags\":[],\"updateDate\":1791891558603,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"itu-ua4-aha\",\"type\":\"agent_rule\",\"attributes\":{\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891558603,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"3bd-rhe-gjp\"],\"name\":\"testcreateaworkloadprotectionagentrulereturnsokresponse1791891557\",\"product_tags\":[],\"updateDate\":1791891558603,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -253,7 +253,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"kdi-7uh-phv\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionreturnsokresponse1791891560\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891560124,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"kdi-7uh-phv\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionreturnsokresponse1791891560\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891560124,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -304,7 +304,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"jok-6aq-saf\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\",\"inherited\":true},\"disabled\":false},{\"hash\":{\"field\":\"exec.file\"},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891560555,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule with set action\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"kdi-7uh-phv\"],\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionreturnsokresponse1791891560\",\"product_tags\":[],\"updateDate\":1791891560555,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"jok-6aq-saf\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\",\"inherited\":true},\"disabled\":false},{\"hash\":{\"field\":\"exec.file\"},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891560555,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule with set action\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"kdi-7uh-phv\"],\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionreturnsokresponse1791891560\",\"product_tags\":[],\"updateDate\":1791891560555,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -389,7 +389,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"8tm-2vc-kgn\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":260,\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionwithexpressionreturnsokresponse1791891561\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":260,\"updateDate\":1791891561967,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"8tm-2vc-kgn\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":260,\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionwithexpressionreturnsokresponse1791891561\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":260,\"updateDate\":1791891561967,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -435,7 +435,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"fux-fml-nm1\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"default_value\":\"/dev/null\",\"expression\":\"exec.file.path\",\"scope\":\"process\"},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891562386,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule with set action with expression\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"8tm-2vc-kgn\"],\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionwithexpressionreturnsokresponse1791891561\",\"product_tags\":[],\"updateDate\":1791891562386,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"fux-fml-nm1\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"default_value\":\"/dev/null\",\"expression\":\"exec.file.path\",\"scope\":\"process\"},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891562386,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule with set action with expression\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"8tm-2vc-kgn\"],\"name\":\"testcreateaworkloadprotectionagentrulewithsetactionwithexpressionreturnsokresponse1791891561\",\"product_tags\":[],\"updateDate\":1791891562386,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -659,7 +659,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"ilo-ejm-glm\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testdeleteaworkloadprotectionagentrulereturnsokresponse1791891564\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891564121,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"ilo-ejm-glm\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testdeleteaworkloadprotectionagentrulereturnsokresponse1791891564\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891564121,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -709,7 +709,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"e0e-ihn-bg7\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891564485,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"ilo-ejm-glm\"],\"name\":\"testdeleteaworkloadprotectionagentrulereturnsokresponse1791891564\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891564485,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"e0e-ihn-bg7\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891564485,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"ilo-ejm-glm\"],\"name\":\"testdeleteaworkloadprotectionagentrulereturnsokresponse1791891564\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891564485,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -853,7 +853,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"yki-89z-oxn\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testdeleteaworkloadprotectionpolicyreturnsokresponse1791891566\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891566486,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"yki-89z-oxn\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testdeleteaworkloadprotectionpolicyreturnsokresponse1791891566\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891566486,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1033,7 +1033,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"huf-hf4-pgg\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testgetaworkloadprotectionagentrulereturnsokresponse1791891567\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891567738,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"huf-hf4-pgg\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testgetaworkloadprotectionagentrulereturnsokresponse1791891567\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891567738,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1083,7 +1083,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"zxk-owp-ac7\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891568051,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"huf-hf4-pgg\"],\"name\":\"testgetaworkloadprotectionagentrulereturnsokresponse1791891567\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891568051,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"zxk-owp-ac7\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891568051,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"huf-hf4-pgg\"],\"name\":\"testgetaworkloadprotectionagentrulereturnsokresponse1791891567\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891568051,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1111,7 +1111,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"zxk-owp-ac7\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"category\":\"Process Activity\",\"creationDate\":1791891568051,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"huf-hf4-pgg\"],\"name\":\"testgetaworkloadprotectionagentrulereturnsokresponse1791891567\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891568051,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"zxk-owp-ac7\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"category\":\"Process Activity\",\"creationDate\":1791891568051,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"huf-hf4-pgg\"],\"name\":\"testgetaworkloadprotectionagentrulereturnsokresponse1791891567\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891568051,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1227,7 +1227,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"t3h-1qw-dt8\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":9,\"name\":\"testgetaworkloadprotectionpolicyreturnsokresponse1791891569\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":9,\"updateDate\":1791891569832,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"t3h-1qw-dt8\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":9,\"name\":\"testgetaworkloadprotectionpolicyreturnsokresponse1791891569\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":9,\"updateDate\":1791891569832,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1250,7 +1250,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"t3h-1qw-dt8\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":0,\"name\":\"testgetaworkloadprotectionpolicyreturnsokresponse1791891569\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":0,\"updateDate\":1791891569832,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"t3h-1qw-dt8\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":0,\"name\":\"testgetaworkloadprotectionpolicyreturnsokresponse1791891569\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":0,\"updateDate\":1791891569832,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1407,7 +1407,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"lau-cdn-6h2\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testupdateaworkloadprotectionagentrulereturnsbadrequestresponse1791891570\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891570891,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"lau-cdn-6h2\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":92,\"name\":\"testupdateaworkloadprotectionagentrulereturnsbadrequestresponse1791891570\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":92,\"updateDate\":1791891570891,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1457,7 +1457,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"btd-i6r-zmn\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891571284,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"lau-cdn-6h2\"],\"name\":\"testupdateaworkloadprotectionagentrulereturnsbadrequestresponse1791891570\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891571284,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"btd-i6r-zmn\",\"type\":\"agent_rule\",\"attributes\":{\"actions\":[{\"set\":{\"name\":\"test_set\",\"value\":\"test_value\",\"scope\":\"process\"},\"disabled\":false},{\"hash\":{},\"disabled\":false}],\"blocking\":[],\"category\":\"Process Activity\",\"creationDate\":1791891571284,\"creator\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"},\"defaultRule\":false,\"description\":\"My Agent rule\",\"disabled\":[],\"enabled\":true,\"expression\":\"exec.file.name == \\\"sh\\\"\",\"filters\":[\"os == \\\"linux\\\"\"],\"monitoring\":[\"lau-cdn-6h2\"],\"name\":\"testupdateaworkloadprotectionagentrulereturnsbadrequestresponse1791891570\",\"product_tags\":[\"security:attack\",\"technique:T1059\"],\"updateDate\":1791891571284,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1577,7 +1577,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"pup-pgi-rte\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":260,\"name\":\"testupdateaworkloadprotectionagentrulereturnsnotfoundresponse1791891572\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":260,\"updateDate\":1791891573042,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"pup-pgi-rte\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":260,\"name\":\"testupdateaworkloadprotectionagentrulereturnsnotfoundresponse1791891572\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":260,\"updateDate\":1791891573042,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1676,7 +1676,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"lc7-aps-hdo\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":9,\"name\":\"testupdateaworkloadprotectionpolicyreturnsbadrequestresponse1791891574\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":9,\"updateDate\":1791891574492,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"cedric.vanrompay@datadoghq.com\"}}}}"
+              "value": "{\"data\":{\"id\":\"lc7-aps-hdo\",\"type\":\"policy\",\"attributes\":{\"blockingRulesCount\":0,\"contentPackUpdateAvailable\":null,\"datadogManaged\":false,\"description\":\"My agent policy\",\"disabledRulesCount\":0,\"enabled\":false,\"hostTagsLists\":[[\"env:staging\"]],\"monitoringRulesCount\":9,\"name\":\"testupdateaworkloadprotectionpolicyreturnsbadrequestresponse1791891574\",\"pinned\":false,\"policyType\":\"custom\",\"policyVersion\":\"1\",\"ruleCount\":9,\"updateDate\":1791891574492,\"updater\":{\"name\":\"C\u00e9dric Van Rompay\",\"handle\":\"frog@datadoghq.com\"}}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"

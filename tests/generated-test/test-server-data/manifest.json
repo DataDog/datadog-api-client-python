@@ -461,8 +461,23 @@
       "version": "v2"
     },
     {
+      "feature": "RUM Config",
+      "file": "v2/rum-config.json",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "file": "v2/rum-insights.json",
+      "version": "v2"
+    },
+    {
       "feature": "RUM Managed Archives",
       "file": "v2/rum-managed-archives.json",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "file": "v2/rum-operations.json",
       "version": "v2"
     },
     {
