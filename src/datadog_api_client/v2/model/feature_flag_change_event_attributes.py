@@ -100,7 +100,7 @@ class FeatureFlagChangeEventAttributes(ModelNormal):
         :param change_metadata: Additional details about the change, as a JSON-encoded string.
         :type change_metadata: str, none_type, optional
 
-        :param creation_source: Where the change was made: ``UI`` for the Datadog app, or ``MCP`` for a Model Context Protocol (MCP) client.
+        :param creation_source: Reported source of the change: ``UI`` for the Datadog app, ``MCP`` for a Model Context Protocol (MCP) client, or ``TF`` for Terraform. Null when no source was recorded.
         :type creation_source: FeatureFlagChangeEventCreationSource, none_type, optional
 
         :param description: A readable sentence describing the change, as shown on the flag history page and in the Action column of the CSV export.

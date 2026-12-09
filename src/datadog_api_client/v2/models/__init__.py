@@ -5023,6 +5023,7 @@ from datadog_api_client.v2.model.feature_flag_change_event_suggestion_status imp
     FeatureFlagChangeEventSuggestionStatus,
 )
 from datadog_api_client.v2.model.feature_flag_change_event_type import FeatureFlagChangeEventType
+from datadog_api_client.v2.model.feature_flag_creation_source import FeatureFlagCreationSource
 from datadog_api_client.v2.model.feature_flag_distribution_channel import FeatureFlagDistributionChannel
 from datadog_api_client.v2.model.feature_flag_environment import FeatureFlagEnvironment
 from datadog_api_client.v2.model.feature_flag_environment_list_item import FeatureFlagEnvironmentListItem
@@ -18418,6 +18419,7 @@ __all__ = [
     "FeatureFlagChangeEventSuggestionReview",
     "FeatureFlagChangeEventSuggestionStatus",
     "FeatureFlagChangeEventType",
+    "FeatureFlagCreationSource",
     "FeatureFlagDistributionChannel",
     "FeatureFlagEnvironment",
     "FeatureFlagEnvironmentListItem",

@@ -14,18 +14,20 @@ from typing import ClassVar
 
 class FeatureFlagChangeEventCreationSource(ModelSimple):
     """
-    Where the change was made: `UI` for the Datadog app, or `MCP` for a Model Context Protocol (MCP) client.
+    Reported source of the change: `UI` for the Datadog app, `MCP` for a Model Context Protocol (MCP) client, or `TF` for Terraform. Null when no source was recorded.
 
-    :param value: Must be one of ["UI", "MCP"].
+    :param value: Must be one of ["UI", "MCP", "TF"].
     :type value: str
     """
 
     allowed_values = {
         "UI",
         "MCP",
+        "TF",
     }
     UI: ClassVar["FeatureFlagChangeEventCreationSource"]
     MCP: ClassVar["FeatureFlagChangeEventCreationSource"]
+    TF: ClassVar["FeatureFlagChangeEventCreationSource"]
 
     _nullable = True
 
@@ -38,3 +40,4 @@ class FeatureFlagChangeEventCreationSource(ModelSimple):
 
 FeatureFlagChangeEventCreationSource.UI = FeatureFlagChangeEventCreationSource("UI")
 FeatureFlagChangeEventCreationSource.MCP = FeatureFlagChangeEventCreationSource("MCP")
+FeatureFlagChangeEventCreationSource.TF = FeatureFlagChangeEventCreationSource("TF")
