@@ -6147,6 +6147,12 @@
       "type": "safe"
     }
   },
+  "GetErrorTrackingIngestionSummary": {
+    "tag": "Error Tracking",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetEstimatedCostByOrg": {
     "tag": "Usage Metering",
     "undo": {
@@ -8510,6 +8516,12 @@
   },
   "ListEntityRiskScores": {
     "tag": "Entity Risk Scores",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListErrorTrackingSkipReasons": {
+    "tag": "Error Tracking",
     "undo": {
       "type": "safe"
     }

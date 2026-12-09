@@ -4050,6 +4050,26 @@ from datadog_api_client.v2.model.environment_subject_authorization_state import 
 from datadog_api_client.v2.model.environments_pagination_meta import EnvironmentsPaginationMeta
 from datadog_api_client.v2.model.environments_pagination_meta_page import EnvironmentsPaginationMetaPage
 from datadog_api_client.v2.model.error_handler import ErrorHandler
+from datadog_api_client.v2.model.error_tracking_ingestion_source import ErrorTrackingIngestionSource
+from datadog_api_client.v2.model.error_tracking_ingestion_summary import ErrorTrackingIngestionSummary
+from datadog_api_client.v2.model.error_tracking_ingestion_summary_attributes import (
+    ErrorTrackingIngestionSummaryAttributes,
+)
+from datadog_api_client.v2.model.error_tracking_ingestion_summary_response import ErrorTrackingIngestionSummaryResponse
+from datadog_api_client.v2.model.error_tracking_ingestion_summary_type import ErrorTrackingIngestionSummaryType
+from datadog_api_client.v2.model.error_tracking_ingestion_top import ErrorTrackingIngestionTop
+from datadog_api_client.v2.model.error_tracking_ingestion_top_value import ErrorTrackingIngestionTopValue
+from datadog_api_client.v2.model.error_tracking_skip_reason import ErrorTrackingSkipReason
+from datadog_api_client.v2.model.error_tracking_skip_reason_attributes import ErrorTrackingSkipReasonAttributes
+from datadog_api_client.v2.model.error_tracking_skip_reason_explanation import ErrorTrackingSkipReasonExplanation
+from datadog_api_client.v2.model.error_tracking_skip_reason_explanations import ErrorTrackingSkipReasonExplanations
+from datadog_api_client.v2.model.error_tracking_skip_reason_link import ErrorTrackingSkipReasonLink
+from datadog_api_client.v2.model.error_tracking_skip_reason_managed_in import ErrorTrackingSkipReasonManagedIn
+from datadog_api_client.v2.model.error_tracking_skip_reason_severity import ErrorTrackingSkipReasonSeverity
+from datadog_api_client.v2.model.error_tracking_skip_reason_type import ErrorTrackingSkipReasonType
+from datadog_api_client.v2.model.error_tracking_skip_reasons_response import ErrorTrackingSkipReasonsResponse
+from datadog_api_client.v2.model.error_tracking_skipped_errors import ErrorTrackingSkippedErrors
+from datadog_api_client.v2.model.error_tracking_tracked_errors import ErrorTrackingTrackedErrors
 from datadog_api_client.v2.model.escalation import Escalation
 from datadog_api_client.v2.model.escalation_policies import EscalationPolicies
 from datadog_api_client.v2.model.escalation_policies_response_meta import EscalationPoliciesResponseMeta
@@ -17927,6 +17947,24 @@ __all__ = [
     "EnvironmentsPaginationMeta",
     "EnvironmentsPaginationMetaPage",
     "ErrorHandler",
+    "ErrorTrackingIngestionSource",
+    "ErrorTrackingIngestionSummary",
+    "ErrorTrackingIngestionSummaryAttributes",
+    "ErrorTrackingIngestionSummaryResponse",
+    "ErrorTrackingIngestionSummaryType",
+    "ErrorTrackingIngestionTop",
+    "ErrorTrackingIngestionTopValue",
+    "ErrorTrackingSkipReason",
+    "ErrorTrackingSkipReasonAttributes",
+    "ErrorTrackingSkipReasonExplanation",
+    "ErrorTrackingSkipReasonExplanations",
+    "ErrorTrackingSkipReasonLink",
+    "ErrorTrackingSkipReasonManagedIn",
+    "ErrorTrackingSkipReasonSeverity",
+    "ErrorTrackingSkipReasonType",
+    "ErrorTrackingSkipReasonsResponse",
+    "ErrorTrackingSkippedErrors",
+    "ErrorTrackingTrackedErrors",
     "Escalation",
     "EscalationPolicies",
     "EscalationPoliciesResponseMeta",
