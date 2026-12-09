@@ -7799,6 +7799,13 @@
       "version": "v2"
     },
     {
+      "feature": "Key Management",
+      "feature_file": "../../v2/features/key_management.feature",
+      "file": "v2/key-management/validate-api-key-returns-ok-response.json",
+      "scenario": "Validate API key returns \"OK\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Logs",
       "feature_file": "../../v2/features/logs.feature",
       "file": "v2/logs/aggregate-compute-events-returns-ok-response.json",

@@ -1666,6 +1666,37 @@
       ],
       "scenario": "Update a personal access token returns \"OK\" response",
       "version": "v2"
+    },
+    {
+      "feature": "Key Management",
+      "frozen_at": "2026-12-08T19:01:21.602Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/validate",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"4dee724d-00cc-11ea-a77b-570c9d03c6c5\",\"type\":\"validate_v2\",\"attributes\":{\"api_key_id\":\"a41e479d-c917-4926-b06d-d50593013646\",\"api_key_scopes\":[],\"org_uuid\":\"4dee724d-00cc-11ea-a77b-570c9d03c6c5\",\"valid\":true}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Validate API key returns \"OK\" response",
+      "version": "v2"
     }
   ],
   "schema_version": 1,
