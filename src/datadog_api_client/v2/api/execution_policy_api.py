@@ -3,17 +3,21 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
+import collections
 from typing import Any, Dict, List, Union
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
+    set_attribute_from_path,
+    get_attribute_from_path,
     UnsetType,
     unset,
 )
 from datadog_api_client.v2.model.execution_policy_list_response import ExecutionPolicyListResponse
 from datadog_api_client.v2.model.execution_policy_integration import ExecutionPolicyIntegration
 from datadog_api_client.v2.model.execution_policy_effect import ExecutionPolicyEffect
+from datadog_api_client.v2.model.execution_policy_response_data import ExecutionPolicyResponseData
 from datadog_api_client.v2.model.execution_policy_response import ExecutionPolicyResponse
 from datadog_api_client.v2.model.execution_policy_create_request import ExecutionPolicyCreateRequest
 from datadog_api_client.v2.model.execution_policy_update_request import ExecutionPolicyUpdateRequest
@@ -305,6 +309,82 @@ class ExecutionPolicyApi:
             kwargs["sort"] = sort
 
         return self._list_execution_policies_endpoint.call_with_http_info(**kwargs)
+
+    def list_execution_policies_with_pagination(
+        self,
+        *,
+        page_size: Union[int, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+        filter_name: Union[str, UnsetType] = unset,
+        filter_ids: Union[List[str], UnsetType] = unset,
+        filter_integration: Union[List[ExecutionPolicyIntegration], UnsetType] = unset,
+        filter_effects: Union[List[ExecutionPolicyEffect], UnsetType] = unset,
+        filter_creator_ids: Union[List[str], UnsetType] = unset,
+        sort: Union[List[str], UnsetType] = unset,
+    ) -> collections.abc.Iterable[ExecutionPolicyResponseData]:
+        """List execution policies.
+
+        Provide a paginated version of :meth:`list_execution_policies`, returning all items.
+
+        :param page_size: The number of execution policies to return per page.
+        :type page_size: int, optional
+        :param page_number: The page number to return.
+        :type page_number: int, optional
+        :param filter_name: Filter execution policies by name.
+        :type filter_name: str, optional
+        :param filter_ids: Filter execution policies by a list of IDs.
+        :type filter_ids: [str], optional
+        :param filter_integration: Filter execution policies by a list of integrations.
+        :type filter_integration: [ExecutionPolicyIntegration], optional
+        :param filter_effects: Filter execution policies by a list of effects.
+        :type filter_effects: [ExecutionPolicyEffect], optional
+        :param filter_creator_ids: Filter execution policies by a list of creator IDs.
+        :type filter_creator_ids: [str], optional
+        :param sort: The sort order for the results. Prefix a field with ``-`` to sort in
+            descending order. Valid fields are ``name`` , ``effect`` , ``integration`` ,
+            ``created_at`` , and ``updated_at``.
+        :type sort: [str], optional
+
+        :return: A generator of paginated results.
+        :rtype: collections.abc.Iterable[ExecutionPolicyResponseData]
+        """
+        kwargs: Dict[str, Any] = {}
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if filter_name is not unset:
+            kwargs["filter_name"] = filter_name
+
+        if filter_ids is not unset:
+            kwargs["filter_ids"] = filter_ids
+
+        if filter_integration is not unset:
+            kwargs["filter_integration"] = filter_integration
+
+        if filter_effects is not unset:
+            kwargs["filter_effects"] = filter_effects
+
+        if filter_creator_ids is not unset:
+            kwargs["filter_creator_ids"] = filter_creator_ids
+
+        if sort is not unset:
+            kwargs["sort"] = sort
+
+        local_page_size = get_attribute_from_path(kwargs, "page_size", 100)
+        endpoint = self._list_execution_policies_endpoint
+        set_attribute_from_path(kwargs, "page_size", local_page_size, endpoint.params_map)
+        pagination = {
+            "limit_value": local_page_size,
+            "results_path": "data",
+            "page_param": "page_number",
+            "page_start": 0,
+            "endpoint": endpoint,
+            "kwargs": kwargs,
+        }
+        return endpoint.call_with_http_info_paginated(pagination)
 
     def update_execution_policy(
         self,
