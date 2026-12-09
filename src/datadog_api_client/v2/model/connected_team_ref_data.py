@@ -16,6 +16,12 @@ if TYPE_CHECKING:
 
 
 class ConnectedTeamRefData(ModelNormal):
+    validations = {
+        "id": {
+            "max_length": 256,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.connected_team_ref_data_type import ConnectedTeamRefDataType
