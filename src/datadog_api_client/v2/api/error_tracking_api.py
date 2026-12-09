@@ -297,10 +297,13 @@ class ErrorTrackingApi:
 
         :param issue_id: The identifier of the issue.
         :type issue_id: str
-        :param filter_from: Start of the time window, in milliseconds since the Unix epoch. Must be before ``filter[to]``.
+        :param filter_from: Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+            seconds: ``filter[from]`` is rounded down to the second. Must be in an earlier second than ``filter[to]`` ,
+            otherwise the request returns 400.
         :type filter_from: int
-        :param filter_to: End of the time window, in milliseconds since the Unix epoch. Use the issue's ``last_seen`` to end the window at
-            its latest error.
+        :param filter_to: End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+            seconds: ``filter[to]`` is rounded down to the second. To include the issue's latest error, use its ``last_seen``
+            plus 1000.
         :type filter_to: int
         :rtype: IssueImpactResponse
         """
