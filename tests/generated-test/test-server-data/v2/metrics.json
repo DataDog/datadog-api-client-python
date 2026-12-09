@@ -5551,7 +5551,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"4fd3cef3-f631-4688-ab71-8b0278280ce6\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:38.92442Z\",\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.TestUpdateatagindexingrulereturnsOKresponse1792164276.*\"],\"modified_at\":\"2026-10-16T15:24:38.92442Z\",\"modified_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"name\":\"TestUpdateatagindexingrulereturnsOKresponse1792164276\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
+              "value": "{\"data\":{\"id\":\"4fd3cef3-f631-4688-ab71-8b0278280ce6\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:38.92442Z\",\"created_by_handle\":\"frog@datadoghq.com\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.TestUpdateatagindexingrulereturnsOKresponse1792164276.*\"],\"modified_at\":\"2026-10-16T15:24:38.92442Z\",\"modified_by_handle\":\"frog@datadoghq.com\",\"name\":\"TestUpdateatagindexingrulereturnsOKresponse1792164276\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -5600,7 +5600,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"4fd3cef3-f631-4688-ab71-8b0278280ce6\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:38.92442Z\",\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.test.*\"],\"modified_at\":\"2026-10-16T15:24:39.110625Z\",\"modified_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"name\":\"my-indexing-rule\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true,\"metric_match\":{\"queried_window_seconds\":3600}}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
+              "value": "{\"data\":{\"id\":\"4fd3cef3-f631-4688-ab71-8b0278280ce6\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:38.92442Z\",\"created_by_handle\":\"frog@datadoghq.com\",\"exclude_tags_mode\":false,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.test.*\"],\"modified_at\":\"2026-10-16T15:24:39.110625Z\",\"modified_by_handle\":\"frog@datadoghq.com\",\"name\":\"my-indexing-rule\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true,\"metric_match\":{\"queried_window_seconds\":3600}}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -5667,7 +5667,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"64083bbc-4c4a-4408-90d7-b1225da802e2\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:39.44276Z\",\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"exclude_tags_mode\":true,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.TestUpdateatagindexingrulewithexcludemodetagusagefieldsreturnsOKresponse1792164279.*\"],\"modified_at\":\"2026-10-16T15:24:39.44276Z\",\"modified_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"name\":\"TestUpdateatagindexingrulewithexcludemodetagusagefieldsreturnsOKresponse1792164279\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
+              "value": "{\"data\":{\"id\":\"64083bbc-4c4a-4408-90d7-b1225da802e2\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:39.44276Z\",\"created_by_handle\":\"frog@datadoghq.com\",\"exclude_tags_mode\":true,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.TestUpdateatagindexingrulewithexcludemodetagusagefieldsreturnsOKresponse1792164279.*\"],\"modified_at\":\"2026-10-16T15:24:39.44276Z\",\"modified_by_handle\":\"frog@datadoghq.com\",\"name\":\"TestUpdateatagindexingrulewithexcludemodetagusagefieldsreturnsOKresponse1792164279\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -5717,7 +5717,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"64083bbc-4c4a-4408-90d7-b1225da802e2\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:39.44276Z\",\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"exclude_tags_mode\":true,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.test.*\"],\"modified_at\":\"2026-10-16T15:24:39.607913Z\",\"modified_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"name\":\"my-indexing-rule\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true,\"dynamic_tags\":{\"exclude_not_queried_window_seconds\":7200,\"exclude_not_used_in_assets\":true}}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
+              "value": "{\"data\":{\"id\":\"64083bbc-4c4a-4408-90d7-b1225da802e2\",\"type\":\"tag_indexing_rules\",\"attributes\":{\"created_at\":\"2026-10-16T15:24:39.44276Z\",\"created_by_handle\":\"frog@datadoghq.com\",\"exclude_tags_mode\":true,\"ignored_metric_name_matches\":[],\"metric_name_matches\":[\"dd.test.*\"],\"modified_at\":\"2026-10-16T15:24:39.607913Z\",\"modified_by_handle\":\"frog@datadoghq.com\",\"name\":\"my-indexing-rule\",\"options\":{\"version\":1,\"data\":{\"override_previous_rules\":false,\"manage_preexisting_metrics\":true,\"dynamic_tags\":{\"exclude_not_queried_window_seconds\":7200,\"exclude_not_used_in_assets\":true}}},\"rule_order\":4,\"tags\":[\"env\",\"service\"]}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"

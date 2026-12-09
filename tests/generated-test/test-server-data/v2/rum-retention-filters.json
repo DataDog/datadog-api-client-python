@@ -72,7 +72,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"f6548ee0-9023-41fb-bf59-32b1f009851f\",\"type\":\"retention_filters\",\"attributes\":{\"cross_product_sampling\":{\"session_replay_sample_rate\":100,\"trace_sample_rate\":100,\"session_replay_enabled\":true,\"trace_enabled\":false},\"enabled\":true,\"event_type\":\"session\",\"name\":\"Test creating retention filter\",\"query\":\"custom_query\",\"sample_rate\":50,\"track\":\"rum\"},\"meta\":{\"source\":\"unknown\",\"updated_at\":1794994452420,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"edition_mode\":\"complete\"}}}"
+              "value": "{\"data\":{\"id\":\"f6548ee0-9023-41fb-bf59-32b1f009851f\",\"type\":\"retention_filters\",\"attributes\":{\"cross_product_sampling\":{\"session_replay_sample_rate\":100,\"trace_sample_rate\":100,\"session_replay_enabled\":true,\"trace_enabled\":false},\"enabled\":true,\"event_type\":\"session\",\"name\":\"Test creating retention filter\",\"query\":\"custom_query\",\"sample_rate\":50,\"track\":\"rum\"},\"meta\":{\"source\":\"unknown\",\"updated_at\":1794994452420,\"updated_by_handle\":\"frog@datadoghq.com\",\"edition_mode\":\"complete\"}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
