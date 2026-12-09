@@ -14,6 +14,12 @@ from datadog_api_client.model_utils import (
 
 
 class TeamConnectionAttributes(ModelNormal):
+    validations = {
+        "managed_by": {
+            "max_length": 255,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         return {

@@ -17,8 +17,18 @@ from datadog_api_client.model_utils import (
 
 class TeamAttributes(ModelNormal):
     validations = {
+        "banner": {
+            "inclusive_maximum": 15,
+            "inclusive_minimum": 0,
+        },
+        "description": {
+            "max_length": 16384,
+        },
         "handle": {
             "max_length": 195,
+        },
+        "hidden_modules": {
+            "max_items": 64,
         },
         "link_count": {
             "inclusive_maximum": 2147483647,
@@ -31,6 +41,9 @@ class TeamAttributes(ModelNormal):
         },
         "user_count": {
             "inclusive_maximum": 2147483647,
+        },
+        "visible_modules": {
+            "max_items": 64,
         },
     }
 
@@ -104,7 +117,7 @@ class TeamAttributes(ModelNormal):
         """
         Team attributes
 
-        :param avatar: Unicode representation of the avatar for the team, limited to a single grapheme
+        :param avatar: Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
         :type avatar: str, none_type, optional
 
         :param banner: Banner selection for the team
@@ -116,13 +129,13 @@ class TeamAttributes(ModelNormal):
         :param description: Free-form markdown description/content for the team's homepage
         :type description: str, none_type, optional
 
-        :param handle: The team's identifier
+        :param handle: The team's identifier. Limited to 195 bytes.
         :type handle: str
 
         :param handles: Collection of handles associated with the team.
         :type handles: [str], none_type, optional
 
-        :param hidden_modules: Collection of hidden modules for the team
+        :param hidden_modules: Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
         :type hidden_modules: [str], none_type, optional
 
         :param is_managed: Whether the team is managed from an external source
@@ -137,7 +150,7 @@ class TeamAttributes(ModelNormal):
         :param modified_at: Modification date of the team
         :type modified_at: datetime, optional
 
-        :param name: The name of the team
+        :param name: The name of the team. Can't be blank.
         :type name: str
 
         :param provisioned_by: The mechanism that created the team, such as ``teams_api`` , ``teams_terraform`` , or ``teams_ui``.
@@ -150,7 +163,7 @@ class TeamAttributes(ModelNormal):
         :param user_count: The number of users belonging to the team
         :type user_count: int, optional
 
-        :param visible_modules: Collection of visible modules for the team
+        :param visible_modules: Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
         :type visible_modules: [str], none_type, optional
         """
         if avatar is not unset:

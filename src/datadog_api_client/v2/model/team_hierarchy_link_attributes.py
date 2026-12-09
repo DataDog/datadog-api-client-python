@@ -12,6 +12,12 @@ from datadog_api_client.model_utils import (
 
 
 class TeamHierarchyLinkAttributes(ModelNormal):
+    validations = {
+        "provisioned_by": {
+            "max_length": 255,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         return {
