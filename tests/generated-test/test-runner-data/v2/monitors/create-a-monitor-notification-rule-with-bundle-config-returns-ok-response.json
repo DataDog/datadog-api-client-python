@@ -16,7 +16,8 @@
         "data": {
           "attributes": {
             "bundle_config": {
-              "duration": 3600
+              "duration": 3600,
+              "enabled": true
             },
             "filter": {
               "tags": [
