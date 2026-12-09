@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import Dict, Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -19,7 +19,7 @@ class ContainerImageGroupAttributes(ModelNormal):
         return {
             "count": (int,),
             "name": (str,),
-            "tags": (dict,),
+            "tags": ({str: (str,)},),
         }
 
     attribute_map = {
@@ -32,7 +32,7 @@ class ContainerImageGroupAttributes(ModelNormal):
         self_,
         count: Union[int, UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
-        tags: Union[dict, UnsetType] = unset,
+        tags: Union[Dict[str, str], UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -47,7 +47,7 @@ class ContainerImageGroupAttributes(ModelNormal):
         :type name: str, optional
 
         :param tags: Tags from the group name parsed in key/value format.
-        :type tags: dict, optional
+        :type tags: {str: (str,)}, optional
         """
         if count is not unset:
             kwargs["count"] = count
