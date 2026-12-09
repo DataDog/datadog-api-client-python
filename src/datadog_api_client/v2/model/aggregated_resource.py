@@ -148,7 +148,7 @@ class AggregatedResource(ModelNormal):
         :param avg_start_time_ms: Average start time relative to view start in milliseconds.
         :type avg_start_time_ms: float
 
-        :param cache_hit_rate_pct: Cache hit rate as a percentage.
+        :param cache_hit_rate_pct: Cache hit rate as a ratio between 0 and 1, computed over cached and downloaded requests.
         :type cache_hit_rate_pct: float
 
         :param cached_count: Number of requests served from cache.

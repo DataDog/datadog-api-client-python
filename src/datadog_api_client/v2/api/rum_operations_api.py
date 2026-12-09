@@ -24,7 +24,7 @@ from datadog_api_client.v2.model.rum_operation_update_request import RUMOperatio
 
 class RUMOperationsApi:
     """
-    Manage `RUM Operations <https://docs.datadoghq.com/real_user_monitoring/>`_ , business
+    Manage `RUM Operations <https://docs.datadoghq.com/real_user_monitoring/operations_monitoring/>`_ , business
     transactions detected from RUM events through a configurable journey, and their links
     to journeys. See the `RUM & Session Replay page <https://docs.datadoghq.com/real_user_monitoring/>`_
     for more information.
@@ -543,8 +543,9 @@ class RUMOperationsApi:
     ) -> RUMOperationResponse:
         """Update a RUM operation.
 
-        Update an existing RUM operation. Fields omitted from the request body keep their existing value,
-        with the exception of ``journey_rum`` , which is required and fully replaced on every update.
+        Update an existing RUM operation. The ``name`` , ``tags`` , and ``journey_rum`` fields are required, and
+        ``journey_rum`` is fully replaced on every update. When omitted, ``display_name`` , ``category`` ,
+        ``application_id`` , and ``feature_ids`` keep their existing value, and ``description`` is cleared.
 
         :param rum_operation_id: The unique identifier of the RUM operation to update.
         :type rum_operation_id: str

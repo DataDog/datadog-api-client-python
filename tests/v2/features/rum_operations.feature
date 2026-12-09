@@ -1,10 +1,10 @@
 @endpoint(rum-operations) @endpoint(rum-operations-v2)
 Feature: RUM Operations
-  Manage [RUM Operations](https://docs.datadoghq.com/real_user_monitoring/),
-  business transactions detected from RUM events through a configurable
-  journey, and their links to journeys. See the [RUM & Session Replay
-  page](https://docs.datadoghq.com/real_user_monitoring/) for more
-  information.
+  Manage [RUM Operations](https://docs.datadoghq.com/real_user_monitoring/op
+  erations_monitoring/), business transactions detected from RUM events
+  through a configurable journey, and their links to journeys. See the [RUM
+  & Session Replay page](https://docs.datadoghq.com/real_user_monitoring/)
+  for more information.
 
   Background:
     Given a valid "apiKeyAuth" key in the system

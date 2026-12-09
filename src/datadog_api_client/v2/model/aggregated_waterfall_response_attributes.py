@@ -96,7 +96,7 @@ class AggregatedWaterfallResponseAttributes(ModelNormal):
         :param to: End of the analyzed time range as a Unix timestamp in seconds.
         :type to: int
 
-        :param total_cache_hit_rate_pct: Overall cache hit rate across all sampled views.
+        :param total_cache_hit_rate_pct: Overall cache hit rate across all sampled views, as a ratio between 0 and 1.
         :type total_cache_hit_rate_pct: float
 
         :param view_count: Number of view instances included in the analysis.

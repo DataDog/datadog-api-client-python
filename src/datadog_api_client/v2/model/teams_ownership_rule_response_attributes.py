@@ -50,7 +50,7 @@ class TeamsOwnershipRuleResponseAttributes(ModelNormal):
         """
         The attributes of a teams ownership rule.
 
-        :param application_id: The ID of the RUM application this mapping applies to.
+        :param application_id: The ID of the RUM application this rule applies to.
             For browser applications, this is the real application UUID.
             For mobile applications, this is the nil UUID ``00000000-0000-0000-0000-000000000000`` (wildcard), meaning the ownership applies across all applications.
         :type application_id: str

@@ -30,7 +30,7 @@ class RUMApplicationCreateRequest(ModelNormal):
 
     def __init__(self_, data: RUMApplicationCreate, **kwargs):
         """
-        RUM application creation request attributes.
+        RUM application creation request.
 
         :param data: RUM application creation.
         :type data: RUMApplicationCreate

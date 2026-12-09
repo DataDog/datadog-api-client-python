@@ -3,7 +3,7 @@ Feature: RUM
   Manage your Real User Monitoring (RUM) applications, and search or
   aggregate your RUM events over HTTP. See the [RUM & Session Replay
   page](https://docs.datadoghq.com/real_user_monitoring/) for more
-  information
+  information.
 
   Background:
     Given a valid "apiKeyAuth" key in the system

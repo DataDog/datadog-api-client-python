@@ -647,7 +647,7 @@ class RumRetentionFiltersApi:
 
         :param app_id: RUM application ID.
         :type app_id: str
-        :param body: New definition of the RUM retention filter.
+        :param body: The list of RUM retention filter IDs along with their corresponding type to reorder.
         :type body: RumRetentionFiltersOrderRequest
         :rtype: RumRetentionFiltersOrderResponse
         """
