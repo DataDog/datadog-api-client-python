@@ -6555,8 +6555,162 @@
     {
       "feature": "Feature Flags",
       "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-is-idempotent.json",
+      "scenario": "Archive a saved filter is idempotent",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-returns-bad-request-response.json",
+      "scenario": "Archive a saved filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-returns-no-content-response.json",
+      "scenario": "Archive a saved filter returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-returns-not-found-response.json",
+      "scenario": "Archive a saved filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
       "file": "v2/feature-flags/create-a-feature-flag-returns-created-response.json",
       "scenario": "Create a feature flag returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-accepts-json-array-migration-metadata.json",
+      "scenario": "Create a saved filter accepts JSON array migration metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-accepts-a-null-creation-type.json",
+      "scenario": "Create a saved filter accepts a null creation type",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-accepts-a-null-description.json",
+      "scenario": "Create a saved filter accepts a null description",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-accepts-an-empty-creation-type.json",
+      "scenario": "Create a saved filter accepts an empty creation type",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-accepts-explicit-rules.json",
+      "scenario": "Create a saved filter accepts explicit rules",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-a-nested-saved-filter.json",
+      "scenario": "Create a saved filter rejects a nested saved filter",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-an-empty-attribute.json",
+      "scenario": "Create a saved filter rejects an empty attribute",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-an-empty-conditions-array.json",
+      "scenario": "Create a saved filter rejects an empty conditions array",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-an-unsupported-creation-type.json",
+      "scenario": "Create a saved filter rejects an unsupported creation type",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-an-unsupported-operator.json",
+      "scenario": "Create a saved filter rejects an unsupported operator",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-empty-targeting-rules.json",
+      "scenario": "Create a saved filter rejects empty targeting rules",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-empty-values.json",
+      "scenario": "Create a saved filter rejects empty values",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-invalid-numeric-operator-values.json",
+      "scenario": "Create a saved filter rejects invalid numeric operator values",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-rejects-invalid-semantic-version-operator-values.json",
+      "scenario": "Create a saved filter rejects invalid semantic version operator values",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-returns-bad-request-response.json",
+      "scenario": "Create a saved filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-returns-conflict-response.json",
+      "scenario": "Create a saved filter returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-returns-created-response.json",
+      "scenario": "Create a saved filter returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/create-a-saved-filter-stores-a-saved-list-and-migration-metadata.json",
+      "scenario": "Create a saved filter stores a saved list and migration metadata",
       "version": "v2"
     },
     {

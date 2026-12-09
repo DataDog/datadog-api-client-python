@@ -222,6 +222,12 @@
       "type": "unsafe"
     }
   },
+  "ArchiveSavedFilter": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "AssignCase": {
     "tag": "Case Management",
     "undo": {
@@ -2772,6 +2778,19 @@
         {
           "name": "content_pack_id",
           "source": "data.attributes.content_pack_id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateSavedFilter": {
+    "tag": "Feature Flags",
+    "undo": {
+      "operationId": "ArchiveSavedFilter",
+      "parameters": [
+        {
+          "name": "saved_filter_id",
+          "source": "data.id"
         }
       ],
       "type": "unsafe"

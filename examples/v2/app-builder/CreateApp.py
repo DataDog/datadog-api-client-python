@@ -61,7 +61,7 @@ body = CreateAppRequest(
                                         ),
                                     ],
                                     is_visible="true",
-                                    layout=dict([("default", "{'x': 0, 'y': 0, 'width': 4, 'height': 5}")]),
+                                    layout={"default": {"x": 0, "y": 0, "width": 4, "height": 5}},
                                 ),
                                 events=[],
                             ),
@@ -76,35 +76,29 @@ body = CreateAppRequest(
                                             properties=ComponentProperties(
                                                 data="${fetchFacts?.outputs?.body?.data}",
                                                 columns=[
-                                                    dict(
-                                                        [
-                                                            ("dataPath", "fact"),
-                                                            ("header", "fact"),
-                                                            ("isHidden", "False"),
-                                                            ("id", "0ae2ae9e-0280-4389-83c6-1c5949f7e674"),
-                                                        ]
-                                                    ),
-                                                    dict(
-                                                        [
-                                                            ("dataPath", "length"),
-                                                            ("header", "length"),
-                                                            ("isHidden", "True"),
-                                                            ("id", "c9048611-0196-4a00-9366-1ef9e3ec0408"),
-                                                        ]
-                                                    ),
-                                                    dict(
-                                                        [
-                                                            ("id", "8fa9284b-7a58-4f13-9959-57b7d8a7fe8f"),
-                                                            ("dataPath", "Due Date"),
-                                                            ("header", "Unused Old Column"),
-                                                            ("disableSortBy", "False"),
-                                                            (
-                                                                "formatter",
-                                                                "{'type': 'formatted_time', 'format': 'LARGE_WITHOUT_TIME'}",
-                                                            ),
-                                                            ("isDeleted", "True"),
-                                                        ]
-                                                    ),
+                                                    {
+                                                        "dataPath": "fact",
+                                                        "header": "fact",
+                                                        "isHidden": False,
+                                                        "id": "0ae2ae9e-0280-4389-83c6-1c5949f7e674",
+                                                    },
+                                                    {
+                                                        "dataPath": "length",
+                                                        "header": "length",
+                                                        "isHidden": True,
+                                                        "id": "c9048611-0196-4a00-9366-1ef9e3ec0408",
+                                                    },
+                                                    {
+                                                        "id": "8fa9284b-7a58-4f13-9959-57b7d8a7fe8f",
+                                                        "dataPath": "Due Date",
+                                                        "header": "Unused Old Column",
+                                                        "disableSortBy": False,
+                                                        "formatter": {
+                                                            "type": "formatted_time",
+                                                            "format": "LARGE_WITHOUT_TIME",
+                                                        },
+                                                        "isDeleted": True,
+                                                    },
                                                 ],
                                                 summary=True,
                                                 page_size="${pageSize?.value}",
@@ -122,7 +116,7 @@ body = CreateAppRequest(
                                         ),
                                     ],
                                     is_visible="true",
-                                    layout=dict([("default", "{'x': 0, 'y': 5, 'width': 12, 'height': 96}")]),
+                                    layout={"default": {"x": 0, "y": 5, "width": 12, "height": 96}},
                                 ),
                                 events=[],
                             ),
@@ -145,7 +139,7 @@ body = CreateAppRequest(
                                         ),
                                     ],
                                     is_visible="true",
-                                    layout=dict([("default", "{'x': 0, 'y': 101, 'width': 12, 'height': 16}")]),
+                                    layout={"default": {"x": 0, "y": 101, "width": 12, "height": 16}},
                                 ),
                                 events=[],
                             ),
@@ -179,7 +173,7 @@ body = CreateAppRequest(
                                         ),
                                     ],
                                     is_visible="true",
-                                    layout=dict([("default", "{'x': 10, 'y': 134, 'width': 2, 'height': 4}")]),
+                                    layout={"default": {"x": 10, "y": 134, "width": 2, "height": 4}},
                                 ),
                                 events=[],
                             ),
@@ -213,7 +207,7 @@ body = CreateAppRequest(
                                         ),
                                     ],
                                     is_visible="true",
-                                    layout=dict([("default", "{'x': 10, 'y': 138, 'width': 2, 'height': 4}")]),
+                                    layout={"default": {"x": 10, "y": 138, "width": 2, "height": 4}},
                                 ),
                                 events=[],
                             ),

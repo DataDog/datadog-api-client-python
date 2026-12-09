@@ -1,0 +1,35 @@
+{
+  "api": "FeatureFlags",
+  "expected_status": 404,
+  "feature": "Feature Flags",
+  "id": "v2/Feature Flags/Archive a saved filter returns \"Not Found\" response",
+  "operation_id": "ArchiveSavedFilter",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "saved_filter_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "f01c4bee-f1a2-43ce-a597-2fc0f8604866"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive"
+  },
+  "scenario": "Archive a saved filter returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

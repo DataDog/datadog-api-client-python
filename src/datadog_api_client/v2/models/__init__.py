@@ -2746,6 +2746,10 @@ from datadog_api_client.v2.model.create_ruleset_request_data_attributes_rules_it
     CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems,
 )
 from datadog_api_client.v2.model.create_ruleset_request_data_type import CreateRulesetRequestDataType
+from datadog_api_client.v2.model.create_saved_filter_attributes import CreateSavedFilterAttributes
+from datadog_api_client.v2.model.create_saved_filter_creation_type import CreateSavedFilterCreationType
+from datadog_api_client.v2.model.create_saved_filter_data import CreateSavedFilterData
+from datadog_api_client.v2.model.create_saved_filter_request import CreateSavedFilterRequest
 from datadog_api_client.v2.model.create_service_now_ticket_request_array import CreateServiceNowTicketRequestArray
 from datadog_api_client.v2.model.create_service_now_ticket_request_data import CreateServiceNowTicketRequestData
 from datadog_api_client.v2.model.create_service_now_ticket_request_data_attributes import (
@@ -17053,6 +17057,10 @@ __all__ = [
     "CreateRulesetRequestDataAttributesRulesItemsReferenceTable",
     "CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems",
     "CreateRulesetRequestDataType",
+    "CreateSavedFilterAttributes",
+    "CreateSavedFilterCreationType",
+    "CreateSavedFilterData",
+    "CreateSavedFilterRequest",
     "CreateServiceNowTicketRequestArray",
     "CreateServiceNowTicketRequestData",
     "CreateServiceNowTicketRequestDataAttributes",
