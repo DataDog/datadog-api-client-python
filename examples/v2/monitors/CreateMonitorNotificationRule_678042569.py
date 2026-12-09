@@ -27,6 +27,7 @@ body = MonitorNotificationRuleCreateRequest(
                 "slack-test-channel",
             ],
             bundle_config=MonitorNotificationRuleBundleConfig(
+                enabled=True,
                 duration=3600,
             ),
         ),
