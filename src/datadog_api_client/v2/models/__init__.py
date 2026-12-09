@@ -11590,6 +11590,61 @@ from datadog_api_client.v2.model.secure_embed_update_response_data import Secure
 from datadog_api_client.v2.model.secure_embed_update_response_type import SecureEmbedUpdateResponseType
 from datadog_api_client.v2.model.secure_embed_viewing_preferences import SecureEmbedViewingPreferences
 from datadog_api_client.v2.model.secure_embed_viewing_preferences_theme import SecureEmbedViewingPreferencesTheme
+from datadog_api_client.v2.model.security_agent_global_knowledge_attributes import (
+    SecurityAgentGlobalKnowledgeAttributes,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_data import SecurityAgentGlobalKnowledgeData
+from datadog_api_client.v2.model.security_agent_global_knowledge_response import SecurityAgentGlobalKnowledgeResponse
+from datadog_api_client.v2.model.security_agent_global_knowledge_type import SecurityAgentGlobalKnowledgeType
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_attributes import (
+    SecurityAgentGlobalKnowledgeUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_data import (
+    SecurityAgentGlobalKnowledgeUpdateData,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_request import (
+    SecurityAgentGlobalKnowledgeUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_version_attributes import (
+    SecurityAgentGlobalKnowledgeVersionAttributes,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_version_data import (
+    SecurityAgentGlobalKnowledgeVersionData,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_version_type import (
+    SecurityAgentGlobalKnowledgeVersionType,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_versions_meta import (
+    SecurityAgentGlobalKnowledgeVersionsMeta,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_versions_meta_page import (
+    SecurityAgentGlobalKnowledgeVersionsMetaPage,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_versions_response import (
+    SecurityAgentGlobalKnowledgeVersionsResponse,
+)
+from datadog_api_client.v2.model.security_agent_guidance_attributes import SecurityAgentGuidanceAttributes
+from datadog_api_client.v2.model.security_agent_guidance_create_attributes import SecurityAgentGuidanceCreateAttributes
+from datadog_api_client.v2.model.security_agent_guidance_create_data import SecurityAgentGuidanceCreateData
+from datadog_api_client.v2.model.security_agent_guidance_create_request import SecurityAgentGuidanceCreateRequest
+from datadog_api_client.v2.model.security_agent_guidance_data import SecurityAgentGuidanceData
+from datadog_api_client.v2.model.security_agent_guidance_list_meta import SecurityAgentGuidanceListMeta
+from datadog_api_client.v2.model.security_agent_guidance_list_meta_page import SecurityAgentGuidanceListMetaPage
+from datadog_api_client.v2.model.security_agent_guidance_list_response import SecurityAgentGuidanceListResponse
+from datadog_api_client.v2.model.security_agent_guidance_response import SecurityAgentGuidanceResponse
+from datadog_api_client.v2.model.security_agent_guidance_status import SecurityAgentGuidanceStatus
+from datadog_api_client.v2.model.security_agent_guidance_type import SecurityAgentGuidanceType
+from datadog_api_client.v2.model.security_agent_guidance_update_attributes import SecurityAgentGuidanceUpdateAttributes
+from datadog_api_client.v2.model.security_agent_guidance_update_data import SecurityAgentGuidanceUpdateData
+from datadog_api_client.v2.model.security_agent_guidance_update_request import SecurityAgentGuidanceUpdateRequest
+from datadog_api_client.v2.model.security_agent_guidance_version_attributes import (
+    SecurityAgentGuidanceVersionAttributes,
+)
+from datadog_api_client.v2.model.security_agent_guidance_version_data import SecurityAgentGuidanceVersionData
+from datadog_api_client.v2.model.security_agent_guidance_version_type import SecurityAgentGuidanceVersionType
+from datadog_api_client.v2.model.security_agent_guidance_versions_meta import SecurityAgentGuidanceVersionsMeta
+from datadog_api_client.v2.model.security_agent_guidance_versions_meta_page import SecurityAgentGuidanceVersionsMetaPage
+from datadog_api_client.v2.model.security_agent_guidance_versions_response import SecurityAgentGuidanceVersionsResponse
 from datadog_api_client.v2.model.security_agent_investigation_attributes import SecurityAgentInvestigationAttributes
 from datadog_api_client.v2.model.security_agent_investigation_count import SecurityAgentInvestigationCount
 from datadog_api_client.v2.model.security_agent_investigation_count_field import SecurityAgentInvestigationCountField
@@ -11639,6 +11694,7 @@ from datadog_api_client.v2.model.security_agent_investigations_list_meta import 
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
 )
+from datadog_api_client.v2.model.security_agent_knowledge_provenance import SecurityAgentKnowledgeProvenance
 from datadog_api_client.v2.model.security_agent_outreach_domain_add_request import SecurityAgentOutreachDomainAddRequest
 from datadog_api_client.v2.model.security_agent_outreach_domain_add_request_data import (
     SecurityAgentOutreachDomainAddRequestData,
@@ -11671,6 +11727,68 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_request_da
     SecurityAgentOutreachRulesUpdateRequestData,
 )
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_type import SecurityAgentOutreachRulesUpdateType
+from datadog_api_client.v2.model.security_agent_situational_knowledge_attributes import (
+    SecurityAgentSituationalKnowledgeAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts_by_status import (
+    SecurityAgentSituationalKnowledgeCountsByStatus,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_create_attributes import (
+    SecurityAgentSituationalKnowledgeCreateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_create_data import (
+    SecurityAgentSituationalKnowledgeCreateData,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_create_request import (
+    SecurityAgentSituationalKnowledgeCreateRequest,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_create_status import (
+    SecurityAgentSituationalKnowledgeCreateStatus,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_data import SecurityAgentSituationalKnowledgeData
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_meta import (
+    SecurityAgentSituationalKnowledgeListMeta,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_meta_page import (
+    SecurityAgentSituationalKnowledgeListMetaPage,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_response import (
+    SecurityAgentSituationalKnowledgeListResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_response import (
+    SecurityAgentSituationalKnowledgeResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_status import (
+    SecurityAgentSituationalKnowledgeStatus,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_type import SecurityAgentSituationalKnowledgeType
+from datadog_api_client.v2.model.security_agent_situational_knowledge_update_attributes import (
+    SecurityAgentSituationalKnowledgeUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_update_data import (
+    SecurityAgentSituationalKnowledgeUpdateData,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_update_request import (
+    SecurityAgentSituationalKnowledgeUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_version_attributes import (
+    SecurityAgentSituationalKnowledgeVersionAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_version_data import (
+    SecurityAgentSituationalKnowledgeVersionData,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_version_type import (
+    SecurityAgentSituationalKnowledgeVersionType,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_versions_meta import (
+    SecurityAgentSituationalKnowledgeVersionsMeta,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_versions_meta_page import (
+    SecurityAgentSituationalKnowledgeVersionsMetaPage,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_versions_response import (
+    SecurityAgentSituationalKnowledgeVersionsResponse,
+)
 from datadog_api_client.v2.model.security_automation_rules_links import SecurityAutomationRulesLinks
 from datadog_api_client.v2.model.security_automation_rules_meta import SecurityAutomationRulesMeta
 from datadog_api_client.v2.model.security_automation_rules_page_info import SecurityAutomationRulesPageInfo
@@ -22794,6 +22912,39 @@ __all__ = [
     "SecureEmbedUpdateResponseType",
     "SecureEmbedViewingPreferences",
     "SecureEmbedViewingPreferencesTheme",
+    "SecurityAgentGlobalKnowledgeAttributes",
+    "SecurityAgentGlobalKnowledgeData",
+    "SecurityAgentGlobalKnowledgeResponse",
+    "SecurityAgentGlobalKnowledgeType",
+    "SecurityAgentGlobalKnowledgeUpdateAttributes",
+    "SecurityAgentGlobalKnowledgeUpdateData",
+    "SecurityAgentGlobalKnowledgeUpdateRequest",
+    "SecurityAgentGlobalKnowledgeVersionAttributes",
+    "SecurityAgentGlobalKnowledgeVersionData",
+    "SecurityAgentGlobalKnowledgeVersionType",
+    "SecurityAgentGlobalKnowledgeVersionsMeta",
+    "SecurityAgentGlobalKnowledgeVersionsMetaPage",
+    "SecurityAgentGlobalKnowledgeVersionsResponse",
+    "SecurityAgentGuidanceAttributes",
+    "SecurityAgentGuidanceCreateAttributes",
+    "SecurityAgentGuidanceCreateData",
+    "SecurityAgentGuidanceCreateRequest",
+    "SecurityAgentGuidanceData",
+    "SecurityAgentGuidanceListMeta",
+    "SecurityAgentGuidanceListMetaPage",
+    "SecurityAgentGuidanceListResponse",
+    "SecurityAgentGuidanceResponse",
+    "SecurityAgentGuidanceStatus",
+    "SecurityAgentGuidanceType",
+    "SecurityAgentGuidanceUpdateAttributes",
+    "SecurityAgentGuidanceUpdateData",
+    "SecurityAgentGuidanceUpdateRequest",
+    "SecurityAgentGuidanceVersionAttributes",
+    "SecurityAgentGuidanceVersionData",
+    "SecurityAgentGuidanceVersionType",
+    "SecurityAgentGuidanceVersionsMeta",
+    "SecurityAgentGuidanceVersionsMetaPage",
+    "SecurityAgentGuidanceVersionsResponse",
     "SecurityAgentInvestigationAttributes",
     "SecurityAgentInvestigationCount",
     "SecurityAgentInvestigationCountField",
@@ -22823,6 +22974,7 @@ __all__ = [
     "SecurityAgentInvestigationVerdict",
     "SecurityAgentInvestigationsListMeta",
     "SecurityAgentInvestigationsListResponse",
+    "SecurityAgentKnowledgeProvenance",
     "SecurityAgentOutreachDomainAddRequest",
     "SecurityAgentOutreachDomainAddRequestData",
     "SecurityAgentOutreachDomainAddRequestDataAttributes",
@@ -22843,6 +22995,28 @@ __all__ = [
     "SecurityAgentOutreachRulesUpdateRequest",
     "SecurityAgentOutreachRulesUpdateRequestData",
     "SecurityAgentOutreachRulesUpdateType",
+    "SecurityAgentSituationalKnowledgeAttributes",
+    "SecurityAgentSituationalKnowledgeCountsByStatus",
+    "SecurityAgentSituationalKnowledgeCreateAttributes",
+    "SecurityAgentSituationalKnowledgeCreateData",
+    "SecurityAgentSituationalKnowledgeCreateRequest",
+    "SecurityAgentSituationalKnowledgeCreateStatus",
+    "SecurityAgentSituationalKnowledgeData",
+    "SecurityAgentSituationalKnowledgeListMeta",
+    "SecurityAgentSituationalKnowledgeListMetaPage",
+    "SecurityAgentSituationalKnowledgeListResponse",
+    "SecurityAgentSituationalKnowledgeResponse",
+    "SecurityAgentSituationalKnowledgeStatus",
+    "SecurityAgentSituationalKnowledgeType",
+    "SecurityAgentSituationalKnowledgeUpdateAttributes",
+    "SecurityAgentSituationalKnowledgeUpdateData",
+    "SecurityAgentSituationalKnowledgeUpdateRequest",
+    "SecurityAgentSituationalKnowledgeVersionAttributes",
+    "SecurityAgentSituationalKnowledgeVersionData",
+    "SecurityAgentSituationalKnowledgeVersionType",
+    "SecurityAgentSituationalKnowledgeVersionsMeta",
+    "SecurityAgentSituationalKnowledgeVersionsMetaPage",
+    "SecurityAgentSituationalKnowledgeVersionsResponse",
     "SecurityAutomationRulesLinks",
     "SecurityAutomationRulesMeta",
     "SecurityAutomationRulesPageInfo",

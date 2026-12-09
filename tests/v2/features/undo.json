@@ -2854,6 +2854,32 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityAgentGuidance": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "operationId": "DeleteSecurityAgentGuidance",
+      "parameters": [
+        {
+          "name": "guidance_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateSecurityAgentSituationalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "operationId": "DeleteSecurityAgentSituationalKnowledge",
+      "parameters": [
+        {
+          "name": "knowledge_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {
@@ -4777,6 +4803,18 @@
   },
   "DeleteScorecardRule": {
     "tag": "Scorecards",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityAgentGuidance": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityAgentSituationalKnowledge": {
+    "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
     }
@@ -7131,6 +7169,18 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentGlobalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityAgentGuidance": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityAgentInvestigation": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -7138,6 +7188,12 @@
     }
   },
   "GetSecurityAgentOutreachPolicy": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityAgentSituationalKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -9510,7 +9566,37 @@
       "type": "safe"
     }
   },
+  "ListSecurityAgentGlobalKnowledgeVersions": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentGuidance": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentGuidanceVersions": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListSecurityAgentInvestigations": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentSituationalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentSituationalKnowledgeVersions": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -12210,6 +12296,18 @@
       "type": "idempotent"
     }
   },
+  "UpdateSecurityAgentGlobalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentGuidance": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateSecurityAgentOutreachMode": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -12217,6 +12315,12 @@
     }
   },
   "UpdateSecurityAgentOutreachPolicyRules": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentSituationalKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
