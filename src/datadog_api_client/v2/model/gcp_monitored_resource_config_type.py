@@ -16,17 +16,21 @@ class GCPMonitoredResourceConfigType(ModelSimple):
     """
     The GCP monitored resource type. Only a subset of resource types are supported.
 
-    :param value: Must be one of ["cloud_function", "cloud_run_revision", "gce_instance"].
+    :param value: Must be one of ["cloud_function", "cloud_run_job", "cloud_run_revision", "cloud_run_worker_pool", "gce_instance"].
     :type value: str
     """
 
     allowed_values = {
         "cloud_function",
+        "cloud_run_job",
         "cloud_run_revision",
+        "cloud_run_worker_pool",
         "gce_instance",
     }
     CLOUD_FUNCTION: ClassVar["GCPMonitoredResourceConfigType"]
+    CLOUD_RUN_JOB: ClassVar["GCPMonitoredResourceConfigType"]
     CLOUD_RUN_REVISION: ClassVar["GCPMonitoredResourceConfigType"]
+    CLOUD_RUN_WORKER_POOL: ClassVar["GCPMonitoredResourceConfigType"]
     GCE_INSTANCE: ClassVar["GCPMonitoredResourceConfigType"]
 
     @cached_property
@@ -37,5 +41,7 @@ class GCPMonitoredResourceConfigType(ModelSimple):
 
 
 GCPMonitoredResourceConfigType.CLOUD_FUNCTION = GCPMonitoredResourceConfigType("cloud_function")
+GCPMonitoredResourceConfigType.CLOUD_RUN_JOB = GCPMonitoredResourceConfigType("cloud_run_job")
 GCPMonitoredResourceConfigType.CLOUD_RUN_REVISION = GCPMonitoredResourceConfigType("cloud_run_revision")
+GCPMonitoredResourceConfigType.CLOUD_RUN_WORKER_POOL = GCPMonitoredResourceConfigType("cloud_run_worker_pool")
 GCPMonitoredResourceConfigType.GCE_INSTANCE = GCPMonitoredResourceConfigType("gce_instance")
