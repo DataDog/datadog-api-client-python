@@ -152,7 +152,7 @@ class EntityRiskScoresApi:
         :param filter_sort: Sort order for results. Format: ``field:direction`` where direction is ``asc`` or ``desc``.
             Supported fields: ``riskScore`` , ``lastDetected`` , ``firstDetected`` , ``entityName`` , ``signalsDetected``.
         :type filter_sort: str, optional
-        :param filter_query: Supports filtering by entity attributes, risk scores, severity, and more.
+        :param filter_query: Supports filtering by entity attributes, risk scores, severity, and more. Terms take the form ``field:value`` and can be combined with the boolean operators ``AND`` and ``OR``.
             Example: ``severity:critical AND entityType:aws_iam_user``
         :type filter_query: str, optional
         :param entity_type: Filter by entity type(s). Can specify multiple values.
