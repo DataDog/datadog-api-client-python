@@ -11801,6 +11801,9 @@ from datadog_api_client.v2.model.secure_embed_update_response_type import Secure
 from datadog_api_client.v2.model.secure_embed_viewing_preferences import SecureEmbedViewingPreferences
 from datadog_api_client.v2.model.secure_embed_viewing_preferences_theme import SecureEmbedViewingPreferencesTheme
 from datadog_api_client.v2.model.security_agent_investigation_attributes import SecurityAgentInvestigationAttributes
+from datadog_api_client.v2.model.security_agent_investigation_context_knowledge import (
+    SecurityAgentInvestigationContextKnowledge,
+)
 from datadog_api_client.v2.model.security_agent_investigation_count import SecurityAgentInvestigationCount
 from datadog_api_client.v2.model.security_agent_investigation_count_field import SecurityAgentInvestigationCountField
 from datadog_api_client.v2.model.security_agent_investigation_counts_attributes import (
@@ -11816,6 +11819,12 @@ from datadog_api_client.v2.model.security_agent_investigation_entity import Secu
 from datadog_api_client.v2.model.security_agent_investigation_field import SecurityAgentInvestigationField
 from datadog_api_client.v2.model.security_agent_investigation_key_entities import SecurityAgentInvestigationKeyEntities
 from datadog_api_client.v2.model.security_agent_investigation_key_evidence import SecurityAgentInvestigationKeyEvidence
+from datadog_api_client.v2.model.security_agent_investigation_lineage_process import (
+    SecurityAgentInvestigationLineageProcess,
+)
+from datadog_api_client.v2.model.security_agent_investigation_lineage_process_verdict import (
+    SecurityAgentInvestigationLineageProcessVerdict,
+)
 from datadog_api_client.v2.model.security_agent_investigation_list_item import SecurityAgentInvestigationListItem
 from datadog_api_client.v2.model.security_agent_investigation_list_item_attributes import (
     SecurityAgentInvestigationListItemAttributes,
@@ -11827,6 +11836,9 @@ from datadog_api_client.v2.model.security_agent_investigation_mitigation_suggest
     SecurityAgentInvestigationMitigationSuggestion,
 )
 from datadog_api_client.v2.model.security_agent_investigation_no_run_reason import SecurityAgentInvestigationNoRunReason
+from datadog_api_client.v2.model.security_agent_investigation_process_lineage import (
+    SecurityAgentInvestigationProcessLineage,
+)
 from datadog_api_client.v2.model.security_agent_investigation_response import SecurityAgentInvestigationResponse
 from datadog_api_client.v2.model.security_agent_investigation_response_suggestions import (
     SecurityAgentInvestigationResponseSuggestions,
@@ -11841,8 +11853,13 @@ from datadog_api_client.v2.model.security_agent_investigation_rule_tuning_sugges
     SecurityAgentInvestigationRuleTuningSuggestions,
 )
 from datadog_api_client.v2.model.security_agent_investigation_signal import SecurityAgentInvestigationSignal
+from datadog_api_client.v2.model.security_agent_investigation_signal_occurrences import (
+    SecurityAgentInvestigationSignalOccurrences,
+)
 from datadog_api_client.v2.model.security_agent_investigation_state import SecurityAgentInvestigationState
 from datadog_api_client.v2.model.security_agent_investigation_step import SecurityAgentInvestigationStep
+from datadog_api_client.v2.model.security_agent_investigation_step_detail import SecurityAgentInvestigationStepDetail
+from datadog_api_client.v2.model.security_agent_investigation_step_entity import SecurityAgentInvestigationStepEntity
 from datadog_api_client.v2.model.security_agent_investigation_type import SecurityAgentInvestigationType
 from datadog_api_client.v2.model.security_agent_investigation_verdict import SecurityAgentInvestigationVerdict
 from datadog_api_client.v2.model.security_agent_investigations_list_meta import SecurityAgentInvestigationsListMeta
@@ -23207,6 +23224,7 @@ __all__ = [
     "SecureEmbedViewingPreferences",
     "SecureEmbedViewingPreferencesTheme",
     "SecurityAgentInvestigationAttributes",
+    "SecurityAgentInvestigationContextKnowledge",
     "SecurityAgentInvestigationCount",
     "SecurityAgentInvestigationCountField",
     "SecurityAgentInvestigationCountsAttributes",
@@ -23218,19 +23236,25 @@ __all__ = [
     "SecurityAgentInvestigationField",
     "SecurityAgentInvestigationKeyEntities",
     "SecurityAgentInvestigationKeyEvidence",
+    "SecurityAgentInvestigationLineageProcess",
+    "SecurityAgentInvestigationLineageProcessVerdict",
     "SecurityAgentInvestigationListItem",
     "SecurityAgentInvestigationListItemAttributes",
     "SecurityAgentInvestigationMitigationAction",
     "SecurityAgentInvestigationMitigationSuggestion",
     "SecurityAgentInvestigationNoRunReason",
+    "SecurityAgentInvestigationProcessLineage",
     "SecurityAgentInvestigationResponse",
     "SecurityAgentInvestigationResponseSuggestions",
     "SecurityAgentInvestigationRuleTuningCondition",
     "SecurityAgentInvestigationRuleTuningSuggestion",
     "SecurityAgentInvestigationRuleTuningSuggestions",
     "SecurityAgentInvestigationSignal",
+    "SecurityAgentInvestigationSignalOccurrences",
     "SecurityAgentInvestigationState",
     "SecurityAgentInvestigationStep",
+    "SecurityAgentInvestigationStepDetail",
+    "SecurityAgentInvestigationStepEntity",
     "SecurityAgentInvestigationType",
     "SecurityAgentInvestigationVerdict",
     "SecurityAgentInvestigationsListMeta",
