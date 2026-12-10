@@ -102,7 +102,7 @@ class SLOHistoryResponseData(ModelNormal):
             This is not included in responses for ``monitor`` based SLOs.
         :type series: SLOHistoryMetrics, optional
 
-        :param thresholds: mapping of string timeframe to the SLO threshold.
+        :param thresholds: Mapping of string timeframe to the SLO threshold.
         :type thresholds: {str: (SLOThreshold,)}, optional
 
         :param to_ts: The ``to`` timestamp in epoch seconds.
