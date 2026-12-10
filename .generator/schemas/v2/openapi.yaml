@@ -261128,6 +261128,7 @@ paths:
       x-permission:
         operator: OR
         permissions:
+          - dem_journey_write
           - rum_apps_write
   /api/v2/rum/operations/strong_links/{rum_operation_id}/{feature_id}:
     delete:
@@ -261163,6 +261164,7 @@ paths:
       x-permission:
         operator: OR
         permissions:
+          - dem_journey_write
           - rum_apps_write
     put:
       description: Update the status of a link between a RUM operation and a journey.
@@ -261235,6 +261237,7 @@ paths:
       x-permission:
         operator: OR
         permissions:
+          - dem_journey_write
           - rum_apps_write
   /api/v2/rum/operations/{rum_operation_id}:
     delete:
