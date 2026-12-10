@@ -12977,6 +12977,9 @@ from datadog_api_client.v2.model.sensitive_data_scanner_group_delete_response im
 from datadog_api_client.v2.model.sensitive_data_scanner_group_included_item import SensitiveDataScannerGroupIncludedItem
 from datadog_api_client.v2.model.sensitive_data_scanner_group_item import SensitiveDataScannerGroupItem
 from datadog_api_client.v2.model.sensitive_data_scanner_group_list import SensitiveDataScannerGroupList
+from datadog_api_client.v2.model.sensitive_data_scanner_group_management_mode import (
+    SensitiveDataScannerGroupManagementMode,
+)
 from datadog_api_client.v2.model.sensitive_data_scanner_group_relationships import (
     SensitiveDataScannerGroupRelationships,
 )
@@ -23821,6 +23824,7 @@ __all__ = [
     "SensitiveDataScannerGroupIncludedItem",
     "SensitiveDataScannerGroupItem",
     "SensitiveDataScannerGroupList",
+    "SensitiveDataScannerGroupManagementMode",
     "SensitiveDataScannerGroupRelationships",
     "SensitiveDataScannerGroupResponse",
     "SensitiveDataScannerGroupTarget",
