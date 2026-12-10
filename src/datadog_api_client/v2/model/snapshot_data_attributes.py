@@ -11,6 +11,7 @@ from datadog_api_client.model_utils import (
     datetime,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -18,7 +19,7 @@ class SnapshotDataAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
-            "application_id": (str,),
+            "application_id": (UUID,),
             "created_at": (datetime,),
             "created_by": (str,),
             "created_by_handle": (str,),
@@ -63,7 +64,7 @@ class SnapshotDataAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: Union[str, UnsetType] = unset,
+        application_id: Union[UUID, UnsetType] = unset,
         created_at: Union[datetime, UnsetType] = unset,
         created_by: Union[str, UnsetType] = unset,
         created_by_handle: Union[str, UnsetType] = unset,
@@ -83,8 +84,8 @@ class SnapshotDataAttributes(ModelNormal):
         """
         Attributes of a heatmap snapshot, including view context, device information, and audit metadata.
 
-        :param application_id: Unique identifier of the RUM application.
-        :type application_id: str, optional
+        :param application_id: RUM application ID.
+        :type application_id: UUID, optional
 
         :param created_at: Timestamp when the snapshot was created.
         :type created_at: datetime, optional

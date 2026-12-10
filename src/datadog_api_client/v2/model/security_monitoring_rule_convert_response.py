@@ -32,7 +32,7 @@ class SecurityMonitoringRuleConvertResponse(ModelNormal):
         """
         Result of the convert rule request containing Terraform content.
 
-        :param rule_id: the ID of the rule.
+        :param rule_id: The ID of the rule.
         :type rule_id: str, optional
 
         :param terraform_content: Terraform string as a result of converting the rule from JSON.

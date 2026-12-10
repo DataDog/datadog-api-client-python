@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    UUID,
 )
 
 
@@ -24,7 +25,7 @@ class RumArchiveConfig(ModelNormal):
 
         return {
             "attributes": (RumArchiveConfigAttributes,),
-            "id": (str,),
+            "id": (UUID,),
             "type": (RumArchiveConfigType,),
         }
 
@@ -34,15 +35,15 @@ class RumArchiveConfig(ModelNormal):
         "type": "type",
     }
 
-    def __init__(self_, attributes: RumArchiveConfigAttributes, id: str, type: RumArchiveConfigType, **kwargs):
+    def __init__(self_, attributes: RumArchiveConfigAttributes, id: UUID, type: RumArchiveConfigType, **kwargs):
         """
         JSON:API resource.
 
         :param attributes: Archive configuration.
         :type attributes: RumArchiveConfigAttributes
 
-        :param id: Resource identifier.
-        :type id: str
+        :param id: RUM application ID.
+        :type id: UUID
 
         :param type: JSON:API resource type.
         :type type: RumArchiveConfigType

@@ -160,8 +160,7 @@ class RUMApi:
             params_map={
                 "id": {
                     "required": True,
-                    "validation": {},
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "id",
                     "location": "path",
                 },
@@ -321,8 +320,7 @@ class RUMApi:
             params_map={
                 "id": {
                     "required": True,
-                    "validation": {},
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "id",
                     "location": "path",
                 },
@@ -859,8 +857,7 @@ class RUMApi:
             params_map={
                 "id": {
                     "required": True,
-                    "validation": {},
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "id",
                     "location": "path",
                 },
@@ -954,7 +951,7 @@ class RUMApi:
 
     def delete_rum_application(
         self,
-        id: str,
+        id: UUID,
     ) -> None:
         """Delete a RUM application.
 
@@ -963,7 +960,7 @@ class RUMApi:
         Deleting an application with Product Analytics enabled requires the ``product_analytics_apps_write`` permission.
 
         :param id: ID of the RUM application, returned as ``application_id`` by ``GetRUMApplications`` and ``CreateRUMApplication``.
-        :type id: str
+        :type id: UUID
         :rtype: None
         """
         kwargs: Dict[str, Any] = {}
@@ -1124,7 +1121,7 @@ class RUMApi:
 
     def get_rum_application(
         self,
-        id: str,
+        id: UUID,
     ) -> RUMApplicationResponse:
         """Get a RUM application.
 
@@ -1132,7 +1129,7 @@ class RUMApi:
         Unlike ``GetRUMApplications`` , the response includes the ``client_token`` used to initialize the RUM SDK.
 
         :param id: ID of the RUM application, returned as ``application_id`` by ``GetRUMApplications`` and ``CreateRUMApplication``.
-        :type id: str
+        :type id: UUID
         :rtype: RUMApplicationResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -1891,7 +1888,7 @@ class RUMApi:
 
     def update_rum_application(
         self,
-        id: str,
+        id: UUID,
         body: RUMApplicationUpdateRequest,
     ) -> RUMApplicationResponse:
         """Update a RUM application.
@@ -1900,7 +1897,7 @@ class RUMApi:
         This is a partial update: only the attributes present in the request are changed. ``data.id`` must match the ``id`` path parameter.
 
         :param id: ID of the RUM application, returned as ``application_id`` by ``GetRUMApplications`` and ``CreateRUMApplication``.
-        :type id: str
+        :type id: UUID
         :type body: RUMApplicationUpdateRequest
         :rtype: RUMApplicationResponse
         """

@@ -11,6 +11,7 @@ from datadog_api_client.model_utils import (
     datetime,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -18,7 +19,7 @@ class WatchDataAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
-            "application_id": (str,),
+            "application_id": (UUID,),
             "data_source": (str,),
             "event_id": (str,),
             "timestamp": (datetime,),
@@ -33,7 +34,7 @@ class WatchDataAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: str,
+        application_id: UUID,
         event_id: str,
         timestamp: datetime,
         data_source: Union[str, UnsetType] = unset,
@@ -42,8 +43,8 @@ class WatchDataAttributes(ModelNormal):
         """
         Attributes for recording a session watch event, including the application, event reference, and timestamp.
 
-        :param application_id: Unique identifier of the RUM application containing the session.
-        :type application_id: str
+        :param application_id: RUM application ID.
+        :type application_id: UUID
 
         :param data_source: Data source type indicating the origin of the session data (e.g., rum or product_analytics).
         :type data_source: str, optional

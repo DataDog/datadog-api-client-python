@@ -61,7 +61,7 @@ class RUMOperationRequestAttributes(ModelNormal):
         """
         Attributes for creating or updating a RUM operation.
 
-        :param application_id: The RUM application ID the operation belongs to.
+        :param application_id: RUM application ID.
         :type application_id: UUID, optional
 
         :param category: The category of the RUM operation.
