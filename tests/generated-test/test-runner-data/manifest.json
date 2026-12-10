@@ -12470,6 +12470,34 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-rule-s-health-returns-not-found-response.json",
+      "scenario": "Get a rule's health returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-rule-s-health-returns-ok-response.json",
+      "scenario": "Get a rule's health returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-rule-s-hygiene-action-returns-not-found-response.json",
+      "scenario": "Get a rule's hygiene action returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-rule-s-hygiene-action-returns-ok-response.json",
+      "scenario": "Get a rule's hygiene action returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/get-a-security-filter-returns-ok-response.json",
       "scenario": "Get a security filter returns \"OK\" response",
       "version": "v2"
@@ -12701,6 +12729,13 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-the-health-of-a-batch-of-rules-returns-ok-response.json",
+      "scenario": "Get the health of a batch of rules returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/get-the-list-of-signal-based-notification-rules-returns-the-list-of-notification-rules-response.json",
       "scenario": "Get the list of signal-based notification rules returns \"The list of notification rules.\" response",
       "version": "v2"
@@ -12787,6 +12822,13 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/list-resource-filters-returns-ok-response.json",
       "scenario": "List resource filters returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/list-rule-health-returns-ok-response.json",
+      "scenario": "List rule health returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -12927,6 +12969,41 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/patch-a-vulnerability-based-notification-rule-returns-notification-rule-successfully-patched-response.json",
       "scenario": "Patch a vulnerability-based notification rule returns \"Notification rule successfully patched.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/record-a-rule-s-hygiene-action-returns-created-response.json",
+      "scenario": "Record a rule's hygiene action returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/record-a-rule-s-hygiene-action-returns-not-found-response.json",
+      "scenario": "Record a rule's hygiene action returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/record-hygiene-actions-for-a-batch-of-rules-returns-bad-request-response.json",
+      "scenario": "Record hygiene actions for a batch of rules returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/record-hygiene-actions-for-a-batch-of-rules-returns-created-response.json",
+      "scenario": "Record hygiene actions for a batch of rules returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/record-hygiene-actions-for-a-batch-of-rules-returns-not-found-response.json",
+      "scenario": "Record hygiene actions for a batch of rules returns \"Not Found\" response",
       "version": "v2"
     },
     {

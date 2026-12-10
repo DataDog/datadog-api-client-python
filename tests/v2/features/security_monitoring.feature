@@ -952,6 +952,52 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Create a findings notification rule returns "Bad Request" response
+    Given operation "CreateSecurityFindingsNotificationRule" enabled
+    And new "CreateSecurityFindingsNotificationRule" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Create a findings notification rule returns "Conflict" response
+    Given operation "CreateSecurityFindingsNotificationRule" enabled
+    And new "CreateSecurityFindingsNotificationRule" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Create a findings notification rule returns "Successfully created the notification rule" response
+    Given operation "CreateSecurityFindingsNotificationRule" enabled
+    And new "CreateSecurityFindingsNotificationRule" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 0}, "enabled": true, "name": "{{ unique }}", "routing": {"mode": "manual", "targets": ["@email@email.com"]}, "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 201 Successfully created the notification rule
+    And the response "data.type" is equal to "notification_rules"
+    And the response "data.attributes.name" is equal to "{{ unique }}"
+    And the response "data.attributes.enabled" is equal to true
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Create a findings notification rule returns "Unprocessable Entity" response
+    Given operation "CreateSecurityFindingsNotificationRule" enabled
+    And new "CreateSecurityFindingsNotificationRule" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Create a findings notification rule with dynamic routing returns "Successfully created the notification rule" response
+    Given operation "CreateSecurityFindingsNotificationRule" enabled
+    And new "CreateSecurityFindingsNotificationRule" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 0}, "enabled": true, "name": "{{ unique }}", "routing": {"fallback": "@slack-fallback", "mode": "dynamic"}, "rule": {"finding_types": ["static_code_vulnerability"], "query": "@risk.has_exploit_available:true @severity:critical"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 201 Successfully created the notification rule
+    And the response "data.attributes.routing.mode" is equal to "dynamic"
+    And the response "data.attributes.routing.fallback" is equal to "@slack-fallback"
+    And the response "data.attributes.aggregation.window" is equal to 0
+
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a mute rule returns "Bad Request" response
     Given operation "CreateSecurityFindingsAutomationMuteRule" enabled
@@ -1417,6 +1463,23 @@ Feature: Security Monitoring
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Successfully deleted the due date rule
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Delete a findings notification rule returns "Not Found" response
+    Given operation "DeleteSecurityFindingsNotificationRule" enabled
+    And new "DeleteSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Delete a findings notification rule returns "Successfully deleted the notification rule" response
+    Given operation "DeleteSecurityFindingsNotificationRule" enabled
+    And there is a valid "valid_finding_notification_rule" in the system
+    And new "DeleteSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "valid_finding_notification_rule.data.id"
+    When the request is sent
+    Then the response status is 204 Successfully deleted the notification rule
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Delete a mute rule returns "Not Found" response
@@ -2036,6 +2099,41 @@ Feature: Security Monitoring
     Then the response status is 200 OK
     And the response "data.attributes.evaluation" is equal to "pass"
 
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get a findings notification rule returns "Bad Request" response
+    Given operation "GetSecurityFindingsNotificationRule" enabled
+    And new "GetSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get a findings notification rule returns "Not Found" response
+    Given operation "GetSecurityFindingsNotificationRule" enabled
+    And new "GetSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get a findings notification rule returns "Notification rule details" response
+    Given operation "GetSecurityFindingsNotificationRule" enabled
+    And there is a valid "valid_finding_notification_rule" in the system
+    And new "GetSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "valid_finding_notification_rule.data.id"
+    When the request is sent
+    Then the response status is 200 Successfully retrieved the notification rule
+    And the response "data.type" is equal to "notification_rules"
+    And the response "data.attributes.name" is equal to "Rule {{ unique }}"
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get a findings notification rule returns "Successfully retrieved the notification rule" response
+    Given operation "GetSecurityFindingsNotificationRule" enabled
+    And new "GetSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 Successfully retrieved the notification rule
+
   @generated @skip @team:ddoghq/cloud-siem
   Scenario: Get a hist signal's details returns "Bad Request" response
     Given operation "GetSecurityMonitoringHistsignal" enabled
@@ -2219,6 +2317,56 @@ Feature: Security Monitoring
     And the response "id" has the same value as "security_rule.id"
 
   @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a rule's health returns "Bad Request" response
+    Given new "GetSecurityMonitoringRuleHealth" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's health returns "Not Found" response
+    Given new "GetSecurityMonitoringRuleHealth" request
+    And request contains "rule_id" parameter with value "abcde-12345"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's health returns "OK" response
+    Given there is a valid "rule_health" in the system
+    And new "GetSecurityMonitoringRuleHealth" request
+    And request contains "rule_id" parameter with value "{{ rule_health.attributes.ruleId }}"
+    And request contains "includeLogCounts" parameter with value true
+    And request contains "includeFieldGates" parameter with value true
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "rule_health"
+    And the response "data.id" has the same value as "rule_health.id"
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a rule's hygiene action returns "Bad Request" response
+    Given new "GetSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's hygiene action returns "Not Found" response
+    Given new "GetSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "abcde-12345"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's hygiene action returns "OK" response
+    Given there is a valid "rule_health" in the system
+    And new "GetSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "{{ rule_health.attributes.ruleId }}"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "{{ rule_health.attributes.ruleId }}"
+    And the response "data.type" is equal to "rule_hygiene_action"
+
+  @generated @skip @team:ddoghq/cloud-siem
   Scenario: Get a rule's version history returns "Bad Request" response
     Given new "GetRuleVersionHistory" request
     And request contains "rule_id" parameter from "REPLACE.ME"
@@ -2397,6 +2545,29 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of due date rules
     And the response "data" has item with field "id" with value "{{ valid_due_date_rule.data.id }}"
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get all findings notification rules returns "Bad Request" response
+    Given operation "ListSecurityFindingsNotificationRules" enabled
+    And new "ListSecurityFindingsNotificationRules" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get all findings notification rules returns "Successfully retrieved the list of notification rules" response
+    Given operation "ListSecurityFindingsNotificationRules" enabled
+    And new "ListSecurityFindingsNotificationRules" request
+    When the request is sent
+    Then the response status is 200 Successfully retrieved the list of notification rules
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Get all findings notification rules returns "The list of notification rules for security findings" response
+    Given operation "ListSecurityFindingsNotificationRules" enabled
+    And there is a valid "valid_finding_notification_rule" in the system
+    And new "ListSecurityFindingsNotificationRules" request
+    When the request is sent
+    Then the response status is 200 Successfully retrieved the list of notification rules
+    And the response "data" has item with field "id" with value "{{ valid_finding_notification_rule.data.id }}"
 
   @team:ddoghq/k9-automation
   Scenario: Get all inbox rules returns "Successfully retrieved the list of inbox rules" response
@@ -2847,6 +3018,23 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get the health of a batch of rules returns "Bad Request" response
+    Given new "BatchGetSecurityMonitoringRuleHealth" request
+    And body with value {"data": {"attributes": {"ruleIds": ["abc-def-ghi"]}, "type": "batch_get_rule_health_request"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get the health of a batch of rules returns "OK" response
+    Given there is a valid "rule_health" in the system
+    And new "BatchGetSecurityMonitoringRuleHealth" request
+    And body with value {"data": {"attributes": {"ruleIds": ["{{ rule_health.attributes.ruleId }}"]}, "type": "batch_get_rule_health_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data" has length 1
+    And the response "data[0].id" has the same value as "rule_health.id"
+
   @team:ddoghq/cloud-security-posture-management
   Scenario: Get the list of signal-based notification rules returns "The list of notification rules." response
     Given there is a valid "valid_signal_notification_rule" in the system
@@ -3141,6 +3329,18 @@ Feature: Security Monitoring
     Given new "GetResourceEvaluationFilters" request
     And request contains "cloud_provider" parameter with value "aws"
     And request contains "account_id" parameter with value "123456789"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: List rule health returns "Bad Request" response
+    Given new "ListSecurityMonitoringRuleHealth" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: List rule health returns "OK" response
+    Given new "ListSecurityMonitoringRuleHealth" request
     When the request is sent
     Then the response status is 200 OK
 
@@ -3480,6 +3680,55 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Record a rule's hygiene action returns "Bad Request" response
+    Given new "RecordSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"action": "MUTED", "note": "Expected drift during the log pipeline migration."}, "type": "rule_hygiene_action"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record a rule's hygiene action returns "Created" response
+    Given new "RecordSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "def-000-ijp"
+    And body with value {"data": {"attributes": {"action": "NO_ACTION", "note": "Cleared by the API spec test suite."}, "type": "rule_hygiene_action"}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.id" is equal to "def-000-ijp"
+    And the response "data.attributes.action" is equal to "NO_ACTION"
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record a rule's hygiene action returns "Not Found" response
+    Given new "RecordSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "abcde-12345"
+    And body with value {"data": {"attributes": {"action": "NO_ACTION", "note": "Cleared by the API spec test suite."}, "type": "rule_hygiene_action"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record hygiene actions for a batch of rules returns "Bad Request" response
+    Given new "BatchRecordSecurityMonitoringRuleHygieneActions" request
+    And body with value {"data": {"attributes": {"actions": [{"action": "NO_ACTION", "ruleId": "abcde-12345"}, {"action": "NO_ACTION", "ruleId": "abcde-12345"}]}, "type": "batch_rule_hygiene_action_request"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record hygiene actions for a batch of rules returns "Created" response
+    Given new "BatchRecordSecurityMonitoringRuleHygieneActions" request
+    And body with value {"data": {"attributes": {"actions": [{"action": "NO_ACTION", "note": "Cleared by the API spec test suite.", "ruleId": "def-000-ijp"}]}, "type": "batch_rule_hygiene_action_request"}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data" has length 1
+    And the response "data[0].id" is equal to "def-000-ijp"
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record hygiene actions for a batch of rules returns "Not Found" response
+    Given new "BatchRecordSecurityMonitoringRuleHygieneActions" request
+    And body with value {"data": {"attributes": {"actions": [{"action": "NO_ACTION", "ruleId": "abcde-12345"}]}, "type": "batch_rule_hygiene_action_request"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder due date rules returns "Bad Request" response
     Given operation "ReorderSecurityFindingsAutomationDueDateRules" enabled
@@ -3768,6 +4017,39 @@ Feature: Security Monitoring
     And the response "data" has length 1
     And the response "meta.page" has field "after"
     And the response "links" has field "next"
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Send a findings notification preview returns "Bad Request" response
+    Given operation "SendSecurityFindingsNotificationPreview" enabled
+    And new "SendSecurityFindingsNotificationPreview" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Send a findings notification preview returns "OK" response
+    Given operation "SendSecurityFindingsNotificationPreview" enabled
+    And new "SendSecurityFindingsNotificationPreview" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 0}, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@email@email.com"]}, "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 200 Successfully sent the notification preview
+    And the response "data.attributes.preview_results" has item with field "finding_type" with value "misconfiguration"
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Send a findings notification preview returns "Successfully sent the notification preview" response
+    Given operation "SendSecurityFindingsNotificationPreview" enabled
+    And new "SendSecurityFindingsNotificationPreview" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 200 Successfully sent the notification preview
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Send a findings notification preview returns "Unprocessable Entity" response
+    Given operation "SendSecurityFindingsNotificationPreview" enabled
+    And new "SendSecurityFindingsNotificationPreview" request
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/cloud-siem
   Scenario: Start a batch migration returns "Accepted" response
@@ -4146,6 +4428,54 @@ Feature: Security Monitoring
     And new "UpdateSecurityFindingsAutomationDueDateRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"action": {"due_days_per_severity": [{"due_in_days": 7, "severity": "critical"}], "due_from": "first_seen", "reason_description": "Applied for production findings only"}, "enabled": true, "name": "Critical findings due in 7 days", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "due_date_rules"}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Update a findings notification rule returns "Bad Request" response
+    Given operation "UpdateSecurityFindingsNotificationRule" enabled
+    And new "UpdateSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Update a findings notification rule returns "Conflict" response
+    Given operation "UpdateSecurityFindingsNotificationRule" enabled
+    And new "UpdateSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Update a findings notification rule returns "Not Found" response
+    Given operation "UpdateSecurityFindingsNotificationRule" enabled
+    And new "UpdateSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Update a findings notification rule returns "Successfully updated the notification rule" response
+    Given operation "UpdateSecurityFindingsNotificationRule" enabled
+    And there is a valid "valid_finding_notification_rule" in the system
+    And new "UpdateSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "valid_finding_notification_rule.data.id"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 0}, "enabled": false, "name": "{{ unique }}", "routing": {"mode": "manual", "targets": ["@email@email.com"]}, "rule": {"finding_types": ["misconfiguration"], "query": "env:staging"}}, "id": "{{ valid_finding_notification_rule.data.id }}", "type": "notification_rules"}}
+    When the request is sent
+    Then the response status is 200 Successfully updated the notification rule
+    And the response "data.attributes.name" is equal to "{{ unique }}"
+    And the response "data.attributes.enabled" is equal to false
+
+  @generated @skip @team:ddoghq/k9-shared-capabilities
+  Scenario: Update a findings notification rule returns "Unprocessable Entity" response
+    Given operation "UpdateSecurityFindingsNotificationRule" enabled
+    And new "UpdateSecurityFindingsNotificationRule" request
+    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 

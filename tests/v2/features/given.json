@@ -1606,6 +1606,18 @@
     "tag": "Security Monitoring"
   },
   {
+    "key": "valid_finding_notification_rule",
+    "operationId": "CreateSecurityFindingsNotificationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"notification_rules\",\n    \"attributes\": {\n      \"name\": \"Rule {{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"aggregation\": {\n        \"window\": 0\n      },\n      \"routing\": {\n        \"mode\": \"manual\",\n        \"targets\": [\"@email@email.com\"]\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_finding_notification_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
     "key": "valid_signal_notification_rule",
     "operationId": "CreateSignalNotificationRule",
     "parameters": [
@@ -1736,6 +1748,13 @@
       }
     ],
     "step": "there is a valid \"security_rule_hash\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "rule_health",
+    "operationId": "ListSecurityMonitoringRuleHealth",
+    "source": "data[0]",
+    "step": "there is a valid \"rule_health\" in the system",
     "tag": "Security Monitoring"
   },
   {

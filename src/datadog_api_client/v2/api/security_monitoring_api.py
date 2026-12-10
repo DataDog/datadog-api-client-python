@@ -85,6 +85,12 @@ from datadog_api_client.v2.model.attach_linear_issue_request import AttachLinear
 from datadog_api_client.v2.model.create_linear_issue_request_array import CreateLinearIssueRequestArray
 from datadog_api_client.v2.model.mute_findings_response import MuteFindingsResponse
 from datadog_api_client.v2.model.mute_findings_request import MuteFindingsRequest
+from datadog_api_client.v2.model.finding_notification_rule_list_response import FindingNotificationRuleListResponse
+from datadog_api_client.v2.model.finding_notification_rule_response import FindingNotificationRuleResponse
+from datadog_api_client.v2.model.create_finding_notification_rule_request import CreateFindingNotificationRuleRequest
+from datadog_api_client.v2.model.finding_notification_preview_response import FindingNotificationPreviewResponse
+from datadog_api_client.v2.model.preview_finding_notification_rule_request import PreviewFindingNotificationRuleRequest
+from datadog_api_client.v2.model.update_finding_notification_rule_request import UpdateFindingNotificationRuleRequest
 from datadog_api_client.v2.model.security_findings_search_request import SecurityFindingsSearchRequest
 from datadog_api_client.v2.model.attach_service_now_ticket_request import AttachServiceNowTicketRequest
 from datadog_api_client.v2.model.create_service_now_ticket_request_array import CreateServiceNowTicketRequestArray
@@ -269,6 +275,19 @@ from datadog_api_client.v2.model.security_monitoring_signal_rule_payload import 
 from datadog_api_client.v2.model.security_monitoring_rule_convert_bulk_payload import (
     SecurityMonitoringRuleConvertBulkPayload,
 )
+from datadog_api_client.v2.model.security_monitoring_rule_health_list_response import (
+    SecurityMonitoringRuleHealthListResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_status import SecurityMonitoringRuleHealthStatus
+from datadog_api_client.v2.model.security_monitoring_rule_health_batch_get_request import (
+    SecurityMonitoringRuleHealthBatchGetRequest,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_list_response import (
+    SecurityMonitoringRuleHygieneActionListResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_batch_request import (
+    SecurityMonitoringRuleHygieneActionBatchRequest,
+)
 from datadog_api_client.v2.model.security_monitoring_rule_proposal_start_response import (
     SecurityMonitoringRuleProposalStartResponse,
 )
@@ -283,6 +302,13 @@ from datadog_api_client.v2.model.security_monitoring_rule_test_request import Se
 from datadog_api_client.v2.model.security_monitoring_rule_validate_payload import SecurityMonitoringRuleValidatePayload
 from datadog_api_client.v2.model.cloud_configuration_rule_payload import CloudConfigurationRulePayload
 from datadog_api_client.v2.model.security_monitoring_rule_update_payload import SecurityMonitoringRuleUpdatePayload
+from datadog_api_client.v2.model.security_monitoring_rule_health_response import SecurityMonitoringRuleHealthResponse
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_response import (
+    SecurityMonitoringRuleHygieneActionResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_request import (
+    SecurityMonitoringRuleHygieneActionRequest,
+)
 from datadog_api_client.v2.model.get_rule_version_history_response import GetRuleVersionHistoryResponse
 from datadog_api_client.v2.model.sample_log_generation_subscriptions_response import (
     SampleLogGenerationSubscriptionsResponse,
@@ -523,6 +549,46 @@ class SecurityMonitoringApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityMonitoringDatasetDependenciesRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._batch_get_security_monitoring_rule_health_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringRuleHealthListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/health/batch",
+                "operation_id": "batch_get_security_monitoring_rule_health",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityMonitoringRuleHealthBatchGetRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._batch_record_security_monitoring_rule_hygiene_actions_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringRuleHygieneActionListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/hygiene/actions/batch",
+                "operation_id": "batch_record_security_monitoring_rule_hygiene_actions",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityMonitoringRuleHygieneActionBatchRequest,),
                     "location": "body",
                 },
             },
@@ -1071,6 +1137,26 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._create_security_findings_notification_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (FindingNotificationRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/findings/notification_rules",
+                "operation_id": "create_security_findings_notification_rule",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (CreateFindingNotificationRuleRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._create_security_monitoring_batch_migration_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityMonitoringBatchMigrationResponse,),
@@ -1567,6 +1653,29 @@ class SecurityMonitoringApi:
                     "required": True,
                     "openapi_types": (UUID,),
                     "attribute": "rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_security_findings_notification_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/findings/notification_rules/{notification_rule_id}",
+                "operation_id": "delete_security_findings_notification_rule",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "notification_rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "notification_rule_id",
                     "location": "path",
                 },
             },
@@ -2625,6 +2734,29 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._get_security_findings_notification_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (FindingNotificationRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/findings/notification_rules/{notification_rule_id}",
+                "operation_id": "get_security_findings_notification_rule",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "notification_rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "notification_rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_monitoring_critical_asset_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityMonitoringCriticalAssetResponse,),
@@ -2841,6 +2973,62 @@ class SecurityMonitoringApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/security_monitoring/rules/{rule_id}",
                 "operation_id": "get_security_monitoring_rule",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_monitoring_rule_health_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringRuleHealthResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/{rule_id}/health",
+                "operation_id": "get_security_monitoring_rule_health",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+                "include_log_counts": {
+                    "openapi_types": (bool,),
+                    "attribute": "includeLogCounts",
+                    "location": "query",
+                },
+                "include_field_gates": {
+                    "openapi_types": (bool,),
+                    "attribute": "includeFieldGates",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_monitoring_rule_hygiene_action_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringRuleHygieneActionResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions",
+                "operation_id": "get_security_monitoring_rule_hygiene_action",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -3921,6 +4109,40 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._list_security_findings_notification_rules_endpoint = _Endpoint(
+            settings={
+                "response_type": (FindingNotificationRuleListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/findings/notification_rules",
+                "operation_id": "list_security_findings_notification_rules",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 1000,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_security_monitoring_batch_migration_resources_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityMonitoringBatchMigrationResourcesListResponse,),
@@ -4121,6 +4343,28 @@ class SecurityMonitoringApi:
                 "filter_integration_type": {
                     "openapi_types": (SecurityMonitoringIntegrationType,),
                     "attribute": "filter[integration_type]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_security_monitoring_rule_health_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringRuleHealthListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/health",
+                "operation_id": "list_security_monitoring_rule_health",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "status": {
+                    "openapi_types": (SecurityMonitoringRuleHealthStatus,),
+                    "attribute": "status",
                     "location": "query",
                 },
             },
@@ -4720,6 +4964,32 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._record_security_monitoring_rule_hygiene_action_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringRuleHygieneActionResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions",
+                "operation_id": "record_security_monitoring_rule_hygiene_action",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityMonitoringRuleHygieneActionRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._reorder_security_findings_automation_due_date_rules_endpoint = _Endpoint(
             settings={
                 "response_type": (DueDateRuleReorderResponse,),
@@ -4991,6 +5261,26 @@ class SecurityMonitoringApi:
             params_map={
                 "body": {
                     "openapi_types": (SecurityMonitoringSignalListRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._send_security_findings_notification_preview_endpoint = _Endpoint(
+            settings={
+                "response_type": (FindingNotificationPreviewResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/findings/notification_rules/preview",
+                "operation_id": "send_security_findings_notification_preview",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (PreviewFindingNotificationRuleRequest,),
                     "location": "body",
                 },
             },
@@ -5348,6 +5638,32 @@ class SecurityMonitoringApi:
                 "body": {
                     "required": True,
                     "openapi_types": (TicketCreationRuleUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_findings_notification_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (FindingNotificationRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/findings/notification_rules/{notification_rule_id}",
+                "operation_id": "update_security_findings_notification_rule",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "notification_rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "notification_rule_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (UpdateFindingNotificationRuleRequest,),
                     "location": "body",
                 },
             },
@@ -5761,6 +6077,41 @@ class SecurityMonitoringApi:
         kwargs["body"] = body
 
         return self._batch_get_security_monitoring_dataset_dependencies_endpoint.call_with_http_info(**kwargs)
+
+    def batch_get_security_monitoring_rule_health(
+        self,
+        body: SecurityMonitoringRuleHealthBatchGetRequest,
+    ) -> SecurityMonitoringRuleHealthListResponse:
+        """Get the health of a batch of rules.
+
+        Get the health status of up to 500 Cloud SIEM detection rules, in the order of the
+        requested rule IDs. A rule without health data is returned with the status ``UNSUPPORTED``.
+
+        :type body: SecurityMonitoringRuleHealthBatchGetRequest
+        :rtype: SecurityMonitoringRuleHealthListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._batch_get_security_monitoring_rule_health_endpoint.call_with_http_info(**kwargs)
+
+    def batch_record_security_monitoring_rule_hygiene_actions(
+        self,
+        body: SecurityMonitoringRuleHygieneActionBatchRequest,
+    ) -> SecurityMonitoringRuleHygieneActionListResponse:
+        """Record hygiene actions for a batch of rules.
+
+        Record a hygiene action for each of up to 500 Cloud SIEM detection rules. Each rule ID
+        can appear only once per request. If any rule has no health data, no action is recorded
+        and the request fails with a ``404``.
+
+        :type body: SecurityMonitoringRuleHygieneActionBatchRequest
+        :rtype: SecurityMonitoringRuleHygieneActionListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._batch_record_security_monitoring_rule_hygiene_actions_endpoint.call_with_http_info(**kwargs)
 
     def bulk_convert_existing_security_monitoring_rules(
         self,
@@ -6298,6 +6649,22 @@ class SecurityMonitoringApi:
 
         return self._create_security_findings_automation_ticket_creation_rule_endpoint.call_with_http_info(**kwargs)
 
+    def create_security_findings_notification_rule(
+        self,
+        body: CreateFindingNotificationRuleRequest,
+    ) -> FindingNotificationRuleResponse:
+        """Create a findings notification rule.
+
+        Create a notification rule for security findings and return the created rule. An organization can have at most 1,000 findings notification rules; past that, the request returns 429. Rule names must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial organizations can't use email address targets: the request returns 400.
+
+        :type body: CreateFindingNotificationRuleRequest
+        :rtype: FindingNotificationRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_security_findings_notification_rule_endpoint.call_with_http_info(**kwargs)
+
     def create_security_monitoring_batch_migration(
         self,
         body: SecurityMonitoringBatchMigrationCreateRequest,
@@ -6766,6 +7133,23 @@ class SecurityMonitoringApi:
         kwargs["rule_id"] = rule_id
 
         return self._delete_security_findings_automation_ticket_creation_rule_endpoint.call_with_http_info(**kwargs)
+
+    def delete_security_findings_notification_rule(
+        self,
+        notification_rule_id: str,
+    ) -> None:
+        """Delete a findings notification rule.
+
+        Delete a notification rule for security findings.
+
+        :param notification_rule_id: The ID of the notification rule, as returned in ``data[].id`` by ``ListSecurityFindingsNotificationRules`` or ``CreateSecurityFindingsNotificationRule``.
+        :type notification_rule_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["notification_rule_id"] = notification_rule_id
+
+        return self._delete_security_findings_notification_rule_endpoint.call_with_http_info(**kwargs)
 
     def delete_security_monitoring_batch_migration(
         self,
@@ -7684,6 +8068,23 @@ class SecurityMonitoringApi:
 
         return self._get_security_findings_automation_ticket_creation_rule_endpoint.call_with_http_info(**kwargs)
 
+    def get_security_findings_notification_rule(
+        self,
+        notification_rule_id: str,
+    ) -> FindingNotificationRuleResponse:
+        """Get a findings notification rule.
+
+        Get the details of a notification rule for security findings.
+
+        :param notification_rule_id: The ID of the notification rule, as returned in ``data[].id`` by ``ListSecurityFindingsNotificationRules`` or ``CreateSecurityFindingsNotificationRule``.
+        :type notification_rule_id: str
+        :rtype: FindingNotificationRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["notification_rule_id"] = notification_rule_id
+
+        return self._get_security_findings_notification_rule_endpoint.call_with_http_info(**kwargs)
+
     def get_security_monitoring_critical_asset(
         self,
         critical_asset_id: str,
@@ -7874,6 +8275,56 @@ class SecurityMonitoringApi:
         kwargs["rule_id"] = rule_id
 
         return self._get_security_monitoring_rule_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_monitoring_rule_health(
+        self,
+        rule_id: str,
+        *,
+        include_log_counts: Union[bool, UnsetType] = unset,
+        include_field_gates: Union[bool, UnsetType] = unset,
+    ) -> SecurityMonitoringRuleHealthResponse:
+        """Get a rule's health.
+
+        Get the health detail of a Cloud SIEM detection rule, including the presence of each
+        field the rule's queries rely on. The status reflects any ``MUTED`` or ``ACK`` hygiene
+        action recorded on the rule.
+
+        :param rule_id: The ID of the rule.
+        :type rule_id: str
+        :param include_log_counts: Set to ``true`` to include each field's 30-day log count history ( ``logCounts`` ) in ``fieldPresence``.
+        :type include_log_counts: bool, optional
+        :param include_field_gates: Set to ``true`` to include each field's drift gates ( ``gates`` ) in ``fieldPresence``.
+        :type include_field_gates: bool, optional
+        :rtype: SecurityMonitoringRuleHealthResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        if include_log_counts is not unset:
+            kwargs["include_log_counts"] = include_log_counts
+
+        if include_field_gates is not unset:
+            kwargs["include_field_gates"] = include_field_gates
+
+        return self._get_security_monitoring_rule_health_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_monitoring_rule_hygiene_action(
+        self,
+        rule_id: str,
+    ) -> SecurityMonitoringRuleHygieneActionResponse:
+        """Get a rule's hygiene action.
+
+        Get the latest hygiene action recorded on a Cloud SIEM detection rule. A rule without
+        any recorded action is returned with the action ``NO_ACTION``.
+
+        :param rule_id: The ID of the rule.
+        :type rule_id: str
+        :rtype: SecurityMonitoringRuleHygieneActionResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        return self._get_security_monitoring_rule_hygiene_action_endpoint.call_with_http_info(**kwargs)
 
     def get_security_monitoring_rule_proposal(
         self,
@@ -9142,7 +9593,8 @@ class SecurityMonitoringApi:
         mute, due date, inbox, and ticket creation rules, so those rules see the modified severity.
         To override the severity of specific findings by ID, use ``UpdateFindingsSeverity`` instead.
         The response lists rules in evaluation order: Datadog checks each finding against the severity modifier
-        rules in this order and applies the first one that would change the finding's severity. To change the order, use
+        rules in this order and applies the first one that would change the severity of the finding.
+        To change the order, use
         ``ReorderSecurityFindingsAutomationSeverityModifierRules``.
 
         :param page_size: The number of rules per page. Maximum is 1,000.
@@ -9193,6 +9645,31 @@ class SecurityMonitoringApi:
             kwargs["page_number"] = page_number
 
         return self._list_security_findings_automation_ticket_creation_rules_endpoint.call_with_http_info(**kwargs)
+
+    def list_security_findings_notification_rules(
+        self,
+        *,
+        page_size: Union[int, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+    ) -> FindingNotificationRuleListResponse:
+        """Get all findings notification rules.
+
+        Returns the list of notification rules for security findings. Invalid ``page[number]`` or ``page[size]`` values return a 400.
+
+        :param page_size: The number of notification rules per page. Maximum is 1000.
+        :type page_size: int, optional
+        :param page_number: The page number to return, starting at 0.
+        :type page_number: int, optional
+        :rtype: FindingNotificationRuleListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        return self._list_security_findings_notification_rules_endpoint.call_with_http_info(**kwargs)
 
     def list_security_monitoring_batch_migration_resources(
         self,
@@ -9389,6 +9866,27 @@ class SecurityMonitoringApi:
             kwargs["filter_integration_type"] = filter_integration_type
 
         return self._list_security_monitoring_integration_configs_endpoint.call_with_http_info(**kwargs)
+
+    def list_security_monitoring_rule_health(
+        self,
+        *,
+        status: Union[SecurityMonitoringRuleHealthStatus, UnsetType] = unset,
+    ) -> SecurityMonitoringRuleHealthListResponse:
+        """List rule health.
+
+        List the health status of your organization's Cloud SIEM detection rules. The status
+        reflects any ``MUTED`` or ``ACK`` hygiene action recorded on the rule.
+
+        :param status: Filter rules by health status, case-insensitive. Filters on the status returned in the
+            response, after any ``MUTED`` or ``ACK`` override.
+        :type status: SecurityMonitoringRuleHealthStatus, optional
+        :rtype: SecurityMonitoringRuleHealthListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if status is not unset:
+            kwargs["status"] = status
+
+        return self._list_security_monitoring_rule_health_endpoint.call_with_http_info(**kwargs)
 
     def list_security_monitoring_rules(
         self,
@@ -10214,6 +10712,31 @@ class SecurityMonitoringApi:
 
         return self._publish_security_monitoring_batch_migration_endpoint.call_with_http_info(**kwargs)
 
+    def record_security_monitoring_rule_hygiene_action(
+        self,
+        rule_id: str,
+        body: SecurityMonitoringRuleHygieneActionRequest,
+    ) -> SecurityMonitoringRuleHygieneActionResponse:
+        """Record a rule's hygiene action.
+
+        Record a hygiene action on a Cloud SIEM detection rule. ``MUTED`` overrides the rule's
+        health status for 30 days. ``ACK`` overrides it until the rule's detection logic changes and
+        the rule has health data for the new version. Updates that only change the rule's name,
+        message, tags, or notifications do not end an ``ACK``. ``NO_ACTION`` clears any previous
+        override.
+
+        :param rule_id: The ID of the rule.
+        :type rule_id: str
+        :type body: SecurityMonitoringRuleHygieneActionRequest
+        :rtype: SecurityMonitoringRuleHygieneActionResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        kwargs["body"] = body
+
+        return self._record_security_monitoring_rule_hygiene_action_endpoint.call_with_http_info(**kwargs)
+
     def reorder_security_findings_automation_due_date_rules(
         self,
         body: DueDateRuleReorderRequest,
@@ -10289,7 +10812,8 @@ class SecurityMonitoringApi:
         """Reorder severity modifier rules.
 
         Set the order in which severity modifier rules are evaluated for the current organization.
-        Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the finding's severity.
+        Datadog checks each finding against the severity modifier rules in this order and applies only
+        the first rule that would change the severity of the finding.
         The first item in ``data`` is evaluated first.
         ``data`` must list every severity modifier rule exactly once, using the IDs that
         ``ListSecurityFindingsAutomationSeverityModifierRules`` returns. If a rule is missing, unknown, or listed twice, the
@@ -10679,6 +11203,22 @@ class SecurityMonitoringApi:
         }
         return endpoint.call_with_http_info_paginated(pagination)
 
+    def send_security_findings_notification_preview(
+        self,
+        body: PreviewFindingNotificationRuleRequest,
+    ) -> FindingNotificationPreviewResponse:
+        """Send a findings notification preview.
+
+        Send a test notification for an unsaved notification rule, to check that its targets are configured correctly. No rule is saved. Trial organizations can't use email address targets: the request returns 400. For dynamic routing, the test notification is sent to the fallback target. The response has one preview result per finding type in the rule. ``success`` means a matching finding was found and the test notification was queued. ``default`` means no matching finding was found and a placeholder test notification was queued instead. ``error`` means the test notification couldn't be built or queued. A queued notification can still fail to reach its target later, for example when the target's integration isn't configured, and the response doesn't report it.
+
+        :type body: PreviewFindingNotificationRuleRequest
+        :rtype: FindingNotificationPreviewResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._send_security_findings_notification_preview_endpoint.call_with_http_info(**kwargs)
+
     def send_security_monitoring_notification_preview(
         self,
         body: CreateNotificationRuleParameters,
@@ -11051,6 +11591,27 @@ class SecurityMonitoringApi:
         kwargs["body"] = body
 
         return self._update_security_findings_automation_ticket_creation_rule_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_findings_notification_rule(
+        self,
+        notification_rule_id: str,
+        body: UpdateFindingNotificationRuleRequest,
+    ) -> FindingNotificationRuleResponse:
+        """Update a findings notification rule.
+
+        Update a notification rule for security findings by replacing all of its attributes. Rule names must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial organizations can't use email address targets: the request returns 400.
+
+        :param notification_rule_id: The ID of the notification rule, as returned in ``data[].id`` by ``ListSecurityFindingsNotificationRules`` or ``CreateSecurityFindingsNotificationRule``.
+        :type notification_rule_id: str
+        :type body: UpdateFindingNotificationRuleRequest
+        :rtype: FindingNotificationRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["notification_rule_id"] = notification_rule_id
+
+        kwargs["body"] = body
+
+        return self._update_security_findings_notification_rule_endpoint.call_with_http_info(**kwargs)
 
     def update_security_monitoring_batch_migration(
         self,

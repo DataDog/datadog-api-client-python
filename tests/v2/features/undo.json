@@ -289,6 +289,18 @@
       "type": "safe"
     }
   },
+  "BatchGetSecurityMonitoringRuleHealth": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "BatchRecordSecurityMonitoringRuleHygieneActions": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "BatchRowsQuery": {
     "tag": "Reference Tables",
     "undo": {
@@ -3031,6 +3043,19 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "operationId": "DeleteSecurityFindingsNotificationRule",
+      "parameters": [
+        {
+          "name": "notification_rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityIaCCustomRule": {
     "tag": "Code Security",
     "undo": {
@@ -4935,6 +4960,12 @@
     }
   },
   "DeleteSecurityFindingsAutomationTicketCreationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityFindingsNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "idempotent"
@@ -7350,6 +7381,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityIaCCustomRule": {
     "tag": "Code Security",
     "undo": {
@@ -7399,6 +7436,18 @@
     }
   },
   "GetSecurityMonitoringRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityMonitoringRuleHealth": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityMonitoringRuleHygieneAction": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
@@ -9765,6 +9814,12 @@
       "type": "safe"
     }
   },
+  "ListSecurityFindingsNotificationRules": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListSecurityIaCCustomRuleRevisions": {
     "tag": "Code Security",
     "undo": {
@@ -9808,6 +9863,12 @@
     }
   },
   "ListSecurityMonitoringIntegrationConfigs": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityMonitoringRuleHealth": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
@@ -10561,6 +10622,12 @@
       "type": "safe"
     }
   },
+  "RecordSecurityMonitoringRuleHygieneAction": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "RefreshBandit": {
     "tag": "Experiments",
     "undo": {
@@ -10942,6 +11009,12 @@
   },
   "SendInvitations": {
     "tag": "Users",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "SendSecurityFindingsNotificationPreview": {
+    "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
     }
@@ -12472,6 +12545,12 @@
     }
   },
   "UpdateSecurityFindingsAutomationTicketCreationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityFindingsNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "idempotent"
