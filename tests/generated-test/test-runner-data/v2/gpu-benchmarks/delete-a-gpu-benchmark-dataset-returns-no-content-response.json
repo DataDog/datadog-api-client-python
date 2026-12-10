@@ -1,0 +1,35 @@
+{
+  "api": "GPUBenchmarks",
+  "expected_status": 204,
+  "feature": "GPU Benchmarks",
+  "id": "v2/GPU Benchmarks/Delete a GPU benchmark dataset returns \"No Content\" response",
+  "operation_id": "DeleteGPUBenchmarkDataset",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "dataset_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "gpu_benchmark_dataset.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/gpu/benchmarks/datasets/{dataset_id}"
+  },
+  "scenario": "Delete a GPU benchmark dataset returns \"No Content\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

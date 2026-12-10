@@ -712,6 +712,30 @@
     "tag": "Forms"
   },
   {
+    "key": "gpu_benchmark",
+    "operationId": "CreateGPUBenchmark",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"gpu_benchmarks\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"endpoint\": {\"url\": \"https://inference.example.com/v1\", \"model\": \"meta-llama/Llama-3.1-8B-Instruct\"},\n      \"workload\": {\"concurrency\": 1, \"request_count\": 10, \"warmup_request_count\": 0,\n                   \"input_tokens\": {\"mean\": 128, \"stddev\": 0}, \"output_tokens\": {\"mean\": 16, \"stddev\": 0}}\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"gpu_benchmark\" in the system",
+    "tag": "GPU Benchmarks"
+  },
+  {
+    "key": "gpu_benchmark_dataset",
+    "operationId": "CreateGPUBenchmarkDataset",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"gpu_benchmark_datasets\",\n    \"attributes\": {\"name\": \"{{ unique }}\", \"format\": \"mooncake_trace\"}\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"gpu_benchmark_dataset\" in the system",
+    "tag": "GPU Benchmarks"
+  },
+  {
     "key": "incident",
     "operationId": "CreateIncident",
     "parameters": [

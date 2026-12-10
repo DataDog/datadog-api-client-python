@@ -1,0 +1,18 @@
+{
+  "api": "GPUBenchmarks",
+  "expected_status": 200,
+  "feature": "GPU Benchmarks",
+  "id": "v2/GPU Benchmarks/List GPU benchmark datasets returns \"OK\" response",
+  "operation_id": "ListGPUBenchmarkDatasets",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/gpu/benchmarks/datasets"
+  },
+  "scenario": "List GPU benchmark datasets returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

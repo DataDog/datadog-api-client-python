@@ -346,6 +346,11 @@
       "version": "v2"
     },
     {
+      "feature": "GPU Benchmarks",
+      "file": "v2/gpu-benchmarks.json",
+      "version": "v2"
+    },
+    {
       "feature": "Google Chat Integration",
       "file": "v2/google-chat-integration.json",
       "version": "v2"

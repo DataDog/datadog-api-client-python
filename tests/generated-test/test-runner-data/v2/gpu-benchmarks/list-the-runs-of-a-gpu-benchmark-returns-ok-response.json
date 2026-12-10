@@ -1,0 +1,35 @@
+{
+  "api": "GPUBenchmarks",
+  "expected_status": 200,
+  "feature": "GPU Benchmarks",
+  "id": "v2/GPU Benchmarks/List the runs of a GPU benchmark returns \"OK\" response",
+  "operation_id": "ListGPUBenchmarkRuns",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "benchmark_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "gpu_benchmark.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/gpu/benchmarks/{benchmark_id}/runs"
+  },
+  "scenario": "List the runs of a GPU benchmark returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
