@@ -70,6 +70,8 @@ from datadog_api_client.v2.model.oci_configs_response import OCIConfigsResponse
 from datadog_api_client.v2.model.cost_recommendation_array import CostRecommendationArray
 from datadog_api_client.v2.model.recommendations_filter_request import RecommendationsFilterRequest
 from datadog_api_client.v2.model.cost_recommendation_data import CostRecommendationData
+from datadog_api_client.v2.model.recommendations_aggregate_response import RecommendationsAggregateResponse
+from datadog_api_client.v2.model.recommendations_aggregate_request import RecommendationsAggregateRequest
 from datadog_api_client.v2.model.cost_tag_descriptions_response import CostTagDescriptionsResponse
 from datadog_api_client.v2.model.cost_tag_description_response import CostTagDescriptionResponse
 from datadog_api_client.v2.model.cost_tag_description_upsert_request import CostTagDescriptionUpsertRequest
@@ -107,6 +109,26 @@ class CloudCostManagementApi:
         if api_client is None:
             api_client = ApiClient(Configuration())
         self.api_client = api_client
+
+        self._aggregate_cost_recommendations_endpoint = _Endpoint(
+            settings={
+                "response_type": (RecommendationsAggregateResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/cost/recommendations/aggregate",
+                "operation_id": "aggregate_cost_recommendations",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (RecommendationsAggregateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
 
         self._create_cost_awscur_config_endpoint = _Endpoint(
             settings={
@@ -2220,6 +2242,55 @@ class CloudCostManagementApi:
             api_client=api_client,
         )
 
+    def aggregate_cost_recommendations(
+        self,
+        body: RecommendationsAggregateRequest,
+    ) -> RecommendationsAggregateResponse:
+        """Aggregate cost recommendations.
+
+        Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+        optionally over time. Use it for totals and breakdowns, and ``SearchCostRecommendations`` to list
+        the recommendations themselves.
+
+        Recommendations are generated once a day for each organization. Each run, called a generation,
+        is a complete snapshot of the organization's recommendations, and all of its events carry the
+        time of the run. The request aggregates the events with ``from`` <= timestamp < ``to`` (returned in
+        ``meta.window`` ). Any 24-hour range holds exactly one generation, so the default range, the last
+        24 hours, aggregates the current recommendations. A compute without ``type`` is a ``total`` , one value
+        per bucket, unless it sets ``interval`` or the range holds more than one generation; then it is a
+        ``timeseries``. With ``interval: 1d`` , the default, each point is one generation, and its ``time`` is
+        00:00 UTC on the day of that generation. ``interval`` is a whole number of days, and a timeseries can have
+        at most 100 points. A ``type: total`` compute over more than one generation aggregates every
+        generation in the range, so ``count`` counts each recommendation once per generation it is in;
+        use ``cardinality`` of ``@id`` to count distinct recommendations.
+
+        ``@a.b`` refers to the recommendation attribute ``a.b`` ( ``custom.a.b`` in a search ``projection`` ), and a
+        bare ``a`` refers to the tag ``a`` ( ``tag.a`` in a search ``projection`` ). Group by ``@cloud_provider``
+        along with ``@resource_type`` , because a resource type name isn't unique across cloud providers.
+
+        Savings and costs are daily amounts, so a ``sum`` over one generation, such as the default range or a
+        point with ``interval: 1d`` , is a daily total: multiply it by 30 for a monthly amount or by 365 for a
+        yearly amount. A ``sum`` over several generations adds up each generation's daily amount.
+        Any compute on ``@potential_daily_savings`` or ``@daily_cost`` , except ``count`` and ``cardinality`` , is
+        monetary. Datadog never combines amounts in different currencies, so the response also groups the
+        buckets by currency and gives it in each bucket's ``currency``. Computes on other money attributes
+        aren't grouped by currency; add their currency attribute to ``group_by`` yourself.
+
+        Buckets use the status recorded with each recommendation, which can take up to about 3 minutes to
+        reflect a dismissal or work item change. ``meta.recently_changed`` says how many matching
+        recommendations changed status in that time, so may be counted under their previous status.
+
+        The response isn't paginated: each ``group_by`` field returns at most its ``limit`` buckets. A request
+        that doesn't complete in time returns a 504 error; retry it later.
+
+        :type body: RecommendationsAggregateRequest
+        :rtype: RecommendationsAggregateResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._aggregate_cost_recommendations_endpoint.call_with_http_info(**kwargs)
+
     def create_cost_awscur_config(
         self,
         body: AwsCURConfigPostRequest,
@@ -3715,8 +3786,9 @@ class CloudCostManagementApi:
         returns in ``tag.a``.
 
         Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
-        the same amounts as the ``@potential_daily_savings`` and ``@daily_cost`` attributes. Multiply them by 30
-        for a monthly amount or by 365 for a yearly amount.
+        the same amounts as the ``@potential_daily_savings`` and ``@daily_cost`` attributes and the monetary
+        computes of ``AggregateCostRecommendations``. Multiply them by 30 for a monthly amount or by 365 for
+        a yearly amount.
 
         Status is live when the time range holds only the latest generation, as the default range does:
         the ``status`` attribute, ``view`` , and a projected ``@status`` include dismissals and work item

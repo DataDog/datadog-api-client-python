@@ -10959,6 +10959,36 @@ from datadog_api_client.v2.model.react_native_sourcemap_map_kind import ReactNat
 from datadog_api_client.v2.model.readiness_gate import ReadinessGate
 from datadog_api_client.v2.model.readiness_gate_threshold_type import ReadinessGateThresholdType
 from datadog_api_client.v2.model.recently_updated_entities_response import RecentlyUpdatedEntitiesResponse
+from datadog_api_client.v2.model.recommendations_aggregate_bucket import RecommendationsAggregateBucket
+from datadog_api_client.v2.model.recommendations_aggregate_bucket_by import RecommendationsAggregateBucketBy
+from datadog_api_client.v2.model.recommendations_aggregate_bucket_computes import RecommendationsAggregateBucketComputes
+from datadog_api_client.v2.model.recommendations_aggregate_bucket_value import RecommendationsAggregateBucketValue
+from datadog_api_client.v2.model.recommendations_aggregate_bucket_value_timeseries_point import (
+    RecommendationsAggregateBucketValueTimeseriesPoint,
+)
+from datadog_api_client.v2.model.recommendations_aggregate_compute import RecommendationsAggregateCompute
+from datadog_api_client.v2.model.recommendations_aggregate_compute_type import RecommendationsAggregateComputeType
+from datadog_api_client.v2.model.recommendations_aggregate_function import RecommendationsAggregateFunction
+from datadog_api_client.v2.model.recommendations_aggregate_group_by import RecommendationsAggregateGroupBy
+from datadog_api_client.v2.model.recommendations_aggregate_request import RecommendationsAggregateRequest
+from datadog_api_client.v2.model.recommendations_aggregate_request_attributes import (
+    RecommendationsAggregateRequestAttributes,
+)
+from datadog_api_client.v2.model.recommendations_aggregate_request_data import RecommendationsAggregateRequestData
+from datadog_api_client.v2.model.recommendations_aggregate_request_data_type import (
+    RecommendationsAggregateRequestDataType,
+)
+from datadog_api_client.v2.model.recommendations_aggregate_response import RecommendationsAggregateResponse
+from datadog_api_client.v2.model.recommendations_aggregate_response_attributes import (
+    RecommendationsAggregateResponseAttributes,
+)
+from datadog_api_client.v2.model.recommendations_aggregate_response_data import RecommendationsAggregateResponseData
+from datadog_api_client.v2.model.recommendations_aggregate_response_data_type import (
+    RecommendationsAggregateResponseDataType,
+)
+from datadog_api_client.v2.model.recommendations_aggregate_response_meta import RecommendationsAggregateResponseMeta
+from datadog_api_client.v2.model.recommendations_aggregate_sort import RecommendationsAggregateSort
+from datadog_api_client.v2.model.recommendations_aggregate_sort_type import RecommendationsAggregateSortType
 from datadog_api_client.v2.model.recommendations_filter_request import RecommendationsFilterRequest
 from datadog_api_client.v2.model.recommendations_filter_request_data import RecommendationsFilterRequestData
 from datadog_api_client.v2.model.recommendations_filter_request_data_attributes import (
@@ -22613,6 +22643,26 @@ __all__ = [
     "ReadinessGate",
     "ReadinessGateThresholdType",
     "RecentlyUpdatedEntitiesResponse",
+    "RecommendationsAggregateBucket",
+    "RecommendationsAggregateBucketBy",
+    "RecommendationsAggregateBucketComputes",
+    "RecommendationsAggregateBucketValue",
+    "RecommendationsAggregateBucketValueTimeseriesPoint",
+    "RecommendationsAggregateCompute",
+    "RecommendationsAggregateComputeType",
+    "RecommendationsAggregateFunction",
+    "RecommendationsAggregateGroupBy",
+    "RecommendationsAggregateRequest",
+    "RecommendationsAggregateRequestAttributes",
+    "RecommendationsAggregateRequestData",
+    "RecommendationsAggregateRequestDataType",
+    "RecommendationsAggregateResponse",
+    "RecommendationsAggregateResponseAttributes",
+    "RecommendationsAggregateResponseData",
+    "RecommendationsAggregateResponseDataType",
+    "RecommendationsAggregateResponseMeta",
+    "RecommendationsAggregateSort",
+    "RecommendationsAggregateSortType",
     "RecommendationsFilterRequest",
     "RecommendationsFilterRequestData",
     "RecommendationsFilterRequestDataAttributes",

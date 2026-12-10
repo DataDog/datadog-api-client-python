@@ -462,6 +462,7 @@ class Configuration:
                 "v2.validate_security_monitoring_integration_config": False,
                 "v2.validate_security_monitoring_integration_credentials": False,
                 "v2.get_rule_based_view": False,
+                "v2.aggregate_cost_recommendations": False,
                 "v2.create_unit_cost": False,
                 "v2.delete_unit_cost": False,
                 "v2.get_commitments_commitment_list": False,

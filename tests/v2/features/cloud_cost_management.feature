@@ -13,6 +13,22 @@ Feature: Cloud Cost Management
     And a valid "appKeyAuth" key in the system
     And an instance of "CloudCostManagement" API
 
+  @generated @skip @team:ddoghq/ccm-optimize
+  Scenario: Aggregate cost recommendations returns "Bad Request" response
+    Given operation "AggregateCostRecommendations" enabled
+    And new "AggregateCostRecommendations" request
+    And body with value {"data": {"attributes": {"computes": [{"aggregation": "sum", "expression": "@potential_daily_savings", "output": "savings"}, {"aggregation": "count", "output": "recs"}], "filter": "@status:Open", "group_by": [{"expression": "@cloud_provider", "limit": 5, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}, {"expression": "@resource_type", "limit": 20, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}]}, "type": "recommendations_aggregate_request"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ccm-optimize
+  Scenario: Aggregate cost recommendations returns "OK" response
+    Given operation "AggregateCostRecommendations" enabled
+    And new "AggregateCostRecommendations" request
+    And body with value {"data": {"attributes": {"computes": [{"aggregation": "sum", "expression": "@potential_daily_savings", "output": "savings"}, {"aggregation": "count", "output": "recs"}], "filter": "@status:Open", "group_by": [{"expression": "@cloud_provider", "limit": 5, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}, {"expression": "@resource_type", "limit": 20, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}]}, "type": "recommendations_aggregate_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+
   @generated @skip @team:ddoghq/cloud-cost-management
   Scenario: Create Cloud Cost Management AWS CUR config returns "Bad Request" response
     Given new "CreateCostAWSCURConfig" request
