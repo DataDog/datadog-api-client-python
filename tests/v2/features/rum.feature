@@ -115,7 +115,7 @@ Feature: RUM
   @team:ddoghq/rum-backend
   Scenario: Delete a RUM application returns "Not Found" response
     Given new "DeleteRUMApplication" request
-    And request contains "id" parameter with value "abcde-12345"
+    And request contains "id" parameter with value "abcd1234-0000-0000-abcd-1234abcd5678"
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -392,7 +392,7 @@ Feature: RUM
     Given there is a valid "rum_application" in the system
     And new "UpdateRUMApplication" request
     And request contains "id" parameter from "rum_application.data.id"
-    And body with value {"data": {"id": "this_id_will_not_match", "type": "rum_application_update"}}
+    And body with value {"data": {"id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter.
 

@@ -74,7 +74,7 @@ class AggregatedLongTasksResponseAttributes(ModelNormal):
         """
         Attributes of an aggregated long tasks response.
 
-        :param application_id: The RUM application ID that was analyzed.
+        :param application_id: RUM application ID.
         :type application_id: UUID
 
         :param criteria: Performance criteria used to filter view instances by a metric threshold, or null if no

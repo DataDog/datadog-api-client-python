@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    UUID,
 )
 
 
@@ -24,7 +25,7 @@ class RumArchiveConfigUpsertData(ModelNormal):
 
         return {
             "attributes": (RumArchiveConfigUpsertAttributes,),
-            "id": (str,),
+            "id": (UUID,),
             "type": (RumArchiveConfigType,),
         }
 
@@ -34,15 +35,15 @@ class RumArchiveConfigUpsertData(ModelNormal):
         "type": "type",
     }
 
-    def __init__(self_, attributes: RumArchiveConfigUpsertAttributes, id: str, type: RumArchiveConfigType, **kwargs):
+    def __init__(self_, attributes: RumArchiveConfigUpsertAttributes, id: UUID, type: RumArchiveConfigType, **kwargs):
         """
         JSON:API resource.
 
         :param attributes: Archive configuration to save. When enabled is true, retention_days is required and must be 30, 90, or 180. When disabled, retention_days can be omitted.
         :type attributes: RumArchiveConfigUpsertAttributes
 
-        :param id: Resource identifier.
-        :type id: str
+        :param id: RUM application ID.
+        :type id: UUID
 
         :param type: JSON:API resource type.
         :type type: RumArchiveConfigType
