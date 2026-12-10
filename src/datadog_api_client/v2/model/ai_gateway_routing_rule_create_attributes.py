@@ -15,6 +15,9 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+        AiGatewayRoutingRuleFallbackStatusCode,
+    )
     from datadog_api_client.v2.model.ai_gateway_provider_initial_binding import AiGatewayProviderInitialBinding
     from datadog_api_client.v2.model.ai_gateway_routing_rule_tier_request import AiGatewayRoutingRuleTierRequest
 
@@ -32,12 +35,16 @@ class AiGatewayRoutingRuleCreateAttributes(ModelNormal):
 
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+            AiGatewayRoutingRuleFallbackStatusCode,
+        )
         from datadog_api_client.v2.model.ai_gateway_provider_initial_binding import AiGatewayProviderInitialBinding
         from datadog_api_client.v2.model.ai_gateway_routing_rule_tier_request import AiGatewayRoutingRuleTierRequest
 
         return {
             "description": (str, none_type),
             "display_name": (str, none_type),
+            "fallback_status_codes": ([AiGatewayRoutingRuleFallbackStatusCode],),
             "initial_bindings": ([AiGatewayProviderInitialBinding],),
             "slug": (str,),
             "tiers": ([AiGatewayRoutingRuleTierRequest],),
@@ -46,6 +53,7 @@ class AiGatewayRoutingRuleCreateAttributes(ModelNormal):
     attribute_map = {
         "description": "description",
         "display_name": "display_name",
+        "fallback_status_codes": "fallback_status_codes",
         "initial_bindings": "initial_bindings",
         "slug": "slug",
         "tiers": "tiers",
@@ -57,6 +65,7 @@ class AiGatewayRoutingRuleCreateAttributes(ModelNormal):
         tiers: List[AiGatewayRoutingRuleTierRequest],
         description: Union[str, none_type, UnsetType] = unset,
         display_name: Union[str, none_type, UnsetType] = unset,
+        fallback_status_codes: Union[List[AiGatewayRoutingRuleFallbackStatusCode], UnsetType] = unset,
         initial_bindings: Union[List[AiGatewayProviderInitialBinding], UnsetType] = unset,
         **kwargs,
     ):
@@ -70,6 +79,11 @@ class AiGatewayRoutingRuleCreateAttributes(ModelNormal):
         :param display_name: Optional human-readable name shown in place of the slug. Up to 100 characters on one line. Need not be unique.
             Leading and trailing spaces are trimmed, and a blank value is the same as none.
         :type display_name: str, none_type, optional
+
+        :param fallback_status_codes: Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+            Omit it or send an empty array to keep the default behavior, where these statuses are returned to the caller.
+            A request that every target rejects returns the last target's response.
+        :type fallback_status_codes: [AiGatewayRoutingRuleFallbackStatusCode], optional
 
         :param initial_bindings: Reserved for initial View and Edit permissions. Supplying this attribute returns HTTP 400 and doesn't
             create the route. Create the route, then set its permissions through the restriction policy API.
@@ -85,6 +99,8 @@ class AiGatewayRoutingRuleCreateAttributes(ModelNormal):
             kwargs["description"] = description
         if display_name is not unset:
             kwargs["display_name"] = display_name
+        if fallback_status_codes is not unset:
+            kwargs["fallback_status_codes"] = fallback_status_codes
         if initial_bindings is not unset:
             kwargs["initial_bindings"] = initial_bindings
         super().__init__(kwargs)
