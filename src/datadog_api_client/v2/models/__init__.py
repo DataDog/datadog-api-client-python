@@ -11658,6 +11658,29 @@ from datadog_api_client.v2.model.secure_embed_update_response_data import Secure
 from datadog_api_client.v2.model.secure_embed_update_response_type import SecureEmbedUpdateResponseType
 from datadog_api_client.v2.model.secure_embed_viewing_preferences import SecureEmbedViewingPreferences
 from datadog_api_client.v2.model.secure_embed_viewing_preferences_theme import SecureEmbedViewingPreferencesTheme
+from datadog_api_client.v2.model.security_agent_action_connection_attributes import (
+    SecurityAgentActionConnectionAttributes,
+)
+from datadog_api_client.v2.model.security_agent_action_connection_data import SecurityAgentActionConnectionData
+from datadog_api_client.v2.model.security_agent_action_connection_list_response import (
+    SecurityAgentActionConnectionListResponse,
+)
+from datadog_api_client.v2.model.security_agent_action_connection_response import SecurityAgentActionConnectionResponse
+from datadog_api_client.v2.model.security_agent_action_connection_type import SecurityAgentActionConnectionType
+from datadog_api_client.v2.model.security_agent_action_connection_update_attributes import (
+    SecurityAgentActionConnectionUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_action_connection_update_data import (
+    SecurityAgentActionConnectionUpdateData,
+)
+from datadog_api_client.v2.model.security_agent_action_connection_update_request import (
+    SecurityAgentActionConnectionUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_grouping_action import SecurityAgentGroupingAction
+from datadog_api_client.v2.model.security_agent_grouping_on_match import SecurityAgentGroupingOnMatch
+from datadog_api_client.v2.model.security_agent_grouping_settings import SecurityAgentGroupingSettings
+from datadog_api_client.v2.model.security_agent_grouping_settings_version import SecurityAgentGroupingSettingsVersion
+from datadog_api_client.v2.model.security_agent_grouping_strategy import SecurityAgentGroupingStrategy
 from datadog_api_client.v2.model.security_agent_investigation_attributes import SecurityAgentInvestigationAttributes
 from datadog_api_client.v2.model.security_agent_investigation_count import SecurityAgentInvestigationCount
 from datadog_api_client.v2.model.security_agent_investigation_count_field import SecurityAgentInvestigationCountField
@@ -11739,6 +11762,47 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_request_da
     SecurityAgentOutreachRulesUpdateRequestData,
 )
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_type import SecurityAgentOutreachRulesUpdateType
+from datadog_api_client.v2.model.security_agent_rule_activation_attributes import SecurityAgentRuleActivationAttributes
+from datadog_api_client.v2.model.security_agent_rule_activation_bulk_item import SecurityAgentRuleActivationBulkItem
+from datadog_api_client.v2.model.security_agent_rule_activation_data import SecurityAgentRuleActivationData
+from datadog_api_client.v2.model.security_agent_rule_activation_list_meta import SecurityAgentRuleActivationListMeta
+from datadog_api_client.v2.model.security_agent_rule_activation_list_page_meta import (
+    SecurityAgentRuleActivationListPageMeta,
+)
+from datadog_api_client.v2.model.security_agent_rule_activation_list_response import (
+    SecurityAgentRuleActivationListResponse,
+)
+from datadog_api_client.v2.model.security_agent_rule_activation_response import SecurityAgentRuleActivationResponse
+from datadog_api_client.v2.model.security_agent_rule_activation_type import SecurityAgentRuleActivationType
+from datadog_api_client.v2.model.security_agent_rule_activation_update_attributes import (
+    SecurityAgentRuleActivationUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_rule_activation_update_data import SecurityAgentRuleActivationUpdateData
+from datadog_api_client.v2.model.security_agent_rule_activation_update_request import (
+    SecurityAgentRuleActivationUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_attributes import (
+    SecurityAgentRuleActivationsBulkUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_data import (
+    SecurityAgentRuleActivationsBulkUpdateData,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_request import (
+    SecurityAgentRuleActivationsBulkUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_response import (
+    SecurityAgentRuleActivationsBulkUpdateResponse,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_type import (
+    SecurityAgentRuleActivationsBulkUpdateType,
+)
+from datadog_api_client.v2.model.security_agent_settings_attributes import SecurityAgentSettingsAttributes
+from datadog_api_client.v2.model.security_agent_settings_data import SecurityAgentSettingsData
+from datadog_api_client.v2.model.security_agent_settings_response import SecurityAgentSettingsResponse
+from datadog_api_client.v2.model.security_agent_settings_type import SecurityAgentSettingsType
+from datadog_api_client.v2.model.security_agent_settings_update_attributes import SecurityAgentSettingsUpdateAttributes
+from datadog_api_client.v2.model.security_agent_settings_update_data import SecurityAgentSettingsUpdateData
+from datadog_api_client.v2.model.security_agent_settings_update_request import SecurityAgentSettingsUpdateRequest
 from datadog_api_client.v2.model.security_automation_rules_links import SecurityAutomationRulesLinks
 from datadog_api_client.v2.model.security_automation_rules_meta import SecurityAutomationRulesMeta
 from datadog_api_client.v2.model.security_automation_rules_page_info import SecurityAutomationRulesPageInfo
@@ -22934,6 +22998,19 @@ __all__ = [
     "SecureEmbedUpdateResponseType",
     "SecureEmbedViewingPreferences",
     "SecureEmbedViewingPreferencesTheme",
+    "SecurityAgentActionConnectionAttributes",
+    "SecurityAgentActionConnectionData",
+    "SecurityAgentActionConnectionListResponse",
+    "SecurityAgentActionConnectionResponse",
+    "SecurityAgentActionConnectionType",
+    "SecurityAgentActionConnectionUpdateAttributes",
+    "SecurityAgentActionConnectionUpdateData",
+    "SecurityAgentActionConnectionUpdateRequest",
+    "SecurityAgentGroupingAction",
+    "SecurityAgentGroupingOnMatch",
+    "SecurityAgentGroupingSettings",
+    "SecurityAgentGroupingSettingsVersion",
+    "SecurityAgentGroupingStrategy",
     "SecurityAgentInvestigationAttributes",
     "SecurityAgentInvestigationCount",
     "SecurityAgentInvestigationCountField",
@@ -22983,6 +23060,29 @@ __all__ = [
     "SecurityAgentOutreachRulesUpdateRequest",
     "SecurityAgentOutreachRulesUpdateRequestData",
     "SecurityAgentOutreachRulesUpdateType",
+    "SecurityAgentRuleActivationAttributes",
+    "SecurityAgentRuleActivationBulkItem",
+    "SecurityAgentRuleActivationData",
+    "SecurityAgentRuleActivationListMeta",
+    "SecurityAgentRuleActivationListPageMeta",
+    "SecurityAgentRuleActivationListResponse",
+    "SecurityAgentRuleActivationResponse",
+    "SecurityAgentRuleActivationType",
+    "SecurityAgentRuleActivationUpdateAttributes",
+    "SecurityAgentRuleActivationUpdateData",
+    "SecurityAgentRuleActivationUpdateRequest",
+    "SecurityAgentRuleActivationsBulkUpdateAttributes",
+    "SecurityAgentRuleActivationsBulkUpdateData",
+    "SecurityAgentRuleActivationsBulkUpdateRequest",
+    "SecurityAgentRuleActivationsBulkUpdateResponse",
+    "SecurityAgentRuleActivationsBulkUpdateType",
+    "SecurityAgentSettingsAttributes",
+    "SecurityAgentSettingsData",
+    "SecurityAgentSettingsResponse",
+    "SecurityAgentSettingsType",
+    "SecurityAgentSettingsUpdateAttributes",
+    "SecurityAgentSettingsUpdateData",
+    "SecurityAgentSettingsUpdateRequest",
     "SecurityAutomationRulesLinks",
     "SecurityAutomationRulesMeta",
     "SecurityAutomationRulesPageInfo",

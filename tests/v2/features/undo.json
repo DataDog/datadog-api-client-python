@@ -4812,6 +4812,18 @@
       "type": "idempotent"
     }
   },
+  "DeleteSecurityAgentActionConnection": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityAgentRuleActivation": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {
@@ -7174,6 +7186,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentActionConnection": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityAgentInvestigation": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -7181,6 +7199,18 @@
     }
   },
   "GetSecurityAgentOutreachPolicy": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityAgentRuleActivation": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityAgentSettings": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -9559,7 +9589,19 @@
       "type": "safe"
     }
   },
+  "ListSecurityAgentActionConnections": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListSecurityAgentInvestigations": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentRuleActivations": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -12271,6 +12313,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateSecurityAgentActionConnection": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateSecurityAgentOutreachMode": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -12278,6 +12326,24 @@
     }
   },
   "UpdateSecurityAgentOutreachPolicyRules": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentRuleActivation": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentRuleActivations": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentSettings": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"

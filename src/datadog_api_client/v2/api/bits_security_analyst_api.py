@@ -11,6 +11,13 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
+from datadog_api_client.v2.model.security_agent_action_connection_list_response import (
+    SecurityAgentActionConnectionListResponse,
+)
+from datadog_api_client.v2.model.security_agent_action_connection_response import SecurityAgentActionConnectionResponse
+from datadog_api_client.v2.model.security_agent_action_connection_update_request import (
+    SecurityAgentActionConnectionUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
 )
@@ -29,12 +36,28 @@ from datadog_api_client.v2.model.security_agent_outreach_domain_add_request impo
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_request import (
     SecurityAgentOutreachRulesUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_rule_activation_list_response import (
+    SecurityAgentRuleActivationListResponse,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_response import (
+    SecurityAgentRuleActivationsBulkUpdateResponse,
+)
+from datadog_api_client.v2.model.security_agent_rule_activations_bulk_update_request import (
+    SecurityAgentRuleActivationsBulkUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_rule_activation_response import SecurityAgentRuleActivationResponse
+from datadog_api_client.v2.model.security_agent_rule_activation_update_request import (
+    SecurityAgentRuleActivationUpdateRequest,
+)
+from datadog_api_client.v2.model.security_agent_settings_response import SecurityAgentSettingsResponse
+from datadog_api_client.v2.model.security_agent_settings_update_request import SecurityAgentSettingsUpdateRequest
 
 
 class BitsSecurityAnalystApi:
     """
     Use the Bits Security Analyst endpoints to find the investigations of your Cloud SIEM signals, read an
-    investigation's verdict and findings, and count investigations.
+    investigation's verdict and findings, count investigations, and manage organization context, guidance, and
+    analyst configuration.
     """
 
     def __init__(self, api_client=None):
@@ -135,6 +158,75 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._delete_security_agent_action_connection_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/action_connections/{source_id}",
+                "operation_id": "delete_security_agent_action_connection",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "source_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "source_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_security_agent_rule_activation_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/rule_activations/{rule_id}",
+                "operation_id": "delete_security_agent_rule_activation",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_action_connection_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentActionConnectionResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/action_connections/{source_id}",
+                "operation_id": "get_security_agent_action_connection",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "source_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "source_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_agent_investigation_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentInvestigationResponse,),
@@ -170,6 +262,61 @@ class BitsSecurityAnalystApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/security_monitoring/security_agent/outreach_policy",
                 "operation_id": "get_security_agent_outreach_policy",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_rule_activation_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentRuleActivationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/rule_activations/{rule_id}",
+                "operation_id": "get_security_agent_rule_activation",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_settings_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSettingsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/settings",
+                "operation_id": "get_security_agent_settings",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_security_agent_action_connections_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentActionConnectionListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/action_connections",
+                "operation_id": "list_security_agent_action_connections",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -279,6 +426,50 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._list_security_agent_rule_activations_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentRuleActivationListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/rule_activations",
+                "operation_id": "list_security_agent_rule_activations",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_compatible": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[compatible]",
+                    "location": "query",
+                },
+                "filter_enabled": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[enabled]",
+                    "location": "query",
+                },
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 100,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._remove_security_agent_outreach_policy_domain_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentOutreachPolicyResponse,),
@@ -299,6 +490,32 @@ class BitsSecurityAnalystApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._update_security_agent_action_connection_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentActionConnectionResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/action_connections/{source_id}",
+                "operation_id": "update_security_agent_action_connection",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "source_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "source_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentActionConnectionUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -335,6 +552,72 @@ class BitsSecurityAnalystApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityAgentOutreachRulesUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_rule_activation_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentRuleActivationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/rule_activations/{rule_id}",
+                "operation_id": "update_security_agent_rule_activation",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentRuleActivationUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_rule_activations_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentRuleActivationsBulkUpdateResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/rule_activations",
+                "operation_id": "update_security_agent_rule_activations",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentRuleActivationsBulkUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_settings_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSettingsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/settings",
+                "operation_id": "update_security_agent_settings",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentSettingsUpdateRequest,),
                     "location": "body",
                 },
             },
@@ -449,6 +732,59 @@ class BitsSecurityAnalystApi:
 
         return self._count_security_agent_investigations_endpoint.call_with_http_info(**kwargs)
 
+    def delete_security_agent_action_connection(
+        self,
+        source_id: str,
+    ) -> None:
+        """Delete an action connection binding.
+
+        Remove the Workflow Automation action connection binding for an external source in Bits Security Analyst.
+
+        :param source_id: The external source identifier (for example, ``urlscan`` , ``sentinelone`` , or ``crowdstrike`` ).
+        :type source_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["source_id"] = source_id
+
+        return self._delete_security_agent_action_connection_endpoint.call_with_http_info(**kwargs)
+
+    def delete_security_agent_rule_activation(
+        self,
+        rule_id: str,
+    ) -> None:
+        """Deactivate a detection rule.
+
+        Disable Bits Security Analyst investigations for a single Cloud SIEM detection rule. This endpoint skips
+        compatibility checks so deprecated or deleted detection rules can always be cleanly deactivated.
+
+        :param rule_id: The Cloud SIEM detection rule ID.
+        :type rule_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        return self._delete_security_agent_rule_activation_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_action_connection(
+        self,
+        source_id: str,
+    ) -> SecurityAgentActionConnectionResponse:
+        """Get an action connection binding.
+
+        Get the Workflow Automation action connection binding configured for a specific external source in Bits
+        Security Analyst.
+
+        :param source_id: The external source identifier (for example, ``urlscan`` , ``sentinelone`` , or ``crowdstrike`` ).
+        :type source_id: str
+        :rtype: SecurityAgentActionConnectionResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["source_id"] = source_id
+
+        return self._get_security_agent_action_connection_endpoint.call_with_http_info(**kwargs)
+
     def get_security_agent_investigation(
         self,
         investigation_id: str,
@@ -487,6 +823,52 @@ class BitsSecurityAnalystApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_security_agent_outreach_policy_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_rule_activation(
+        self,
+        rule_id: str,
+    ) -> SecurityAgentRuleActivationResponse:
+        """Get a detection rule activation.
+
+        Get the Bits Security Analyst activation status and compatibility metadata for a single Cloud SIEM detection
+        rule.
+
+        :param rule_id: The Cloud SIEM detection rule ID.
+        :type rule_id: str
+        :rtype: SecurityAgentRuleActivationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        return self._get_security_agent_rule_activation_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_settings(
+        self,
+    ) -> SecurityAgentSettingsResponse:
+        """Get Bits Security Analyst settings.
+
+        Get the organization's Bits Security Analyst configuration settings, including activation state, minimum signal
+        severity, filter query, signal grouping settings, rule tuning thresholds, and standalone mode.
+
+        Organizations that have not saved custom settings return ``200 OK`` with the default values.
+
+        :rtype: SecurityAgentSettingsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._get_security_agent_settings_endpoint.call_with_http_info(**kwargs)
+
+    def list_security_agent_action_connections(
+        self,
+    ) -> SecurityAgentActionConnectionListResponse:
+        """List action connection bindings.
+
+        List all external tool action connection bindings configured for Bits Security Analyst in the organization.
+        Each binding maps a supported external source identifier to a Workflow Automation action connection UUID.
+
+        :rtype: SecurityAgentActionConnectionListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_security_agent_action_connections_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -608,6 +990,44 @@ class BitsSecurityAnalystApi:
 
         return self._list_security_agent_investigations_endpoint.call_with_http_info(**kwargs)
 
+    def list_security_agent_rule_activations(
+        self,
+        *,
+        filter_compatible: Union[bool, UnsetType] = unset,
+        filter_enabled: Union[bool, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> SecurityAgentRuleActivationListResponse:
+        """List detection rule activations.
+
+        List Cloud SIEM detection rule activation states for Bits Security Analyst with optional compatibility and
+        enabled filters and offset pagination.
+
+        :param filter_compatible: Filter detection rules by whether they are compatible with Bits Security Analyst.
+        :type filter_compatible: bool, optional
+        :param filter_enabled: Filter detection rules by whether Bits Security Analyst investigation is enabled.
+        :type filter_enabled: bool, optional
+        :param page_number: Zero-indexed page number to return.
+        :type page_number: int, optional
+        :param page_size: Number of rule activations per page ( ``1`` to ``100`` ).
+        :type page_size: int, optional
+        :rtype: SecurityAgentRuleActivationListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_compatible is not unset:
+            kwargs["filter_compatible"] = filter_compatible
+
+        if filter_enabled is not unset:
+            kwargs["filter_enabled"] = filter_enabled
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._list_security_agent_rule_activations_endpoint.call_with_http_info(**kwargs)
+
     def remove_security_agent_outreach_policy_domain(
         self,
         domain: str,
@@ -624,6 +1044,31 @@ class BitsSecurityAnalystApi:
         kwargs["domain"] = domain
 
         return self._remove_security_agent_outreach_policy_domain_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_action_connection(
+        self,
+        source_id: str,
+        body: SecurityAgentActionConnectionUpdateRequest,
+    ) -> SecurityAgentActionConnectionResponse:
+        """Set an action connection binding.
+
+        Bind a Workflow Automation action connection UUID to an external source for Bits Security Analyst. Only
+        supported external source identifiers are accepted. Sensitive integrations (such as ``sentinelone`` and
+        ``crowdstrike`` ) must be enabled for your organization, and return ``403 Forbidden`` otherwise. To enable them,
+        contact `Datadog support <https://docs.datadoghq.com/help/>`_.
+
+        :param source_id: The external source identifier (for example, ``urlscan`` , ``sentinelone`` , or ``crowdstrike`` ).
+        :type source_id: str
+        :param body: Action connection binding attributes.
+        :type body: SecurityAgentActionConnectionUpdateRequest
+        :rtype: SecurityAgentActionConnectionResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["source_id"] = source_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_action_connection_endpoint.call_with_http_info(**kwargs)
 
     def update_security_agent_outreach_mode(
         self,
@@ -662,3 +1107,71 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_outreach_policy_rules_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_rule_activation(
+        self,
+        rule_id: str,
+        body: SecurityAgentRuleActivationUpdateRequest,
+    ) -> SecurityAgentRuleActivationResponse:
+        """Set a detection rule activation.
+
+        Enable or disable Bits Security Analyst investigations for a single Cloud SIEM detection rule. Enabling a rule
+        requires the rule to be compatible with Bits Security Analyst.
+
+        :param rule_id: The Cloud SIEM detection rule ID.
+        :type rule_id: str
+        :param body: Activation state for the detection rule.
+        :type body: SecurityAgentRuleActivationUpdateRequest
+        :rtype: SecurityAgentRuleActivationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_rule_activation_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_rule_activations(
+        self,
+        body: SecurityAgentRuleActivationsBulkUpdateRequest,
+    ) -> SecurityAgentRuleActivationsBulkUpdateResponse:
+        """Bulk update detection rule activations.
+
+        Enable or disable Bits Security Analyst investigations for multiple Cloud SIEM detection rules in a single
+        request.
+
+        :param body: List of rule activation updates to apply.
+        :type body: SecurityAgentRuleActivationsBulkUpdateRequest
+        :rtype: SecurityAgentRuleActivationsBulkUpdateResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._update_security_agent_rule_activations_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_settings(
+        self,
+        body: SecurityAgentSettingsUpdateRequest,
+    ) -> SecurityAgentSettingsResponse:
+        """Update Bits Security Analyst settings.
+
+        Partially update the organization's Bits Security Analyst configuration settings. Omitted fields remain
+        unchanged.
+
+        Setting ``activated: true`` through this API enables investigations without automatically activating
+        compatible detection rules. Setting ``activated: false`` pauses investigations non-destructively while
+        preserving active rules, ``filter_query`` , and ``min_severity`` (unlike the deactivate toggle in the Datadog app,
+        which resets configuration).
+
+        Updating ``grouping_settings`` requires signal grouping to be enabled for your organization, and returns
+        ``403 Forbidden`` otherwise. To enable it, contact `Datadog support <https://docs.datadoghq.com/help/>`_.
+        Each strategy ID is verified against Cloud SIEM.
+
+        :param body: Settings attributes to update.
+        :type body: SecurityAgentSettingsUpdateRequest
+        :rtype: SecurityAgentSettingsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._update_security_agent_settings_endpoint.call_with_http_info(**kwargs)
