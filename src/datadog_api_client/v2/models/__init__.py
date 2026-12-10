@@ -11800,6 +11800,21 @@ from datadog_api_client.v2.model.secure_embed_update_response_data import Secure
 from datadog_api_client.v2.model.secure_embed_update_response_type import SecureEmbedUpdateResponseType
 from datadog_api_client.v2.model.secure_embed_viewing_preferences import SecureEmbedViewingPreferences
 from datadog_api_client.v2.model.secure_embed_viewing_preferences_theme import SecureEmbedViewingPreferencesTheme
+from datadog_api_client.v2.model.security_agent_global_knowledge import SecurityAgentGlobalKnowledge
+from datadog_api_client.v2.model.security_agent_global_knowledge_attributes import (
+    SecurityAgentGlobalKnowledgeAttributes,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_response import SecurityAgentGlobalKnowledgeResponse
+from datadog_api_client.v2.model.security_agent_global_knowledge_type import SecurityAgentGlobalKnowledgeType
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_attributes import (
+    SecurityAgentGlobalKnowledgeUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_data import (
+    SecurityAgentGlobalKnowledgeUpdateData,
+)
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_request import (
+    SecurityAgentGlobalKnowledgeUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_investigation_attributes import SecurityAgentInvestigationAttributes
 from datadog_api_client.v2.model.security_agent_investigation_context_knowledge import (
     SecurityAgentInvestigationContextKnowledge,
@@ -23230,6 +23245,13 @@ __all__ = [
     "SecureEmbedUpdateResponseType",
     "SecureEmbedViewingPreferences",
     "SecureEmbedViewingPreferencesTheme",
+    "SecurityAgentGlobalKnowledge",
+    "SecurityAgentGlobalKnowledgeAttributes",
+    "SecurityAgentGlobalKnowledgeResponse",
+    "SecurityAgentGlobalKnowledgeType",
+    "SecurityAgentGlobalKnowledgeUpdateAttributes",
+    "SecurityAgentGlobalKnowledgeUpdateData",
+    "SecurityAgentGlobalKnowledgeUpdateRequest",
     "SecurityAgentInvestigationAttributes",
     "SecurityAgentInvestigationContextKnowledge",
     "SecurityAgentInvestigationCount",

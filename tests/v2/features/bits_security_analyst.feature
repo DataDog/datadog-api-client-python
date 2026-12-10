@@ -2,7 +2,9 @@
 Feature: Bits Security Analyst
   Use the Bits Security Analyst endpoints to start investigations of your
   Cloud SIEM signals, find their investigations, read an investigation's
-  verdict and findings, and count investigations.
+  verdict and findings, and count investigations. You can also manage the
+  organization knowledge that Bits Security Analyst reads during
+  investigations.
 
   Background:
     Given a valid "apiKeyAuth" key in the system
@@ -131,6 +133,13 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get the global knowledge returns "OK" response
+    Given operation "GetSecurityAgentGlobalKnowledge" enabled
+    And new "GetSecurityAgentGlobalKnowledge" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Get the user outreach policy returns "Not Found" response
     Given operation "GetSecurityAgentOutreachPolicy" enabled
     And new "GetSecurityAgentOutreachPolicy" request
@@ -226,6 +235,30 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
     And the response "data.type" is equal to "outreach_policy"
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update the global knowledge returns "Bad Request" response
+    Given operation "UpdateSecurityAgentGlobalKnowledge" enabled
+    And new "UpdateSecurityAgentGlobalKnowledge" request
+    And body with value {"data": {"attributes": {"content": "Production runs in AWS us-east-1. The security team is on call in the sec-oncall Slack channel."}, "type": "bits-ai-analyst-global-knowledge"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update the global knowledge returns "Conflict" response
+    Given operation "UpdateSecurityAgentGlobalKnowledge" enabled
+    And new "UpdateSecurityAgentGlobalKnowledge" request
+    And body with value {"data": {"attributes": {"content": "Production runs in AWS us-east-1. The security team is on call in the sec-oncall Slack channel."}, "type": "bits-ai-analyst-global-knowledge"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update the global knowledge returns "OK" response
+    Given operation "UpdateSecurityAgentGlobalKnowledge" enabled
+    And new "UpdateSecurityAgentGlobalKnowledge" request
+    And body with value {"data": {"attributes": {"content": "Production runs in AWS us-east-1. The security team is on call in the sec-oncall Slack channel."}, "type": "bits-ai-analyst-global-knowledge"}}
+    When the request is sent
+    Then the response status is 200 OK
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Update the outreach mode returns "Bad Request" response
