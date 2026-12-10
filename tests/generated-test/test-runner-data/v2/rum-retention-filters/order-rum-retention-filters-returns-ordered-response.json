@@ -39,7 +39,7 @@
         "name": "app_id",
         "required": true,
         "schema": {
-          "format": null,
+          "format": "uuid",
           "ref": null,
           "type": "string"
         },

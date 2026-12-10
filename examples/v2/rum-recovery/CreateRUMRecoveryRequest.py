@@ -17,7 +17,7 @@ body = RumRecoveryCreateRequest(
             request_type=RumRecoverySessionsRequestType.SESSIONS,
             sessions=[
                 RumRecoverySessionInput(
-                    application_id=UUID("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"),
+                    application_id=UUID("abcd1234-0000-0000-abcd-1234abcd5678"),
                     session_id=UUID("00000000-0000-4000-8000-000000000001"),
                 ),
             ],

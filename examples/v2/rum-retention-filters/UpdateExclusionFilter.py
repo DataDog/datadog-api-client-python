@@ -9,6 +9,7 @@ from datadog_api_client.v2.model.rum_exclusion_filter_type import RumExclusionFi
 from datadog_api_client.v2.model.rum_exclusion_filter_update_attributes import RumExclusionFilterUpdateAttributes
 from datadog_api_client.v2.model.rum_exclusion_filter_update_data import RumExclusionFilterUpdateData
 from datadog_api_client.v2.model.rum_exclusion_filter_update_request import RumExclusionFilterUpdateRequest
+from uuid import UUID
 
 # there is a valid "rum_exclusion_filter" in the system
 RUM_EXCLUSION_FILTER_DATA_ID = environ["RUM_EXCLUSION_FILTER_DATA_ID"]
@@ -29,7 +30,7 @@ configuration.access_token = environ["DD_BEARER_TOKEN"]
 with ApiClient(configuration) as api_client:
     api_instance = RumRetentionFiltersApi(api_client)
     response = api_instance.update_exclusion_filter(
-        app_id="a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", ef_id=RUM_EXCLUSION_FILTER_DATA_ID, body=body
+        app_id=UUID("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), ef_id=RUM_EXCLUSION_FILTER_DATA_ID, body=body
     )
 
     print(response)

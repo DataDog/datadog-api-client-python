@@ -10,6 +10,7 @@ from datadog_api_client.model_utils import (
     cached_property,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -46,7 +47,7 @@ class RumSdkConfigRumAttributes(ModelNormal):
         return {
             "allowed_tracing_urls": ([RumSdkConfigTracingUrlConfig],),
             "allowed_tracking_origins": ([RumSdkConfigMatchOption],),
-            "application_id": (str,),
+            "application_id": (UUID,),
             "context": ([RumSdkConfigDynamicOptionPair],),
             "default_privacy_level": (str,),
             "enable_privacy_for_action_name": (bool,),
@@ -79,7 +80,7 @@ class RumSdkConfigRumAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: str,
+        application_id: UUID,
         default_privacy_level: str,
         enable_privacy_for_action_name: bool,
         session_replay_sample_rate: int,
@@ -104,8 +105,8 @@ class RumSdkConfigRumAttributes(ModelNormal):
         :param allowed_tracking_origins: A list of origin patterns allowed for cross-origin session tracking.
         :type allowed_tracking_origins: [RumSdkConfigMatchOption], optional
 
-        :param application_id: The ID of the RUM application this configuration belongs to.
-        :type application_id: str
+        :param application_id: RUM application ID.
+        :type application_id: UUID
 
         :param context: A list of dynamic option key-value pairs.
         :type context: [RumSdkConfigDynamicOptionPair], optional
