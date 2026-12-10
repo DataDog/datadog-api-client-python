@@ -10,6 +10,9 @@ from datadog_api_client.v2.model.ai_gateway_nullable_routing_rule_tier_ordering 
 )
 from datadog_api_client.v2.model.ai_gateway_routing_classifier_request import AiGatewayRoutingClassifierRequest
 from datadog_api_client.v2.model.ai_gateway_routing_reasoning_level import AiGatewayRoutingReasoningLevel
+from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+    AiGatewayRoutingRuleFallbackStatusCode,
+)
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_attributes import AiGatewayRoutingRuleReplaceAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_data import AiGatewayRoutingRuleReplaceData
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_request import AiGatewayRoutingRuleReplaceRequest
@@ -26,6 +29,9 @@ body = AiGatewayRoutingRuleReplaceRequest(
             description="Routes coding traffic to the fastest available model.",
             display_name="Coding fallback",
             expected_updated_at=datetime(2026, 8, 24, 12, 0, tzinfo=tzutc()),
+            fallback_status_codes=[
+                AiGatewayRoutingRuleFallbackStatusCode.BAD_REQUEST,
+            ],
             removed_target_ids=[
                 901,
             ],

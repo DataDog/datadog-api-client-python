@@ -686,6 +686,9 @@ from datadog_api_client.v2.model.ai_gateway_routing_rule_attributes import AiGat
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_attributes import AiGatewayRoutingRuleCreateAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_data import AiGatewayRoutingRuleCreateData
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_request import AiGatewayRoutingRuleCreateRequest
+from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+    AiGatewayRoutingRuleFallbackStatusCode,
+)
 from datadog_api_client.v2.model.ai_gateway_routing_rule_list_response import AiGatewayRoutingRuleListResponse
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_attributes import AiGatewayRoutingRuleReplaceAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_data import AiGatewayRoutingRuleReplaceData
@@ -15894,6 +15897,7 @@ __all__ = [
     "AiGatewayRoutingRuleCreateAttributes",
     "AiGatewayRoutingRuleCreateData",
     "AiGatewayRoutingRuleCreateRequest",
+    "AiGatewayRoutingRuleFallbackStatusCode",
     "AiGatewayRoutingRuleListResponse",
     "AiGatewayRoutingRuleReplaceAttributes",
     "AiGatewayRoutingRuleReplaceData",
