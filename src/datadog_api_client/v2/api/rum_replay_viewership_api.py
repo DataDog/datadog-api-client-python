@@ -10,7 +10,6 @@ from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
     UnsetType,
     unset,
-    UUID,
 )
 from datadog_api_client.v2.model.watcher_array import WatcherArray
 from datadog_api_client.v2.model.watch import Watch
@@ -150,7 +149,7 @@ class RumReplayViewershipApi:
                     "location": "query",
                 },
                 "filter_application_id": {
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "filter[application_id]",
                     "location": "query",
                 },
@@ -238,7 +237,7 @@ class RumReplayViewershipApi:
         filter_watched_at_end: Union[int, UnsetType] = unset,
         filter_session_ids: Union[str, UnsetType] = unset,
         page_size: Union[int, UnsetType] = unset,
-        filter_application_id: Union[UUID, UnsetType] = unset,
+        filter_application_id: Union[str, UnsetType] = unset,
     ) -> ViewershipHistorySessionArray:
         """List RUM replay viewership history sessions.
 
@@ -257,7 +256,7 @@ class RumReplayViewershipApi:
         :param page_size: Number of items per page.
         :type page_size: int, optional
         :param filter_application_id: Filter by application ID.
-        :type filter_application_id: UUID, optional
+        :type filter_application_id: str, optional
         :rtype: ViewershipHistorySessionArray
         """
         kwargs: Dict[str, Any] = {}

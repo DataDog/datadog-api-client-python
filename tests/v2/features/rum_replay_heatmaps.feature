@@ -11,7 +11,7 @@ Feature: Rum Replay Heatmaps
   @generated @skip @team:ddoghq/session-replay
   Scenario: Create replay heatmap snapshot returns "Created" response
     Given new "CreateReplayHeatmapSnapshot" request
-    And body with value {"data": {"attributes": {"application_id": "abcd1234-0000-0000-abcd-1234abcd5678", "device_type": "desktop", "event_id": "11111111-2222-3333-4444-555555555555", "is_device_type_selected_by_user": false, "snapshot_name": "My Snapshot", "start": 0, "view_name": "/home"}, "type": "snapshots"}}
+    And body with value {"data": {"attributes": {"application_id": "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb", "device_type": "desktop", "event_id": "11111111-2222-3333-4444-555555555555", "is_device_type_selected_by_user": false, "snapshot_name": "My Snapshot", "start": 0, "view_name": "/home"}, "type": "snapshots"}}
     When the request is sent
     Then the response status is 201 Created
 

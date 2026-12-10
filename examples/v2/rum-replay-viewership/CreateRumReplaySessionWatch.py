@@ -11,12 +11,11 @@ from datadog_api_client.v2.model.watch_data_attributes import WatchDataAttribute
 from datadog_api_client.v2.model.watch_data_type import WatchDataType
 from datetime import datetime
 from dateutil.tz import tzutc
-from uuid import UUID
 
 body = Watch(
     data=WatchData(
         attributes=WatchDataAttributes(
-            application_id=UUID("abcd1234-0000-0000-abcd-1234abcd5678"),
+            application_id="aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb",
             event_id="11111111-2222-3333-4444-555555555555",
             timestamp=datetime(2026, 1, 13, 17, 15, 53, 208340, tzinfo=tzutc()),
         ),

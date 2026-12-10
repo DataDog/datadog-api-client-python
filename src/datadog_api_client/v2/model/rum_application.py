@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
-    UUID,
 )
 
 
@@ -25,7 +24,7 @@ class RUMApplication(ModelNormal):
 
         return {
             "attributes": (RUMApplicationAttributes,),
-            "id": (UUID,),
+            "id": (str,),
             "type": (RUMApplicationType,),
         }
 
@@ -35,7 +34,7 @@ class RUMApplication(ModelNormal):
         "type": "type",
     }
 
-    def __init__(self_, attributes: RUMApplicationAttributes, id: UUID, type: RUMApplicationType, **kwargs):
+    def __init__(self_, attributes: RUMApplicationAttributes, id: str, type: RUMApplicationType, **kwargs):
         """
         RUM application.
 
@@ -43,7 +42,7 @@ class RUMApplication(ModelNormal):
         :type attributes: RUMApplicationAttributes
 
         :param id: RUM application ID.
-        :type id: UUID
+        :type id: str
 
         :param type: RUM application response type.
         :type type: RUMApplicationType

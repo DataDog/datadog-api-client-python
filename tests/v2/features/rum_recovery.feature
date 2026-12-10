@@ -72,28 +72,28 @@ Feature: RUM Recovery
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Create a recovery request returns "Accepted" response
     Given new "CreateRUMRecoveryRequest" request
-    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "abcd1234-0000-0000-abcd-1234abcd5678", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
+    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
     When the request is sent
     Then the response status is 202 Accepted
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Create a recovery request returns "Bad Request" response
     Given new "CreateRUMRecoveryRequest" request
-    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "abcd1234-0000-0000-abcd-1234abcd5678", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
+    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Create a recovery request returns "Conflict. Targeted sessions are already retained, in flight, or previously failed, or a concurrent batch was created." response
     Given new "CreateRUMRecoveryRequest" request
-    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "abcd1234-0000-0000-abcd-1234abcd5678", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
+    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
     When the request is sent
     Then the response status is 409 Conflict. Targeted sessions are already retained, in flight, or previously failed, or a concurrent batch was created.
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Create a recovery request returns "Not Found" response
     Given new "CreateRUMRecoveryRequest" request
-    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "abcd1234-0000-0000-abcd-1234abcd5678", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
+    And body with value {"data": {"attributes": {"request_type": "sessions", "sessions": [{"application_id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "session_id": "00000000-0000-4000-8000-000000000001"}]}, "type": "rum_recovery_request"}}
     When the request is sent
     Then the response status is 404 Not Found
 

@@ -28,7 +28,7 @@ class RumRecoverySessionInput(ModelNormal):
         """
         Archived session to recover.
 
-        :param application_id: RUM application ID.
+        :param application_id: Application UUID.
         :type application_id: UUID
 
         :param session_id: Session UUID.

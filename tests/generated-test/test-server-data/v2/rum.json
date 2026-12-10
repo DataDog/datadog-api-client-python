@@ -463,7 +463,7 @@
     },
     {
       "feature": "RUM",
-      "frozen_at": "2026-12-09T10:23:52.178Z",
+      "frozen_at": "2026-10-26T14:43:44.844Z",
       "interactions": [
         {
           "request": {
@@ -473,7 +473,7 @@
             },
             "content_type": "",
             "method": "DELETE",
-            "path": "/api/v2/rum/applications/abcd1234-0000-0000-abcd-1234abcd5678",
+            "path": "/api/v2/rum/applications/abcde-12345",
             "query": []
           },
           "response": {
@@ -1902,7 +1902,7 @@
     },
     {
       "feature": "RUM",
-      "frozen_at": "2026-12-09T10:23:54.221Z",
+      "frozen_at": "2026-12-07T10:56:10.183Z",
       "interactions": [
         {
           "request": {
@@ -1911,7 +1911,7 @@
               "value": {
                 "data": {
                   "attributes": {
-                    "name": "test-rum-bfbd6f7739930b7f",
+                    "name": "test-rum-a4a9f29f760bcde5",
                     "type": "ios"
                   },
                   "type": "rum_application_create"
@@ -1926,7 +1926,7 @@
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":{\"id\":\"fa6504e4-766a-4919-87a2-e66a32a91c59\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2464144,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"fa6504e4-766a-4919-87a2-e66a32a91c59\",\"client_token\":\"pub426f3e942d61a87fd7bb92fb04b31b53\",\"created_at\":1796811834622,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-bfbd6f7739930b7f\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796811834622},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796811834622}},\"short_name\":\"test_rum_bfbd6f7739930b7f\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796811834622,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
+              "value": "{\"data\":{\"id\":\"cc3f0724-ac64-4b57-8fac-f387c903a812\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2453758,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"cc3f0724-ac64-4b57-8fac-f387c903a812\",\"client_token\":\"puba984faf0df4da11f48b4bd45e3b2abdb\",\"created_at\":1796640970485,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-a4a9f29f760bcde5\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796640970485},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796640970485}},\"short_name\":\"test_rum_a4a9f29f760bcde5\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796640970485,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -1941,14 +1941,14 @@
               "type": "json",
               "value": {
                 "data": {
-                  "id": "abcd1234-0000-0000-abcd-1234abcd5678",
+                  "id": "this_id_will_not_match",
                   "type": "rum_application_update"
                 }
               }
             },
             "content_type": "application/json",
             "method": "PATCH",
-            "path": "/api/v2/rum/applications/fa6504e4-766a-4919-87a2-e66a32a91c59",
+            "path": "/api/v2/rum/applications/cc3f0724-ac64-4b57-8fac-f387c903a812",
             "query": []
           },
           "response": {
@@ -1971,7 +1971,7 @@
             },
             "content_type": "",
             "method": "DELETE",
-            "path": "/api/v2/rum/applications/fa6504e4-766a-4919-87a2-e66a32a91c59",
+            "path": "/api/v2/rum/applications/cc3f0724-ac64-4b57-8fac-f387c903a812",
             "query": []
           },
           "response": {

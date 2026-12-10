@@ -10,7 +10,6 @@ from datadog_api_client.v2.model.rum_retention_filter_create_data import RumRete
 from datadog_api_client.v2.model.rum_retention_filter_create_request import RumRetentionFilterCreateRequest
 from datadog_api_client.v2.model.rum_retention_filter_event_type import RumRetentionFilterEventType
 from datadog_api_client.v2.model.rum_retention_filter_type import RumRetentionFilterType
-from uuid import UUID
 
 body = RumRetentionFilterCreateRequest(
     data=RumRetentionFilterCreateData(
@@ -29,6 +28,6 @@ configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
 with ApiClient(configuration) as api_client:
     api_instance = RumRetentionFiltersApi(api_client)
-    response = api_instance.create_retention_filter(app_id=UUID("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body=body)
+    response = api_instance.create_retention_filter(app_id="a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", body=body)
 
     print(response)

@@ -12,7 +12,7 @@ Feature: Rum Replay Viewership
   Scenario: Create RUM replay session watch returns "Created" response
     Given new "CreateRumReplaySessionWatch" request
     And request contains "session_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"application_id": "abcd1234-0000-0000-abcd-1234abcd5678", "event_id": "11111111-2222-3333-4444-555555555555", "timestamp": "2026-01-13T17:15:53.208340Z"}, "type": "rum_replay_watch"}}
+    And body with value {"data": {"attributes": {"application_id": "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb", "event_id": "11111111-2222-3333-4444-555555555555", "timestamp": "2026-01-13T17:15:53.208340Z"}, "type": "rum_replay_watch"}}
     When the request is sent
     Then the response status is 201 Created
 
