@@ -6,9 +6,6 @@ from os import environ
 from datadog_api_client import ApiClient, Configuration
 from datadog_api_client.v1.api.monitors_api import MonitorsApi
 from datadog_api_client.v1.model.monitor import Monitor
-from datadog_api_client.v1.model.monitor_formula_and_function_data_jobs_monitor_options import (
-    MonitorFormulaAndFunctionDataJobsMonitorOptions,
-)
 from datadog_api_client.v1.model.monitor_formula_and_function_data_jobs_query_definition import (
     MonitorFormulaAndFunctionDataJobsQueryDefinition,
 )
@@ -36,9 +33,6 @@ body = Monitor(
                 job_type="databricks.job",
                 query_dialect="aastra",
                 run_filter="env:prod",
-                monitor_options=MonitorFormulaAndFunctionDataJobsMonitorOptions(
-                    alert_on_every_failure=True,
-                ),
             ),
         ],
     ),

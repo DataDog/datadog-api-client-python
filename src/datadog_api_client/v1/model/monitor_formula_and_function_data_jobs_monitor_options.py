@@ -28,10 +28,13 @@ class MonitorFormulaAndFunctionDataJobsMonitorOptions(ModelNormal):
         """
         Monitor configuration options for data jobs queries.
 
-        :param alert_on_every_failure: Alert separately for each failed run instead of on the count of trailing failures.
+        :param alert_on_every_failure: Deprecated compatibility option retained for existing configurations.
+            Has no effect without organization-level enablement; contact Datadog Support before new use.
+            Preserve existing values until a coordinated migration is available.
+            Alert separately for each failed run instead of on the count of trailing failures.
             Only supported for ``failed_runs`` monitors with the ``aastra`` query dialect. It requires
             a ``> 0`` threshold with no warning threshold, an evaluation window of at most two days,
-            and renotification disabled.
+            and renotification disabled. **Deprecated**.
         :type alert_on_every_failure: bool, optional
         """
         if alert_on_every_failure is not unset:

@@ -73,7 +73,7 @@ class DefaultInboxRuleAttributesResponse(ModelNormal):
         :param action: The action to take when the inbox rule matches a finding.
         :type action: InboxRuleAction
 
-        :param created_at: The Unix timestamp in milliseconds when the rule definition was created. The definition is authored by Datadog.
+        :param created_at: The Unix timestamp in milliseconds (UTC) when the rule definition was created. The definition is authored by Datadog.
         :type created_at: int
 
         :param created_by: The user or Datadog system who created the rule.
@@ -82,7 +82,7 @@ class DefaultInboxRuleAttributesResponse(ModelNormal):
         :param enabled: Whether the default inbox rule is enabled for the organization.
         :type enabled: bool
 
-        :param modified_at: The Unix timestamp in milliseconds when the rule was last modified.
+        :param modified_at: The Unix timestamp in milliseconds (UTC) when the rule was last modified.
         :type modified_at: int
 
         :param modified_by: The user or Datadog system who last modified the rule.
