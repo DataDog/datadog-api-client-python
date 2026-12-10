@@ -103,6 +103,7 @@ from datadog_api_client.v2.api.on_call_api import OnCallApi
 from datadog_api_client.v2.api.on_call_paging_api import OnCallPagingApi
 from datadog_api_client.v2.api.open_ai_codex_integration_api import OpenAICodexIntegrationApi
 from datadog_api_client.v2.api.opsgenie_integration_api import OpsgenieIntegrationApi
+from datadog_api_client.v2.api.orchestration_api import OrchestrationApi
 from datadog_api_client.v2.api.org_authorized_clients_api import OrgAuthorizedClientsApi
 from datadog_api_client.v2.api.org_connections_api import OrgConnectionsApi
 from datadog_api_client.v2.api.org_groups_api import OrgGroupsApi
@@ -273,6 +274,7 @@ __all__ = [
     "OnCallPagingApi",
     "OpenAICodexIntegrationApi",
     "OpsgenieIntegrationApi",
+    "OrchestrationApi",
     "OrgAuthorizedClientsApi",
     "OrgConnectionsApi",
     "OrgGroupsApi",

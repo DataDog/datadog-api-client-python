@@ -2097,6 +2097,25 @@ from datadog_api_client.v2.model.cloudflare_global_api_token_update_global_api_k
 from datadog_api_client.v2.model.cloudflare_integration import CloudflareIntegration
 from datadog_api_client.v2.model.cloudflare_integration_type import CloudflareIntegrationType
 from datadog_api_client.v2.model.cloudflare_integration_update import CloudflareIntegrationUpdate
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_allocation import (
+    ClusterAutoscalingRecommendationAllocation,
+)
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_alternate_instance_type import (
+    ClusterAutoscalingRecommendationAlternateInstanceType,
+)
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_attributes import (
+    ClusterAutoscalingRecommendationAttributes,
+)
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_data import ClusterAutoscalingRecommendationData
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_resources import (
+    ClusterAutoscalingRecommendationResources,
+)
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_totals import ClusterAutoscalingRecommendationTotals
+from datadog_api_client.v2.model.cluster_autoscaling_recommendation_type import ClusterAutoscalingRecommendationType
+from datadog_api_client.v2.model.cluster_autoscaling_recommendations_meta import ClusterAutoscalingRecommendationsMeta
+from datadog_api_client.v2.model.cluster_autoscaling_recommendations_response import (
+    ClusterAutoscalingRecommendationsResponse,
+)
 from datadog_api_client.v2.model.code_location import CodeLocation
 from datadog_api_client.v2.model.commit_coverage_summary_request import CommitCoverageSummaryRequest
 from datadog_api_client.v2.model.commit_coverage_summary_request_attributes import (
@@ -16703,6 +16722,15 @@ __all__ = [
     "CloudflareIntegration",
     "CloudflareIntegrationType",
     "CloudflareIntegrationUpdate",
+    "ClusterAutoscalingRecommendationAllocation",
+    "ClusterAutoscalingRecommendationAlternateInstanceType",
+    "ClusterAutoscalingRecommendationAttributes",
+    "ClusterAutoscalingRecommendationData",
+    "ClusterAutoscalingRecommendationResources",
+    "ClusterAutoscalingRecommendationTotals",
+    "ClusterAutoscalingRecommendationType",
+    "ClusterAutoscalingRecommendationsMeta",
+    "ClusterAutoscalingRecommendationsResponse",
     "CodeLocation",
     "CommitCoverageSummaryRequest",
     "CommitCoverageSummaryRequestAttributes",

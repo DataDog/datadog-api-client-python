@@ -5800,6 +5800,12 @@
       "type": "safe"
     }
   },
+  "GetClusterAutoscalingPeriodicRecommendations": {
+    "tag": "Orchestration",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetCodeCoverageBranchSummary": {
     "tag": "Code Coverage",
     "undo": {

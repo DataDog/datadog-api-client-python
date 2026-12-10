@@ -28961,6 +28961,247 @@ components:
       required:
         - type
       type: object
+    ClusterAutoscalingRecommendationAllocation:
+      description: An instance type allocation in a recommendation.
+      properties:
+        alternate_instance_types:
+          description: Scheduling-equivalent alternative instance types.
+          items:
+            $ref: "#/components/schemas/ClusterAutoscalingRecommendationAlternateInstanceType"
+          type: array
+        capacity_type:
+          description: The instance purchasing model.
+          example: on-demand
+          type: string
+        cost_per_hour:
+          description: The estimated hourly cost of this allocation in US dollars.
+          example: 0.5
+          format: double
+          type: number
+        instance_type:
+          description: The cloud instance type.
+          example: m7g.large
+          type: string
+        node_count:
+          description: The number of nodes of this instance type.
+          example: 2
+          format: int64
+          type: integer
+        performance_adjusted_cost_per_hour:
+          description: The performance-adjusted hourly cost in US dollars, when available.
+          format: double
+          type: number
+      required:
+        - instance_type
+        - capacity_type
+        - node_count
+        - cost_per_hour
+      type: object
+    ClusterAutoscalingRecommendationAlternateInstanceType:
+      description: A scheduling-equivalent alternative instance type.
+      properties:
+        cost_per_hour:
+          description: The estimated hourly cost in US dollars.
+          example: 0.11
+          format: double
+          type: number
+        instance_type:
+          description: The alternative cloud instance type.
+          example: m7i.large
+          type: string
+        performance_adjusted_cost_per_hour:
+          description: The performance-adjusted hourly cost in US dollars, when available.
+          format: double
+          type: number
+      required:
+        - instance_type
+        - cost_per_hour
+      type: object
+    ClusterAutoscalingRecommendationAttributes:
+      description: The recommended and current capacity for one node pool.
+      properties:
+        allocations:
+          description: The instance type allocations in the recommendation.
+          items:
+            $ref: "#/components/schemas/ClusterAutoscalingRecommendationAllocation"
+          type: array
+        cloud_provider:
+          description: The cloud provider of the cluster.
+          example: aws
+          type: string
+        cluster_id:
+          description: The Kubernetes cluster ID.
+          example: 6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f
+          type: string
+        cluster_name:
+          description: The Kubernetes cluster name.
+          example: production-cluster
+          type: string
+        current:
+          $ref: "#/components/schemas/ClusterAutoscalingRecommendationResources"
+        nodepool:
+          description: The recommended node pool name.
+          example: default
+          type: string
+        nodepool_spec:
+          description: >-
+            A Karpenter `karpenter.sh/v1` NodePool manifest encoded as JSON. The top-level `metadata` of the NodePool includes the recommendation version.
+          example: '{"apiVersion":"karpenter.sh/v1","kind":"NodePool","metadata":{"name":"default"}}'
+          type: string
+        parent_nodepool:
+          description: The parent node pool name, when this recommendation was derived from another node pool.
+          type: string
+        recommended:
+          $ref: "#/components/schemas/ClusterAutoscalingRecommendationResources"
+        region:
+          description: The cloud region of the cluster.
+          example: us-east-1
+          type: string
+        zones:
+          description: The cloud availability zones used by the node pool.
+          example:
+            - us-east-1a
+          items:
+            type: string
+          type: array
+      required:
+        - cluster_id
+        - cluster_name
+        - cloud_provider
+        - region
+        - zones
+        - nodepool
+        - recommended
+        - current
+        - allocations
+        - nodepool_spec
+      type: object
+    ClusterAutoscalingRecommendationData:
+      description: A cluster autoscaling recommendation for one node pool.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/ClusterAutoscalingRecommendationAttributes"
+        id:
+          description: A composite identifier derived from the cluster ID and node pool name.
+          example: 6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f:default
+          type: string
+        type:
+          $ref: "#/components/schemas/ClusterAutoscalingRecommendationType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    ClusterAutoscalingRecommendationResources:
+      description: Cost, utilization, and capacity values for a node pool configuration.
+      properties:
+        cost_per_hour:
+          description: Estimated hourly cost in US dollars.
+          example: 1.25
+          format: double
+          type: number
+        cpu_millicores:
+          description: Total CPU capacity in millicores.
+          example: 8000
+          format: int64
+          type: integer
+        cpu_usage_percent:
+          description: CPU utilization as a fraction between 0 and 1.
+          example: 0.6
+          format: double
+          type: number
+        idle_cost_per_hour:
+          description: Estimated hourly cost of idle capacity in US dollars.
+          example: 0.25
+          format: double
+          type: number
+        memory_bytes:
+          description: Total memory capacity in bytes.
+          example: 34359738368
+          format: int64
+          type: integer
+        memory_usage_percent:
+          description: Memory utilization as a fraction between 0 and 1.
+          example: 0.7
+          format: double
+          type: number
+      required:
+        - cost_per_hour
+        - idle_cost_per_hour
+        - cpu_usage_percent
+        - memory_usage_percent
+        - cpu_millicores
+        - memory_bytes
+      type: object
+    ClusterAutoscalingRecommendationTotals:
+      description: Hourly cost totals across all returned node pools.
+      properties:
+        current_cost_per_hour:
+          description: Estimated hourly cost of the current configuration in US dollars.
+          example: 2.0
+          format: double
+          type: number
+        recommended_cost_per_hour:
+          description: Estimated hourly cost of the recommended configuration in US dollars.
+          example: 1.25
+          format: double
+          type: number
+        savings_per_hour:
+          description: Estimated hourly savings in US dollars.
+          example: 0.75
+          format: double
+          type: number
+      required:
+        - current_cost_per_hour
+        - recommended_cost_per_hour
+        - savings_per_hour
+      type: object
+    ClusterAutoscalingRecommendationType:
+      description: The JSON:API resource type for a node pool recommendation.
+      enum:
+        - recommendation
+      example: recommendation
+      type: string
+      x-enum-varnames:
+        - RECOMMENDATION
+    ClusterAutoscalingRecommendationsMeta:
+      description: Metadata shared by all recommendations in the response.
+      properties:
+        generated_at:
+          description: The time at which the recommendations were generated.
+          example: "2026-11-10T12:00:00Z"
+          format: date-time
+          type: string
+        recommendation_version:
+          description: An opaque UUID identifying the recommendation run.
+          example: 2f296685-9e88-475a-b1b3-e4c52eb33c54
+          format: uuid
+          type: string
+        stale:
+          description: If `true`, the latest run failed and the response contains the most recent successful recommendations.
+          example: false
+          type: boolean
+        totals:
+          $ref: "#/components/schemas/ClusterAutoscalingRecommendationTotals"
+      required:
+        - recommendation_version
+        - generated_at
+        - stale
+        - totals
+      type: object
+    ClusterAutoscalingRecommendationsResponse:
+      description: The latest periodic cluster autoscaling recommendations.
+      properties:
+        data:
+          description: One recommendation for each included node pool.
+          items:
+            $ref: "#/components/schemas/ClusterAutoscalingRecommendationData"
+          type: array
+        meta:
+          $ref: "#/components/schemas/ClusterAutoscalingRecommendationsMeta"
+      required:
+        - data
+      type: object
     CodeLocation:
       description: Code vulnerability location.
       properties:
@@ -222732,6 +222973,114 @@ paths:
         operator: OR
         permissions:
           - org_management
+  /api/v2/kubernetes/autoscaling/clusters/{cluster_name}/recommendations/periodic:
+    get:
+      description: >-
+        Returns the latest periodic instance type recommendations for a Kubernetes cluster. If more than one visible cluster has the requested name, the request returns a conflict response listing the candidate cluster IDs. Repeat the request with the desired cluster's ID in the `filter[cluster_id]` query parameter. A cluster that is not visible to the caller returns an empty data array.
+      operationId: GetClusterAutoscalingPeriodicRecommendations
+      parameters:
+        - description: The Kubernetes cluster name.
+          in: path
+          name: cluster_name
+          required: true
+          schema:
+            example: production-cluster
+            type: string
+        - description: Specify as `?filter[cluster_id]=<cluster-id>` to disambiguate clusters that share a name.
+          in: query
+          name: filter[cluster_id]
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      - attributes:
+                          allocations:
+                            - capacity_type: on-demand
+                              cost_per_hour: 1.25
+                              instance_type: m7g.large
+                              node_count: 2
+                          cloud_provider: aws
+                          cluster_id: 6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f
+                          cluster_name: production-cluster
+                          current:
+                            cost_per_hour: 2.0
+                            cpu_millicores: 12000
+                            cpu_usage_percent: 0.4
+                            idle_cost_per_hour: 0.75
+                            memory_bytes: 51539607552
+                            memory_usage_percent: 0.5
+                          nodepool: default
+                          nodepool_spec: '{"apiVersion":"karpenter.sh/v1","kind":"NodePool","metadata":{"name":"default"}}'
+                          recommended:
+                            cost_per_hour: 1.25
+                            cpu_millicores: 8000
+                            cpu_usage_percent: 0.6
+                            idle_cost_per_hour: 0.25
+                            memory_bytes: 34359738368
+                            memory_usage_percent: 0.7
+                          region: us-east-1
+                          zones:
+                            - us-east-1a
+                        id: 6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f:default
+                        type: recommendation
+                    meta:
+                      generated_at: "2026-11-10T12:00:00Z"
+                      recommendation_version: 2f296685-9e88-475a-b1b3-e4c52eb33c54
+                      stale: false
+                      totals:
+                        current_cost_per_hour: 2.0
+                        recommended_cost_per_hour: 1.25
+                        savings_per_hour: 0.75
+              schema:
+                $ref: "#/components/schemas/ClusterAutoscalingRecommendationsResponse"
+          description: The latest recommendations, or an empty data array for a cluster that is not visible.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Authentication credentials are missing or invalid.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: The caller is not allowed to read cluster autoscaling recommendations.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: The cluster is unsupported or does not have a recommendation yet.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: More than one visible cluster has the requested name.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Too many requests.
+      summary: Get periodic cluster autoscaling recommendations
+      tags:
+        - Orchestration
+      x-permission:
+        operator: OR
+        permissions:
+          - cluster_autoscaling_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
   /api/v2/llm-obs/v1/annotated-interactions:
     get:
       description: |-
@@ -294783,6 +295132,8 @@ tags:
     externalDocs:
       url: https://docs.datadoghq.com/api/latest/opsgenie-integration
     name: Opsgenie Integration
+  - description: Read periodic instance type recommendations for Kubernetes clusters.
+    name: Orchestration
   - description: Manage OAuth2 client authorizations at the organization level.
     name: Org Authorized Clients
   - description: |-

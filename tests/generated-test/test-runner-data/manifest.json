@@ -10039,6 +10039,20 @@
       "version": "v2"
     },
     {
+      "feature": "Orchestration",
+      "feature_file": "../../v2/features/orchestration.feature",
+      "file": "v2/orchestration/get-periodic-cluster-autoscaling-recommendations-decodes-a-populated-response-filtered-by-cluster-id.json",
+      "scenario": "Get periodic cluster autoscaling recommendations decodes a populated response filtered by cluster ID",
+      "version": "v2"
+    },
+    {
+      "feature": "Orchestration",
+      "feature_file": "../../v2/features/orchestration.feature",
+      "file": "v2/orchestration/get-periodic-cluster-autoscaling-recommendations-returns-the-latest-recommendations-or-an-empty-data-array-for-a-cluster-that-is-not-visible-response.json",
+      "scenario": "Get periodic cluster autoscaling recommendations returns \"The latest recommendations, or an empty data array for a cluster that is not visible.\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Org Connections",
       "feature_file": "../../v2/features/org_connections.feature",
       "file": "v2/org-connections/create-org-connection-returns-bad-request-response.json",

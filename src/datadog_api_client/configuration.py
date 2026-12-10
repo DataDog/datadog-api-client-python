@@ -738,6 +738,7 @@ class Configuration:
                 "v2.list_jira_accounts": False,
                 "v2.list_jira_issue_templates": False,
                 "v2.update_jira_issue_template": False,
+                "v2.get_cluster_autoscaling_periodic_recommendations": False,
                 "v2.cancel_archive_search": False,
                 "v2.create_archive_search": False,
                 "v2.get_archive_search": False,

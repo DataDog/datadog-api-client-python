@@ -1,0 +1,74 @@
+{
+  "feature": "Orchestration",
+  "recordings": [
+    {
+      "feature": "Orchestration",
+      "frozen_at": "2026-11-10T12:00:00.000Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/kubernetes/autoscaling/clusters/sdk-test-cluster/recommendations/periodic",
+            "query": [
+              [
+                "filter[cluster_id]",
+                "6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f:default\",\"type\":\"recommendation\",\"attributes\":{\"cluster_id\":\"6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f\",\"cluster_name\":\"sdk-test-cluster\",\"cloud_provider\":\"aws\",\"region\":\"us-east-1\",\"zones\":[\"us-east-1a\"],\"nodepool\":\"default\",\"recommended\":{\"cost_per_hour\":1.25,\"idle_cost_per_hour\":0.25,\"cpu_usage_percent\":0.6,\"memory_usage_percent\":0.7,\"cpu_millicores\":8000,\"memory_bytes\":34359738368},\"current\":{\"cost_per_hour\":2.0,\"idle_cost_per_hour\":0.75,\"cpu_usage_percent\":0.4,\"memory_usage_percent\":0.5,\"cpu_millicores\":12000,\"memory_bytes\":51539607552},\"allocations\":[{\"instance_type\":\"m7g.large\",\"capacity_type\":\"on-demand\",\"node_count\":2,\"cost_per_hour\":1.25,\"performance_adjusted_cost_per_hour\":1.0,\"alternate_instance_types\":[{\"instance_type\":\"m6g.large\",\"cost_per_hour\":1.3,\"performance_adjusted_cost_per_hour\":1.1}]}],\"nodepool_spec\":\"{\\\"apiVersion\\\":\\\"karpenter.sh/v1\\\",\\\"kind\\\":\\\"NodePool\\\",\\\"metadata\\\":{\\\"name\\\":\\\"default\\\",\\\"labels\\\":{\\\"autoscaling.datadoghq.com/recommendation-version\\\":\\\"2f296685-9e88-475a-b1b3-e4c52eb33c54\\\"}}}\"}}],\"meta\":{\"recommendation_version\":\"2f296685-9e88-475a-b1b3-e4c52eb33c54\",\"generated_at\":\"2026-11-10T12:00:00Z\",\"stale\":false,\"totals\":{\"current_cost_per_hour\":2.0,\"recommended_cost_per_hour\":1.25,\"savings_per_hour\":0.75}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Get periodic cluster autoscaling recommendations decodes a populated response filtered by cluster ID",
+      "version": "v2"
+    },
+    {
+      "feature": "Orchestration",
+      "frozen_at": "2026-12-08T12:38:53.633Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/kubernetes/autoscaling/clusters/cascl-sdk-missing-testgetperiodicclusterautoscalingrecommendationsreturnsthelatestrecommendationsoranemptydata1796733533/recommendations/periodic",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Get periodic cluster autoscaling recommendations returns \"The latest recommendations, or an empty data array for a cluster that is not visible.\" response",
+      "version": "v2"
+    }
+  ],
+  "schema_version": 1,
+  "version": "v2"
+}
