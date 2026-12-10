@@ -436,6 +436,11 @@
       "version": "v2"
     },
     {
+      "feature": "Orchestration",
+      "file": "v2/orchestration.json",
+      "version": "v2"
+    },
+    {
       "feature": "Org Connections",
       "file": "v2/org-connections.json",
       "version": "v2"
