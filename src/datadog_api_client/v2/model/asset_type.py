@@ -14,9 +14,9 @@ from typing import ClassVar
 
 class AssetType(ModelSimple):
     """
-    The asset type
+    The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
 
-    :param value: Must be one of ["Repository", "Service", "Host", "HostImage", "Image", "ServerlessFunction"].
+    :param value: Must be one of ["Repository", "Service", "Host", "HostImage", "Image", "ServerlessFunction", "ServerlessFunctionCode"].
     :type value: str
     """
 
@@ -27,6 +27,7 @@ class AssetType(ModelSimple):
         "HostImage",
         "Image",
         "ServerlessFunction",
+        "ServerlessFunctionCode",
     }
     REPOSITORY: ClassVar["AssetType"]
     SERVICE: ClassVar["AssetType"]
@@ -34,6 +35,7 @@ class AssetType(ModelSimple):
     HOSTIMAGE: ClassVar["AssetType"]
     IMAGE: ClassVar["AssetType"]
     SERVERLESSFUNCTION: ClassVar["AssetType"]
+    SERVERLESSFUNCTIONCODE: ClassVar["AssetType"]
 
     @cached_property
     def openapi_types(_):
@@ -48,3 +50,4 @@ AssetType.HOST = AssetType("Host")
 AssetType.HOSTIMAGE = AssetType("HostImage")
 AssetType.IMAGE = AssetType("Image")
 AssetType.SERVERLESSFUNCTION = AssetType("ServerlessFunction")
+AssetType.SERVERLESSFUNCTIONCODE = AssetType("ServerlessFunctionCode")
