@@ -28,7 +28,7 @@ class RUMOperationResponseAttributes(ModelNormal):
         from datadog_api_client.v2.model.rum_operation_journey_rum import RUMOperationJourneyRum
 
         return {
-            "application_id": (UUID, none_type),
+            "application_id": (UUID,),
             "category": (str, none_type),
             "created_at": (datetime,),
             "created_by": (RUMOperationUser,),
@@ -84,7 +84,7 @@ class RUMOperationResponseAttributes(ModelNormal):
         """
         Attributes of a RUM operation response.
 
-        :param application_id: The RUM application ID the operation belongs to.
+        :param application_id: RUM application ID.
         :type application_id: UUID, none_type, optional
 
         :param category: The category of the RUM operation.

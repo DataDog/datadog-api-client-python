@@ -10,6 +10,7 @@ from datadog_api_client.model_utils import (
     cached_property,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -17,7 +18,7 @@ class SnapshotCreateRequestDataAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
-            "application_id": (str,),
+            "application_id": (UUID,),
             "device_type": (str,),
             "event_id": (str,),
             "is_device_type_selected_by_user": (bool,),
@@ -42,7 +43,7 @@ class SnapshotCreateRequestDataAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: str,
+        application_id: UUID,
         device_type: str,
         event_id: str,
         is_device_type_selected_by_user: bool,
@@ -56,8 +57,8 @@ class SnapshotCreateRequestDataAttributes(ModelNormal):
         """
         Attributes for creating a heatmap snapshot, including the view, session, event, and device context.
 
-        :param application_id: Unique identifier of the RUM application.
-        :type application_id: str
+        :param application_id: RUM application ID.
+        :type application_id: UUID
 
         :param device_type: Device type used when capturing the snapshot (e.g., desktop, mobile, tablet).
         :type device_type: str

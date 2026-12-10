@@ -16,13 +16,13 @@
         "name": "id",
         "required": true,
         "schema": {
-          "format": null,
+          "format": "uuid",
           "ref": null,
           "type": "string"
         },
         "source": {
           "type": "literal",
-          "value": "abcde-12345"
+          "value": "abcd1234-0000-0000-abcd-1234abcd5678"
         },
         "style": null
       }
