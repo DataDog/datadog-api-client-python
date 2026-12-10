@@ -7267,6 +7267,69 @@
       "version": "v2"
     },
     {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/delete-a-gpu-benchmark-dataset-returns-no-content-response.json",
+      "scenario": "Delete a GPU benchmark dataset returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/delete-a-gpu-benchmark-returns-no-content-response.json",
+      "scenario": "Delete a GPU benchmark returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/get-a-gpu-benchmark-dataset-returns-ok-response.json",
+      "scenario": "Get a GPU benchmark dataset returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/get-a-gpu-benchmark-returns-not-found-response.json",
+      "scenario": "Get a GPU benchmark returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/get-a-gpu-benchmark-returns-ok-response.json",
+      "scenario": "Get a GPU benchmark returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/list-gpu-benchmark-datasets-returns-ok-response.json",
+      "scenario": "List GPU benchmark datasets returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/list-gpu-benchmarks-returns-ok-response.json",
+      "scenario": "List GPU benchmarks returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/list-the-runs-of-a-gpu-benchmark-returns-ok-response.json",
+      "scenario": "List the runs of a GPU benchmark returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "GPU Benchmarks",
+      "feature_file": "../../v2/features/gpu_benchmarks.feature",
+      "file": "v2/gpu-benchmarks/update-a-gpu-benchmark-returns-ok-response.json",
+      "scenario": "Update a GPU benchmark returns \"OK\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Incidents",
       "feature_file": "../../v2/features/incidents.feature",
       "file": "v2/incidents/add-commander-to-an-incident-returns-ok-response.json",

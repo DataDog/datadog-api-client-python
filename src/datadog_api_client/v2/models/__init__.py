@@ -5819,6 +5819,129 @@ from datadog_api_client.v2.model.governance_notification_settings_update_data im
 from datadog_api_client.v2.model.governance_notification_settings_update_request import (
     GovernanceNotificationSettingsUpdateRequest,
 )
+from datadog_api_client.v2.model.gpu_benchmark_attributes import GpuBenchmarkAttributes
+from datadog_api_client.v2.model.gpu_benchmark_comparability import GpuBenchmarkComparability
+from datadog_api_client.v2.model.gpu_benchmark_comparison_source import GpuBenchmarkComparisonSource
+from datadog_api_client.v2.model.gpu_benchmark_config_capture import GpuBenchmarkConfigCapture
+from datadog_api_client.v2.model.gpu_benchmark_config_capture_status import GpuBenchmarkConfigCaptureStatus
+from datadog_api_client.v2.model.gpu_benchmark_config_group import GpuBenchmarkConfigGroup
+from datadog_api_client.v2.model.gpu_benchmark_config_group_role import GpuBenchmarkConfigGroupRole
+from datadog_api_client.v2.model.gpu_benchmark_config_setting import GpuBenchmarkConfigSetting
+from datadog_api_client.v2.model.gpu_benchmark_config_setting_source import GpuBenchmarkConfigSettingSource
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_attributes import GpuBenchmarkConnectionTestAttributes
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_create_attributes import (
+    GpuBenchmarkConnectionTestCreateAttributes,
+)
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_create_data import GpuBenchmarkConnectionTestCreateData
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_data import GpuBenchmarkConnectionTestData
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_request import GpuBenchmarkConnectionTestRequest
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_response import GpuBenchmarkConnectionTestResponse
+from datadog_api_client.v2.model.gpu_benchmark_connection_test_type import GpuBenchmarkConnectionTestType
+from datadog_api_client.v2.model.gpu_benchmark_cost import GpuBenchmarkCost
+from datadog_api_client.v2.model.gpu_benchmark_cost_gpus import GpuBenchmarkCostGpus
+from datadog_api_client.v2.model.gpu_benchmark_cost_source import GpuBenchmarkCostSource
+from datadog_api_client.v2.model.gpu_benchmark_create_attributes import GpuBenchmarkCreateAttributes
+from datadog_api_client.v2.model.gpu_benchmark_create_data import GpuBenchmarkCreateData
+from datadog_api_client.v2.model.gpu_benchmark_create_request import GpuBenchmarkCreateRequest
+from datadog_api_client.v2.model.gpu_benchmark_data import GpuBenchmarkData
+from datadog_api_client.v2.model.gpu_benchmark_dataset import GpuBenchmarkDataset
+from datadog_api_client.v2.model.gpu_benchmark_dataset_attributes import GpuBenchmarkDatasetAttributes
+from datadog_api_client.v2.model.gpu_benchmark_dataset_complete_attributes import GpuBenchmarkDatasetCompleteAttributes
+from datadog_api_client.v2.model.gpu_benchmark_dataset_complete_data import GpuBenchmarkDatasetCompleteData
+from datadog_api_client.v2.model.gpu_benchmark_dataset_complete_request import GpuBenchmarkDatasetCompleteRequest
+from datadog_api_client.v2.model.gpu_benchmark_dataset_create_attributes import GpuBenchmarkDatasetCreateAttributes
+from datadog_api_client.v2.model.gpu_benchmark_dataset_create_data import GpuBenchmarkDatasetCreateData
+from datadog_api_client.v2.model.gpu_benchmark_dataset_create_request import GpuBenchmarkDatasetCreateRequest
+from datadog_api_client.v2.model.gpu_benchmark_dataset_format import GpuBenchmarkDatasetFormat
+from datadog_api_client.v2.model.gpu_benchmark_dataset_part import GpuBenchmarkDatasetPart
+from datadog_api_client.v2.model.gpu_benchmark_dataset_part_attributes import GpuBenchmarkDatasetPartAttributes
+from datadog_api_client.v2.model.gpu_benchmark_dataset_part_encoding import GpuBenchmarkDatasetPartEncoding
+from datadog_api_client.v2.model.gpu_benchmark_dataset_part_response import GpuBenchmarkDatasetPartResponse
+from datadog_api_client.v2.model.gpu_benchmark_dataset_part_type import GpuBenchmarkDatasetPartType
+from datadog_api_client.v2.model.gpu_benchmark_dataset_part_upload_request import GpuBenchmarkDatasetPartUploadRequest
+from datadog_api_client.v2.model.gpu_benchmark_dataset_replay import GpuBenchmarkDatasetReplay
+from datadog_api_client.v2.model.gpu_benchmark_dataset_response import GpuBenchmarkDatasetResponse
+from datadog_api_client.v2.model.gpu_benchmark_dataset_status import GpuBenchmarkDatasetStatus
+from datadog_api_client.v2.model.gpu_benchmark_dataset_type import GpuBenchmarkDatasetType
+from datadog_api_client.v2.model.gpu_benchmark_dataset_volume import GpuBenchmarkDatasetVolume
+from datadog_api_client.v2.model.gpu_benchmark_datasets_response import GpuBenchmarkDatasetsResponse
+from datadog_api_client.v2.model.gpu_benchmark_datasets_response_meta import GpuBenchmarkDatasetsResponseMeta
+from datadog_api_client.v2.model.gpu_benchmark_deployment import GpuBenchmarkDeployment
+from datadog_api_client.v2.model.gpu_benchmark_deployment_config import GpuBenchmarkDeploymentConfig
+from datadog_api_client.v2.model.gpu_benchmark_deployment_setting_diff import GpuBenchmarkDeploymentSettingDiff
+from datadog_api_client.v2.model.gpu_benchmark_deployment_source import GpuBenchmarkDeploymentSource
+from datadog_api_client.v2.model.gpu_benchmark_deployment_tag_key import GpuBenchmarkDeploymentTagKey
+from datadog_api_client.v2.model.gpu_benchmark_deployment_update import GpuBenchmarkDeploymentUpdate
+from datadog_api_client.v2.model.gpu_benchmark_distribution import GpuBenchmarkDistribution
+from datadog_api_client.v2.model.gpu_benchmark_endpoint import GpuBenchmarkEndpoint
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_attributes import GpuBenchmarkEndpointConfigAttributes
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_data import GpuBenchmarkEndpointConfigData
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_group import GpuBenchmarkEndpointConfigGroup
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_request import GpuBenchmarkEndpointConfigRequest
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_setting import GpuBenchmarkEndpointConfigSetting
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_source import GpuBenchmarkEndpointConfigSource
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_config_type import GpuBenchmarkEndpointConfigType
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_input import GpuBenchmarkEndpointInput
+from datadog_api_client.v2.model.gpu_benchmark_endpoint_update import GpuBenchmarkEndpointUpdate
+from datadog_api_client.v2.model.gpu_benchmark_extra_body import GpuBenchmarkExtraBody
+from datadog_api_client.v2.model.gpu_benchmark_gpu import GpuBenchmarkGpu
+from datadog_api_client.v2.model.gpu_benchmark_header_input import GpuBenchmarkHeaderInput
+from datadog_api_client.v2.model.gpu_benchmark_header_name import GpuBenchmarkHeaderName
+from datadog_api_client.v2.model.gpu_benchmark_inference_engine import GpuBenchmarkInferenceEngine
+from datadog_api_client.v2.model.gpu_benchmark_latency_stats import GpuBenchmarkLatencyStats
+from datadog_api_client.v2.model.gpu_benchmark_list_meta import GpuBenchmarkListMeta
+from datadog_api_client.v2.model.gpu_benchmark_location import GpuBenchmarkLocation
+from datadog_api_client.v2.model.gpu_benchmark_location_type import GpuBenchmarkLocationType
+from datadog_api_client.v2.model.gpu_benchmark_metric_delta import GpuBenchmarkMetricDelta
+from datadog_api_client.v2.model.gpu_benchmark_metric_significance import GpuBenchmarkMetricSignificance
+from datadog_api_client.v2.model.gpu_benchmark_response import GpuBenchmarkResponse
+from datadog_api_client.v2.model.gpu_benchmark_run_attributes import GpuBenchmarkRunAttributes
+from datadog_api_client.v2.model.gpu_benchmark_run_comparison_attributes import GpuBenchmarkRunComparisonAttributes
+from datadog_api_client.v2.model.gpu_benchmark_run_comparison_data import GpuBenchmarkRunComparisonData
+from datadog_api_client.v2.model.gpu_benchmark_run_comparison_response import GpuBenchmarkRunComparisonResponse
+from datadog_api_client.v2.model.gpu_benchmark_run_comparison_type import GpuBenchmarkRunComparisonType
+from datadog_api_client.v2.model.gpu_benchmark_run_data import GpuBenchmarkRunData
+from datadog_api_client.v2.model.gpu_benchmark_run_response import GpuBenchmarkRunResponse
+from datadog_api_client.v2.model.gpu_benchmark_run_status import GpuBenchmarkRunStatus
+from datadog_api_client.v2.model.gpu_benchmark_run_summary import GpuBenchmarkRunSummary
+from datadog_api_client.v2.model.gpu_benchmark_run_type import GpuBenchmarkRunType
+from datadog_api_client.v2.model.gpu_benchmark_run_verdict import GpuBenchmarkRunVerdict
+from datadog_api_client.v2.model.gpu_benchmark_runs_response import GpuBenchmarkRunsResponse
+from datadog_api_client.v2.model.gpu_benchmark_scenario import GpuBenchmarkScenario
+from datadog_api_client.v2.model.gpu_benchmark_scenario_context import GpuBenchmarkScenarioContext
+from datadog_api_client.v2.model.gpu_benchmark_scenario_name import GpuBenchmarkScenarioName
+from datadog_api_client.v2.model.gpu_benchmark_schedule import GpuBenchmarkSchedule
+from datadog_api_client.v2.model.gpu_benchmark_schedule_input import GpuBenchmarkScheduleInput
+from datadog_api_client.v2.model.gpu_benchmark_session_duration_stats import GpuBenchmarkSessionDurationStats
+from datadog_api_client.v2.model.gpu_benchmark_session_summary import GpuBenchmarkSessionSummary
+from datadog_api_client.v2.model.gpu_benchmark_setting_diff import GpuBenchmarkSettingDiff
+from datadog_api_client.v2.model.gpu_benchmark_sweep_attributes import GpuBenchmarkSweepAttributes
+from datadog_api_client.v2.model.gpu_benchmark_sweep_comparison_attributes import GpuBenchmarkSweepComparisonAttributes
+from datadog_api_client.v2.model.gpu_benchmark_sweep_comparison_data import GpuBenchmarkSweepComparisonData
+from datadog_api_client.v2.model.gpu_benchmark_sweep_comparison_response import GpuBenchmarkSweepComparisonResponse
+from datadog_api_client.v2.model.gpu_benchmark_sweep_comparison_step import GpuBenchmarkSweepComparisonStep
+from datadog_api_client.v2.model.gpu_benchmark_sweep_comparison_type import GpuBenchmarkSweepComparisonType
+from datadog_api_client.v2.model.gpu_benchmark_sweep_create_attributes import GpuBenchmarkSweepCreateAttributes
+from datadog_api_client.v2.model.gpu_benchmark_sweep_create_data import GpuBenchmarkSweepCreateData
+from datadog_api_client.v2.model.gpu_benchmark_sweep_create_request import GpuBenchmarkSweepCreateRequest
+from datadog_api_client.v2.model.gpu_benchmark_sweep_data import GpuBenchmarkSweepData
+from datadog_api_client.v2.model.gpu_benchmark_sweep_kind import GpuBenchmarkSweepKind
+from datadog_api_client.v2.model.gpu_benchmark_sweep_response import GpuBenchmarkSweepResponse
+from datadog_api_client.v2.model.gpu_benchmark_sweep_result import GpuBenchmarkSweepResult
+from datadog_api_client.v2.model.gpu_benchmark_sweep_result_kind import GpuBenchmarkSweepResultKind
+from datadog_api_client.v2.model.gpu_benchmark_sweep_status import GpuBenchmarkSweepStatus
+from datadog_api_client.v2.model.gpu_benchmark_sweep_step import GpuBenchmarkSweepStep
+from datadog_api_client.v2.model.gpu_benchmark_sweep_type import GpuBenchmarkSweepType
+from datadog_api_client.v2.model.gpu_benchmark_sweeps_response import GpuBenchmarkSweepsResponse
+from datadog_api_client.v2.model.gpu_benchmark_targets import GpuBenchmarkTargets
+from datadog_api_client.v2.model.gpu_benchmark_type import GpuBenchmarkType
+from datadog_api_client.v2.model.gpu_benchmark_update_attributes import GpuBenchmarkUpdateAttributes
+from datadog_api_client.v2.model.gpu_benchmark_update_data import GpuBenchmarkUpdateData
+from datadog_api_client.v2.model.gpu_benchmark_update_request import GpuBenchmarkUpdateRequest
+from datadog_api_client.v2.model.gpu_benchmark_verdict import GpuBenchmarkVerdict
+from datadog_api_client.v2.model.gpu_benchmark_workload import GpuBenchmarkWorkload
+from datadog_api_client.v2.model.gpu_benchmark_workload_dataset import GpuBenchmarkWorkloadDataset
+from datadog_api_client.v2.model.gpu_benchmarks_response import GpuBenchmarksResponse
 from datadog_api_client.v2.model.grey_noise_api_key import GreyNoiseAPIKey
 from datadog_api_client.v2.model.grey_noise_api_key_api_key import GreyNoiseAPIKeyApiKey
 from datadog_api_client.v2.model.grey_noise_api_key_type import GreyNoiseAPIKeyType
@@ -19114,6 +19237,127 @@ __all__ = [
     "GovernanceNotificationSettingsUpdateAttributes",
     "GovernanceNotificationSettingsUpdateData",
     "GovernanceNotificationSettingsUpdateRequest",
+    "GpuBenchmarkAttributes",
+    "GpuBenchmarkComparability",
+    "GpuBenchmarkComparisonSource",
+    "GpuBenchmarkConfigCapture",
+    "GpuBenchmarkConfigCaptureStatus",
+    "GpuBenchmarkConfigGroup",
+    "GpuBenchmarkConfigGroupRole",
+    "GpuBenchmarkConfigSetting",
+    "GpuBenchmarkConfigSettingSource",
+    "GpuBenchmarkConnectionTestAttributes",
+    "GpuBenchmarkConnectionTestCreateAttributes",
+    "GpuBenchmarkConnectionTestCreateData",
+    "GpuBenchmarkConnectionTestData",
+    "GpuBenchmarkConnectionTestRequest",
+    "GpuBenchmarkConnectionTestResponse",
+    "GpuBenchmarkConnectionTestType",
+    "GpuBenchmarkCost",
+    "GpuBenchmarkCostGpus",
+    "GpuBenchmarkCostSource",
+    "GpuBenchmarkCreateAttributes",
+    "GpuBenchmarkCreateData",
+    "GpuBenchmarkCreateRequest",
+    "GpuBenchmarkData",
+    "GpuBenchmarkDataset",
+    "GpuBenchmarkDatasetAttributes",
+    "GpuBenchmarkDatasetCompleteAttributes",
+    "GpuBenchmarkDatasetCompleteData",
+    "GpuBenchmarkDatasetCompleteRequest",
+    "GpuBenchmarkDatasetCreateAttributes",
+    "GpuBenchmarkDatasetCreateData",
+    "GpuBenchmarkDatasetCreateRequest",
+    "GpuBenchmarkDatasetFormat",
+    "GpuBenchmarkDatasetPart",
+    "GpuBenchmarkDatasetPartAttributes",
+    "GpuBenchmarkDatasetPartEncoding",
+    "GpuBenchmarkDatasetPartResponse",
+    "GpuBenchmarkDatasetPartType",
+    "GpuBenchmarkDatasetPartUploadRequest",
+    "GpuBenchmarkDatasetReplay",
+    "GpuBenchmarkDatasetResponse",
+    "GpuBenchmarkDatasetStatus",
+    "GpuBenchmarkDatasetType",
+    "GpuBenchmarkDatasetVolume",
+    "GpuBenchmarkDatasetsResponse",
+    "GpuBenchmarkDatasetsResponseMeta",
+    "GpuBenchmarkDeployment",
+    "GpuBenchmarkDeploymentConfig",
+    "GpuBenchmarkDeploymentSettingDiff",
+    "GpuBenchmarkDeploymentSource",
+    "GpuBenchmarkDeploymentTagKey",
+    "GpuBenchmarkDeploymentUpdate",
+    "GpuBenchmarkDistribution",
+    "GpuBenchmarkEndpoint",
+    "GpuBenchmarkEndpointConfigAttributes",
+    "GpuBenchmarkEndpointConfigData",
+    "GpuBenchmarkEndpointConfigGroup",
+    "GpuBenchmarkEndpointConfigRequest",
+    "GpuBenchmarkEndpointConfigSetting",
+    "GpuBenchmarkEndpointConfigSource",
+    "GpuBenchmarkEndpointConfigType",
+    "GpuBenchmarkEndpointInput",
+    "GpuBenchmarkEndpointUpdate",
+    "GpuBenchmarkExtraBody",
+    "GpuBenchmarkGpu",
+    "GpuBenchmarkHeaderInput",
+    "GpuBenchmarkHeaderName",
+    "GpuBenchmarkInferenceEngine",
+    "GpuBenchmarkLatencyStats",
+    "GpuBenchmarkListMeta",
+    "GpuBenchmarkLocation",
+    "GpuBenchmarkLocationType",
+    "GpuBenchmarkMetricDelta",
+    "GpuBenchmarkMetricSignificance",
+    "GpuBenchmarkResponse",
+    "GpuBenchmarkRunAttributes",
+    "GpuBenchmarkRunComparisonAttributes",
+    "GpuBenchmarkRunComparisonData",
+    "GpuBenchmarkRunComparisonResponse",
+    "GpuBenchmarkRunComparisonType",
+    "GpuBenchmarkRunData",
+    "GpuBenchmarkRunResponse",
+    "GpuBenchmarkRunStatus",
+    "GpuBenchmarkRunSummary",
+    "GpuBenchmarkRunType",
+    "GpuBenchmarkRunVerdict",
+    "GpuBenchmarkRunsResponse",
+    "GpuBenchmarkScenario",
+    "GpuBenchmarkScenarioContext",
+    "GpuBenchmarkScenarioName",
+    "GpuBenchmarkSchedule",
+    "GpuBenchmarkScheduleInput",
+    "GpuBenchmarkSessionDurationStats",
+    "GpuBenchmarkSessionSummary",
+    "GpuBenchmarkSettingDiff",
+    "GpuBenchmarkSweepAttributes",
+    "GpuBenchmarkSweepComparisonAttributes",
+    "GpuBenchmarkSweepComparisonData",
+    "GpuBenchmarkSweepComparisonResponse",
+    "GpuBenchmarkSweepComparisonStep",
+    "GpuBenchmarkSweepComparisonType",
+    "GpuBenchmarkSweepCreateAttributes",
+    "GpuBenchmarkSweepCreateData",
+    "GpuBenchmarkSweepCreateRequest",
+    "GpuBenchmarkSweepData",
+    "GpuBenchmarkSweepKind",
+    "GpuBenchmarkSweepResponse",
+    "GpuBenchmarkSweepResult",
+    "GpuBenchmarkSweepResultKind",
+    "GpuBenchmarkSweepStatus",
+    "GpuBenchmarkSweepStep",
+    "GpuBenchmarkSweepType",
+    "GpuBenchmarkSweepsResponse",
+    "GpuBenchmarkTargets",
+    "GpuBenchmarkType",
+    "GpuBenchmarkUpdateAttributes",
+    "GpuBenchmarkUpdateData",
+    "GpuBenchmarkUpdateRequest",
+    "GpuBenchmarkVerdict",
+    "GpuBenchmarkWorkload",
+    "GpuBenchmarkWorkloadDataset",
+    "GpuBenchmarksResponse",
     "GreyNoiseAPIKey",
     "GreyNoiseAPIKeyApiKey",
     "GreyNoiseAPIKeyType",

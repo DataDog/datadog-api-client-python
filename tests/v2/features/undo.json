@@ -423,6 +423,18 @@
       "type": "idempotent"
     }
   },
+  "CancelGPUBenchmarkRun": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "CancelGPUBenchmarkSweep": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "CancelHistoricalJob": {
     "tag": "Security Monitoring",
     "undo": {
@@ -471,6 +483,24 @@
     "tag": "Case Management",
     "undo": {
       "type": "safe"
+    }
+  },
+  "CompareGPUBenchmarkRun": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "CompareGPUBenchmarkSweep": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "CompleteGPUBenchmarkDataset": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "unsafe"
     }
   },
   "CompleteTestFileMultipartUpload": {
@@ -1628,6 +1658,44 @@
           "source": "data.id"
         }
       ],
+      "type": "unsafe"
+    }
+  },
+  "CreateGPUBenchmark": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "operationId": "DeleteGPUBenchmark",
+      "parameters": [
+        {
+          "name": "benchmark_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateGPUBenchmarkDataset": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "operationId": "DeleteGPUBenchmarkDataset",
+      "parameters": [
+        {
+          "name": "dataset_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateGPUBenchmarkRun": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
+  "CreateGPUBenchmarkSweep": {
+    "tag": "GPU Benchmarks",
+    "undo": {
       "type": "unsafe"
     }
   },
@@ -3649,6 +3717,12 @@
       "type": "idempotent"
     }
   },
+  "DeclareGPUBenchmarkRunEndpointConfig": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteAIGatewayModelByCanonical": {
     "tag": "AI Gateway",
     "undo": {
@@ -4209,6 +4283,18 @@
   },
   "DeleteGCPSTSAccount": {
     "tag": "GCP Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteGPUBenchmark": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteGPUBenchmarkDataset": {
+    "tag": "GPU Benchmarks",
     "undo": {
       "type": "idempotent"
     }
@@ -6324,6 +6410,30 @@
   },
   "GetGCPSTSDelegate": {
     "tag": "GCP Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetGPUBenchmark": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetGPUBenchmarkDataset": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetGPUBenchmarkRun": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetGPUBenchmarkSweep": {
+    "tag": "GPU Benchmarks",
     "undo": {
       "type": "safe"
     }
@@ -8701,6 +8811,30 @@
       "type": "safe"
     }
   },
+  "ListGPUBenchmarkDatasets": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListGPUBenchmarkRuns": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListGPUBenchmarkSweeps": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListGPUBenchmarks": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListGcpScanOptions": {
     "tag": "Agentless Scanning",
     "undo": {
@@ -10970,6 +11104,12 @@
       "type": "idempotent"
     }
   },
+  "TestGPUBenchmarkConnection": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "TestSecurityMonitoringRule": {
     "tag": "Security Monitoring",
     "undo": {
@@ -11671,6 +11811,12 @@
   },
   "UpdateGCPSTSAccount": {
     "tag": "GCP Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateGPUBenchmark": {
+    "tag": "GPU Benchmarks",
     "undo": {
       "type": "idempotent"
     }
@@ -12592,6 +12738,12 @@
   },
   "UploadCustomCostsFile": {
     "tag": "Cloud Cost Management",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UploadGPUBenchmarkDatasetPart": {
+    "tag": "GPU Benchmarks",
     "undo": {
       "type": "idempotent"
     }

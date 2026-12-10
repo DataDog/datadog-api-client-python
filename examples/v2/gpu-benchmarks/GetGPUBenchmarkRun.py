@@ -1,0 +1,19 @@
+"""
+Get a GPU benchmark run returns "OK" response
+"""
+
+from os import environ
+from datadog_api_client import ApiClient, Configuration
+from datadog_api_client.v2.api.gpu_benchmarks_api import GPUBenchmarksApi
+from uuid import UUID
+
+configuration = Configuration()
+configuration.access_token = environ["DD_BEARER_TOKEN"]
+configuration.unstable_operations["get_gpu_benchmark_run"] = True
+with ApiClient(configuration) as api_client:
+    api_instance = GPUBenchmarksApi(api_client)
+    response = api_instance.get_gpu_benchmark_run(
+        run_id=UUID("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"),
+    )
+
+    print(response)
