@@ -17,6 +17,9 @@ from datadog_api_client.v2.model.ai_gateway_routing_reasoning_level import AiGat
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_attributes import AiGatewayRoutingRuleCreateAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_data import AiGatewayRoutingRuleCreateData
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_request import AiGatewayRoutingRuleCreateRequest
+from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+    AiGatewayRoutingRuleFallbackStatusCode,
+)
 from datadog_api_client.v2.model.ai_gateway_routing_rule_target_request import AiGatewayRoutingRuleTargetRequest
 from datadog_api_client.v2.model.ai_gateway_routing_rule_target_type import AiGatewayRoutingRuleTargetType
 from datadog_api_client.v2.model.ai_gateway_routing_rule_tier_request import AiGatewayRoutingRuleTierRequest
@@ -27,6 +30,9 @@ body = AiGatewayRoutingRuleCreateRequest(
         attributes=AiGatewayRoutingRuleCreateAttributes(
             description="Routes coding traffic to the fastest available model.",
             display_name="Coding fallback",
+            fallback_status_codes=[
+                AiGatewayRoutingRuleFallbackStatusCode.BAD_REQUEST,
+            ],
             initial_bindings=[
                 AiGatewayProviderInitialBinding(
                     principals=[

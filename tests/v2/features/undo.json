@@ -3031,6 +3031,19 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "operationId": "DeleteSecurityFindingsNotificationRule",
+      "parameters": [
+        {
+          "name": "notification_rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityIaCCustomRule": {
     "tag": "Code Security",
     "undo": {
@@ -4935,6 +4948,12 @@
     }
   },
   "DeleteSecurityFindingsAutomationTicketCreationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityFindingsNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "idempotent"
@@ -7345,6 +7364,12 @@
     }
   },
   "GetSecurityFindingsAutomationTicketCreationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityFindingsNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
@@ -9765,6 +9790,12 @@
       "type": "safe"
     }
   },
+  "ListSecurityFindingsNotificationRules": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListSecurityIaCCustomRuleRevisions": {
     "tag": "Code Security",
     "undo": {
@@ -10942,6 +10973,12 @@
   },
   "SendInvitations": {
     "tag": "Users",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "SendSecurityFindingsNotificationPreview": {
+    "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
     }
@@ -12472,6 +12509,12 @@
     }
   },
   "UpdateSecurityFindingsAutomationTicketCreationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityFindingsNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "idempotent"

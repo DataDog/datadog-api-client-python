@@ -83,7 +83,7 @@ class AssetAttributes(ModelNormal):
         :param teams: List of teams that own the asset.
         :type teams: [str], optional
 
-        :param type: The asset type
+        :param type: The asset type. ``ServerlessFunction`` is deprecated and no longer returned or accepted by the API; use ``ServerlessFunctionCode`` instead.
         :type type: AssetType
 
         :param version: Asset version.
