@@ -169,6 +169,20 @@ from datadog_api_client.v2.model.aws_logs_services_response import AWSLogsServic
 from datadog_api_client.v2.model.aws_logs_services_response_attributes import AWSLogsServicesResponseAttributes
 from datadog_api_client.v2.model.aws_logs_services_response_data import AWSLogsServicesResponseData
 from datadog_api_client.v2.model.aws_logs_services_response_data_type import AWSLogsServicesResponseDataType
+from datadog_api_client.v2.model.aws_managed_policy_validation_request import AWSManagedPolicyValidationRequest
+from datadog_api_client.v2.model.aws_managed_policy_validation_request_attributes import (
+    AWSManagedPolicyValidationRequestAttributes,
+)
+from datadog_api_client.v2.model.aws_managed_policy_validation_request_data import AWSManagedPolicyValidationRequestData
+from datadog_api_client.v2.model.aws_managed_policy_validation_response import AWSManagedPolicyValidationResponse
+from datadog_api_client.v2.model.aws_managed_policy_validation_response_attributes import (
+    AWSManagedPolicyValidationResponseAttributes,
+)
+from datadog_api_client.v2.model.aws_managed_policy_validation_response_data import (
+    AWSManagedPolicyValidationResponseData,
+)
+from datadog_api_client.v2.model.aws_managed_policy_validation_status import AWSManagedPolicyValidationStatus
+from datadog_api_client.v2.model.aws_managed_policy_validation_type import AWSManagedPolicyValidationType
 from datadog_api_client.v2.model.aws_metric_name_filter_preview_dd_name import AWSMetricNameFilterPreviewDDName
 from datadog_api_client.v2.model.aws_metric_name_filter_preview_filter_match import (
     AWSMetricNameFilterPreviewFilterMatch,
@@ -15545,6 +15559,14 @@ __all__ = [
     "AWSLogsServicesResponseAttributes",
     "AWSLogsServicesResponseData",
     "AWSLogsServicesResponseDataType",
+    "AWSManagedPolicyValidationRequest",
+    "AWSManagedPolicyValidationRequestAttributes",
+    "AWSManagedPolicyValidationRequestData",
+    "AWSManagedPolicyValidationResponse",
+    "AWSManagedPolicyValidationResponseAttributes",
+    "AWSManagedPolicyValidationResponseData",
+    "AWSManagedPolicyValidationStatus",
+    "AWSManagedPolicyValidationType",
     "AWSMetricNameFilterPreviewDDName",
     "AWSMetricNameFilterPreviewFilterMatch",
     "AWSMetricNameFilterPreviewMetric",

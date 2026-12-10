@@ -351,3 +351,19 @@ Feature: AWS Integration
     And body with value {"data": {"attributes": {"account_id": "123456789012", "bucket_name": "billing", "bucket_region": "us-east-1", "report_name": "cost-and-usage-report", "report_prefix": "reports"}, "type": "ccm_config_validation"}}
     When the request is sent
     Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/aws-integrations
+  Scenario: Validate AWS managed policy returns "AWS managed policy validation result" response
+    Given operation "ValidateAWSManagedPolicy" enabled
+    And new "ValidateAWSManagedPolicy" request
+    And body with value {"data": {"attributes": {"account_id": "123456789012", "managed_policy_name": "SecurityAudit"}, "type": "managed_policy_validation"}}
+    When the request is sent
+    Then the response status is 200 AWS managed policy validation result
+
+  @generated @skip @team:ddoghq/aws-integrations
+  Scenario: Validate AWS managed policy returns "Bad Request" response
+    Given operation "ValidateAWSManagedPolicy" enabled
+    And new "ValidateAWSManagedPolicy" request
+    And body with value {"data": {"attributes": {"account_id": "123456789012", "managed_policy_name": "SecurityAudit"}, "type": "managed_policy_validation"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
