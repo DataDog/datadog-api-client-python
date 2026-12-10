@@ -81,7 +81,7 @@ class SeverityModifierRuleAttributesResponse(ModelNormal):
             Use ``@severity_details.adjusted.value`` instead, which reflects the severity before user-defined adjustments.
         :type action: SeverityModifierRuleAction
 
-        :param created_at: The Unix timestamp in milliseconds when the rule was created.
+        :param created_at: The Unix timestamp in milliseconds (UTC) when the rule was created.
         :type created_at: int
 
         :param created_by: The user or Datadog system who created the rule.
@@ -90,7 +90,7 @@ class SeverityModifierRuleAttributesResponse(ModelNormal):
         :param enabled: Whether the severity modifier rule is enabled.
         :type enabled: bool
 
-        :param modified_at: The Unix timestamp in milliseconds when the rule was last modified.
+        :param modified_at: The Unix timestamp in milliseconds (UTC) when the rule was last modified.
         :type modified_at: int
 
         :param modified_by: The user or Datadog system who last modified the rule.
