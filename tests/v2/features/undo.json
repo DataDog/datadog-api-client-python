@@ -12902,6 +12902,12 @@
       "type": "safe"
     }
   },
+  "ValidateAWSManagedPolicy": {
+    "tag": "AWS Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ValidateBudget": {
     "tag": "Cloud Cost Management",
     "undo": {

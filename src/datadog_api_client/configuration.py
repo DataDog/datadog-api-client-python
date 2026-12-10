@@ -754,6 +754,7 @@ class Configuration:
                 "v2.preview_aws_metric_name_filter": False,
                 "v2.update_aws_account_ccm_config": False,
                 "v2.validate_awsccm_config": False,
+                "v2.validate_aws_managed_policy": False,
                 "v2.create_jira_issue_template": False,
                 "v2.delete_jira_account": False,
                 "v2.delete_jira_issue_template": False,

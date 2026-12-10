@@ -29,6 +29,8 @@ from datadog_api_client.v2.model.aws_new_external_id_response import AWSNewExter
 from datadog_api_client.v2.model.aws_integration_iam_permissions_response import AWSIntegrationIamPermissionsResponse
 from datadog_api_client.v2.model.aws_ccm_config_validation_response import AWSCcmConfigValidationResponse
 from datadog_api_client.v2.model.aws_ccm_config_validation_request import AWSCcmConfigValidationRequest
+from datadog_api_client.v2.model.aws_managed_policy_validation_response import AWSManagedPolicyValidationResponse
+from datadog_api_client.v2.model.aws_managed_policy_validation_request import AWSManagedPolicyValidationRequest
 
 
 class AWSIntegrationApi:
@@ -459,6 +461,26 @@ class AWSIntegrationApi:
             api_client=api_client,
         )
 
+        self._validate_aws_managed_policy_endpoint = _Endpoint(
+            settings={
+                "response_type": (AWSManagedPolicyValidationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/integration/aws/validate_managed_policy",
+                "operation_id": "validate_aws_managed_policy",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (AWSManagedPolicyValidationRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
     def create_aws_account(
         self,
         body: AWSAccountCreateRequest,
@@ -813,3 +835,25 @@ class AWSIntegrationApi:
         kwargs["body"] = body
 
         return self._validate_awsccm_config_endpoint.call_with_http_info(**kwargs)
+
+    def validate_aws_managed_policy(
+        self,
+        body: AWSManagedPolicyValidationRequest,
+    ) -> AWSManagedPolicyValidationResponse:
+        """Validate AWS managed policy.
+
+        Check whether an AWS managed IAM policy, such as ``SecurityAudit`` , is attached to the IAM role
+        or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS
+        and does not change the integration.
+
+        A ``status`` of ``VALIDATION_STATUS_CREDENTIAL_ERROR`` or ``VALIDATION_STATUS_PERMISSION_ERROR`` means
+        Datadog could not complete the check, not that the policy is missing.
+
+        :param body: The AWS account and the managed policy to check.
+        :type body: AWSManagedPolicyValidationRequest
+        :rtype: AWSManagedPolicyValidationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._validate_aws_managed_policy_endpoint.call_with_http_info(**kwargs)
