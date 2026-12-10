@@ -1751,6 +1751,13 @@
     "tag": "Security Monitoring"
   },
   {
+    "key": "rule_health",
+    "operationId": "ListSecurityMonitoringRuleHealth",
+    "source": "data[0]",
+    "step": "there is a valid \"rule_health\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
     "key": "rule_proposal",
     "operationId": "StartSecurityMonitoringRuleProposal",
     "parameters": [

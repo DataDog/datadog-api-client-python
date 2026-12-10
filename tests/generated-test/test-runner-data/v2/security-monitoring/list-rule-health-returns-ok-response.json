@@ -1,0 +1,18 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/List rule health returns \"OK\" response",
+  "operation_id": "ListSecurityMonitoringRuleHealth",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security_monitoring/rules/health"
+  },
+  "scenario": "List rule health returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

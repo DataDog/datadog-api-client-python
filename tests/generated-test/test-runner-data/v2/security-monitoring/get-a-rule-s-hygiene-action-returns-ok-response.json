@@ -1,0 +1,35 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Get a rule's hygiene action returns \"OK\" response",
+  "operation_id": "GetSecurityMonitoringRuleHygieneAction",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "{{ rule_health.attributes.ruleId }}"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions"
+  },
+  "scenario": "Get a rule's hygiene action returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

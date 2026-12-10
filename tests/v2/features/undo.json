@@ -289,6 +289,18 @@
       "type": "safe"
     }
   },
+  "BatchGetSecurityMonitoringRuleHealth": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "BatchRecordSecurityMonitoringRuleHygieneActions": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "BatchRowsQuery": {
     "tag": "Reference Tables",
     "undo": {
@@ -7429,6 +7441,18 @@
       "type": "safe"
     }
   },
+  "GetSecurityMonitoringRuleHealth": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityMonitoringRuleHygieneAction": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityMonitoringRuleProposal": {
     "tag": "Security Monitoring",
     "undo": {
@@ -9844,6 +9868,12 @@
       "type": "safe"
     }
   },
+  "ListSecurityMonitoringRuleHealth": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListSecurityMonitoringRules": {
     "tag": "Security Monitoring",
     "undo": {
@@ -10590,6 +10620,12 @@
     "tag": "Rum Audience Management",
     "undo": {
       "type": "safe"
+    }
+  },
+  "RecordSecurityMonitoringRuleHygieneAction": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
     }
   },
   "RefreshBandit": {

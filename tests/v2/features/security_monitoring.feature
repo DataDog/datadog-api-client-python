@@ -2317,6 +2317,56 @@ Feature: Security Monitoring
     And the response "id" has the same value as "security_rule.id"
 
   @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a rule's health returns "Bad Request" response
+    Given new "GetSecurityMonitoringRuleHealth" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's health returns "Not Found" response
+    Given new "GetSecurityMonitoringRuleHealth" request
+    And request contains "rule_id" parameter with value "abcde-12345"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's health returns "OK" response
+    Given there is a valid "rule_health" in the system
+    And new "GetSecurityMonitoringRuleHealth" request
+    And request contains "rule_id" parameter with value "{{ rule_health.attributes.ruleId }}"
+    And request contains "includeLogCounts" parameter with value true
+    And request contains "includeFieldGates" parameter with value true
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "rule_health"
+    And the response "data.id" has the same value as "rule_health.id"
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a rule's hygiene action returns "Bad Request" response
+    Given new "GetSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's hygiene action returns "Not Found" response
+    Given new "GetSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "abcde-12345"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a rule's hygiene action returns "OK" response
+    Given there is a valid "rule_health" in the system
+    And new "GetSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "{{ rule_health.attributes.ruleId }}"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "{{ rule_health.attributes.ruleId }}"
+    And the response "data.type" is equal to "rule_hygiene_action"
+
+  @generated @skip @team:ddoghq/cloud-siem
   Scenario: Get a rule's version history returns "Bad Request" response
     Given new "GetRuleVersionHistory" request
     And request contains "rule_id" parameter from "REPLACE.ME"
@@ -2968,6 +3018,23 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get the health of a batch of rules returns "Bad Request" response
+    Given new "BatchGetSecurityMonitoringRuleHealth" request
+    And body with value {"data": {"attributes": {"ruleIds": ["abc-def-ghi"]}, "type": "batch_get_rule_health_request"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get the health of a batch of rules returns "OK" response
+    Given there is a valid "rule_health" in the system
+    And new "BatchGetSecurityMonitoringRuleHealth" request
+    And body with value {"data": {"attributes": {"ruleIds": ["{{ rule_health.attributes.ruleId }}"]}, "type": "batch_get_rule_health_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data" has length 1
+    And the response "data[0].id" has the same value as "rule_health.id"
+
   @team:ddoghq/cloud-security-posture-management
   Scenario: Get the list of signal-based notification rules returns "The list of notification rules." response
     Given there is a valid "valid_signal_notification_rule" in the system
@@ -3262,6 +3329,18 @@ Feature: Security Monitoring
     Given new "GetResourceEvaluationFilters" request
     And request contains "cloud_provider" parameter with value "aws"
     And request contains "account_id" parameter with value "123456789"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: List rule health returns "Bad Request" response
+    Given new "ListSecurityMonitoringRuleHealth" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: List rule health returns "OK" response
+    Given new "ListSecurityMonitoringRuleHealth" request
     When the request is sent
     Then the response status is 200 OK
 
@@ -3600,6 +3679,55 @@ Feature: Security Monitoring
     And body with value {"data": {"attributes": {"resourceIds": ["c968cf83-56c2-4d54-a993-6c86dfb83527"]}, "type": "batchMigrationPublish"}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Record a rule's hygiene action returns "Bad Request" response
+    Given new "RecordSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"action": "MUTED", "note": "Expected drift during the log pipeline migration."}, "type": "rule_hygiene_action"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record a rule's hygiene action returns "Created" response
+    Given new "RecordSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "def-000-ijp"
+    And body with value {"data": {"attributes": {"action": "NO_ACTION", "note": "Cleared by the API spec test suite."}, "type": "rule_hygiene_action"}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.id" is equal to "def-000-ijp"
+    And the response "data.attributes.action" is equal to "NO_ACTION"
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record a rule's hygiene action returns "Not Found" response
+    Given new "RecordSecurityMonitoringRuleHygieneAction" request
+    And request contains "rule_id" parameter with value "abcde-12345"
+    And body with value {"data": {"attributes": {"action": "NO_ACTION", "note": "Cleared by the API spec test suite."}, "type": "rule_hygiene_action"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record hygiene actions for a batch of rules returns "Bad Request" response
+    Given new "BatchRecordSecurityMonitoringRuleHygieneActions" request
+    And body with value {"data": {"attributes": {"actions": [{"action": "NO_ACTION", "ruleId": "abcde-12345"}, {"action": "NO_ACTION", "ruleId": "abcde-12345"}]}, "type": "batch_rule_hygiene_action_request"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record hygiene actions for a batch of rules returns "Created" response
+    Given new "BatchRecordSecurityMonitoringRuleHygieneActions" request
+    And body with value {"data": {"attributes": {"actions": [{"action": "NO_ACTION", "note": "Cleared by the API spec test suite.", "ruleId": "def-000-ijp"}]}, "type": "batch_rule_hygiene_action_request"}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data" has length 1
+    And the response "data[0].id" is equal to "def-000-ijp"
+
+  @team:ddoghq/cloud-siem
+  Scenario: Record hygiene actions for a batch of rules returns "Not Found" response
+    Given new "BatchRecordSecurityMonitoringRuleHygieneActions" request
+    And body with value {"data": {"attributes": {"actions": [{"action": "NO_ACTION", "ruleId": "abcde-12345"}]}, "type": "batch_rule_hygiene_action_request"}}
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/k9-automation
   Scenario: Reorder due date rules returns "Bad Request" response

@@ -12628,6 +12628,86 @@ from datadog_api_client.v2.model.security_monitoring_rule_evaluation_window impo
 from datadog_api_client.v2.model.security_monitoring_rule_hardcoded_evaluator_type import (
     SecurityMonitoringRuleHardcodedEvaluatorType,
 )
+from datadog_api_client.v2.model.security_monitoring_rule_health_attributes import (
+    SecurityMonitoringRuleHealthAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_batch_get_request import (
+    SecurityMonitoringRuleHealthBatchGetRequest,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_batch_get_request_attributes import (
+    SecurityMonitoringRuleHealthBatchGetRequestAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_batch_get_request_data import (
+    SecurityMonitoringRuleHealthBatchGetRequestData,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_batch_get_request_type import (
+    SecurityMonitoringRuleHealthBatchGetRequestType,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_data import SecurityMonitoringRuleHealthData
+from datadog_api_client.v2.model.security_monitoring_rule_health_field_gates import (
+    SecurityMonitoringRuleHealthFieldGates,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_field_presence import (
+    SecurityMonitoringRuleHealthFieldPresence,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_field_presence_status import (
+    SecurityMonitoringRuleHealthFieldPresenceStatus,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_list_response import (
+    SecurityMonitoringRuleHealthListResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_log_count import SecurityMonitoringRuleHealthLogCount
+from datadog_api_client.v2.model.security_monitoring_rule_health_response import SecurityMonitoringRuleHealthResponse
+from datadog_api_client.v2.model.security_monitoring_rule_health_status import SecurityMonitoringRuleHealthStatus
+from datadog_api_client.v2.model.security_monitoring_rule_health_summary_attributes import (
+    SecurityMonitoringRuleHealthSummaryAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_summary_data import (
+    SecurityMonitoringRuleHealthSummaryData,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_health_type import SecurityMonitoringRuleHealthType
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_attributes import (
+    SecurityMonitoringRuleHygieneActionAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_batch_item import (
+    SecurityMonitoringRuleHygieneActionBatchItem,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_batch_request import (
+    SecurityMonitoringRuleHygieneActionBatchRequest,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_batch_request_attributes import (
+    SecurityMonitoringRuleHygieneActionBatchRequestAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_batch_request_data import (
+    SecurityMonitoringRuleHygieneActionBatchRequestData,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_batch_request_type import (
+    SecurityMonitoringRuleHygieneActionBatchRequestType,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_data import (
+    SecurityMonitoringRuleHygieneActionData,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_list_response import (
+    SecurityMonitoringRuleHygieneActionListResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_request import (
+    SecurityMonitoringRuleHygieneActionRequest,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_request_attributes import (
+    SecurityMonitoringRuleHygieneActionRequestAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_request_data import (
+    SecurityMonitoringRuleHygieneActionRequestData,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_resource_type import (
+    SecurityMonitoringRuleHygieneActionResourceType,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_response import (
+    SecurityMonitoringRuleHygieneActionResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_type import (
+    SecurityMonitoringRuleHygieneActionType,
+)
 from datadog_api_client.v2.model.security_monitoring_rule_impossible_travel_options import (
     SecurityMonitoringRuleImpossibleTravelOptions,
 )
@@ -23656,6 +23736,36 @@ __all__ = [
     "SecurityMonitoringRuleDetectionMethod",
     "SecurityMonitoringRuleEvaluationWindow",
     "SecurityMonitoringRuleHardcodedEvaluatorType",
+    "SecurityMonitoringRuleHealthAttributes",
+    "SecurityMonitoringRuleHealthBatchGetRequest",
+    "SecurityMonitoringRuleHealthBatchGetRequestAttributes",
+    "SecurityMonitoringRuleHealthBatchGetRequestData",
+    "SecurityMonitoringRuleHealthBatchGetRequestType",
+    "SecurityMonitoringRuleHealthData",
+    "SecurityMonitoringRuleHealthFieldGates",
+    "SecurityMonitoringRuleHealthFieldPresence",
+    "SecurityMonitoringRuleHealthFieldPresenceStatus",
+    "SecurityMonitoringRuleHealthListResponse",
+    "SecurityMonitoringRuleHealthLogCount",
+    "SecurityMonitoringRuleHealthResponse",
+    "SecurityMonitoringRuleHealthStatus",
+    "SecurityMonitoringRuleHealthSummaryAttributes",
+    "SecurityMonitoringRuleHealthSummaryData",
+    "SecurityMonitoringRuleHealthType",
+    "SecurityMonitoringRuleHygieneActionAttributes",
+    "SecurityMonitoringRuleHygieneActionBatchItem",
+    "SecurityMonitoringRuleHygieneActionBatchRequest",
+    "SecurityMonitoringRuleHygieneActionBatchRequestAttributes",
+    "SecurityMonitoringRuleHygieneActionBatchRequestData",
+    "SecurityMonitoringRuleHygieneActionBatchRequestType",
+    "SecurityMonitoringRuleHygieneActionData",
+    "SecurityMonitoringRuleHygieneActionListResponse",
+    "SecurityMonitoringRuleHygieneActionRequest",
+    "SecurityMonitoringRuleHygieneActionRequestAttributes",
+    "SecurityMonitoringRuleHygieneActionRequestData",
+    "SecurityMonitoringRuleHygieneActionResourceType",
+    "SecurityMonitoringRuleHygieneActionResponse",
+    "SecurityMonitoringRuleHygieneActionType",
     "SecurityMonitoringRuleImpossibleTravelOptions",
     "SecurityMonitoringRuleKeepAlive",
     "SecurityMonitoringRuleMaxSignalDuration",

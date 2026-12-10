@@ -1,0 +1,38 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 404,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Record hygiene actions for a batch of rules returns \"Not Found\" response",
+  "operation_id": "BatchRecordSecurityMonitoringRuleHygieneActions",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SecurityMonitoringRuleHygieneActionBatchRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "actions": [
+              {
+                "action": "NO_ACTION",
+                "ruleId": "abcde-12345"
+              }
+            ]
+          },
+          "type": "batch_rule_hygiene_action_request"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security_monitoring/rules/hygiene/actions/batch"
+  },
+  "scenario": "Record hygiene actions for a batch of rules returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
