@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import List, Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -18,27 +18,40 @@ class AWSCloudAuthIntakeMappingAttributesResponse(ModelNormal):
     def openapi_types(_):
         return {
             "arn_pattern": (str,),
+            "capabilities": ([str],),
             "par_enrollment_enabled": (bool,),
         }
 
     attribute_map = {
         "arn_pattern": "arn_pattern",
+        "capabilities": "capabilities",
         "par_enrollment_enabled": "par_enrollment_enabled",
     }
     read_only_vars = {
         "par_enrollment_enabled",
     }
 
-    def __init__(self_, arn_pattern: str, par_enrollment_enabled: Union[bool, UnsetType] = unset, **kwargs):
+    def __init__(
+        self_,
+        arn_pattern: str,
+        capabilities: Union[List[str], UnsetType] = unset,
+        par_enrollment_enabled: Union[bool, UnsetType] = unset,
+        **kwargs,
+    ):
         """
         Attributes for AWS cloud authentication intake mapping response.
 
         :param arn_pattern: AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
         :type arn_pattern: str
 
-        :param par_enrollment_enabled: Whether the mapping allows Private Action Runner enrollment. This attribute may be omitted when enrollment is disabled. Enrollment permission is managed separately from the ARN pattern.
+        :param capabilities: Workload capabilities enabled on the intake mapping. The only supported value is ``par_enrollment`` , which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the ``on_prem_runner_write`` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+        :type capabilities: [str], optional
+
+        :param par_enrollment_enabled: Deprecated. Use ``capabilities`` instead. Whether Private Action Runner enrollment is enabled for this mapping. **Deprecated**.
         :type par_enrollment_enabled: bool, optional
         """
+        if capabilities is not unset:
+            kwargs["capabilities"] = capabilities
         if par_enrollment_enabled is not unset:
             kwargs["par_enrollment_enabled"] = par_enrollment_enabled
         super().__init__(kwargs)

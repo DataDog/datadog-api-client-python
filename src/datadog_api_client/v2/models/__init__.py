@@ -103,6 +103,13 @@ from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_data_response imp
 )
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_response import AWSCloudAuthIntakeMappingResponse
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_type import AWSCloudAuthIntakeMappingType
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_attributes import (
+    AWSCloudAuthIntakeMappingUpdateAttributes,
+)
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_data import AWSCloudAuthIntakeMappingUpdateData
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_request import (
+    AWSCloudAuthIntakeMappingUpdateRequest,
+)
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mappings_response import AWSCloudAuthIntakeMappingsResponse
 from datadog_api_client.v2.model.aws_cloud_auth_persona_mapping_attributes_response import (
     AWSCloudAuthPersonaMappingAttributesResponse,
@@ -686,6 +693,9 @@ from datadog_api_client.v2.model.ai_gateway_routing_rule_attributes import AiGat
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_attributes import AiGatewayRoutingRuleCreateAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_data import AiGatewayRoutingRuleCreateData
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_request import AiGatewayRoutingRuleCreateRequest
+from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+    AiGatewayRoutingRuleFallbackStatusCode,
+)
 from datadog_api_client.v2.model.ai_gateway_routing_rule_list_response import AiGatewayRoutingRuleListResponse
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_attributes import AiGatewayRoutingRuleReplaceAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_replace_data import AiGatewayRoutingRuleReplaceData
@@ -2658,6 +2668,11 @@ from datadog_api_client.v2.model.create_feature_flag_data import CreateFeatureFl
 from datadog_api_client.v2.model.create_feature_flag_data_type import CreateFeatureFlagDataType
 from datadog_api_client.v2.model.create_feature_flag_request import CreateFeatureFlagRequest
 from datadog_api_client.v2.model.create_feature_flag_staleness_status import CreateFeatureFlagStalenessStatus
+from datadog_api_client.v2.model.create_finding_notification_rule_attributes import (
+    CreateFindingNotificationRuleAttributes,
+)
+from datadog_api_client.v2.model.create_finding_notification_rule_data import CreateFindingNotificationRuleData
+from datadog_api_client.v2.model.create_finding_notification_rule_request import CreateFindingNotificationRuleRequest
 from datadog_api_client.v2.model.create_flag_suggestion_attributes import CreateFlagSuggestionAttributes
 from datadog_api_client.v2.model.create_flag_suggestion_data import CreateFlagSuggestionData
 from datadog_api_client.v2.model.create_flag_suggestion_request import CreateFlagSuggestionRequest
@@ -5134,6 +5149,34 @@ from datadog_api_client.v2.model.finding_linear_issue import FindingLinearIssue
 from datadog_api_client.v2.model.finding_linear_issue_result import FindingLinearIssueResult
 from datadog_api_client.v2.model.finding_mute import FindingMute
 from datadog_api_client.v2.model.finding_mute_reason import FindingMuteReason
+from datadog_api_client.v2.model.finding_notification_preview_response import FindingNotificationPreviewResponse
+from datadog_api_client.v2.model.finding_notification_preview_response_attributes import (
+    FindingNotificationPreviewResponseAttributes,
+)
+from datadog_api_client.v2.model.finding_notification_preview_response_data import (
+    FindingNotificationPreviewResponseData,
+)
+from datadog_api_client.v2.model.finding_notification_preview_response_type import (
+    FindingNotificationPreviewResponseType,
+)
+from datadog_api_client.v2.model.finding_notification_preview_result import FindingNotificationPreviewResult
+from datadog_api_client.v2.model.finding_notification_preview_status import FindingNotificationPreviewStatus
+from datadog_api_client.v2.model.finding_notification_rule import FindingNotificationRule
+from datadog_api_client.v2.model.finding_notification_rule_aggregation import FindingNotificationRuleAggregation
+from datadog_api_client.v2.model.finding_notification_rule_attributes import FindingNotificationRuleAttributes
+from datadog_api_client.v2.model.finding_notification_rule_dynamic_routing import FindingNotificationRuleDynamicRouting
+from datadog_api_client.v2.model.finding_notification_rule_finding_type import FindingNotificationRuleFindingType
+from datadog_api_client.v2.model.finding_notification_rule_list_links import FindingNotificationRuleListLinks
+from datadog_api_client.v2.model.finding_notification_rule_list_meta import FindingNotificationRuleListMeta
+from datadog_api_client.v2.model.finding_notification_rule_list_page_info import FindingNotificationRuleListPageInfo
+from datadog_api_client.v2.model.finding_notification_rule_list_response import FindingNotificationRuleListResponse
+from datadog_api_client.v2.model.finding_notification_rule_manual_routing import FindingNotificationRuleManualRouting
+from datadog_api_client.v2.model.finding_notification_rule_response import FindingNotificationRuleResponse
+from datadog_api_client.v2.model.finding_notification_rule_routing import FindingNotificationRuleRouting
+from datadog_api_client.v2.model.finding_notification_rule_routing_mode import FindingNotificationRuleRoutingMode
+from datadog_api_client.v2.model.finding_notification_rule_scope import FindingNotificationRuleScope
+from datadog_api_client.v2.model.finding_notification_rule_type import FindingNotificationRuleType
+from datadog_api_client.v2.model.finding_notification_rule_user import FindingNotificationRuleUser
 from datadog_api_client.v2.model.finding_rule import FindingRule
 from datadog_api_client.v2.model.finding_service_now_ticket import FindingServiceNowTicket
 from datadog_api_client.v2.model.finding_service_now_ticket_result import FindingServiceNowTicketResult
@@ -10300,6 +10343,11 @@ from datadog_api_client.v2.model.powerpack_template_variable import PowerpackTem
 from datadog_api_client.v2.model.powerpacks_response_meta import PowerpacksResponseMeta
 from datadog_api_client.v2.model.powerpacks_response_meta_pagination import PowerpacksResponseMetaPagination
 from datadog_api_client.v2.model.preview_entity_response_data import PreviewEntityResponseData
+from datadog_api_client.v2.model.preview_finding_notification_rule_attributes import (
+    PreviewFindingNotificationRuleAttributes,
+)
+from datadog_api_client.v2.model.preview_finding_notification_rule_data import PreviewFindingNotificationRuleData
+from datadog_api_client.v2.model.preview_finding_notification_rule_request import PreviewFindingNotificationRuleRequest
 from datadog_api_client.v2.model.print_report_request import PrintReportRequest
 from datadog_api_client.v2.model.print_report_request_attributes import PrintReportRequestAttributes
 from datadog_api_client.v2.model.print_report_request_data import PrintReportRequestData
@@ -14921,6 +14969,11 @@ from datadog_api_client.v2.model.update_feature_flag_data import UpdateFeatureFl
 from datadog_api_client.v2.model.update_feature_flag_data_type import UpdateFeatureFlagDataType
 from datadog_api_client.v2.model.update_feature_flag_request import UpdateFeatureFlagRequest
 from datadog_api_client.v2.model.update_feature_flag_staleness_status import UpdateFeatureFlagStalenessStatus
+from datadog_api_client.v2.model.update_finding_notification_rule_attributes import (
+    UpdateFindingNotificationRuleAttributes,
+)
+from datadog_api_client.v2.model.update_finding_notification_rule_data import UpdateFindingNotificationRuleData
+from datadog_api_client.v2.model.update_finding_notification_rule_request import UpdateFindingNotificationRuleRequest
 from datadog_api_client.v2.model.update_flaky_tests_request import UpdateFlakyTestsRequest
 from datadog_api_client.v2.model.update_flaky_tests_request_attributes import UpdateFlakyTestsRequestAttributes
 from datadog_api_client.v2.model.update_flaky_tests_request_data import UpdateFlakyTestsRequestData
@@ -15453,6 +15506,9 @@ __all__ = [
     "AWSCloudAuthIntakeMappingDataResponse",
     "AWSCloudAuthIntakeMappingResponse",
     "AWSCloudAuthIntakeMappingType",
+    "AWSCloudAuthIntakeMappingUpdateAttributes",
+    "AWSCloudAuthIntakeMappingUpdateData",
+    "AWSCloudAuthIntakeMappingUpdateRequest",
     "AWSCloudAuthIntakeMappingsResponse",
     "AWSCloudAuthPersonaMappingAttributesResponse",
     "AWSCloudAuthPersonaMappingCreateAttributes",
@@ -15894,6 +15950,7 @@ __all__ = [
     "AiGatewayRoutingRuleCreateAttributes",
     "AiGatewayRoutingRuleCreateData",
     "AiGatewayRoutingRuleCreateRequest",
+    "AiGatewayRoutingRuleFallbackStatusCode",
     "AiGatewayRoutingRuleListResponse",
     "AiGatewayRoutingRuleReplaceAttributes",
     "AiGatewayRoutingRuleReplaceData",
@@ -17240,6 +17297,9 @@ __all__ = [
     "CreateFeatureFlagDataType",
     "CreateFeatureFlagRequest",
     "CreateFeatureFlagStalenessStatus",
+    "CreateFindingNotificationRuleAttributes",
+    "CreateFindingNotificationRuleData",
+    "CreateFindingNotificationRuleRequest",
     "CreateFlagSuggestionAttributes",
     "CreateFlagSuggestionData",
     "CreateFlagSuggestionRequest",
@@ -18758,6 +18818,28 @@ __all__ = [
     "FindingLinearIssueResult",
     "FindingMute",
     "FindingMuteReason",
+    "FindingNotificationPreviewResponse",
+    "FindingNotificationPreviewResponseAttributes",
+    "FindingNotificationPreviewResponseData",
+    "FindingNotificationPreviewResponseType",
+    "FindingNotificationPreviewResult",
+    "FindingNotificationPreviewStatus",
+    "FindingNotificationRule",
+    "FindingNotificationRuleAggregation",
+    "FindingNotificationRuleAttributes",
+    "FindingNotificationRuleDynamicRouting",
+    "FindingNotificationRuleFindingType",
+    "FindingNotificationRuleListLinks",
+    "FindingNotificationRuleListMeta",
+    "FindingNotificationRuleListPageInfo",
+    "FindingNotificationRuleListResponse",
+    "FindingNotificationRuleManualRouting",
+    "FindingNotificationRuleResponse",
+    "FindingNotificationRuleRouting",
+    "FindingNotificationRuleRoutingMode",
+    "FindingNotificationRuleScope",
+    "FindingNotificationRuleType",
+    "FindingNotificationRuleUser",
     "FindingRule",
     "FindingServiceNowTicket",
     "FindingServiceNowTicketResult",
@@ -22120,6 +22202,9 @@ __all__ = [
     "PowerpacksResponseMeta",
     "PowerpacksResponseMetaPagination",
     "PreviewEntityResponseData",
+    "PreviewFindingNotificationRuleAttributes",
+    "PreviewFindingNotificationRuleData",
+    "PreviewFindingNotificationRuleRequest",
     "PrintReportRequest",
     "PrintReportRequestAttributes",
     "PrintReportRequestData",
@@ -25063,6 +25148,9 @@ __all__ = [
     "UpdateFeatureFlagDataType",
     "UpdateFeatureFlagRequest",
     "UpdateFeatureFlagStalenessStatus",
+    "UpdateFindingNotificationRuleAttributes",
+    "UpdateFindingNotificationRuleData",
+    "UpdateFindingNotificationRuleRequest",
     "UpdateFlakyTestsRequest",
     "UpdateFlakyTestsRequestAttributes",
     "UpdateFlakyTestsRequestData",

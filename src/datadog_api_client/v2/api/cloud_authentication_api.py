@@ -15,6 +15,9 @@ from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_response import A
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_create_request import (
     AWSCloudAuthIntakeMappingCreateRequest,
 )
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_request import (
+    AWSCloudAuthIntakeMappingUpdateRequest,
+)
 from datadog_api_client.v2.model.aws_cloud_auth_persona_mappings_response import AWSCloudAuthPersonaMappingsResponse
 from datadog_api_client.v2.model.aws_cloud_auth_persona_mapping_response import AWSCloudAuthPersonaMappingResponse
 from datadog_api_client.v2.model.aws_cloud_auth_persona_mapping_create_request import (
@@ -726,6 +729,32 @@ class CloudAuthenticationApi:
             api_client=api_client,
         )
 
+        self._update_aws_cloud_auth_intake_mapping_endpoint = _Endpoint(
+            settings={
+                "response_type": (AWSCloudAuthIntakeMappingResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/wif/aws/intake_mapping/{intake_mapping_id}",
+                "operation_id": "update_aws_cloud_auth_intake_mapping",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "intake_mapping_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "intake_mapping_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (AWSCloudAuthIntakeMappingUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
     def create_aws_cloud_auth_intake_mapping(
         self,
         body: AWSCloudAuthIntakeMappingCreateRequest,
@@ -1225,3 +1254,24 @@ class CloudAuthenticationApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._list_terraform_cloud_auth_persona_mappings_endpoint.call_with_http_info(**kwargs)
+
+    def update_aws_cloud_auth_intake_mapping(
+        self,
+        intake_mapping_id: str,
+        body: AWSCloudAuthIntakeMappingUpdateRequest,
+    ) -> AWSCloudAuthIntakeMappingResponse:
+        """Update an AWS cloud authentication intake mapping.
+
+        Update an existing AWS cloud authentication intake mapping. Supports updating ``arn_pattern`` and replacing the ``capabilities`` array; an empty list disables all workload capabilities. Adding or removing ``par_enrollment`` , or changing ``arn_pattern`` while ``par_enrollment`` is enabled, additionally requires the ``on_prem_runner_write`` permission. If ``data.id`` is provided, it must match the ``intake_mapping_id`` path parameter (a mismatch returns ``400 Bad Request`` ). Issued credentials may remain valid until expiry, and this operation does not revoke previously enrolled runners.
+
+        :param intake_mapping_id: The ID of the intake mapping
+        :type intake_mapping_id: str
+        :type body: AWSCloudAuthIntakeMappingUpdateRequest
+        :rtype: AWSCloudAuthIntakeMappingResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["intake_mapping_id"] = intake_mapping_id
+
+        kwargs["body"] = body
+
+        return self._update_aws_cloud_auth_intake_mapping_endpoint.call_with_http_info(**kwargs)
