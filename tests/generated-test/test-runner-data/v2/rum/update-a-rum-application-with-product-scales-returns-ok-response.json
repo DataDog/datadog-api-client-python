@@ -34,7 +34,7 @@
         "name": "id",
         "required": true,
         "schema": {
-          "format": null,
+          "format": "uuid",
           "ref": null,
           "type": "string"
         },

@@ -2130,13 +2130,20 @@ components:
       required: false
       schema:
         $ref: "#/components/schemas/SecurityMonitoringSignalsSort"
+    RUMApplicationIDPathParameter:
+      description: RUM application ID.
+      in: path
+      name: app_id
+      required: true
+      schema:
+        format: uuid
+        type: string
     RUMTimeseriesApplicationIdParameter:
       description: Identifier of the RUM application.
       in: query
       name: application_id
       required: true
       schema:
-        example: 134f6c05-7da5-42bf-93d6-5f8f17166b21
         format: uuid
         type: string
     RUMTimeseriesFromParameter:
@@ -2335,6 +2342,7 @@ components:
       name: app_id
       required: true
       schema:
+        format: uuid
         type: string
     RumExclusionFilterApplicationIDParameter:
       description: RUM application ID.
@@ -2342,6 +2350,7 @@ components:
       name: app_id
       required: true
       schema:
+        format: uuid
         type: string
     RumExclusionFilterIDParameter:
       description: Exclusion filter ID.
@@ -2862,8 +2871,7 @@ components:
       name: filter[application_id]
       schema:
         items:
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         type: array
     TeamsOwnershipFilterServiceParameter:
       description: Filter mappings by RUM application service name.
@@ -7268,10 +7276,7 @@ components:
       description: Attributes for an aggregated long tasks query.
       properties:
         application_id:
-          description: The RUM application ID to analyze.
-          example: ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         criteria:
           $ref: "#/components/schemas/AggregatedWaterfallPerformanceCriteria"
         filter:
@@ -7344,10 +7349,7 @@ components:
       description: Attributes of an aggregated long tasks response.
       properties:
         application_id:
-          description: The RUM application ID that was analyzed.
-          example: ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         criteria:
           $ref: "#/components/schemas/AggregatedLongTasksResponseAttributesCriteria"
         from:
@@ -7686,10 +7688,7 @@ components:
       description: Attributes for an aggregated waterfall query.
       properties:
         application_id:
-          description: The RUM application ID to analyze.
-          example: ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         criteria:
           $ref: "#/components/schemas/AggregatedWaterfallPerformanceCriteria"
         filter:
@@ -7766,10 +7765,7 @@ components:
       description: Attributes of an aggregated waterfall response.
       properties:
         application_id:
-          description: The RUM application ID that was analyzed.
-          example: ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         criteria:
           $ref: "#/components/schemas/AggregatedWaterfallResponseAttributesCriteria"
         from:
@@ -123306,9 +123302,7 @@ components:
         attributes:
           $ref: "#/components/schemas/RUMApplicationAttributes"
         id:
-          description: RUM application ID.
-          example: abcd1234-0000-0000-abcd-1234abcd5678
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         type:
           $ref: "#/components/schemas/RUMApplicationType"
       required:
@@ -123337,9 +123331,7 @@ components:
           minimum: 0
           type: number
         application_id:
-          description: ID of the RUM application.
-          example: abcd1234-0000-0000-abcd-1234abcd5678
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         client_token:
           description: Client token of the RUM application.
           example: abcd1234efgh5678ijkl90abcd1234efgh0
@@ -123533,15 +123525,24 @@ components:
       type: string
       x-enum-varnames:
         - RUM_APPLICATION_CREATE
+    RUMApplicationID:
+      description: RUM application ID.
+      example: abcd1234-0000-0000-abcd-1234abcd5678
+      format: uuid
+      type: string
+    RUMApplicationIDNullable:
+      description: RUM application ID.
+      example: abcd1234-0000-0000-abcd-1234abcd5678
+      format: uuid
+      nullable: true
+      type: string
     RUMApplicationList:
       description: RUM application list.
       properties:
         attributes:
           $ref: "#/components/schemas/RUMApplicationListAttributes"
         id:
-          description: RUM application ID.
-          example: abcd1234-0000-0000-abcd-1234abcd5678
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         type:
           $ref: "#/components/schemas/RUMApplicationListType"
       required:
@@ -123569,9 +123570,7 @@ components:
           minimum: 0
           type: number
         application_id:
-          description: ID of the RUM application.
-          example: abcd1234-0000-0000-abcd-1234abcd5678
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         created_at:
           description: Timestamp in ms of the creation date.
           example: 1659479836169
@@ -123751,9 +123750,7 @@ components:
         attributes:
           $ref: "#/components/schemas/RUMApplicationUpdateAttributes"
         id:
-          description: RUM application ID.
-          example: abcd1234-0000-0000-abcd-1234abcd5678
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         type:
           $ref: "#/components/schemas/RUMApplicationUpdateType"
       required:
@@ -124192,10 +124189,7 @@ components:
       description: Attributes for creating or updating a RUM operation.
       properties:
         application_id:
-          description: The RUM application ID the operation belongs to.
-          example: "abc12345-1234-5678-abcd-ef1234567890"
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         category:
           description: The category of the RUM operation.
           nullable: true
@@ -124243,10 +124237,7 @@ components:
       description: Attributes of a RUM operation response.
       properties:
         application_id:
-          description: The RUM application ID the operation belongs to.
-          format: uuid
-          nullable: true
-          type: string
+          $ref: "#/components/schemas/RUMApplicationIDNullable"
         category:
           description: The category of the RUM operation.
           nullable: true
@@ -124333,9 +124324,7 @@ components:
       description: Attributes for creating a RUM operation link.
       properties:
         application_id:
-          description: The RUM application ID used when creating a stub operation from `operation_name`.
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         description:
           description: A description of the link.
           nullable: true
@@ -129778,9 +129767,7 @@ components:
         attributes:
           $ref: "#/components/schemas/RumArchiveConfigAttributes"
         id:
-          description: Resource identifier.
-          example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         type:
           $ref: "#/components/schemas/RumArchiveConfigType"
       required:
@@ -129894,9 +129881,7 @@ components:
         attributes:
           $ref: "#/components/schemas/RumArchiveConfigUpsertAttributes"
         id:
-          description: Resource identifier.
-          example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         type:
           $ref: "#/components/schemas/RumArchiveConfigType"
       required:
@@ -129942,10 +129927,7 @@ components:
           nullable: true
           type: string
         application_id:
-          description: Application UUID.
-          example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         country:
           description: Session country, or null when unavailable.
           example: US
@@ -130874,10 +130856,7 @@ components:
       description: Progress for one targeted session.
       properties:
         application_id:
-          description: Application UUID.
-          example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         error_message:
           description: Failure details, if present.
           example: example
@@ -131557,10 +131536,7 @@ components:
       description: Archived session to recover.
       properties:
         application_id:
-          description: Application UUID.
-          example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-          format: uuid
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         session_id:
           description: Session UUID.
           example: 00000000-0000-4000-8000-000000000001
@@ -132197,9 +132173,7 @@ components:
         allowed_tracking_origins:
           $ref: "#/components/schemas/RumSdkConfigAllowedTrackingOriginList"
         application_id:
-          description: The ID of the RUM application this configuration belongs to.
-          example: "f80e917c-3cd0-4048-ade7-1c4c207baa99"
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         context:
           $ref: "#/components/schemas/RumSdkConfigDynamicOptionPairList"
         default_privacy_level:
@@ -149883,9 +149857,7 @@ components:
       description: Attributes for creating a heatmap snapshot, including the view, session, event, and device context.
       properties:
         application_id:
-          description: Unique identifier of the RUM application.
-          example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         device_type:
           description: Device type used when capturing the snapshot (e.g., desktop, mobile, tablet).
           example: desktop
@@ -149944,8 +149916,7 @@ components:
       description: Attributes of a heatmap snapshot, including view context, device information, and audit metadata.
       properties:
         application_id:
-          description: Unique identifier of the RUM application.
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         created_at:
           description: Timestamp when the snapshot was created.
           format: date-time
@@ -161326,6 +161297,7 @@ components:
             For browser applications, this is the real application UUID.
             For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
           example: "11111111-2222-3333-4444-555555555555"
+          format: uuid
           type: string
         created_at:
           description: Timestamp when the mapping was created.
@@ -161418,6 +161390,7 @@ components:
             For browser applications, this is the real application UUID.
             For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
           example: "11111111-2222-3333-4444-555555555555"
+          format: uuid
           type: string
         match_type:
           $ref: "#/components/schemas/TeamsOwnershipMatchType"
@@ -169877,9 +169850,7 @@ components:
       description: Attributes for recording a session watch event, including the application, event reference, and timestamp.
       properties:
         application_id:
-          description: Unique identifier of the RUM application containing the session.
-          example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
-          type: string
+          $ref: "#/components/schemas/RUMApplicationID"
         data_source:
           description: Data source type indicating the origin of the session data (e.g., rum or product_analytics).
           type: string
@@ -171283,6 +171254,8 @@ components:
               Manage Teams. Create, delete, rename, and edit metadata of all Teams. To control Team membership across all Teams, use the User Access Manage permission.
             teams_read: >-
               Read Teams data. A User with this permission can view Team names, metadata, and which Users are on each Team.
+            telemetry_rules_activate: Activate and manage Telemetry Rules.
+            telemetry_rules_read: View Telemetry Rule configurations.
             test_optimization_read: View Test Optimization.
             test_optimization_settings_write: Update service settings in Test Optimization.
             test_optimization_write: Update flaky tests from Flaky Tests Management of Test Optimization.
@@ -255983,7 +255956,7 @@ paths:
           in: query
           name: filter[application_id]
           schema:
-            example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
+            format: uuid
             type: string
       responses:
         "200":
@@ -258429,7 +258402,7 @@ paths:
                   value:
                     data:
                       - attributes:
-                          application_id: abc-123
+                          application_id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                           created_at: 1659479836169
                           created_by_handle: example-handle
                           name: my_rum_application
@@ -258437,7 +258410,7 @@ paths:
                           type: browser
                           updated_at: 1659479836169
                           updated_by_handle: example-handle
-                        id: abc-123
+                        id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                         type: rum_application
               schema:
                 $ref: "#/components/schemas/RUMApplicationsResponse"
@@ -258487,7 +258460,7 @@ paths:
                   value:
                     data:
                       attributes:
-                        application_id: abc-123
+                        application_id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                         client_token: abc-123-token
                         created_at: 1659479836169
                         created_by_handle: example-handle
@@ -258496,7 +258469,7 @@ paths:
                         type: browser
                         updated_at: 1659479836169
                         updated_by_handle: example-handle
-                      id: abc-123
+                      id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                       type: rum_application
               schema:
                 $ref: "#/components/schemas/RUMApplicationResponse"
@@ -259233,7 +259206,7 @@ paths:
           name: id
           required: true
           schema:
-            pattern: "^[a-zA-Z0-9:-]+$"
+            format: uuid
             type: string
       responses:
         "204":
@@ -259277,7 +259250,7 @@ paths:
           name: id
           required: true
           schema:
-            pattern: "^[a-zA-Z0-9:-]+$"
+            format: uuid
             type: string
       responses:
         "200":
@@ -259288,7 +259261,7 @@ paths:
                   value:
                     data:
                       attributes:
-                        application_id: abc-123
+                        application_id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                         client_token: abc-123-token
                         created_at: 1659479836169
                         created_by_handle: example-handle
@@ -259297,7 +259270,7 @@ paths:
                         type: browser
                         updated_at: 1659479836169
                         updated_by_handle: example-handle
-                      id: abc-123
+                      id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                       type: rum_application
               schema:
                 $ref: "#/components/schemas/RUMApplicationResponse"
@@ -259341,7 +259314,7 @@ paths:
           name: id
           required: true
           schema:
-            pattern: "^[a-zA-Z0-9:-]+$"
+            format: uuid
             type: string
       requestBody:
         content:
@@ -259369,7 +259342,7 @@ paths:
                   value:
                     data:
                       attributes:
-                        application_id: abc-123
+                        application_id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                         client_token: abc-123-token
                         created_at: 1659479836169
                         created_by_handle: example-handle
@@ -259378,7 +259351,7 @@ paths:
                         type: browser
                         updated_at: 1659479836169
                         updated_by_handle: example-handle
-                      id: abc-123
+                      id: 1d2e3f4a-5b6c-4d7e-8f90-a1b2c3d4e5f6
                       type: rum_application
               schema:
                 $ref: "#/components/schemas/RUMApplicationResponse"
@@ -259615,7 +259588,7 @@ paths:
                           retention_days: 90
                           updated_at: "2026-09-21T12:00:00Z"
                           updated_by: user@example.com
-                        id: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
+                        id: abcd1234-0000-0000-abcd-1234abcd5678
                         type: rum_archive_config
                     meta:
                       page:
@@ -259665,15 +259638,7 @@ paths:
         Delete the archive configuration for a RUM application. Archived and recovered session data is not deleted.
       operationId: DeleteRUMArchiveConfig
       parameters:
-        - description: RUM application ID.
-          in: path
-          name: app_id
-          required: true
-          schema:
-            description: Application UUID.
-            example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-            format: uuid
-            type: string
+        - $ref: "#/components/parameters/RUMApplicationIDPathParameter"
       responses:
         "204":
           description: No Content
@@ -259718,15 +259683,7 @@ paths:
         Get the archive configuration for a RUM application.
       operationId: GetRUMArchiveConfig
       parameters:
-        - description: RUM application ID.
-          in: path
-          name: app_id
-          required: true
-          schema:
-            description: Application UUID.
-            example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
-            format: uuid
-            type: string
+        - $ref: "#/components/parameters/RUMApplicationIDPathParameter"
       responses:
         "200":
           content:
@@ -259741,7 +259698,7 @@ paths:
                         retention_days: 90
                         updated_at: "2026-09-21T12:00:00Z"
                         updated_by: user@example.com
-                      id: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
+                      id: abcd1234-0000-0000-abcd-1234abcd5678
                       type: rum_archive_config
               schema:
                 $ref: "#/components/schemas/RumArchiveConfigResponse"
@@ -259792,8 +259749,6 @@ paths:
           name: app_id
           required: true
           schema:
-            description: Application UUID.
-            example: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
             format: uuid
             type: string
       requestBody:
@@ -259806,14 +259761,14 @@ paths:
                     attributes:
                       enabled: true
                       retention_days: 90
-                    id: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
+                    id: abcd1234-0000-0000-abcd-1234abcd5678
                     type: rum_archive_config
               disabled:
                 value:
                   data:
                     attributes:
                       enabled: false
-                    id: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
+                    id: abcd1234-0000-0000-abcd-1234abcd5678
                     type: rum_archive_config
             schema:
               $ref: "#/components/schemas/RumArchiveConfigUpsertRequest"
@@ -259833,7 +259788,7 @@ paths:
                         retention_days: 90
                         updated_at: "2026-09-21T12:00:00Z"
                         updated_by: user@example.com
-                      id: a33671aa-24fd-4dcd-ba4b-5bbdbafe7690
+                      id: abcd1234-0000-0000-abcd-1234abcd5678
                       type: rum_archive_config
               schema:
                 $ref: "#/components/schemas/RumArchiveConfigResponse"
@@ -261082,7 +261037,6 @@ paths:
           name: application_id
           required: false
           schema:
-            example: "abc12345-1234-5678-abcd-ef1234567890"
             format: uuid
             type: string
       responses:
@@ -263353,7 +263307,7 @@ paths:
           in: query
           name: filter[application_id]
           schema:
-            example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
+            format: uuid
             type: string
       responses:
         "200":
@@ -301501,9 +301455,6 @@ tags:
       Send server-side events to Product Analytics. Server-Side Events Ingestion allows you to collect custom events
       from any server-side source, and retains events for 15 months. Server-side events are helpful for understanding
       causes of a funnel drop-off which are external to the client-side (for example, payment processing error).
-
-      **Note**: Sending server-side events impacts billing. Review the [pricing page](https://www.datadoghq.com/pricing/?product=product-analytics#products)
-      and contact your Customer Success Manager for more information.
     name: Product Analytics
   - description: |-
       Look up the Datadog SKUs that are generally available, together with the public list
