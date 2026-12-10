@@ -107,7 +107,7 @@ class OIDCCloudAuthProviderAttributesResponse(ModelNormal):
         :param identity_claim_name: Claim used by legacy identity_pattern mappings and in identity logs.
         :type identity_claim_name: str, optional
 
-        :param issuer_url: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+        :param issuer_url: HTTPS issuer URL that must match the token issuer. For ``oidc_discovery`` , signing keys are located through the issuer discovery document.
         :type issuer_url: str, optional
 
         :param jwks_url: HTTPS JSON Web Key Set URL. Required when ``discovery_type`` is ``direct_jwks``.

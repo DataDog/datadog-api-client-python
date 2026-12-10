@@ -73,7 +73,7 @@ class TicketCreationRuleAttributesResponse(ModelNormal):
         :param action: The action to take when the ticket creation rule matches a finding.
         :type action: TicketCreationRuleActionResponse
 
-        :param created_at: The Unix timestamp in milliseconds when the rule was created.
+        :param created_at: The Unix timestamp in milliseconds (UTC) when the rule was created.
         :type created_at: int
 
         :param created_by: The user or Datadog system who created the rule.
@@ -82,7 +82,7 @@ class TicketCreationRuleAttributesResponse(ModelNormal):
         :param enabled: Whether the ticket creation rule is enabled.
         :type enabled: bool
 
-        :param modified_at: The Unix timestamp in milliseconds when the rule was last modified.
+        :param modified_at: The Unix timestamp in milliseconds (UTC) when the rule was last modified.
         :type modified_at: int
 
         :param modified_by: The user or Datadog system who last modified the rule.
