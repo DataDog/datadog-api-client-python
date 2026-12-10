@@ -170604,8 +170604,6 @@ components:
             repo_info_read: View data from Git repositories.
             rum_apps_read: View RUM Applications data.
             security_comments_read: Read comments of vulnerabilities.
-            security_monitoring_critical_assets_read: Read Critical Assets.
-            security_monitoring_critical_assets_write: Write Critical Assets.
             security_monitoring_filters_read: Read Security Filters.
             security_monitoring_filters_write: Create, edit, and delete Security Filters.
             security_monitoring_findings_read: >-
@@ -272748,14 +272746,14 @@ paths:
         - apiKeyAuth: []
           appKeyAuth: []
         - AuthZ:
-            - security_monitoring_critical_assets_read
+            - security_monitoring_rules_read
       summary: Get all critical assets
       tags:
         - Security Monitoring
       x-permission:
         operator: OR
         permissions:
-          - security_monitoring_critical_assets_read
+          - security_monitoring_rules_read
     post:
       description: Create a new dynamic severity rule (previously called critical assets).
       operationId: CreateSecurityMonitoringCriticalAsset
@@ -272810,7 +272808,7 @@ paths:
         - apiKeyAuth: []
           appKeyAuth: []
         - AuthZ:
-            - security_monitoring_critical_assets_write
+            - security_monitoring_rules_write
       summary: Create a critical asset
       tags:
         - Security Monitoring
@@ -272818,7 +272816,7 @@ paths:
       x-permission:
         operator: OR
         permissions:
-          - security_monitoring_critical_assets_write
+          - security_monitoring_rules_write
   /api/v2/security_monitoring/configuration/critical_assets/rules/{rule_id}:
     get:
       description: Get the list of dynamic severity rules (previously called critical assets) that affect a specific existing rule by the rule's ID.
@@ -272854,14 +272852,14 @@ paths:
         - apiKeyAuth: []
           appKeyAuth: []
         - AuthZ:
-            - security_monitoring_critical_assets_read
+            - security_monitoring_rules_read
       summary: Get critical assets affecting a specific rule
       tags:
         - Security Monitoring
       x-permission:
         operator: OR
         permissions:
-          - security_monitoring_critical_assets_read
+          - security_monitoring_rules_read
   /api/v2/security_monitoring/configuration/critical_assets/{critical_asset_id}:
     delete:
       description: Delete a specific dynamic severity rule (previously called critical assets).
@@ -272881,14 +272879,14 @@ paths:
         - apiKeyAuth: []
           appKeyAuth: []
         - AuthZ:
-            - security_monitoring_critical_assets_write
+            - security_monitoring_rules_write
       summary: Delete a critical asset
       tags:
         - Security Monitoring
       x-permission:
         operator: OR
         permissions:
-          - security_monitoring_critical_assets_write
+          - security_monitoring_rules_write
     get:
       description: Get the details of a specific dynamic severity rule (previously called critical assets).
       operationId: GetSecurityMonitoringCriticalAsset
@@ -272923,14 +272921,14 @@ paths:
         - apiKeyAuth: []
           appKeyAuth: []
         - AuthZ:
-            - security_monitoring_critical_assets_read
+            - security_monitoring_rules_read
       summary: Get a critical asset
       tags:
         - Security Monitoring
       x-permission:
         operator: OR
         permissions:
-          - security_monitoring_critical_assets_read
+          - security_monitoring_rules_read
     patch:
       description: Update a specific dynamic severity rule (previously called critical assets).
       operationId: UpdateSecurityMonitoringCriticalAsset
@@ -272990,14 +272988,14 @@ paths:
         - apiKeyAuth: []
           appKeyAuth: []
         - AuthZ:
-            - security_monitoring_critical_assets_write
+            - security_monitoring_rules_write
       summary: Update a critical asset
       tags:
         - Security Monitoring
       x-permission:
         operator: OR
         permissions:
-          - security_monitoring_critical_assets_write
+          - security_monitoring_rules_write
   /api/v2/security_monitoring/configuration/integration_config:
     get:
       description: |-
