@@ -8,24 +8,11 @@ Feature: Cloud Authentication
     And a valid "appKeyAuth" key in the system
     And an instance of "CloudAuthentication" API
 
-  @integration-only @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Clear AWS intake mapping workload capabilities
-    Given there is an integrated AWS test account for WIF
-    And there is a valid "aws_cloud_auth_intake_mapping_with_par" in the system
-    And operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "aws_cloud_auth_intake_mapping_with_par.data.id"
-    And body with value {"data":{"type":"aws_cloud_auth_intake_mapping","attributes":{"capabilities":[]}}}
-    When the request is sent
-    Then the response status is 200 OK
-    And the response "data.id" has the same value as "aws_cloud_auth_intake_mapping_with_par.data.id"
-    And the response "data.attributes" does not have field "capabilities"
-
   @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Create a Custom OIDC intake mapping returns "Bad Request" response
     Given operation "CreateOIDCCloudAuthIntakeMapping" enabled
     And new "CreateOIDCCloudAuthIntakeMapping" request
-    And body with value {"data": {"attributes": {"capabilities": ["par_enrollment"], "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
+    And body with value {"data": {"attributes": {"claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -33,7 +20,7 @@ Feature: Cloud Authentication
   Scenario: Create a Custom OIDC intake mapping returns "Conflict" response
     Given operation "CreateOIDCCloudAuthIntakeMapping" enabled
     And new "CreateOIDCCloudAuthIntakeMapping" request
-    And body with value {"data": {"attributes": {"capabilities": ["par_enrollment"], "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
+    And body with value {"data": {"attributes": {"claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -49,18 +36,6 @@ Feature: Cloud Authentication
     And the response "data" has field "id"
     And the response "data.attributes.provider_id" is equal to "{{ oidc_cloud_auth_provider.data.id }}"
     And the response "data.attributes.claim_matchers[0].mode" is equal to "exact"
-
-  @integration-only @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Create a Custom OIDC intake mapping with workload capabilities
-    Given there is a valid "oidc_cloud_auth_provider" in the system
-    And operation "CreateOIDCCloudAuthIntakeMapping" enabled
-    And new "CreateOIDCCloudAuthIntakeMapping" request
-    And body with value {"data": {"type": "custom_oidc_intake_mapping", "attributes": {"provider_id": "{{ oidc_cloud_auth_provider.data.id }}", "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:agents:example-par-agent"]}], "capabilities": ["par_enrollment"]}}}
-    When the request is sent
-    Then the response status is 201 Created
-    And the response "data.type" is equal to "custom_oidc_intake_mapping"
-    And the response "data" has field "id"
-    And the response "data.attributes.capabilities" array contains value "par_enrollment"
 
   @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Create a Custom OIDC persona mapping returns "Bad Request" response
@@ -747,65 +722,3 @@ Feature: Cloud Authentication
     When the request is sent
     Then the response status is 200 OK
     And the response "data" has item with field "id" with value "{{ oidc_cloud_auth_provider.data.id }}"
-
-  @integration-only @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Update AWS intake mapping ARN pattern
-    Given there is an integrated AWS test account for WIF
-    And there is a valid "aws_cloud_auth_intake_mapping_with_par" in the system
-    And operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "aws_cloud_auth_intake_mapping_with_par.data.id"
-    And body with value {"data":{"type":"aws_cloud_auth_intake_mapping","attributes":{"arn_pattern":"arn:aws:sts::{{ aws_wif_account_v2.data[0].attributes.aws_account_id }}:assumed-role/DatadogAgent-updated-{{ unique_hash }}/*"}}}
-    When the request is sent
-    Then the response status is 200 OK
-    And the response "data.id" has the same value as "aws_cloud_auth_intake_mapping_with_par.data.id"
-    And the response "data.attributes.arn_pattern" is equal to "arn:aws:sts::{{ aws_wif_account_v2.data[0].attributes.aws_account_id }}:assumed-role/DatadogAgent-updated-{{ unique_hash }}/*"
-    And the response "data.attributes.capabilities" array contains value "par_enrollment"
-
-  @integration-only @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Update AWS intake mapping workload capabilities
-    Given there is an integrated AWS test account for WIF
-    And there is a valid "aws_cloud_auth_intake_mapping" in the system
-    And operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "aws_cloud_auth_intake_mapping.data.id"
-    And body with value {"data":{"type":"aws_cloud_auth_intake_mapping","attributes":{"capabilities":["par_enrollment"]}}}
-    When the request is sent
-    Then the response status is 200 OK
-    And the response "data.attributes.capabilities" array contains value "par_enrollment"
-
-  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Update an AWS cloud authentication intake mapping returns "Bad Request" response
-    Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
-    When the request is sent
-    Then the response status is 400 Bad Request
-
-  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Update an AWS cloud authentication intake mapping returns "Conflict" response
-    Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
-    When the request is sent
-    Then the response status is 409 Conflict
-
-  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Update an AWS cloud authentication intake mapping returns "Not Found" response
-    Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
-    When the request is sent
-    Then the response status is 404 Not Found
-
-  @generated @skip @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
-  Scenario: Update an AWS cloud authentication intake mapping returns "OK" response
-    Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
-    And new "UpdateAWSCloudAuthIntakeMapping" request
-    And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
-    When the request is sent
-    Then the response status is 200 OK

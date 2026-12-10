@@ -8,6 +8,7 @@ from typing import List, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    UUID,
 )
 
 
@@ -23,7 +24,7 @@ class TeamsOwnershipRuleResponseAttributes(ModelNormal):
         from datadog_api_client.v2.model.teams_ownership_rule_team_mapping import TeamsOwnershipRuleTeamMapping
 
         return {
-            "application_id": (str,),
+            "application_id": (UUID,),
             "match_type": (TeamsOwnershipMatchType,),
             "service": (str,),
             "teams": ([TeamsOwnershipRuleTeamMapping],),
@@ -40,7 +41,7 @@ class TeamsOwnershipRuleResponseAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: str,
+        application_id: UUID,
         match_type: TeamsOwnershipMatchType,
         service: str,
         teams: List[TeamsOwnershipRuleTeamMapping],
@@ -53,7 +54,7 @@ class TeamsOwnershipRuleResponseAttributes(ModelNormal):
         :param application_id: The ID of the RUM application this rule applies to.
             For browser applications, this is the real application UUID.
             For mobile applications, this is the nil UUID ``00000000-0000-0000-0000-000000000000`` (wildcard), meaning the ownership applies across all applications.
-        :type application_id: str
+        :type application_id: UUID
 
         :param match_type: How the ``view_name`` is matched against RUM view names.
         :type match_type: TeamsOwnershipMatchType

@@ -11299,12 +11299,6 @@
       "type": "idempotent"
     }
   },
-  "UpdateAWSCloudAuthIntakeMapping": {
-    "tag": "Cloud Authentication",
-    "undo": {
-      "type": "idempotent"
-    }
-  },
   "UpdateActionConnection": {
     "tag": "Action Connection",
     "undo": {

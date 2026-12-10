@@ -9,6 +9,7 @@ from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
     datetime,
+    UUID,
 )
 
 
@@ -22,7 +23,7 @@ class TeamsOwnershipMappingResponseAttributes(ModelNormal):
         from datadog_api_client.v2.model.teams_ownership_match_type import TeamsOwnershipMatchType
 
         return {
-            "application_id": (str,),
+            "application_id": (UUID,),
             "created_at": (datetime,),
             "created_by": (str,),
             "match_type": (TeamsOwnershipMatchType,),
@@ -45,7 +46,7 @@ class TeamsOwnershipMappingResponseAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: str,
+        application_id: UUID,
         created_at: datetime,
         created_by: str,
         match_type: TeamsOwnershipMatchType,
@@ -61,7 +62,7 @@ class TeamsOwnershipMappingResponseAttributes(ModelNormal):
         :param application_id: The ID of the RUM application this mapping applies to.
             For browser applications, this is the real application UUID.
             For mobile applications, this is the nil UUID ``00000000-0000-0000-0000-000000000000`` (wildcard), meaning the ownership applies across all applications.
-        :type application_id: str
+        :type application_id: UUID
 
         :param created_at: Timestamp when the mapping was created.
         :type created_at: datetime

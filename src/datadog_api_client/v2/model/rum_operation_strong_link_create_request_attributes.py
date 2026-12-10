@@ -58,7 +58,7 @@ class RUMOperationStrongLinkCreateRequestAttributes(ModelNormal):
         """
         Attributes for creating a RUM operation link.
 
-        :param application_id: The RUM application ID used when creating a stub operation from ``operation_name``.
+        :param application_id: RUM application ID.
         :type application_id: UUID, optional
 
         :param description: A description of the link.
