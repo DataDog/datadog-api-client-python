@@ -63,6 +63,22 @@ Feature: Bits Security Analyst
     And the response "data.id" is equal to "verdict"
     And the response "data.type" is equal to "investigation_counts"
 
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Count situational knowledge entries returns "Bad Request" response
+    Given operation "GetSecurityAgentSituationalKnowledgeCounts" enabled
+    And new "GetSecurityAgentSituationalKnowledgeCounts" request
+    And request contains "group_by" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Count situational knowledge entries returns "OK" response
+    Given operation "GetSecurityAgentSituationalKnowledgeCounts" enabled
+    And new "GetSecurityAgentSituationalKnowledgeCounts" request
+    And request contains "group_by" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Create a Bits Security Analyst investigation returns "Bad Request" response
     Given operation "CreateSecurityAgentInvestigation" enabled
@@ -105,6 +121,62 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a situational knowledge entry returns "Bad Request" response
+    Given operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And new "CreateSecurityAgentSituationalKnowledge" request
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a situational knowledge entry returns "Conflict" response
+    Given operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And new "CreateSecurityAgentSituationalKnowledge" request
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a situational knowledge entry returns "Created" response
+    Given operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And new "CreateSecurityAgentSituationalKnowledge" request
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "Bad Request" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "Conflict" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "Not Found" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "OK" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
     Given operation "GetSecurityAgentInvestigation" enabled
@@ -127,6 +199,30 @@ Feature: Bits Security Analyst
     Given operation "GetSecurityAgentInvestigation" enabled
     And new "GetSecurityAgentInvestigation" request
     And request contains "investigation_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a situational knowledge entry returns "Bad Request" response
+    Given operation "GetSecurityAgentSituationalKnowledge" enabled
+    And new "GetSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a situational knowledge entry returns "Not Found" response
+    Given operation "GetSecurityAgentSituationalKnowledge" enabled
+    And new "GetSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a situational knowledge entry returns "OK" response
+    Given operation "GetSecurityAgentSituationalKnowledge" enabled
+    And new "GetSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
@@ -163,6 +259,20 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List situational knowledge entries returns "Bad Request" response
+    Given operation "ListSecurityAgentSituationalKnowledge" enabled
+    And new "ListSecurityAgentSituationalKnowledge" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List situational knowledge entries returns "OK" response
+    Given operation "ListSecurityAgentSituationalKnowledge" enabled
+    And new "ListSecurityAgentSituationalKnowledge" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Remove an allowed outreach domain returns "Bad Request" response
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
     And new "RemoveSecurityAgentOutreachPolicyDomain" request
@@ -191,6 +301,42 @@ Feature: Bits Security Analyst
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
     And new "RemoveSecurityAgentOutreachPolicyDomain" request
     And request contains "domain" parameter with value "acme.com"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Bad Request" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Conflict" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Not Found" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "OK" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applicable_datasource": "cloudtrail", "approve": false, "content": "The backup-runner service account logs in from 10.0.0.0/8 every night at 02:00 UTC.", "expected_version": 2, "expiration_time": "2027-01-01T00:00:00Z", "knowledge_source_id": "run-42", "status": "enabled", "tags": ["service:backup-runner"], "title": "Nightly backup job"}, "type": "bits-ai-analyst-situational-knowledge"}}
     When the request is sent
     Then the response status is 200 OK
 

@@ -8,8 +8,27 @@ from typing import Any, Dict, List, Union
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
+    datetime,
     UnsetType,
     unset,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_response import (
+    SecurityAgentSituationalKnowledgeListResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_non_deleted_status import (
+    SecurityAgentSituationalKnowledgeNonDeletedStatus,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_response import (
+    SecurityAgentSituationalKnowledgeResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_request import (
+    SecurityAgentSituationalKnowledgeRequest,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts_response import (
+    SecurityAgentSituationalKnowledgeCountsResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_group_by import (
+    SecurityAgentSituationalKnowledgeGroupBy,
 )
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
@@ -158,6 +177,57 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._create_security_agent_situational_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSituationalKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_situational_knowledge",
+                "operation_id": "create_security_agent_situational_knowledge",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentSituationalKnowledgeRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._delete_security_agent_situational_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSituationalKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}",
+                "operation_id": "delete_security_agent_situational_knowledge",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+                "expected_version": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "expected_version",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_agent_investigation_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentInvestigationResponse,),
@@ -197,6 +267,88 @@ class BitsSecurityAnalystApi:
                 "version": "v2",
             },
             params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_situational_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSituationalKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}",
+                "operation_id": "get_security_agent_situational_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_situational_knowledge_counts_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSituationalKnowledgeCountsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_situational_knowledge/counts",
+                "operation_id": "get_security_agent_situational_knowledge_counts",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "q": {
+                    "openapi_types": (str,),
+                    "attribute": "q",
+                    "location": "query",
+                },
+                "status": {
+                    "openapi_types": (SecurityAgentSituationalKnowledgeNonDeletedStatus,),
+                    "attribute": "status",
+                    "location": "query",
+                },
+                "author_uuid": {
+                    "openapi_types": ([str],),
+                    "attribute": "author_uuid",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "knowledge_id": {
+                    "openapi_types": ([str],),
+                    "attribute": "knowledge_id",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "expires_before": {
+                    "openapi_types": (datetime,),
+                    "attribute": "expires_before",
+                    "location": "query",
+                },
+                "expires_after": {
+                    "openapi_types": (datetime,),
+                    "attribute": "expires_after",
+                    "location": "query",
+                },
+                "group_by": {
+                    "required": True,
+                    "validation": {
+                        "min_items": 1,
+                    },
+                    "openapi_types": ([SecurityAgentSituationalKnowledgeGroupBy],),
+                    "attribute": "group_by",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+            },
             headers_map={
                 "accept": ["application/json"],
             },
@@ -302,6 +454,76 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._list_security_agent_situational_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSituationalKnowledgeListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_situational_knowledge",
+                "operation_id": "list_security_agent_situational_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "q": {
+                    "openapi_types": (str,),
+                    "attribute": "q",
+                    "location": "query",
+                },
+                "status": {
+                    "openapi_types": (SecurityAgentSituationalKnowledgeNonDeletedStatus,),
+                    "attribute": "status",
+                    "location": "query",
+                },
+                "author_uuid": {
+                    "openapi_types": ([str],),
+                    "attribute": "author_uuid",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "knowledge_id": {
+                    "openapi_types": ([str],),
+                    "attribute": "knowledge_id",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "expires_before": {
+                    "openapi_types": (datetime,),
+                    "attribute": "expires_before",
+                    "location": "query",
+                },
+                "expires_after": {
+                    "openapi_types": (datetime,),
+                    "attribute": "expires_after",
+                    "location": "query",
+                },
+                "sort": {
+                    "openapi_types": (str,),
+                    "attribute": "sort",
+                    "location": "query",
+                },
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._remove_security_agent_outreach_policy_domain_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentOutreachPolicyResponse,),
@@ -358,6 +580,32 @@ class BitsSecurityAnalystApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityAgentOutreachRulesUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_situational_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSituationalKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}",
+                "operation_id": "update_security_agent_situational_knowledge",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentSituationalKnowledgeRequest,),
                     "location": "body",
                 },
             },
@@ -502,6 +750,50 @@ class BitsSecurityAnalystApi:
 
         return self._create_security_agent_investigation_endpoint.call_with_http_info(**kwargs)
 
+    def create_security_agent_situational_knowledge(
+        self,
+        body: SecurityAgentSituationalKnowledgeRequest,
+    ) -> SecurityAgentSituationalKnowledgeResponse:
+        """Create a situational knowledge entry.
+
+        Create a situational knowledge entry. The server assigns its ``knowledge_id``. A new entry's ``status`` must be
+        ``enabled`` or ``disabled``.
+
+        :param body: The entry to create.
+        :type body: SecurityAgentSituationalKnowledgeRequest
+        :rtype: SecurityAgentSituationalKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def delete_security_agent_situational_knowledge(
+        self,
+        knowledge_id: str,
+        *,
+        expected_version: Union[int, UnsetType] = unset,
+    ) -> SecurityAgentSituationalKnowledgeResponse:
+        """Delete a situational knowledge entry.
+
+        Delete a situational knowledge entry and return it with status ``deleted``. Deleting a deleted entry changes
+        nothing.
+
+        :param knowledge_id: The ID of the situational knowledge entry.
+        :type knowledge_id: str
+        :param expected_version: The version of the entry the caller reviewed. When set, the request fails with ``409`` if the entry changed
+            since.
+        :type expected_version: int, optional
+        :rtype: SecurityAgentSituationalKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        if expected_version is not unset:
+            kwargs["expected_version"] = expected_version
+
+        return self._delete_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def get_security_agent_investigation(
         self,
         investigation_id: str,
@@ -544,6 +836,81 @@ class BitsSecurityAnalystApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_security_agent_outreach_policy_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_situational_knowledge(
+        self,
+        knowledge_id: str,
+    ) -> SecurityAgentSituationalKnowledgeResponse:
+        """Get a situational knowledge entry.
+
+        Get one situational knowledge entry. Returns ``404`` for an entry the list does not return, such as a deleted
+        entry.
+
+        :param knowledge_id: The ID of the situational knowledge entry.
+        :type knowledge_id: str
+        :rtype: SecurityAgentSituationalKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._get_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_situational_knowledge_counts(
+        self,
+        group_by: List[SecurityAgentSituationalKnowledgeGroupBy],
+        *,
+        q: Union[str, UnsetType] = unset,
+        status: Union[SecurityAgentSituationalKnowledgeNonDeletedStatus, UnsetType] = unset,
+        author_uuid: Union[List[str], UnsetType] = unset,
+        knowledge_id: Union[List[str], UnsetType] = unset,
+        expires_before: Union[datetime, UnsetType] = unset,
+        expires_after: Union[datetime, UnsetType] = unset,
+    ) -> SecurityAgentSituationalKnowledgeCountsResponse:
+        """Count situational knowledge entries.
+
+        Count the organization's situational knowledge entries that match the filters, grouped by the ``group_by``
+        fields. Returns one bucket per combination of the grouped values, at most 50 buckets, largest first.
+
+        :param group_by: The fields to group by. Repeat the parameter to group by several fields.
+        :type group_by: [SecurityAgentSituationalKnowledgeGroupBy]
+        :param q: Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+            typos.
+        :type q: str, optional
+        :param status: Only return entries with this status. When omitted, returns entries of every status except ``deleted``.
+        :type status: SecurityAgentSituationalKnowledgeNonDeletedStatus, optional
+        :param author_uuid: Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+        :type author_uuid: [str], optional
+        :param knowledge_id: Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+            matching entry are left out.
+        :type knowledge_id: [str], optional
+        :param expires_before: Only return entries that expire strictly before this time. Entries that never expire are left out.
+        :type expires_before: datetime, optional
+        :param expires_after: Only return entries that expire at or after this time, and entries that never expire.
+        :type expires_after: datetime, optional
+        :rtype: SecurityAgentSituationalKnowledgeCountsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if q is not unset:
+            kwargs["q"] = q
+
+        if status is not unset:
+            kwargs["status"] = status
+
+        if author_uuid is not unset:
+            kwargs["author_uuid"] = author_uuid
+
+        if knowledge_id is not unset:
+            kwargs["knowledge_id"] = knowledge_id
+
+        if expires_before is not unset:
+            kwargs["expires_before"] = expires_before
+
+        if expires_after is not unset:
+            kwargs["expires_after"] = expires_after
+
+        kwargs["group_by"] = group_by
+
+        return self._get_security_agent_situational_knowledge_counts_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -665,6 +1032,79 @@ class BitsSecurityAnalystApi:
 
         return self._list_security_agent_investigations_endpoint.call_with_http_info(**kwargs)
 
+    def list_security_agent_situational_knowledge(
+        self,
+        *,
+        q: Union[str, UnsetType] = unset,
+        status: Union[SecurityAgentSituationalKnowledgeNonDeletedStatus, UnsetType] = unset,
+        author_uuid: Union[List[str], UnsetType] = unset,
+        knowledge_id: Union[List[str], UnsetType] = unset,
+        expires_before: Union[datetime, UnsetType] = unset,
+        expires_after: Union[datetime, UnsetType] = unset,
+        sort: Union[str, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> SecurityAgentSituationalKnowledgeListResponse:
+        """List situational knowledge entries.
+
+        List the organization's situational knowledge: short notes that Bits Security Analyst reads in the
+        investigations they apply to. Entries are filtered, sorted, and paginated; ``meta.total_count`` is the size of
+        the filtered set. Deleted entries are never returned.
+
+        :param q: Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+            typos.
+        :type q: str, optional
+        :param status: Only return entries with this status. When omitted, returns entries of every status except ``deleted``.
+        :type status: SecurityAgentSituationalKnowledgeNonDeletedStatus, optional
+        :param author_uuid: Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+        :type author_uuid: [str], optional
+        :param knowledge_id: Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+            matching entry are left out.
+        :type knowledge_id: [str], optional
+        :param expires_before: Only return entries that expire strictly before this time. Entries that never expire are left out.
+        :type expires_before: datetime, optional
+        :param expires_after: Only return entries that expire at or after this time, and entries that never expire.
+        :type expires_after: datetime, optional
+        :param sort: Comma-separated sort keys; prefix a key with ``-`` for descending order, like ``status,-modified_at``. Allowed
+            keys: ``modified_at`` , ``created_at`` , ``expiration_time`` , ``status`` , ``author_uuid`` , ``description``. Defaults to
+            ``-modified_at``.
+        :type sort: str, optional
+        :param page_number: The 1-indexed page to return. Defaults to 1.
+        :type page_number: int, optional
+        :param page_size: The maximum number of entries per page. Defaults to 10; values above 50 are capped at 50.
+        :type page_size: int, optional
+        :rtype: SecurityAgentSituationalKnowledgeListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if q is not unset:
+            kwargs["q"] = q
+
+        if status is not unset:
+            kwargs["status"] = status
+
+        if author_uuid is not unset:
+            kwargs["author_uuid"] = author_uuid
+
+        if knowledge_id is not unset:
+            kwargs["knowledge_id"] = knowledge_id
+
+        if expires_before is not unset:
+            kwargs["expires_before"] = expires_before
+
+        if expires_after is not unset:
+            kwargs["expires_after"] = expires_after
+
+        if sort is not unset:
+            kwargs["sort"] = sort
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._list_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def remove_security_agent_outreach_policy_domain(
         self,
         domain: str,
@@ -719,3 +1159,30 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_outreach_policy_rules_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_situational_knowledge(
+        self,
+        knowledge_id: str,
+        body: SecurityAgentSituationalKnowledgeRequest,
+    ) -> SecurityAgentSituationalKnowledgeResponse:
+        """Update a situational knowledge entry.
+
+        Replace a situational knowledge entry with the given fields. Each change increments ``version`` ; sending the
+        current fields again changes nothing.
+
+        To approve an entry Bits Security Analyst suggested (status ``pending_approval`` ), send the reviewed fields
+        with ``approve: true`` , ``status: enabled`` , and the reviewed ``expected_version``. Editing a pending entry also
+        requires ``expected_version``.
+
+        :param knowledge_id: The ID of the situational knowledge entry.
+        :type knowledge_id: str
+        :param body: The new fields of the entry.
+        :type body: SecurityAgentSituationalKnowledgeRequest
+        :rtype: SecurityAgentSituationalKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)

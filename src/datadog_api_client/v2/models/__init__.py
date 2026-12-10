@@ -11905,6 +11905,69 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_request_da
     SecurityAgentOutreachRulesUpdateRequestData,
 )
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_type import SecurityAgentOutreachRulesUpdateType
+from datadog_api_client.v2.model.security_agent_situational_knowledge import SecurityAgentSituationalKnowledge
+from datadog_api_client.v2.model.security_agent_situational_knowledge_attributes import (
+    SecurityAgentSituationalKnowledgeAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_count import (
+    SecurityAgentSituationalKnowledgeCount,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts import (
+    SecurityAgentSituationalKnowledgeCounts,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts_attributes import (
+    SecurityAgentSituationalKnowledgeCountsAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts_meta import (
+    SecurityAgentSituationalKnowledgeCountsMeta,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts_response import (
+    SecurityAgentSituationalKnowledgeCountsResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_counts_type import (
+    SecurityAgentSituationalKnowledgeCountsType,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_entry import (
+    SecurityAgentSituationalKnowledgeEntry,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_group_by import (
+    SecurityAgentSituationalKnowledgeGroupBy,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list import SecurityAgentSituationalKnowledgeList
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_attributes import (
+    SecurityAgentSituationalKnowledgeListAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_meta import (
+    SecurityAgentSituationalKnowledgeListMeta,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_response import (
+    SecurityAgentSituationalKnowledgeListResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_list_type import (
+    SecurityAgentSituationalKnowledgeListType,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_non_deleted_status import (
+    SecurityAgentSituationalKnowledgeNonDeletedStatus,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_request import (
+    SecurityAgentSituationalKnowledgeRequest,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_request_attributes import (
+    SecurityAgentSituationalKnowledgeRequestAttributes,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_request_data import (
+    SecurityAgentSituationalKnowledgeRequestData,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_response import (
+    SecurityAgentSituationalKnowledgeResponse,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_source import (
+    SecurityAgentSituationalKnowledgeSource,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_status import (
+    SecurityAgentSituationalKnowledgeStatus,
+)
+from datadog_api_client.v2.model.security_agent_situational_knowledge_type import SecurityAgentSituationalKnowledgeType
 from datadog_api_client.v2.model.security_automation_rules_links import SecurityAutomationRulesLinks
 from datadog_api_client.v2.model.security_automation_rules_meta import SecurityAutomationRulesMeta
 from datadog_api_client.v2.model.security_automation_rules_page_info import SecurityAutomationRulesPageInfo
@@ -23289,6 +23352,29 @@ __all__ = [
     "SecurityAgentOutreachRulesUpdateRequest",
     "SecurityAgentOutreachRulesUpdateRequestData",
     "SecurityAgentOutreachRulesUpdateType",
+    "SecurityAgentSituationalKnowledge",
+    "SecurityAgentSituationalKnowledgeAttributes",
+    "SecurityAgentSituationalKnowledgeCount",
+    "SecurityAgentSituationalKnowledgeCounts",
+    "SecurityAgentSituationalKnowledgeCountsAttributes",
+    "SecurityAgentSituationalKnowledgeCountsMeta",
+    "SecurityAgentSituationalKnowledgeCountsResponse",
+    "SecurityAgentSituationalKnowledgeCountsType",
+    "SecurityAgentSituationalKnowledgeEntry",
+    "SecurityAgentSituationalKnowledgeGroupBy",
+    "SecurityAgentSituationalKnowledgeList",
+    "SecurityAgentSituationalKnowledgeListAttributes",
+    "SecurityAgentSituationalKnowledgeListMeta",
+    "SecurityAgentSituationalKnowledgeListResponse",
+    "SecurityAgentSituationalKnowledgeListType",
+    "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+    "SecurityAgentSituationalKnowledgeRequest",
+    "SecurityAgentSituationalKnowledgeRequestAttributes",
+    "SecurityAgentSituationalKnowledgeRequestData",
+    "SecurityAgentSituationalKnowledgeResponse",
+    "SecurityAgentSituationalKnowledgeSource",
+    "SecurityAgentSituationalKnowledgeStatus",
+    "SecurityAgentSituationalKnowledgeType",
     "SecurityAutomationRulesLinks",
     "SecurityAutomationRulesMeta",
     "SecurityAutomationRulesPageInfo",
