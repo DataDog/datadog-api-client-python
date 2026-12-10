@@ -2947,6 +2947,12 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityAgentInvestigation": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {

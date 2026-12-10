@@ -894,6 +894,7 @@ class Configuration:
                 "v2.add_stix_threat_intel": False,
                 "v2.add_security_agent_outreach_policy_domain": False,
                 "v2.count_security_agent_investigations": False,
+                "v2.create_security_agent_investigation": False,
                 "v2.get_security_agent_investigation": False,
                 "v2.get_security_agent_outreach_policy": False,
                 "v2.list_security_agent_investigations": False,
