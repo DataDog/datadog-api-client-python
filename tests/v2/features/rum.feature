@@ -121,8 +121,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Delete source maps returns "Bad Request" response
-    Given operation "DeleteSourcemaps" enabled
-    And new "DeleteSourcemaps" request
+    Given new "DeleteSourcemaps" request
     And request contains "mapkind" parameter with value "js"
     And request contains "dry_run" parameter with value true
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -131,8 +130,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Delete source maps returns "Not Found" response
-    Given operation "DeleteSourcemaps" enabled
-    And new "DeleteSourcemaps" request
+    Given new "DeleteSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "dry_run" parameter with value false
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -143,8 +141,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Delete source maps returns "OK" response
-    Given operation "DeleteSourcemaps" enabled
-    And new "DeleteSourcemaps" request
+    Given new "DeleteSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "dry_run" parameter with value true
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -156,23 +153,20 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "Bad Request" response
-    Given operation "GetSourcemaps" enabled
-    And new "GetSourcemaps" request
+    Given new "GetSourcemaps" request
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "Not Found" response
-    Given operation "GetSourcemaps" enabled
-    And new "GetSourcemaps" request
+    Given new "GetSourcemaps" request
     And request contains "debug_id" parameter with value "00000000-0000-4000-8000-000000000001"
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "OK" response
-    Given operation "GetSourcemaps" enabled
-    And new "GetSourcemaps" request
+    Given new "GetSourcemaps" request
     When the request is sent
     Then the response status is 200 OK
 
@@ -225,16 +219,14 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Get service repository information returns "Bad Request" response
-    Given operation "GetServiceRepositoryInfo" enabled
-    And new "GetServiceRepositoryInfo" request
+    Given new "GetServiceRepositoryInfo" request
     And body with value {"data": {"attributes": {"service": "my-web-service"}, "type": "service_repository_info"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/rum-backend
   Scenario: Get service repository information returns "OK" response
-    Given operation "GetServiceRepositoryInfo" enabled
-    And new "GetServiceRepositoryInfo" request
+    Given new "GetServiceRepositoryInfo" request
     And body with value {"data": {"attributes": {"debug_id": "00000000-0000-4000-8000-000000000001"}, "type": "service_repository_info"}}
     When the request is sent
     Then the response status is 200 OK
@@ -259,8 +251,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: List source maps returns "Bad Request" response
-    Given operation "ListSourcemaps" enabled
-    And new "ListSourcemaps" request
+    Given new "ListSourcemaps" request
     And request contains "mapkind" parameter with value "js"
     And request contains "symbol_type" parameter with value "sourcemap"
     When the request is sent
@@ -268,8 +259,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: List source maps returns "OK" response
-    Given operation "ListSourcemaps" enabled
-    And new "ListSourcemaps" request
+    Given new "ListSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "symbol_type" parameter with value "sourcemap"
     And request contains "filter[service]" parameter with value ["my-wasm-app"]
@@ -280,8 +270,7 @@ Feature: RUM
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: List source maps returns "Request Entity Too Large" response
-    Given operation "ListSourcemaps" enabled
-    And new "ListSourcemaps" request
+    Given new "ListSourcemaps" request
     When the request is sent
     Then the response status is 413 Request Entity Too Large
 
@@ -312,8 +301,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Restore source maps returns "Bad Request" response
-    Given operation "RestoreSourcemaps" enabled
-    And new "RestoreSourcemaps" request
+    Given new "RestoreSourcemaps" request
     And request contains "mapkind" parameter with value "js"
     And request contains "dry_run" parameter with value true
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -322,8 +310,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Restore source maps returns "Not Found" response
-    Given operation "RestoreSourcemaps" enabled
-    And new "RestoreSourcemaps" request
+    Given new "RestoreSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "dry_run" parameter with value false
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -334,8 +321,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Restore source maps returns "OK" response
-    Given operation "RestoreSourcemaps" enabled
-    And new "RestoreSourcemaps" request
+    Given new "RestoreSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "dry_run" parameter with value true
     And request contains "symbol_type" parameter with value "sourcemap"
