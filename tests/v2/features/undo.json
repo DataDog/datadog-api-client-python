@@ -148,6 +148,12 @@
       "type": "safe"
     }
   },
+  "AggregateCostRecommendations": {
+    "tag": "Cloud Cost Management",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "AggregateLLMObsExperimentation": {
     "tag": "Agent Observability",
     "undo": {
