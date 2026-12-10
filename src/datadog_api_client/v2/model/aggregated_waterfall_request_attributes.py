@@ -83,7 +83,7 @@ class AggregatedWaterfallRequestAttributes(ModelNormal):
         """
         Attributes for an aggregated waterfall query.
 
-        :param application_id: RUM application ID.
+        :param application_id: The RUM application ID to analyze.
         :type application_id: UUID
 
         :param criteria: Performance criteria to filter view instances by a metric threshold. When criteria are

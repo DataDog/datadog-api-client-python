@@ -14,7 +14,7 @@
       "source": "inline",
       "value": {
         "data": {
-          "id": "abcd1234-0000-0000-abcd-1234abcd5678",
+          "id": "this_id_will_not_match",
           "type": "rum_application_update"
         }
       }
@@ -29,7 +29,7 @@
         "name": "id",
         "required": true,
         "schema": {
-          "format": "uuid",
+          "format": null,
           "ref": null,
           "type": "string"
         },

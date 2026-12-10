@@ -7,9 +7,6 @@ from typing import Any, Dict
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
-from datadog_api_client.model_utils import (
-    UUID,
-)
 from datadog_api_client.v2.model.rum_retention_filters_order_response import RumRetentionFiltersOrderResponse
 from datadog_api_client.v2.model.rum_retention_filters_order_request import RumRetentionFiltersOrderRequest
 from datadog_api_client.v2.model.rum_retention_filters_response import RumRetentionFiltersResponse
@@ -50,7 +47,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -76,7 +73,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -102,7 +99,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -131,7 +128,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -160,7 +157,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -189,7 +186,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -218,7 +215,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -247,7 +244,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -270,7 +267,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -293,7 +290,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -316,7 +313,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -342,7 +339,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -374,7 +371,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -406,7 +403,7 @@ class RumRetentionFiltersApi:
             params_map={
                 "app_id": {
                     "required": True,
-                    "openapi_types": (UUID,),
+                    "openapi_types": (str,),
                     "attribute": "app_id",
                     "location": "path",
                 },
@@ -428,7 +425,7 @@ class RumRetentionFiltersApi:
 
     def create_exclusion_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         body: RumExclusionFilterCreateRequest,
     ) -> RumExclusionFilterResponse:
         """Create a RUM exclusion filter.
@@ -437,7 +434,7 @@ class RumRetentionFiltersApi:
         Returns the created exclusion filter when the request is successful.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param body: The definition of the new RUM exclusion filter.
         :type body: RumExclusionFilterCreateRequest
         :rtype: RumExclusionFilterResponse
@@ -451,7 +448,7 @@ class RumRetentionFiltersApi:
 
     def create_retention_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         body: RumRetentionFilterCreateRequest,
     ) -> RumRetentionFilterResponse:
         """Create a RUM retention filter.
@@ -460,7 +457,7 @@ class RumRetentionFiltersApi:
         Returns RUM retention filter objects from the request body when the request is successful.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param body: The definition of the new RUM retention filter.
         :type body: RumRetentionFilterCreateRequest
         :rtype: RumRetentionFilterResponse
@@ -474,7 +471,7 @@ class RumRetentionFiltersApi:
 
     def delete_exclusion_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         ef_id: str,
     ) -> None:
         """Delete a RUM exclusion filter.
@@ -484,7 +481,7 @@ class RumRetentionFiltersApi:
         attempting to do so returns a ``405 Method Not Allowed`` response.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param ef_id: Exclusion filter ID.
         :type ef_id: str
         :rtype: None
@@ -498,7 +495,7 @@ class RumRetentionFiltersApi:
 
     def delete_retention_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         rf_id: str,
     ) -> None:
         """Delete a RUM retention filter.
@@ -506,7 +503,7 @@ class RumRetentionFiltersApi:
         Delete a RUM retention filter for a RUM application.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param rf_id: Retention filter ID.
         :type rf_id: str
         :rtype: None
@@ -520,7 +517,7 @@ class RumRetentionFiltersApi:
 
     def get_exclusion_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         ef_id: str,
     ) -> RumExclusionFilterResponse:
         """Get a RUM exclusion filter.
@@ -528,7 +525,7 @@ class RumRetentionFiltersApi:
         Get a single exclusion filter for a RUM application.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param ef_id: Exclusion filter ID.
         :type ef_id: str
         :rtype: RumExclusionFilterResponse
@@ -542,7 +539,7 @@ class RumRetentionFiltersApi:
 
     def get_permanent_retention_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         permanent_rf_id: RumPermanentRetentionFilterID,
     ) -> RumPermanentRetentionFilterResponse:
         """Get a permanent RUM retention filter.
@@ -550,7 +547,7 @@ class RumRetentionFiltersApi:
         Get a permanent RUM retention filter for a RUM application by its identifier.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param permanent_rf_id: The identifier of the permanent RUM retention filter.
         :type permanent_rf_id: RumPermanentRetentionFilterID
         :rtype: RumPermanentRetentionFilterResponse
@@ -564,7 +561,7 @@ class RumRetentionFiltersApi:
 
     def get_retention_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         rf_id: str,
     ) -> RumRetentionFilterResponse:
         """Get a RUM retention filter.
@@ -572,7 +569,7 @@ class RumRetentionFiltersApi:
         Get a RUM retention filter for a RUM application.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param rf_id: Retention filter ID.
         :type rf_id: str
         :rtype: RumRetentionFilterResponse
@@ -586,7 +583,7 @@ class RumRetentionFiltersApi:
 
     def list_exclusion_filters(
         self,
-        app_id: UUID,
+        app_id: str,
     ) -> RumExclusionFiltersResponse:
         """Get all RUM exclusion filters.
 
@@ -594,7 +591,7 @@ class RumRetentionFiltersApi:
         The built-in Error Tracking exclusion filter ( ``error_tracking_exclusion_filter`` ) is always returned first.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :rtype: RumExclusionFiltersResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -604,7 +601,7 @@ class RumRetentionFiltersApi:
 
     def list_permanent_retention_filters(
         self,
-        app_id: UUID,
+        app_id: str,
     ) -> RumPermanentRetentionFiltersResponse:
         """Get all permanent RUM retention filters.
 
@@ -613,7 +610,7 @@ class RumRetentionFiltersApi:
         For each filter, the ``editability`` block indicates which cross-product fields can be updated.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :rtype: RumPermanentRetentionFiltersResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -623,14 +620,14 @@ class RumRetentionFiltersApi:
 
     def list_retention_filters(
         self,
-        app_id: UUID,
+        app_id: str,
     ) -> RumRetentionFiltersResponse:
         """Get all RUM retention filters.
 
         Get the list of RUM retention filters for a RUM application.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :rtype: RumRetentionFiltersResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -640,7 +637,7 @@ class RumRetentionFiltersApi:
 
     def order_retention_filters(
         self,
-        app_id: UUID,
+        app_id: str,
         body: RumRetentionFiltersOrderRequest,
     ) -> RumRetentionFiltersOrderResponse:
         """Order RUM retention filters.
@@ -649,7 +646,7 @@ class RumRetentionFiltersApi:
         Returns RUM retention filter objects without attributes from the request body when the request is successful.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param body: The list of RUM retention filter IDs along with their corresponding type to reorder.
         :type body: RumRetentionFiltersOrderRequest
         :rtype: RumRetentionFiltersOrderResponse
@@ -663,7 +660,7 @@ class RumRetentionFiltersApi:
 
     def update_exclusion_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         ef_id: str,
         body: RumExclusionFilterUpdateRequest,
     ) -> RumExclusionFilterResponse:
@@ -675,7 +672,7 @@ class RumRetentionFiltersApi:
         Returns the updated exclusion filter when the request is successful.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param ef_id: Exclusion filter ID.
         :type ef_id: str
         :param body: New definition of the RUM exclusion filter.
@@ -693,7 +690,7 @@ class RumRetentionFiltersApi:
 
     def update_permanent_retention_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         permanent_rf_id: RumPermanentRetentionFilterID,
         body: RumPermanentRetentionFilterUpdateRequest,
     ) -> RumPermanentRetentionFilterResponse:
@@ -704,7 +701,7 @@ class RumRetentionFiltersApi:
         Updating a non-editable field returns a ``400`` response.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param permanent_rf_id: The identifier of the permanent RUM retention filter.
         :type permanent_rf_id: RumPermanentRetentionFilterID
         :param body: New configuration of the permanent RUM retention filter.
@@ -722,7 +719,7 @@ class RumRetentionFiltersApi:
 
     def update_retention_filter(
         self,
-        app_id: UUID,
+        app_id: str,
         rf_id: str,
         body: RumRetentionFilterUpdateRequest,
     ) -> RumRetentionFilterResponse:
@@ -732,7 +729,7 @@ class RumRetentionFiltersApi:
         Returns RUM retention filter objects from the request body when the request is successful.
 
         :param app_id: RUM application ID.
-        :type app_id: UUID
+        :type app_id: str
         :param rf_id: Retention filter ID.
         :type rf_id: str
         :param body: New definition of the RUM retention filter.

@@ -57,7 +57,7 @@ class RumRecoveredSession(ModelNormal):
         """
         Progress for one targeted session.
 
-        :param application_id: RUM application ID.
+        :param application_id: Application UUID.
         :type application_id: UUID
 
         :param error_message: Failure details, if present.

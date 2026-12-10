@@ -10,7 +10,6 @@ from datadog_api_client.model_utils import (
     cached_property,
     unset,
     UnsetType,
-    UUID,
 )
 
 
@@ -27,7 +26,7 @@ class RUMApplicationList(ModelNormal):
 
         return {
             "attributes": (RUMApplicationListAttributes,),
-            "id": (UUID,),
+            "id": (str,),
             "type": (RUMApplicationListType,),
         }
 
@@ -41,7 +40,7 @@ class RUMApplicationList(ModelNormal):
         self_,
         attributes: RUMApplicationListAttributes,
         type: RUMApplicationListType,
-        id: Union[UUID, UnsetType] = unset,
+        id: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -51,7 +50,7 @@ class RUMApplicationList(ModelNormal):
         :type attributes: RUMApplicationListAttributes
 
         :param id: RUM application ID.
-        :type id: UUID, optional
+        :type id: str, optional
 
         :param type: RUM application list type.
         :type type: RUMApplicationListType

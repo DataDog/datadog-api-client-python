@@ -9,12 +9,11 @@ from datadog_api_client.v2.model.snapshot_create_request import SnapshotCreateRe
 from datadog_api_client.v2.model.snapshot_create_request_data import SnapshotCreateRequestData
 from datadog_api_client.v2.model.snapshot_create_request_data_attributes import SnapshotCreateRequestDataAttributes
 from datadog_api_client.v2.model.snapshot_update_request_data_type import SnapshotUpdateRequestDataType
-from uuid import UUID
 
 body = SnapshotCreateRequest(
     data=SnapshotCreateRequestData(
         attributes=SnapshotCreateRequestDataAttributes(
-            application_id=UUID("abcd1234-0000-0000-abcd-1234abcd5678"),
+            application_id="aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb",
             device_type="desktop",
             event_id="11111111-2222-3333-4444-555555555555",
             is_device_type_selected_by_user=False,

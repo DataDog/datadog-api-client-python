@@ -16,7 +16,7 @@ body = RumArchiveConfigUpsertRequest(
             enabled=True,
             retention_days=90,
         ),
-        id=UUID("abcd1234-0000-0000-abcd-1234abcd5678"),
+        id="a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
         type=RumArchiveConfigType.RUM_ARCHIVE_CONFIG,
     ),
 )
@@ -24,6 +24,6 @@ body = RumArchiveConfigUpsertRequest(
 configuration = Configuration()
 with ApiClient(configuration) as api_client:
     api_instance = RUMManagedArchivesApi(api_client)
-    response = api_instance.update_rum_archive_config(app_id=UUID("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"), body=body)
+    response = api_instance.update_rum_archive_config(app_id=UUID("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body=body)
 
     print(response)

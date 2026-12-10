@@ -71,7 +71,7 @@ class RumArchiveSessionAttributes(ModelNormal):
         :param anonymous_id: Session anonymous id, or null when unavailable.
         :type anonymous_id: str, none_type
 
-        :param application_id: RUM application ID.
+        :param application_id: Application UUID.
         :type application_id: UUID
 
         :param country: Session country, or null when unavailable.

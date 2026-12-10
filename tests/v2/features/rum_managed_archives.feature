@@ -14,7 +14,7 @@ Feature: RUM Managed Archives
   Scenario: Create or update an archive configuration returns "Bad Request" response
     Given new "UpdateRUMArchiveConfig" request
     And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_archive_config"}}
+    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "type": "rum_archive_config"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -22,7 +22,7 @@ Feature: RUM Managed Archives
   Scenario: Create or update an archive configuration returns "Not Found" response
     Given new "UpdateRUMArchiveConfig" request
     And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_archive_config"}}
+    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "type": "rum_archive_config"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -30,7 +30,7 @@ Feature: RUM Managed Archives
   Scenario: Create or update an archive configuration returns "OK" response
     Given new "UpdateRUMArchiveConfig" request
     And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_archive_config"}}
+    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", "type": "rum_archive_config"}}
     When the request is sent
     Then the response status is 200 OK
 
