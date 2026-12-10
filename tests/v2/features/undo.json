@@ -9682,6 +9682,12 @@
       "type": "safe"
     }
   },
+  "ListSavedFilters": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListScannedAssetsMetadata": {
     "tag": "Security Monitoring",
     "undo": {

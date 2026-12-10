@@ -2793,6 +2793,9 @@ from datadog_api_client.v2.model.create_ruleset_request_data_attributes_rules_it
     CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems,
 )
 from datadog_api_client.v2.model.create_ruleset_request_data_type import CreateRulesetRequestDataType
+from datadog_api_client.v2.model.create_saved_filter_attributes import CreateSavedFilterAttributes
+from datadog_api_client.v2.model.create_saved_filter_data import CreateSavedFilterData
+from datadog_api_client.v2.model.create_saved_filter_request import CreateSavedFilterRequest
 from datadog_api_client.v2.model.create_service_now_ticket_request_array import CreateServiceNowTicketRequestArray
 from datadog_api_client.v2.model.create_service_now_ticket_request_data import CreateServiceNowTicketRequestData
 from datadog_api_client.v2.model.create_service_now_ticket_request_data_attributes import (
@@ -11627,8 +11630,12 @@ from datadog_api_client.v2.model.saved_filter_permission_denied_data import Save
 from datadog_api_client.v2.model.saved_filter_permission_denied_response import SavedFilterPermissionDeniedResponse
 from datadog_api_client.v2.model.saved_filter_permission_denied_type import SavedFilterPermissionDeniedType
 from datadog_api_client.v2.model.saved_filter_response import SavedFilterResponse
+from datadog_api_client.v2.model.saved_filter_summary_attributes import SavedFilterSummaryAttributes
+from datadog_api_client.v2.model.saved_filter_summary_data import SavedFilterSummaryData
 from datadog_api_client.v2.model.saved_filter_targeting_rule import SavedFilterTargetingRule
 from datadog_api_client.v2.model.saved_filter_targeting_rule_request import SavedFilterTargetingRuleRequest
+from datadog_api_client.v2.model.saved_filters_list_meta import SavedFiltersListMeta
+from datadog_api_client.v2.model.saved_filters_list_response import SavedFiltersListResponse
 from datadog_api_client.v2.model.sca_request import ScaRequest
 from datadog_api_client.v2.model.sca_request_data import ScaRequestData
 from datadog_api_client.v2.model.sca_request_data_attributes import ScaRequestDataAttributes
@@ -17385,6 +17392,9 @@ __all__ = [
     "CreateRulesetRequestDataAttributesRulesItemsReferenceTable",
     "CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems",
     "CreateRulesetRequestDataType",
+    "CreateSavedFilterAttributes",
+    "CreateSavedFilterData",
+    "CreateSavedFilterRequest",
     "CreateServiceNowTicketRequestArray",
     "CreateServiceNowTicketRequestData",
     "CreateServiceNowTicketRequestDataAttributes",
@@ -23169,8 +23179,12 @@ __all__ = [
     "SavedFilterPermissionDeniedResponse",
     "SavedFilterPermissionDeniedType",
     "SavedFilterResponse",
+    "SavedFilterSummaryAttributes",
+    "SavedFilterSummaryData",
     "SavedFilterTargetingRule",
     "SavedFilterTargetingRuleRequest",
+    "SavedFiltersListMeta",
+    "SavedFiltersListResponse",
     "ScaRequest",
     "ScaRequestData",
     "ScaRequestDataAttributes",
