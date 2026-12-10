@@ -16,6 +16,7 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.feature_flag_distribution_channel import FeatureFlagDistributionChannel
+    from datadog_api_client.v2.model.update_feature_flag_staleness_status import UpdateFeatureFlagStalenessStatus
     from datadog_api_client.v2.model.create_variant import CreateVariant
 
 
@@ -32,6 +33,7 @@ class UpdateFeatureFlagAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.feature_flag_distribution_channel import FeatureFlagDistributionChannel
+        from datadog_api_client.v2.model.update_feature_flag_staleness_status import UpdateFeatureFlagStalenessStatus
         from datadog_api_client.v2.model.create_variant import CreateVariant
 
         return {
@@ -40,6 +42,7 @@ class UpdateFeatureFlagAttributes(ModelNormal):
             "json_schema": (str, none_type),
             "name": (str,),
             "require_approval": (bool,),
+            "staleness_status": (UpdateFeatureFlagStalenessStatus,),
             "tags": ([str],),
             "variants": ([CreateVariant],),
         }
@@ -50,6 +53,7 @@ class UpdateFeatureFlagAttributes(ModelNormal):
         "json_schema": "json_schema",
         "name": "name",
         "require_approval": "require_approval",
+        "staleness_status": "staleness_status",
         "tags": "tags",
         "variants": "variants",
     }
@@ -61,6 +65,7 @@ class UpdateFeatureFlagAttributes(ModelNormal):
         json_schema: Union[str, none_type, UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
         require_approval: Union[bool, UnsetType] = unset,
+        staleness_status: Union[UpdateFeatureFlagStalenessStatus, UnsetType] = unset,
         tags: Union[List[str], UnsetType] = unset,
         variants: Union[List[CreateVariant], UnsetType] = unset,
         **kwargs,
@@ -83,6 +88,12 @@ class UpdateFeatureFlagAttributes(ModelNormal):
         :param require_approval: Whether changes to this feature flag require approval. Setting it to ``false`` requires the
             Feature Flag Approvals Override permission.
         :type require_approval: bool, optional
+
+        :param staleness_status: The lifecycle to set. ``ACTIVE`` makes the flag temporary; ``PERMANENT`` excludes it from
+            staleness detection. Either value clears any snooze; omit the field to keep the lifecycle.
+            Do not copy the top-level ``staleness_status`` from a response into this field: that legacy
+            response field is always ``ACTIVE``.
+        :type staleness_status: UpdateFeatureFlagStalenessStatus, optional
 
         :param tags: Tags associated with the feature flag. This field replaces the full set of
             existing tags; omit it to leave tags unchanged, or pass an empty array to
@@ -108,6 +119,8 @@ class UpdateFeatureFlagAttributes(ModelNormal):
             kwargs["name"] = name
         if require_approval is not unset:
             kwargs["require_approval"] = require_approval
+        if staleness_status is not unset:
+            kwargs["staleness_status"] = staleness_status
         if tags is not unset:
             kwargs["tags"] = tags
         if variants is not unset:

@@ -184,6 +184,18 @@
       "type": "idempotent"
     }
   },
+  "ApplyFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
+  "ApproveFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "ArchiveCase": {
     "tag": "Case Management",
     "undo": {
@@ -1535,6 +1547,19 @@
       "parameters": [
         {
           "name": "environment_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "operationId": "DeleteFlagSuggestion",
+      "parameters": [
+        {
+          "name": "suggestion_id",
           "source": "data.id"
         }
       ],
@@ -4164,6 +4189,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteFleetSchedule": {
     "tag": "Fleet Automation",
     "undo": {
@@ -6245,6 +6276,12 @@
   },
   "GetFinding": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetFlagSuggestion": {
+    "tag": "Feature Flags",
     "undo": {
       "type": "safe"
     }
@@ -10414,6 +10451,12 @@
       "type": "unsafe"
     }
   },
+  "RejectFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "RemoveCaseInsights": {
     "tag": "Case Management",
     "undo": {
@@ -11567,6 +11610,12 @@
     }
   },
   "UpdateFeatureFlag": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateFeatureFlagApprovals": {
     "tag": "Feature Flags",
     "undo": {
       "type": "idempotent"
