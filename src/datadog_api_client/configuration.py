@@ -982,7 +982,6 @@ class Configuration:
                 "v2.list_oidc_cloud_auth_persona_mappings": False,
                 "v2.list_oidc_cloud_auth_providers": False,
                 "v2.list_terraform_cloud_auth_persona_mappings": False,
-                "v2.update_aws_cloud_auth_intake_mapping": False,
             }
         )
 

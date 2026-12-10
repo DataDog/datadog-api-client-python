@@ -32,7 +32,7 @@ class RetentionFilterWithoutAttributes(ModelNormal):
 
     def __init__(self_, id: str, type: ApmRetentionFilterType, **kwargs):
         """
-        The retention filter object .
+        The retention filter object.
 
         :param id: The ID of the retention filter.
         :type id: str
