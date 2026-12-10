@@ -14,8 +14,8 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
-    from datadog_api_client.v2.model.synthetics_downtime_frequency import SyntheticsDowntimeFrequency
     from datadog_api_client.v2.model.synthetics_downtime_time_slot_date import SyntheticsDowntimeTimeSlotDate
+    from datadog_api_client.v2.model.synthetics_downtime_frequency import SyntheticsDowntimeFrequency
     from datadog_api_client.v2.model.synthetics_downtime_weekday_position import SyntheticsDowntimeWeekdayPosition
     from datadog_api_client.v2.model.synthetics_downtime_weekday import SyntheticsDowntimeWeekday
 
@@ -23,12 +23,13 @@ if TYPE_CHECKING:
 class SyntheticsDowntimeTimeSlotRecurrenceResponse(ModelNormal):
     @cached_property
     def openapi_types(_):
-        from datadog_api_client.v2.model.synthetics_downtime_frequency import SyntheticsDowntimeFrequency
         from datadog_api_client.v2.model.synthetics_downtime_time_slot_date import SyntheticsDowntimeTimeSlotDate
+        from datadog_api_client.v2.model.synthetics_downtime_frequency import SyntheticsDowntimeFrequency
         from datadog_api_client.v2.model.synthetics_downtime_weekday_position import SyntheticsDowntimeWeekdayPosition
         from datadog_api_client.v2.model.synthetics_downtime_weekday import SyntheticsDowntimeWeekday
 
         return {
+            "end": (SyntheticsDowntimeTimeSlotDate,),
             "frequency": (SyntheticsDowntimeFrequency,),
             "interval": (int,),
             "until": (SyntheticsDowntimeTimeSlotDate,),
@@ -37,6 +38,7 @@ class SyntheticsDowntimeTimeSlotRecurrenceResponse(ModelNormal):
         }
 
     attribute_map = {
+        "end": "end",
         "frequency": "frequency",
         "interval": "interval",
         "until": "until",
@@ -49,12 +51,16 @@ class SyntheticsDowntimeTimeSlotRecurrenceResponse(ModelNormal):
         frequency: SyntheticsDowntimeFrequency,
         interval: int,
         weekdays: List[SyntheticsDowntimeWeekday],
+        end: Union[SyntheticsDowntimeTimeSlotDate, UnsetType] = unset,
         until: Union[SyntheticsDowntimeTimeSlotDate, UnsetType] = unset,
         weekday_positions: Union[List[SyntheticsDowntimeWeekdayPosition], UnsetType] = unset,
         **kwargs,
     ):
         """
         Recurrence settings returned in a Synthetics downtime time slot response.
+
+        :param end: A specific date and time used to define the start or end of a Synthetics downtime time slot.
+        :type end: SyntheticsDowntimeTimeSlotDate, optional
 
         :param frequency: The recurrence frequency of a Synthetics downtime time slot.
         :type frequency: SyntheticsDowntimeFrequency
@@ -71,6 +77,8 @@ class SyntheticsDowntimeTimeSlotRecurrenceResponse(ModelNormal):
         :param weekdays: Days of the week for a Synthetics downtime recurrence schedule.
         :type weekdays: [SyntheticsDowntimeWeekday]
         """
+        if end is not unset:
+            kwargs["end"] = end
         if until is not unset:
             kwargs["until"] = until
         if weekday_positions is not unset:
