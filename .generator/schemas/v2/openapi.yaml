@@ -47112,7 +47112,7 @@ components:
         - findings
       type: object
     DetailedFinding:
-      description: A single finding with with message and resource configuration.
+      description: A single finding with message and resource configuration.
       properties:
         attributes:
           $ref: "#/components/schemas/DetailedFindingAttributes"
@@ -104007,7 +104007,7 @@ components:
           example: sub
           type: string
         issuer_url:
-          description: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+          description: HTTPS issuer URL that must match the token issuer. For `oidc_discovery`, signing keys are located through the issuer discovery document.
           example: https://issuer.example.com
           type: string
         jwks_url:
@@ -104059,7 +104059,7 @@ components:
           example: sub
           type: string
         issuer_url:
-          description: HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+          description: HTTPS issuer URL that must match the token issuer. For `oidc_discovery`, signing keys are located through the issuer discovery document.
           example: https://issuer.example.com
           type: string
         jwks_url:

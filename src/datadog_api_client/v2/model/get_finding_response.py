@@ -32,7 +32,7 @@ class GetFindingResponse(ModelNormal):
         """
         The expected response schema when getting a finding.
 
-        :param data: A single finding with with message and resource configuration.
+        :param data: A single finding with message and resource configuration.
         :type data: DetailedFinding
         """
         super().__init__(kwargs)

@@ -44,7 +44,7 @@ class DetailedFinding(ModelNormal):
         **kwargs,
     ):
         """
-        A single finding with with message and resource configuration.
+        A single finding with message and resource configuration.
 
         :param attributes: The JSON:API attributes of the detailed finding.
         :type attributes: DetailedFindingAttributes, optional
