@@ -19,7 +19,7 @@
           "format": null,
           "items": {
             "format": "uuid",
-            "ref": null,
+            "ref": "RUMApplicationID",
             "type": "string"
           },
           "ref": null,

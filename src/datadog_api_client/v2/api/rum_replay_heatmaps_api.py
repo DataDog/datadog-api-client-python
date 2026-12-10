@@ -10,6 +10,7 @@ from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
     UnsetType,
     unset,
+    UUID,
 )
 from datadog_api_client.v2.model.snapshot_array import SnapshotArray
 from datadog_api_client.v2.model.snapshot import Snapshot
@@ -97,7 +98,7 @@ class RumReplayHeatmapsApi:
                     "location": "query",
                 },
                 "filter_application_id": {
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "filter[application_id]",
                     "location": "query",
                 },
@@ -173,7 +174,7 @@ class RumReplayHeatmapsApi:
         *,
         filter_device_type: Union[str, UnsetType] = unset,
         page_limit: Union[int, UnsetType] = unset,
-        filter_application_id: Union[str, UnsetType] = unset,
+        filter_application_id: Union[UUID, UnsetType] = unset,
     ) -> SnapshotArray:
         """List replay heatmap snapshots.
 
@@ -186,7 +187,7 @@ class RumReplayHeatmapsApi:
         :param page_limit: Maximum number of snapshots to return.
         :type page_limit: int, optional
         :param filter_application_id: Filter by application ID.
-        :type filter_application_id: str, optional
+        :type filter_application_id: UUID, optional
         :rtype: SnapshotArray
         """
         kwargs: Dict[str, Any] = {}

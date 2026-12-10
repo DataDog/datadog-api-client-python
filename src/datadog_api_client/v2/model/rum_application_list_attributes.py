@@ -10,6 +10,7 @@ from datadog_api_client.model_utils import (
     cached_property,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -43,7 +44,7 @@ class RUMApplicationListAttributes(ModelNormal):
             "api_key_id": (int,),
             "apm_rum_flat_sampling_replay_enabled": (bool,),
             "apm_rum_flat_sampling_replay_sample_rate": (float,),
-            "application_id": (str,),
+            "application_id": (UUID,),
             "created_at": (int,),
             "created_by_handle": (str,),
             "disabled_at": (int,),
@@ -95,7 +96,7 @@ class RUMApplicationListAttributes(ModelNormal):
 
     def __init__(
         self_,
-        application_id: str,
+        application_id: UUID,
         created_at: int,
         created_by_handle: str,
         name: str,
@@ -133,8 +134,8 @@ class RUMApplicationListAttributes(ModelNormal):
         :param apm_rum_flat_sampling_replay_sample_rate: Fraction (0 to 1) of APM-correlated RUM sessions with Session Replay when flat sampling is enabled.
         :type apm_rum_flat_sampling_replay_sample_rate: float, optional
 
-        :param application_id: ID of the RUM application.
-        :type application_id: str
+        :param application_id: RUM application ID.
+        :type application_id: UUID
 
         :param created_at: Timestamp in ms of the creation date.
         :type created_at: int
