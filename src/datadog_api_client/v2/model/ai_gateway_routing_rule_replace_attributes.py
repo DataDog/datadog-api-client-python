@@ -16,6 +16,9 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+        AiGatewayRoutingRuleFallbackStatusCode,
+    )
     from datadog_api_client.v2.model.ai_gateway_routing_rule_tier_request import AiGatewayRoutingRuleTierRequest
 
 
@@ -28,12 +31,16 @@ class AiGatewayRoutingRuleReplaceAttributes(ModelNormal):
 
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
+            AiGatewayRoutingRuleFallbackStatusCode,
+        )
         from datadog_api_client.v2.model.ai_gateway_routing_rule_tier_request import AiGatewayRoutingRuleTierRequest
 
         return {
             "description": (str, none_type),
             "display_name": (str, none_type),
             "expected_updated_at": (datetime,),
+            "fallback_status_codes": ([AiGatewayRoutingRuleFallbackStatusCode], none_type),
             "removed_target_ids": ([int],),
             "tiers": ([AiGatewayRoutingRuleTierRequest],),
         }
@@ -42,6 +49,7 @@ class AiGatewayRoutingRuleReplaceAttributes(ModelNormal):
         "description": "description",
         "display_name": "display_name",
         "expected_updated_at": "expected_updated_at",
+        "fallback_status_codes": "fallback_status_codes",
         "removed_target_ids": "removed_target_ids",
         "tiers": "tiers",
     }
@@ -51,6 +59,7 @@ class AiGatewayRoutingRuleReplaceAttributes(ModelNormal):
         description: Union[str, none_type, UnsetType] = unset,
         display_name: Union[str, none_type, UnsetType] = unset,
         expected_updated_at: Union[datetime, UnsetType] = unset,
+        fallback_status_codes: Union[List[AiGatewayRoutingRuleFallbackStatusCode], none_type, UnsetType] = unset,
         removed_target_ids: Union[List[int], UnsetType] = unset,
         tiers: Union[List[AiGatewayRoutingRuleTierRequest], UnsetType] = unset,
         **kwargs,
@@ -69,6 +78,10 @@ class AiGatewayRoutingRuleReplaceAttributes(ModelNormal):
         :param expected_updated_at: Saved route revision. A mismatched value returns 409 without changes.
         :type expected_updated_at: datetime, optional
 
+        :param fallback_status_codes: Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+            Omit it or send null to keep the saved list. Send an empty array to restore the default behavior.
+        :type fallback_status_codes: [AiGatewayRoutingRuleFallbackStatusCode], none_type, optional
+
         :param removed_target_ids: Parent-local saved occurrence IDs explicitly removed from the submitted tiers. IDs must be distinct, belong to this route, and not also be retained.
         :type removed_target_ids: [int], optional
 
@@ -81,6 +94,8 @@ class AiGatewayRoutingRuleReplaceAttributes(ModelNormal):
             kwargs["display_name"] = display_name
         if expected_updated_at is not unset:
             kwargs["expected_updated_at"] = expected_updated_at
+        if fallback_status_codes is not unset:
+            kwargs["fallback_status_codes"] = fallback_status_codes
         if removed_target_ids is not unset:
             kwargs["removed_target_ids"] = removed_target_ids
         if tiers is not unset:
