@@ -105,6 +105,54 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a procedural knowledge entry returns "Bad Request" response
+    Given operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And new "CreateSecurityAgentProceduralKnowledge" request
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a procedural knowledge entry returns "Conflict" response
+    Given operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And new "CreateSecurityAgentProceduralKnowledge" request
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a procedural knowledge entry returns "Created" response
+    Given operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And new "CreateSecurityAgentProceduralKnowledge" request
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a procedural knowledge entry returns "Bad Request" response
+    Given operation "DeleteSecurityAgentProceduralKnowledge" enabled
+    And new "DeleteSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a procedural knowledge entry returns "Not Found" response
+    Given operation "DeleteSecurityAgentProceduralKnowledge" enabled
+    And new "DeleteSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a procedural knowledge entry returns "OK" response
+    Given operation "DeleteSecurityAgentProceduralKnowledge" enabled
+    And new "DeleteSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
     Given operation "GetSecurityAgentInvestigation" enabled
@@ -127,6 +175,30 @@ Feature: Bits Security Analyst
     Given operation "GetSecurityAgentInvestigation" enabled
     And new "GetSecurityAgentInvestigation" request
     And request contains "investigation_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a procedural knowledge entry returns "Bad Request" response
+    Given operation "GetSecurityAgentProceduralKnowledge" enabled
+    And new "GetSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a procedural knowledge entry returns "Not Found" response
+    Given operation "GetSecurityAgentProceduralKnowledge" enabled
+    And new "GetSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a procedural knowledge entry returns "OK" response
+    Given operation "GetSecurityAgentProceduralKnowledge" enabled
+    And new "GetSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
@@ -163,6 +235,20 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List procedural knowledge entries returns "Bad Request" response
+    Given operation "ListSecurityAgentProceduralKnowledge" enabled
+    And new "ListSecurityAgentProceduralKnowledge" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List procedural knowledge entries returns "OK" response
+    Given operation "ListSecurityAgentProceduralKnowledge" enabled
+    And new "ListSecurityAgentProceduralKnowledge" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Remove an allowed outreach domain returns "Bad Request" response
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
     And new "RemoveSecurityAgentOutreachPolicyDomain" request
@@ -191,6 +277,42 @@ Feature: Bits Security Analyst
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
     And new "RemoveSecurityAgentOutreachPolicyDomain" request
     And request contains "domain" parameter with value "acme.com"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Bad Request" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Conflict" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Not Found" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "OK" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "name": "Triage impossible travel", "status": "enabled", "tags": ["source:okta"]}, "type": "bits-ai-analyst-procedural-knowledge"}}
     When the request is sent
     Then the response status is 200 OK
 

@@ -11,6 +11,18 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_list_response import (
+    SecurityAgentProceduralKnowledgeListResponse,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_status import (
+    SecurityAgentProceduralKnowledgeStatus,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_response import (
+    SecurityAgentProceduralKnowledgeResponse,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_request import (
+    SecurityAgentProceduralKnowledgeRequest,
+)
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
 )
@@ -158,6 +170,49 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._create_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_procedural_knowledge",
+                "operation_id": "create_security_agent_procedural_knowledge",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentProceduralKnowledgeRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._delete_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_procedural_knowledge/{knowledge_id}",
+                "operation_id": "delete_security_agent_procedural_knowledge",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_agent_investigation_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentInvestigationResponse,),
@@ -197,6 +252,29 @@ class BitsSecurityAnalystApi:
                 "version": "v2",
             },
             params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_procedural_knowledge/{knowledge_id}",
+                "operation_id": "get_security_agent_procedural_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
             headers_map={
                 "accept": ["application/json"],
             },
@@ -302,6 +380,28 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._list_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_procedural_knowledge",
+                "operation_id": "list_security_agent_procedural_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "status": {
+                    "openapi_types": (SecurityAgentProceduralKnowledgeStatus,),
+                    "attribute": "status",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._remove_security_agent_outreach_policy_domain_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentOutreachPolicyResponse,),
@@ -358,6 +458,32 @@ class BitsSecurityAnalystApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityAgentOutreachRulesUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/analyst_procedural_knowledge/{knowledge_id}",
+                "operation_id": "update_security_agent_procedural_knowledge",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentProceduralKnowledgeRequest,),
                     "location": "body",
                 },
             },
@@ -502,6 +628,43 @@ class BitsSecurityAnalystApi:
 
         return self._create_security_agent_investigation_endpoint.call_with_http_info(**kwargs)
 
+    def create_security_agent_procedural_knowledge(
+        self,
+        body: SecurityAgentProceduralKnowledgeRequest,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Create a procedural knowledge entry.
+
+        Create a procedure. The server assigns its ``knowledge_id``. The name must be unique among the organization's
+        procedures. A procedure without tags applies to every investigation; an organization can have at most 5.
+        ``status`` defaults to ``enabled``.
+
+        :param body: The procedure to create.
+        :type body: SecurityAgentProceduralKnowledgeRequest
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def delete_security_agent_procedural_knowledge(
+        self,
+        knowledge_id: str,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Delete a procedural knowledge entry.
+
+        Delete a procedure and return it with status ``deleted``. Bits Security Analyst stops following it. Deleting
+        a deleted procedure changes nothing.
+
+        :param knowledge_id: The ID of the procedure.
+        :type knowledge_id: str
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._delete_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def get_security_agent_investigation(
         self,
         investigation_id: str,
@@ -544,6 +707,23 @@ class BitsSecurityAnalystApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_security_agent_outreach_policy_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_procedural_knowledge(
+        self,
+        knowledge_id: str,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Get a procedural knowledge entry.
+
+        Get a procedure by its ID. A deleted procedure returns ``404``.
+
+        :param knowledge_id: The ID of the procedure.
+        :type knowledge_id: str
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._get_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -665,6 +845,26 @@ class BitsSecurityAnalystApi:
 
         return self._list_security_agent_investigations_endpoint.call_with_http_info(**kwargs)
 
+    def list_security_agent_procedural_knowledge(
+        self,
+        *,
+        status: Union[SecurityAgentProceduralKnowledgeStatus, UnsetType] = unset,
+    ) -> SecurityAgentProceduralKnowledgeListResponse:
+        """List procedural knowledge entries.
+
+        List the organization's procedural knowledge: step-by-step procedures Bits Security Analyst follows in the
+        investigations whose signal tags match their scope. Deleted procedures are never returned.
+
+        :param status: Only return procedures with this status. When omitted, returns both ``enabled`` and ``disabled``.
+        :type status: SecurityAgentProceduralKnowledgeStatus, optional
+        :rtype: SecurityAgentProceduralKnowledgeListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if status is not unset:
+            kwargs["status"] = status
+
+        return self._list_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def remove_security_agent_outreach_policy_domain(
         self,
         domain: str,
@@ -719,3 +919,26 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_outreach_policy_rules_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_procedural_knowledge(
+        self,
+        knowledge_id: str,
+        body: SecurityAgentProceduralKnowledgeRequest,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Update a procedural knowledge entry.
+
+        Replace a procedure with the given fields. Each change increments ``version`` ; sending the current fields again
+        changes nothing. An omitted ``status`` or ``tags`` keeps its current value; ``tags: []`` removes the scope.
+
+        :param knowledge_id: The ID of the procedure.
+        :type knowledge_id: str
+        :param body: The new fields of the procedure.
+        :type body: SecurityAgentProceduralKnowledgeRequest
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
