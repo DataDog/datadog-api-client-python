@@ -104,7 +104,9 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
         :param team_id: Optional Datadog Team scope.
         :type team_id: UUID, optional
 
-        :param track_existing: Initialize current-period spend from historical priced LLM Observability spans. Defaults to false. Unsupported for template budgets; failures can be retried with an update.
+        :param track_existing: Initialize current-period spend from historical priced LLM Observability spans. For a template budget,
+            each per-value counter is initialized from its own historical spend. Defaults to false. Failures can be
+            retried with an update.
         :type track_existing: bool, optional
 
         :param user_id: Optional user scope.

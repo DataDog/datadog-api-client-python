@@ -39,7 +39,7 @@ class AiGatewayBudgetUpdateData(ModelNormal):
         """
         Data used to update an AI Gateway budget.
 
-        :param attributes: Mutable attributes of an AI Gateway budget.
+        :param attributes: Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
         :type attributes: AiGatewayBudgetUpdateAttributes
 
         :param id: Resource identifier. Must match the budget ID in the path.

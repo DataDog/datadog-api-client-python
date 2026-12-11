@@ -1110,7 +1110,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1119,7 +1119,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1128,7 +1128,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -1275,3 +1275,12 @@ Feature: AI Gateway
     And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "fallback_status_codes": [400], "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Update an AI Gateway budget returns "Conflict" response
+    Given operation "UpdateAiGatewayBudget" enabled
+    And new "UpdateAiGatewayBudget" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
+    When the request is sent
+    Then the response status is 409 Conflict

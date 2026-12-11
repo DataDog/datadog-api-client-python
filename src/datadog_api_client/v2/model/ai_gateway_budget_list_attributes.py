@@ -45,6 +45,7 @@ class AiGatewayBudgetListAttributes(ModelNormal):
             "name": (str,),
             "reporting_summary": (AiGatewayBudgetReportingSummary,),
             "scope_restricted": (bool,),
+            "scope_updated_at": (datetime, none_type),
             "selector": ([AiGatewayBudgetSelectorEntry],),
             "tags": (AiGatewayBudgetTags,),
             "team_id": (UUID,),
@@ -68,6 +69,7 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         "name": "name",
         "reporting_summary": "reporting_summary",
         "scope_restricted": "scope_restricted",
+        "scope_updated_at": "scope_updated_at",
         "selector": "selector",
         "tags": "tags",
         "team_id": "team_id",
@@ -98,6 +100,7 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         window_policy: AiGatewayBudgetWindowPolicy,
         window_start: datetime,
         reporting_summary: Union[AiGatewayBudgetReportingSummary, UnsetType] = unset,
+        scope_updated_at: Union[datetime, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], none_type, UnsetType] = unset,
         team_id: Union[UUID, UnsetType] = unset,
         user_id: Union[UUID, UnsetType] = unset,
@@ -139,6 +142,12 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         :param scope_restricted: Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
         :type scope_restricted: bool
 
+        :param scope_updated_at: Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+            has not changed since the budget was created. Send it back as ``expected_scope_updated_at`` , or send an empty
+            string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+            date type with millisecond precision still matches.
+        :type scope_updated_at: datetime, none_type, optional
+
         :param selector: Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
         :type selector: [AiGatewayBudgetSelectorEntry], none_type, optional
 
@@ -168,6 +177,8 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         """
         if reporting_summary is not unset:
             kwargs["reporting_summary"] = reporting_summary
+        if scope_updated_at is not unset:
+            kwargs["scope_updated_at"] = scope_updated_at
         if selector is not unset:
             kwargs["selector"] = selector
         if team_id is not unset:

@@ -412,10 +412,12 @@ from datadog_api_client.v2.model.ai_gateway_budget_resource import AiGatewayBudg
 from datadog_api_client.v2.model.ai_gateway_budget_response import AiGatewayBudgetResponse
 from datadog_api_client.v2.model.ai_gateway_budget_selector_entry import AiGatewayBudgetSelectorEntry
 from datadog_api_client.v2.model.ai_gateway_budget_tags import AiGatewayBudgetTags
+from datadog_api_client.v2.model.ai_gateway_budget_track_existing_status import AiGatewayBudgetTrackExistingStatus
 from datadog_api_client.v2.model.ai_gateway_budget_type import AiGatewayBudgetType
 from datadog_api_client.v2.model.ai_gateway_budget_update_attributes import AiGatewayBudgetUpdateAttributes
 from datadog_api_client.v2.model.ai_gateway_budget_update_data import AiGatewayBudgetUpdateData
 from datadog_api_client.v2.model.ai_gateway_budget_update_request import AiGatewayBudgetUpdateRequest
+from datadog_api_client.v2.model.ai_gateway_budget_update_tags import AiGatewayBudgetUpdateTags
 from datadog_api_client.v2.model.ai_gateway_budget_window_policy import AiGatewayBudgetWindowPolicy
 from datadog_api_client.v2.model.ai_gateway_capture_configuration_response import AiGatewayCaptureConfigurationResponse
 from datadog_api_client.v2.model.ai_gateway_capture_configuration_response_data import (
@@ -15839,10 +15841,12 @@ __all__ = [
     "AiGatewayBudgetResponse",
     "AiGatewayBudgetSelectorEntry",
     "AiGatewayBudgetTags",
+    "AiGatewayBudgetTrackExistingStatus",
     "AiGatewayBudgetType",
     "AiGatewayBudgetUpdateAttributes",
     "AiGatewayBudgetUpdateData",
     "AiGatewayBudgetUpdateRequest",
+    "AiGatewayBudgetUpdateTags",
     "AiGatewayBudgetWindowPolicy",
     "AiGatewayCaptureConfigurationResponse",
     "AiGatewayCaptureConfigurationResponseData",

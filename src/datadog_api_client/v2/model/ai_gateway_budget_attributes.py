@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
     from datadog_api_client.v2.model.ai_gateway_budget_selector_entry import AiGatewayBudgetSelectorEntry
     from datadog_api_client.v2.model.ai_gateway_budget_tags import AiGatewayBudgetTags
+    from datadog_api_client.v2.model.ai_gateway_budget_track_existing_status import AiGatewayBudgetTrackExistingStatus
     from datadog_api_client.v2.model.ai_gateway_budget_window_policy import AiGatewayBudgetWindowPolicy
 
 
@@ -29,6 +30,9 @@ class AiGatewayBudgetAttributes(ModelNormal):
         from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
         from datadog_api_client.v2.model.ai_gateway_budget_selector_entry import AiGatewayBudgetSelectorEntry
         from datadog_api_client.v2.model.ai_gateway_budget_tags import AiGatewayBudgetTags
+        from datadog_api_client.v2.model.ai_gateway_budget_track_existing_status import (
+            AiGatewayBudgetTrackExistingStatus,
+        )
         from datadog_api_client.v2.model.ai_gateway_budget_window_policy import AiGatewayBudgetWindowPolicy
 
         return {
@@ -40,9 +44,11 @@ class AiGatewayBudgetAttributes(ModelNormal):
             "monitor_id": (int, none_type),
             "name": (str,),
             "scope_restricted": (bool,),
+            "scope_updated_at": (datetime, none_type),
             "selector": ([AiGatewayBudgetSelectorEntry],),
             "tags": (AiGatewayBudgetTags,),
             "team_id": (UUID,),
+            "track_existing_status": (AiGatewayBudgetTrackExistingStatus,),
             "updated_at": (datetime,),
             "user_id": (UUID,),
             "warning_threshold": (float,),
@@ -58,9 +64,11 @@ class AiGatewayBudgetAttributes(ModelNormal):
         "monitor_id": "monitor_id",
         "name": "name",
         "scope_restricted": "scope_restricted",
+        "scope_updated_at": "scope_updated_at",
         "selector": "selector",
         "tags": "tags",
         "team_id": "team_id",
+        "track_existing_status": "track_existing_status",
         "updated_at": "updated_at",
         "user_id": "user_id",
         "warning_threshold": "warning_threshold",
@@ -81,8 +89,10 @@ class AiGatewayBudgetAttributes(ModelNormal):
         updated_at: datetime,
         warning_threshold: float,
         window_policy: AiGatewayBudgetWindowPolicy,
+        scope_updated_at: Union[datetime, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], none_type, UnsetType] = unset,
         team_id: Union[UUID, UnsetType] = unset,
+        track_existing_status: Union[AiGatewayBudgetTrackExistingStatus, UnsetType] = unset,
         user_id: Union[UUID, UnsetType] = unset,
         **kwargs,
     ):
@@ -113,6 +123,12 @@ class AiGatewayBudgetAttributes(ModelNormal):
         :param scope_restricted: Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
         :type scope_restricted: bool
 
+        :param scope_updated_at: Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+            has not changed since the budget was created. Send it back as ``expected_scope_updated_at`` , or send an empty
+            string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+            date type with millisecond precision still matches.
+        :type scope_updated_at: datetime, none_type, optional
+
         :param selector: Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
         :type selector: [AiGatewayBudgetSelectorEntry], none_type, optional
 
@@ -121,6 +137,11 @@ class AiGatewayBudgetAttributes(ModelNormal):
 
         :param team_id: Optional Datadog Team scope.
         :type team_id: UUID, optional
+
+        :param track_existing_status: Result of the ``track_existing`` recount. Present on update responses only when the request sets
+            ``track_existing`` to ``true``. A failed recount leaves the other changes, including a scope change, saved.
+            Retry it with another update.
+        :type track_existing_status: AiGatewayBudgetTrackExistingStatus, optional
 
         :param updated_at: Time when the resource was last updated.
         :type updated_at: datetime
@@ -134,10 +155,14 @@ class AiGatewayBudgetAttributes(ModelNormal):
         :param window_policy: UTC accounting period for a budget.
         :type window_policy: AiGatewayBudgetWindowPolicy
         """
+        if scope_updated_at is not unset:
+            kwargs["scope_updated_at"] = scope_updated_at
         if selector is not unset:
             kwargs["selector"] = selector
         if team_id is not unset:
             kwargs["team_id"] = team_id
+        if track_existing_status is not unset:
+            kwargs["track_existing_status"] = track_existing_status
         if user_id is not unset:
             kwargs["user_id"] = user_id
         super().__init__(kwargs)
