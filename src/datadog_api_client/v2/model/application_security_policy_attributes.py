@@ -99,7 +99,7 @@ class ApplicationSecurityPolicyAttributes(ModelNormal):
         :param scope: The scope of the WAF policy.
         :type scope: [ApplicationSecurityPolicyScope], optional
 
-        :param version: Version of the WAF ruleset maintained by Datadog used by this policy. 0 is the default value.
+        :param version: Version of the WAF ruleset maintained by Datadog used by this policy. ``0`` means the latest release. Responses never return a negative version.
         :type version: int, optional
         """
         if is_default is not unset:
