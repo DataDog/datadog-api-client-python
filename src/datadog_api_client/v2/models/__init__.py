@@ -6929,7 +6929,10 @@ from datadog_api_client.v2.model.jvm_sourcemap_data import JVMSourcemapData
 from datadog_api_client.v2.model.jvm_sourcemap_map_kind import JVMSourcemapMapKind
 from datadog_api_client.v2.model.jira_account_attributes import JiraAccountAttributes
 from datadog_api_client.v2.model.jira_account_data import JiraAccountData
+from datadog_api_client.v2.model.jira_account_external_user_account import JiraAccountExternalUserAccount
+from datadog_api_client.v2.model.jira_account_reference import JiraAccountReference
 from datadog_api_client.v2.model.jira_account_relationship import JiraAccountRelationship
+from datadog_api_client.v2.model.jira_account_status import JiraAccountStatus
 from datadog_api_client.v2.model.jira_account_type import JiraAccountType
 from datadog_api_client.v2.model.jira_accounts_meta import JiraAccountsMeta
 from datadog_api_client.v2.model.jira_accounts_response import JiraAccountsResponse
@@ -20220,7 +20223,10 @@ __all__ = [
     "JVMSourcemapMapKind",
     "JiraAccountAttributes",
     "JiraAccountData",
+    "JiraAccountExternalUserAccount",
+    "JiraAccountReference",
     "JiraAccountRelationship",
+    "JiraAccountStatus",
     "JiraAccountType",
     "JiraAccountsMeta",
     "JiraAccountsResponse",
