@@ -1,0 +1,35 @@
+{
+  "api": "RUMRecovery",
+  "expected_status": 400,
+  "feature": "RUM Recovery",
+  "id": "v2/RUM Recovery/Get recovery request progress returns \"Bad Request\" response",
+  "operation_id": "GetRUMRecoveryRequest",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "request_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "not-a-uuid"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/rum/recover/requests/{request_id}"
+  },
+  "scenario": "Get recovery request progress returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

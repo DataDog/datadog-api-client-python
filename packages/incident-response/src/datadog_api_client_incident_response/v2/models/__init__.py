@@ -1,0 +1,2295 @@
+from datadog_api_client_incident_response.v2.model.api_error_response import APIErrorResponse
+from datadog_api_client_incident_response.v2.model.attachment import Attachment
+from datadog_api_client_incident_response.v2.model.attachment_array import AttachmentArray
+from datadog_api_client_incident_response.v2.model.attachment_data import AttachmentData
+from datadog_api_client_incident_response.v2.model.attachment_data_attributes import AttachmentDataAttributes
+from datadog_api_client_incident_response.v2.model.attachment_data_attributes_attachment import (
+    AttachmentDataAttributesAttachment,
+)
+from datadog_api_client_incident_response.v2.model.attachment_data_attributes_attachment_type import (
+    AttachmentDataAttributesAttachmentType,
+)
+from datadog_api_client_incident_response.v2.model.attachment_data_relationships import AttachmentDataRelationships
+from datadog_api_client_incident_response.v2.model.attachment_included import AttachmentIncluded
+from datadog_api_client_incident_response.v2.model.configured_schedule import ConfiguredSchedule
+from datadog_api_client_incident_response.v2.model.configured_schedule_target import ConfiguredScheduleTarget
+from datadog_api_client_incident_response.v2.model.configured_schedule_target_attributes import (
+    ConfiguredScheduleTargetAttributes,
+)
+from datadog_api_client_incident_response.v2.model.configured_schedule_target_relationships import (
+    ConfiguredScheduleTargetRelationships,
+)
+from datadog_api_client_incident_response.v2.model.configured_schedule_target_relationships_schedule import (
+    ConfiguredScheduleTargetRelationshipsSchedule,
+)
+from datadog_api_client_incident_response.v2.model.configured_schedule_target_type import ConfiguredScheduleTargetType
+from datadog_api_client_incident_response.v2.model.confluence_postmortem_settings import ConfluencePostmortemSettings
+from datadog_api_client_incident_response.v2.model.create_attachment_request import CreateAttachmentRequest
+from datadog_api_client_incident_response.v2.model.create_attachment_request_data import CreateAttachmentRequestData
+from datadog_api_client_incident_response.v2.model.create_attachment_request_data_attributes import (
+    CreateAttachmentRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.create_attachment_request_data_attributes_attachment import (
+    CreateAttachmentRequestDataAttributesAttachment,
+)
+from datadog_api_client_incident_response.v2.model.create_email_notification_channel_config import (
+    CreateEmailNotificationChannelConfig,
+)
+from datadog_api_client_incident_response.v2.model.create_incident_notification_rule_request import (
+    CreateIncidentNotificationRuleRequest,
+)
+from datadog_api_client_incident_response.v2.model.create_incident_notification_template_request import (
+    CreateIncidentNotificationTemplateRequest,
+)
+from datadog_api_client_incident_response.v2.model.create_notification_channel_attributes import (
+    CreateNotificationChannelAttributes,
+)
+from datadog_api_client_incident_response.v2.model.create_notification_channel_config import (
+    CreateNotificationChannelConfig,
+)
+from datadog_api_client_incident_response.v2.model.create_notification_channel_data import CreateNotificationChannelData
+from datadog_api_client_incident_response.v2.model.create_on_call_notification_rule_request import (
+    CreateOnCallNotificationRuleRequest,
+)
+from datadog_api_client_incident_response.v2.model.create_on_call_notification_rule_request_data import (
+    CreateOnCallNotificationRuleRequestData,
+)
+from datadog_api_client_incident_response.v2.model.create_on_call_page_comment_request import (
+    CreateOnCallPageCommentRequest,
+)
+from datadog_api_client_incident_response.v2.model.create_on_call_page_comment_request_attributes import (
+    CreateOnCallPageCommentRequestAttributes,
+)
+from datadog_api_client_incident_response.v2.model.create_on_call_page_comment_request_data import (
+    CreateOnCallPageCommentRequestData,
+)
+from datadog_api_client_incident_response.v2.model.create_override_request_attributes import (
+    CreateOverrideRequestAttributes,
+)
+from datadog_api_client_incident_response.v2.model.create_override_request_data import CreateOverrideRequestData
+from datadog_api_client_incident_response.v2.model.create_override_request_relationships import (
+    CreateOverrideRequestRelationships,
+)
+from datadog_api_client_incident_response.v2.model.create_overrides_request import CreateOverridesRequest
+from datadog_api_client_incident_response.v2.model.create_page_request import CreatePageRequest
+from datadog_api_client_incident_response.v2.model.create_page_request_data import CreatePageRequestData
+from datadog_api_client_incident_response.v2.model.create_page_request_data_attributes import (
+    CreatePageRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.create_page_request_data_attributes_target import (
+    CreatePageRequestDataAttributesTarget,
+)
+from datadog_api_client_incident_response.v2.model.create_page_request_data_type import CreatePageRequestDataType
+from datadog_api_client_incident_response.v2.model.create_page_response import CreatePageResponse
+from datadog_api_client_incident_response.v2.model.create_page_response_data import CreatePageResponseData
+from datadog_api_client_incident_response.v2.model.create_page_response_data_type import CreatePageResponseDataType
+from datadog_api_client_incident_response.v2.model.create_phone_notification_channel_config import (
+    CreatePhoneNotificationChannelConfig,
+)
+from datadog_api_client_incident_response.v2.model.create_user_notification_channel_request import (
+    CreateUserNotificationChannelRequest,
+)
+from datadog_api_client_incident_response.v2.model.data_relationships_teams import DataRelationshipsTeams
+from datadog_api_client_incident_response.v2.model.data_relationships_teams_data_items import (
+    DataRelationshipsTeamsDataItems,
+)
+from datadog_api_client_incident_response.v2.model.data_relationships_teams_data_items_type import (
+    DataRelationshipsTeamsDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.escalation import Escalation
+from datadog_api_client_incident_response.v2.model.escalation_policies import EscalationPolicies
+from datadog_api_client_incident_response.v2.model.escalation_policies_response_meta import (
+    EscalationPoliciesResponseMeta,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policies_response_meta_page import (
+    EscalationPoliciesResponseMetaPage,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy import EscalationPolicy
+from datadog_api_client_incident_response.v2.model.escalation_policy_create_request import EscalationPolicyCreateRequest
+from datadog_api_client_incident_response.v2.model.escalation_policy_create_request_data import (
+    EscalationPolicyCreateRequestData,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_create_request_data_attributes import (
+    EscalationPolicyCreateRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_create_request_data_attributes_steps_items import (
+    EscalationPolicyCreateRequestDataAttributesStepsItems,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_create_request_data_relationships import (
+    EscalationPolicyCreateRequestDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_create_request_data_type import (
+    EscalationPolicyCreateRequestDataType,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_data import EscalationPolicyData
+from datadog_api_client_incident_response.v2.model.escalation_policy_data_attributes import (
+    EscalationPolicyDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_data_relationships import (
+    EscalationPolicyDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_data_relationships_steps import (
+    EscalationPolicyDataRelationshipsSteps,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_data_relationships_steps_data_items import (
+    EscalationPolicyDataRelationshipsStepsDataItems,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_data_relationships_steps_data_items_type import (
+    EscalationPolicyDataRelationshipsStepsDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_data_type import EscalationPolicyDataType
+from datadog_api_client_incident_response.v2.model.escalation_policy_included import EscalationPolicyIncluded
+from datadog_api_client_incident_response.v2.model.escalation_policy_list_item import EscalationPolicyListItem
+from datadog_api_client_incident_response.v2.model.escalation_policy_step import EscalationPolicyStep
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_attributes import (
+    EscalationPolicyStepAttributes,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_attributes_assignment import (
+    EscalationPolicyStepAttributesAssignment,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_relationships import (
+    EscalationPolicyStepRelationships,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_target import EscalationPolicyStepTarget
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_target_config import (
+    EscalationPolicyStepTargetConfig,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_target_config_schedule import (
+    EscalationPolicyStepTargetConfigSchedule,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_target_type import (
+    EscalationPolicyStepTargetType,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_step_type import EscalationPolicyStepType
+from datadog_api_client_incident_response.v2.model.escalation_policy_update_request import EscalationPolicyUpdateRequest
+from datadog_api_client_incident_response.v2.model.escalation_policy_update_request_data import (
+    EscalationPolicyUpdateRequestData,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_update_request_data_attributes import (
+    EscalationPolicyUpdateRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_update_request_data_attributes_steps_items import (
+    EscalationPolicyUpdateRequestDataAttributesStepsItems,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_update_request_data_relationships import (
+    EscalationPolicyUpdateRequestDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_update_request_data_type import (
+    EscalationPolicyUpdateRequestDataType,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_user import EscalationPolicyUser
+from datadog_api_client_incident_response.v2.model.escalation_policy_user_attributes import (
+    EscalationPolicyUserAttributes,
+)
+from datadog_api_client_incident_response.v2.model.escalation_policy_user_type import EscalationPolicyUserType
+from datadog_api_client_incident_response.v2.model.escalation_relationships import EscalationRelationships
+from datadog_api_client_incident_response.v2.model.escalation_relationships_responders import (
+    EscalationRelationshipsResponders,
+)
+from datadog_api_client_incident_response.v2.model.escalation_relationships_responders_data_items import (
+    EscalationRelationshipsRespondersDataItems,
+)
+from datadog_api_client_incident_response.v2.model.escalation_relationships_responders_data_items_type import (
+    EscalationRelationshipsRespondersDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.escalation_target import EscalationTarget
+from datadog_api_client_incident_response.v2.model.escalation_targets import EscalationTargets
+from datadog_api_client_incident_response.v2.model.escalation_type import EscalationType
+from datadog_api_client_incident_response.v2.model.global_incident_settings_attributes_request import (
+    GlobalIncidentSettingsAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.global_incident_settings_attributes_response import (
+    GlobalIncidentSettingsAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.global_incident_settings_data_request import (
+    GlobalIncidentSettingsDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.global_incident_settings_data_response import (
+    GlobalIncidentSettingsDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.global_incident_settings_request import GlobalIncidentSettingsRequest
+from datadog_api_client_incident_response.v2.model.global_incident_settings_response import (
+    GlobalIncidentSettingsResponse,
+)
+from datadog_api_client_incident_response.v2.model.global_incident_settings_type import GlobalIncidentSettingsType
+from datadog_api_client_incident_response.v2.model.google_docs_postmortem_settings import GoogleDocsPostmortemSettings
+from datadog_api_client_incident_response.v2.model.google_meet_configuration_reference import (
+    GoogleMeetConfigurationReference,
+)
+from datadog_api_client_incident_response.v2.model.google_meet_configuration_reference_data import (
+    GoogleMeetConfigurationReferenceData,
+)
+from datadog_api_client_incident_response.v2.model.incident_ai_postmortem_data_attributes_response import (
+    IncidentAIPostmortemDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_ai_postmortem_data_response import (
+    IncidentAIPostmortemDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_ai_postmortem_response import IncidentAIPostmortemResponse
+from datadog_api_client_incident_response.v2.model.incident_ai_postmortem_response_type import (
+    IncidentAIPostmortemResponseType,
+)
+from datadog_api_client_incident_response.v2.model.incident_attachment_type import IncidentAttachmentType
+from datadog_api_client_incident_response.v2.model.incident_configuration_data_attributes_request import (
+    IncidentConfigurationDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_data_attributes_response import (
+    IncidentConfigurationDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_data_request import (
+    IncidentConfigurationDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_data_response import (
+    IncidentConfigurationDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_patch_data_attributes_request import (
+    IncidentConfigurationPatchDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_patch_data_request import (
+    IncidentConfigurationPatchDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_patch_request import (
+    IncidentConfigurationPatchRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_relationships import (
+    IncidentConfigurationRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_configuration_request import IncidentConfigurationRequest
+from datadog_api_client_incident_response.v2.model.incident_configuration_response import IncidentConfigurationResponse
+from datadog_api_client_incident_response.v2.model.incident_configuration_type import IncidentConfigurationType
+from datadog_api_client_incident_response.v2.model.incident_create_attributes import IncidentCreateAttributes
+from datadog_api_client_incident_response.v2.model.incident_create_data import IncidentCreateData
+from datadog_api_client_incident_response.v2.model.incident_create_on_call_page_data_attributes_request import (
+    IncidentCreateOnCallPageDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_on_call_page_data_request import (
+    IncidentCreateOnCallPageDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_on_call_page_request import (
+    IncidentCreateOnCallPageRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_page_from_incident_data_attributes_request import (
+    IncidentCreatePageFromIncidentDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_page_from_incident_data_request import (
+    IncidentCreatePageFromIncidentDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_page_from_incident_request import (
+    IncidentCreatePageFromIncidentRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_page_from_incident_type import (
+    IncidentCreatePageFromIncidentType,
+)
+from datadog_api_client_incident_response.v2.model.incident_create_relationships import IncidentCreateRelationships
+from datadog_api_client_incident_response.v2.model.incident_create_request import IncidentCreateRequest
+from datadog_api_client_incident_response.v2.model.incident_field_attributes import IncidentFieldAttributes
+from datadog_api_client_incident_response.v2.model.incident_field_attributes_multiple_value import (
+    IncidentFieldAttributesMultipleValue,
+)
+from datadog_api_client_incident_response.v2.model.incident_field_attributes_single_value import (
+    IncidentFieldAttributesSingleValue,
+)
+from datadog_api_client_incident_response.v2.model.incident_field_attributes_single_value_type import (
+    IncidentFieldAttributesSingleValueType,
+)
+from datadog_api_client_incident_response.v2.model.incident_field_attributes_value_type import (
+    IncidentFieldAttributesValueType,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_data_attributes_request import (
+    IncidentGoogleChatConfigurationDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_data_attributes_response import (
+    IncidentGoogleChatConfigurationDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_data_request import (
+    IncidentGoogleChatConfigurationDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_data_response import (
+    IncidentGoogleChatConfigurationDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_patch_data_attributes_request import (
+    IncidentGoogleChatConfigurationPatchDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_patch_data_request import (
+    IncidentGoogleChatConfigurationPatchDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_patch_request import (
+    IncidentGoogleChatConfigurationPatchRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_relationships import (
+    IncidentGoogleChatConfigurationRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_relationships_request import (
+    IncidentGoogleChatConfigurationRelationshipsRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_request import (
+    IncidentGoogleChatConfigurationRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_response import (
+    IncidentGoogleChatConfigurationResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_chat_configuration_type import (
+    IncidentGoogleChatConfigurationType,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_data_attributes_request import (
+    IncidentGoogleMeetConfigurationDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_data_attributes_response import (
+    IncidentGoogleMeetConfigurationDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_data_request import (
+    IncidentGoogleMeetConfigurationDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_data_response import (
+    IncidentGoogleMeetConfigurationDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_patch_data_attributes_request import (
+    IncidentGoogleMeetConfigurationPatchDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_patch_data_request import (
+    IncidentGoogleMeetConfigurationPatchDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_patch_request import (
+    IncidentGoogleMeetConfigurationPatchRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_relationships import (
+    IncidentGoogleMeetConfigurationRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_relationships_request import (
+    IncidentGoogleMeetConfigurationRelationshipsRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_request import (
+    IncidentGoogleMeetConfigurationRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_response import (
+    IncidentGoogleMeetConfigurationResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_google_meet_configuration_type import (
+    IncidentGoogleMeetConfigurationType,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_attributes_fields import (
+    IncidentHandleAttributesFields,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_attributes_request import (
+    IncidentHandleAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_attributes_response import (
+    IncidentHandleAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_data_request import IncidentHandleDataRequest
+from datadog_api_client_incident_response.v2.model.incident_handle_data_response import IncidentHandleDataResponse
+from datadog_api_client_incident_response.v2.model.incident_handle_included_item_response import (
+    IncidentHandleIncludedItemResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_relationship import IncidentHandleRelationship
+from datadog_api_client_incident_response.v2.model.incident_handle_relationship_data import (
+    IncidentHandleRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_relationships import IncidentHandleRelationships
+from datadog_api_client_incident_response.v2.model.incident_handle_relationships_request import (
+    IncidentHandleRelationshipsRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_handle_request import IncidentHandleRequest
+from datadog_api_client_incident_response.v2.model.incident_handle_response import IncidentHandleResponse
+from datadog_api_client_incident_response.v2.model.incident_handle_type import IncidentHandleType
+from datadog_api_client_incident_response.v2.model.incident_handles_response import IncidentHandlesResponse
+from datadog_api_client_incident_response.v2.model.incident_impact_attributes import IncidentImpactAttributes
+from datadog_api_client_incident_response.v2.model.incident_impact_create_attributes import (
+    IncidentImpactCreateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_create_data import IncidentImpactCreateData
+from datadog_api_client_incident_response.v2.model.incident_impact_create_request import IncidentImpactCreateRequest
+from datadog_api_client_incident_response.v2.model.incident_impact_field_choice import IncidentImpactFieldChoice
+from datadog_api_client_incident_response.v2.model.incident_impact_field_data_attributes_request import (
+    IncidentImpactFieldDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_field_data_attributes_response import (
+    IncidentImpactFieldDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_field_data_request import (
+    IncidentImpactFieldDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_field_data_response import (
+    IncidentImpactFieldDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_field_relationships import (
+    IncidentImpactFieldRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_field_relationships_request import (
+    IncidentImpactFieldRelationshipsRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_impact_field_request import IncidentImpactFieldRequest
+from datadog_api_client_incident_response.v2.model.incident_impact_field_response import IncidentImpactFieldResponse
+from datadog_api_client_incident_response.v2.model.incident_impact_field_type import IncidentImpactFieldType
+from datadog_api_client_incident_response.v2.model.incident_impact_field_value_type import IncidentImpactFieldValueType
+from datadog_api_client_incident_response.v2.model.incident_impact_fields_object import IncidentImpactFieldsObject
+from datadog_api_client_incident_response.v2.model.incident_impact_fields_response import IncidentImpactFieldsResponse
+from datadog_api_client_incident_response.v2.model.incident_impact_patch_attributes import IncidentImpactPatchAttributes
+from datadog_api_client_incident_response.v2.model.incident_impact_patch_data import IncidentImpactPatchData
+from datadog_api_client_incident_response.v2.model.incident_impact_patch_request import IncidentImpactPatchRequest
+from datadog_api_client_incident_response.v2.model.incident_impact_related_object import IncidentImpactRelatedObject
+from datadog_api_client_incident_response.v2.model.incident_impact_relationships import IncidentImpactRelationships
+from datadog_api_client_incident_response.v2.model.incident_impact_response import IncidentImpactResponse
+from datadog_api_client_incident_response.v2.model.incident_impact_response_data import IncidentImpactResponseData
+from datadog_api_client_incident_response.v2.model.incident_impact_type import IncidentImpactType
+from datadog_api_client_incident_response.v2.model.incident_impacts_response import IncidentImpactsResponse
+from datadog_api_client_incident_response.v2.model.incident_impacts_type import IncidentImpactsType
+from datadog_api_client_incident_response.v2.model.incident_import_field_attributes import IncidentImportFieldAttributes
+from datadog_api_client_incident_response.v2.model.incident_import_field_attributes_multiple_value import (
+    IncidentImportFieldAttributesMultipleValue,
+)
+from datadog_api_client_incident_response.v2.model.incident_import_field_attributes_single_value import (
+    IncidentImportFieldAttributesSingleValue,
+)
+from datadog_api_client_incident_response.v2.model.incident_import_related_object import IncidentImportRelatedObject
+from datadog_api_client_incident_response.v2.model.incident_import_relationships import IncidentImportRelationships
+from datadog_api_client_incident_response.v2.model.incident_import_request import IncidentImportRequest
+from datadog_api_client_incident_response.v2.model.incident_import_request_attributes import (
+    IncidentImportRequestAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_import_request_data import IncidentImportRequestData
+from datadog_api_client_incident_response.v2.model.incident_import_response import IncidentImportResponse
+from datadog_api_client_incident_response.v2.model.incident_import_response_attributes import (
+    IncidentImportResponseAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_import_response_data import IncidentImportResponseData
+from datadog_api_client_incident_response.v2.model.incident_import_response_included_item import (
+    IncidentImportResponseIncludedItem,
+)
+from datadog_api_client_incident_response.v2.model.incident_import_response_relationships import (
+    IncidentImportResponseRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_import_visibility import IncidentImportVisibility
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_attributes import (
+    IncidentIntegrationMetadataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_create_data import (
+    IncidentIntegrationMetadataCreateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_create_request import (
+    IncidentIntegrationMetadataCreateRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_list_response import (
+    IncidentIntegrationMetadataListResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_metadata import (
+    IncidentIntegrationMetadataMetadata,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_patch_data import (
+    IncidentIntegrationMetadataPatchData,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_patch_request import (
+    IncidentIntegrationMetadataPatchRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_response import (
+    IncidentIntegrationMetadataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_response_data import (
+    IncidentIntegrationMetadataResponseData,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_response_included_item import (
+    IncidentIntegrationMetadataResponseIncludedItem,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_metadata_type import (
+    IncidentIntegrationMetadataType,
+)
+from datadog_api_client_incident_response.v2.model.incident_integration_relationships import (
+    IncidentIntegrationRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_non_datadog_creator import IncidentNonDatadogCreator
+from datadog_api_client_incident_response.v2.model.incident_notification_handle import IncidentNotificationHandle
+from datadog_api_client_incident_response.v2.model.incident_notification_rule import IncidentNotificationRule
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_array import IncidentNotificationRuleArray
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_array_meta import (
+    IncidentNotificationRuleArrayMeta,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_array_meta_page import (
+    IncidentNotificationRuleArrayMetaPage,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_attributes import (
+    IncidentNotificationRuleAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_attributes_visibility import (
+    IncidentNotificationRuleAttributesVisibility,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_conditions_items import (
+    IncidentNotificationRuleConditionsItems,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_create_attributes import (
+    IncidentNotificationRuleCreateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_create_attributes_visibility import (
+    IncidentNotificationRuleCreateAttributesVisibility,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_create_data import (
+    IncidentNotificationRuleCreateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_create_data_relationships import (
+    IncidentNotificationRuleCreateDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_included_items import (
+    IncidentNotificationRuleIncludedItems,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_relationships import (
+    IncidentNotificationRuleRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_response_data import (
+    IncidentNotificationRuleResponseData,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_type import IncidentNotificationRuleType
+from datadog_api_client_incident_response.v2.model.incident_notification_rule_update_data import (
+    IncidentNotificationRuleUpdateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template import IncidentNotificationTemplate
+from datadog_api_client_incident_response.v2.model.incident_notification_template_array import (
+    IncidentNotificationTemplateArray,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_array_meta import (
+    IncidentNotificationTemplateArrayMeta,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_array_meta_page import (
+    IncidentNotificationTemplateArrayMetaPage,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_attributes import (
+    IncidentNotificationTemplateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_create_attributes import (
+    IncidentNotificationTemplateCreateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_create_data import (
+    IncidentNotificationTemplateCreateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_create_data_relationships import (
+    IncidentNotificationTemplateCreateDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_included_items import (
+    IncidentNotificationTemplateIncludedItems,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_object import (
+    IncidentNotificationTemplateObject,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_relationships import (
+    IncidentNotificationTemplateRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_response_data import (
+    IncidentNotificationTemplateResponseData,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_type import (
+    IncidentNotificationTemplateType,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_update_attributes import (
+    IncidentNotificationTemplateUpdateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_notification_template_update_data import (
+    IncidentNotificationTemplateUpdateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_on_call_page_data_attributes_request import (
+    IncidentOnCallPageDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_on_call_page_data_request import (
+    IncidentOnCallPageDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_on_call_page_link_request import (
+    IncidentOnCallPageLinkRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_on_call_page_target import IncidentOnCallPageTarget
+from datadog_api_client_incident_response.v2.model.incident_on_call_page_type import IncidentOnCallPageType
+from datadog_api_client_incident_response.v2.model.incident_org_settings_data_attributes_response import (
+    IncidentOrgSettingsDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_org_settings_data_response import (
+    IncidentOrgSettingsDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_org_settings_list_response import (
+    IncidentOrgSettingsListResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_org_settings_meta import IncidentOrgSettingsMeta
+from datadog_api_client_incident_response.v2.model.incident_org_settings_relationships import (
+    IncidentOrgSettingsRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_org_settings_response import IncidentOrgSettingsResponse
+from datadog_api_client_incident_response.v2.model.incident_org_settings_type import IncidentOrgSettingsType
+from datadog_api_client_incident_response.v2.model.incident_page_role_reference import IncidentPageRoleReference
+from datadog_api_client_incident_response.v2.model.incident_page_role_type import IncidentPageRoleType
+from datadog_api_client_incident_response.v2.model.incident_page_target import IncidentPageTarget
+from datadog_api_client_incident_response.v2.model.incident_page_target_type import IncidentPageTargetType
+from datadog_api_client_incident_response.v2.model.incident_page_uuid_data_response import IncidentPageUUIDDataResponse
+from datadog_api_client_incident_response.v2.model.incident_page_uuid_response import IncidentPageUUIDResponse
+from datadog_api_client_incident_response.v2.model.incident_page_uuid_type import IncidentPageUUIDType
+from datadog_api_client_incident_response.v2.model.incident_postmortem_type import IncidentPostmortemType
+from datadog_api_client_incident_response.v2.model.incident_related_object import IncidentRelatedObject
+from datadog_api_client_incident_response.v2.model.incident_responder_data_attributes_response import (
+    IncidentResponderDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_data_request import IncidentResponderDataRequest
+from datadog_api_client_incident_response.v2.model.incident_responder_data_response import IncidentResponderDataResponse
+from datadog_api_client_incident_response.v2.model.incident_responder_included_item import IncidentResponderIncludedItem
+from datadog_api_client_incident_response.v2.model.incident_responder_related_object import (
+    IncidentResponderRelatedObject,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_relationships import (
+    IncidentResponderRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_relationships_request import (
+    IncidentResponderRelationshipsRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_request import IncidentResponderRequest
+from datadog_api_client_incident_response.v2.model.incident_responder_response import IncidentResponderResponse
+from datadog_api_client_incident_response.v2.model.incident_responder_role_assignment_relationship_data import (
+    IncidentResponderRoleAssignmentRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_role_assignments_relationship import (
+    IncidentResponderRoleAssignmentsRelationship,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_type import IncidentResponderType
+from datadog_api_client_incident_response.v2.model.incident_responder_user_relationship import (
+    IncidentResponderUserRelationship,
+)
+from datadog_api_client_incident_response.v2.model.incident_responder_user_relationship_data import (
+    IncidentResponderUserRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.incident_responders_pagination import IncidentRespondersPagination
+from datadog_api_client_incident_response.v2.model.incident_responders_response import IncidentRespondersResponse
+from datadog_api_client_incident_response.v2.model.incident_responders_response_meta import (
+    IncidentRespondersResponseMeta,
+)
+from datadog_api_client_incident_response.v2.model.incident_responders_response_meta_page import (
+    IncidentRespondersResponseMetaPage,
+)
+from datadog_api_client_incident_response.v2.model.incident_responders_type import IncidentRespondersType
+from datadog_api_client_incident_response.v2.model.incident_response import IncidentResponse
+from datadog_api_client_incident_response.v2.model.incident_response_attributes import IncidentResponseAttributes
+from datadog_api_client_incident_response.v2.model.incident_response_data import IncidentResponseData
+from datadog_api_client_incident_response.v2.model.incident_response_included_item import IncidentResponseIncludedItem
+from datadog_api_client_incident_response.v2.model.incident_response_meta import IncidentResponseMeta
+from datadog_api_client_incident_response.v2.model.incident_response_meta_pagination import (
+    IncidentResponseMetaPagination,
+)
+from datadog_api_client_incident_response.v2.model.incident_response_relationships import IncidentResponseRelationships
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_data_attributes_response import (
+    IncidentRoleAssignmentDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_data_response import (
+    IncidentRoleAssignmentDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_relationships_response import (
+    IncidentRoleAssignmentRelationshipsResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_responder_relationship import (
+    IncidentRoleAssignmentResponderRelationship,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_responder_relationship_data import (
+    IncidentRoleAssignmentResponderRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_role_relationship import (
+    IncidentRoleAssignmentRoleRelationship,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_role_relationship_data import (
+    IncidentRoleAssignmentRoleRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.incident_role_assignment_type import IncidentRoleAssignmentType
+from datadog_api_client_incident_response.v2.model.incident_rule_condition import IncidentRuleCondition
+from datadog_api_client_incident_response.v2.model.incident_rule_data_attributes_request import (
+    IncidentRuleDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_rule_data_attributes_response import (
+    IncidentRuleDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_rule_data_request import IncidentRuleDataRequest
+from datadog_api_client_incident_response.v2.model.incident_rule_data_response import IncidentRuleDataResponse
+from datadog_api_client_incident_response.v2.model.incident_rule_execution_type import IncidentRuleExecutionType
+from datadog_api_client_incident_response.v2.model.incident_rule_patch_data_attributes_request import (
+    IncidentRulePatchDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_rule_patch_data_request import IncidentRulePatchDataRequest
+from datadog_api_client_incident_response.v2.model.incident_rule_patch_request import IncidentRulePatchRequest
+from datadog_api_client_incident_response.v2.model.incident_rule_query_condition import IncidentRuleQueryCondition
+from datadog_api_client_incident_response.v2.model.incident_rule_request import IncidentRuleRequest
+from datadog_api_client_incident_response.v2.model.incident_rule_response import IncidentRuleResponse
+from datadog_api_client_incident_response.v2.model.incident_rule_response_type import IncidentRuleResponseType
+from datadog_api_client_incident_response.v2.model.incident_rule_task_id_type import IncidentRuleTaskIDType
+from datadog_api_client_incident_response.v2.model.incident_rule_trigger_type import IncidentRuleTriggerType
+from datadog_api_client_incident_response.v2.model.incident_rule_type import IncidentRuleType
+from datadog_api_client_incident_response.v2.model.incident_rules_response import IncidentRulesResponse
+from datadog_api_client_incident_response.v2.model.incident_search_response import IncidentSearchResponse
+from datadog_api_client_incident_response.v2.model.incident_search_response_attributes import (
+    IncidentSearchResponseAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_data import IncidentSearchResponseData
+from datadog_api_client_incident_response.v2.model.incident_search_response_facets_data import (
+    IncidentSearchResponseFacetsData,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_field_facet_data import (
+    IncidentSearchResponseFieldFacetData,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_incidents_data import (
+    IncidentSearchResponseIncidentsData,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_meta import IncidentSearchResponseMeta
+from datadog_api_client_incident_response.v2.model.incident_search_response_numeric_facet_data import (
+    IncidentSearchResponseNumericFacetData,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_numeric_facet_data_aggregates import (
+    IncidentSearchResponseNumericFacetDataAggregates,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_property_field_facet_data import (
+    IncidentSearchResponsePropertyFieldFacetData,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_response_user_facet_data import (
+    IncidentSearchResponseUserFacetData,
+)
+from datadog_api_client_incident_response.v2.model.incident_search_results_type import IncidentSearchResultsType
+from datadog_api_client_incident_response.v2.model.incident_search_sort_order import IncidentSearchSortOrder
+from datadog_api_client_incident_response.v2.model.incident_service_now_record_data_attributes_request import (
+    IncidentServiceNowRecordDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_service_now_record_data_request import (
+    IncidentServiceNowRecordDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_service_now_record_prompt_type import (
+    IncidentServiceNowRecordPromptType,
+)
+from datadog_api_client_incident_response.v2.model.incident_service_now_record_request import (
+    IncidentServiceNowRecordRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_severity import IncidentSeverity
+from datadog_api_client_incident_response.v2.model.incident_timeline_cell_create_attributes import (
+    IncidentTimelineCellCreateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_timeline_cell_markdown_content_type import (
+    IncidentTimelineCellMarkdownContentType,
+)
+from datadog_api_client_incident_response.v2.model.incident_timeline_cell_markdown_create_attributes import (
+    IncidentTimelineCellMarkdownCreateAttributes,
+)
+from datadog_api_client_incident_response.v2.model.incident_timeline_cell_markdown_create_attributes_content import (
+    IncidentTimelineCellMarkdownCreateAttributesContent,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_data_attributes_request import (
+    IncidentTimestampOverrideDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_data_attributes_response import (
+    IncidentTimestampOverrideDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_data_request import (
+    IncidentTimestampOverrideDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_data_response import (
+    IncidentTimestampOverrideDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_patch_data_attributes_request import (
+    IncidentTimestampOverridePatchDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_patch_data_request import (
+    IncidentTimestampOverridePatchDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_patch_request import (
+    IncidentTimestampOverridePatchRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_relationships import (
+    IncidentTimestampOverrideRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_request import (
+    IncidentTimestampOverrideRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_response import (
+    IncidentTimestampOverrideResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_override_type import IncidentTimestampOverrideType
+from datadog_api_client_incident_response.v2.model.incident_timestamp_overrides_response import (
+    IncidentTimestampOverridesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_timestamp_type import IncidentTimestampType
+from datadog_api_client_incident_response.v2.model.incident_todo_anonymous_assignee import IncidentTodoAnonymousAssignee
+from datadog_api_client_incident_response.v2.model.incident_todo_anonymous_assignee_source import (
+    IncidentTodoAnonymousAssigneeSource,
+)
+from datadog_api_client_incident_response.v2.model.incident_todo_assignee import IncidentTodoAssignee
+from datadog_api_client_incident_response.v2.model.incident_todo_assignee_array import IncidentTodoAssigneeArray
+from datadog_api_client_incident_response.v2.model.incident_todo_attributes import IncidentTodoAttributes
+from datadog_api_client_incident_response.v2.model.incident_todo_create_data import IncidentTodoCreateData
+from datadog_api_client_incident_response.v2.model.incident_todo_create_request import IncidentTodoCreateRequest
+from datadog_api_client_incident_response.v2.model.incident_todo_list_response import IncidentTodoListResponse
+from datadog_api_client_incident_response.v2.model.incident_todo_patch_data import IncidentTodoPatchData
+from datadog_api_client_incident_response.v2.model.incident_todo_patch_request import IncidentTodoPatchRequest
+from datadog_api_client_incident_response.v2.model.incident_todo_relationships import IncidentTodoRelationships
+from datadog_api_client_incident_response.v2.model.incident_todo_response import IncidentTodoResponse
+from datadog_api_client_incident_response.v2.model.incident_todo_response_data import IncidentTodoResponseData
+from datadog_api_client_incident_response.v2.model.incident_todo_response_included_item import (
+    IncidentTodoResponseIncludedItem,
+)
+from datadog_api_client_incident_response.v2.model.incident_todo_type import IncidentTodoType
+from datadog_api_client_incident_response.v2.model.incident_type import IncidentType
+from datadog_api_client_incident_response.v2.model.incident_type_attributes import IncidentTypeAttributes
+from datadog_api_client_incident_response.v2.model.incident_type_configuration import IncidentTypeConfiguration
+from datadog_api_client_incident_response.v2.model.incident_type_create_data import IncidentTypeCreateData
+from datadog_api_client_incident_response.v2.model.incident_type_create_request import IncidentTypeCreateRequest
+from datadog_api_client_incident_response.v2.model.incident_type_list_response import IncidentTypeListResponse
+from datadog_api_client_incident_response.v2.model.incident_type_object import IncidentTypeObject
+from datadog_api_client_incident_response.v2.model.incident_type_patch_data import IncidentTypePatchData
+from datadog_api_client_incident_response.v2.model.incident_type_patch_request import IncidentTypePatchRequest
+from datadog_api_client_incident_response.v2.model.incident_type_relationships import IncidentTypeRelationships
+from datadog_api_client_incident_response.v2.model.incident_type_response import IncidentTypeResponse
+from datadog_api_client_incident_response.v2.model.incident_type_slug_source import IncidentTypeSlugSource
+from datadog_api_client_incident_response.v2.model.incident_type_type import IncidentTypeType
+from datadog_api_client_incident_response.v2.model.incident_type_update_attributes import IncidentTypeUpdateAttributes
+from datadog_api_client_incident_response.v2.model.incident_update_attributes import IncidentUpdateAttributes
+from datadog_api_client_incident_response.v2.model.incident_update_data import IncidentUpdateData
+from datadog_api_client_incident_response.v2.model.incident_update_relationships import IncidentUpdateRelationships
+from datadog_api_client_incident_response.v2.model.incident_update_request import IncidentUpdateRequest
+from datadog_api_client_incident_response.v2.model.incident_user_attributes import IncidentUserAttributes
+from datadog_api_client_incident_response.v2.model.incident_user_data import IncidentUserData
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_attributes_create_request import (
+    IncidentUserDefinedFieldAttributesCreateRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_attributes_response import (
+    IncidentUserDefinedFieldAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_attributes_update_request import (
+    IncidentUserDefinedFieldAttributesUpdateRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_category import (
+    IncidentUserDefinedFieldCategory,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_collected import (
+    IncidentUserDefinedFieldCollected,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_create_data import (
+    IncidentUserDefinedFieldCreateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_create_relationships import (
+    IncidentUserDefinedFieldCreateRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_create_request import (
+    IncidentUserDefinedFieldCreateRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_field_type import (
+    IncidentUserDefinedFieldFieldType,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_list_meta import (
+    IncidentUserDefinedFieldListMeta,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_list_response import (
+    IncidentUserDefinedFieldListResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_metadata import (
+    IncidentUserDefinedFieldMetadata,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_relationships import (
+    IncidentUserDefinedFieldRelationships,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_response import (
+    IncidentUserDefinedFieldResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_response_data import (
+    IncidentUserDefinedFieldResponseData,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_type import IncidentUserDefinedFieldType
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_update_data import (
+    IncidentUserDefinedFieldUpdateData,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_update_request import (
+    IncidentUserDefinedFieldUpdateRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_field_valid_value import (
+    IncidentUserDefinedFieldValidValue,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_data_attributes_request import (
+    IncidentUserDefinedRoleDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_data_attributes_response import (
+    IncidentUserDefinedRoleDataAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_data_request import (
+    IncidentUserDefinedRoleDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_data_response import (
+    IncidentUserDefinedRoleDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_incident_type_relationship import (
+    IncidentUserDefinedRoleIncidentTypeRelationship,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_incident_type_relationship_data import (
+    IncidentUserDefinedRoleIncidentTypeRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_included_item import (
+    IncidentUserDefinedRoleIncludedItem,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_patch_data_attributes_request import (
+    IncidentUserDefinedRolePatchDataAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_patch_data_request import (
+    IncidentUserDefinedRolePatchDataRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_patch_request import (
+    IncidentUserDefinedRolePatchRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_policy import (
+    IncidentUserDefinedRolePolicy,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_relationships_request import (
+    IncidentUserDefinedRoleRelationshipsRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_relationships_response import (
+    IncidentUserDefinedRoleRelationshipsResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_request import (
+    IncidentUserDefinedRoleRequest,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_response import (
+    IncidentUserDefinedRoleResponse,
+)
+from datadog_api_client_incident_response.v2.model.incident_user_defined_role_type import IncidentUserDefinedRoleType
+from datadog_api_client_incident_response.v2.model.incident_user_defined_roles_response import (
+    IncidentUserDefinedRolesResponse,
+)
+from datadog_api_client_incident_response.v2.model.incidents_response import IncidentsResponse
+from datadog_api_client_incident_response.v2.model.jsonapi_error_item import JSONAPIErrorItem
+from datadog_api_client_incident_response.v2.model.jsonapi_error_item_source import JSONAPIErrorItemSource
+from datadog_api_client_incident_response.v2.model.jsonapi_error_response import JSONAPIErrorResponse
+from datadog_api_client_incident_response.v2.model.jira_integration_metadata import JiraIntegrationMetadata
+from datadog_api_client_incident_response.v2.model.jira_integration_metadata_issues_item import (
+    JiraIntegrationMetadataIssuesItem,
+)
+from datadog_api_client_incident_response.v2.model.layer import Layer
+from datadog_api_client_incident_response.v2.model.layer_attributes import LayerAttributes
+from datadog_api_client_incident_response.v2.model.layer_attributes_interval import LayerAttributesInterval
+from datadog_api_client_incident_response.v2.model.layer_relationships import LayerRelationships
+from datadog_api_client_incident_response.v2.model.layer_relationships_members import LayerRelationshipsMembers
+from datadog_api_client_incident_response.v2.model.layer_relationships_members_data_items import (
+    LayerRelationshipsMembersDataItems,
+)
+from datadog_api_client_incident_response.v2.model.layer_relationships_members_data_items_type import (
+    LayerRelationshipsMembersDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.layer_type import LayerType
+from datadog_api_client_incident_response.v2.model.list_notification_channels_response import (
+    ListNotificationChannelsResponse,
+)
+from datadog_api_client_incident_response.v2.model.list_on_call_notification_rules_response import (
+    ListOnCallNotificationRulesResponse,
+)
+from datadog_api_client_incident_response.v2.model.ms_teams_integration_metadata import MSTeamsIntegrationMetadata
+from datadog_api_client_incident_response.v2.model.ms_teams_integration_metadata_teams_item import (
+    MSTeamsIntegrationMetadataTeamsItem,
+)
+from datadog_api_client_incident_response.v2.model.microsoft_teams_configuration_reference import (
+    MicrosoftTeamsConfigurationReference,
+)
+from datadog_api_client_incident_response.v2.model.microsoft_teams_configuration_reference_data import (
+    MicrosoftTeamsConfigurationReferenceData,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel import NotificationChannel
+from datadog_api_client_incident_response.v2.model.notification_channel_attributes import NotificationChannelAttributes
+from datadog_api_client_incident_response.v2.model.notification_channel_config import NotificationChannelConfig
+from datadog_api_client_incident_response.v2.model.notification_channel_data import NotificationChannelData
+from datadog_api_client_incident_response.v2.model.notification_channel_email_config import (
+    NotificationChannelEmailConfig,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel_email_config_type import (
+    NotificationChannelEmailConfigType,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel_email_format_type import (
+    NotificationChannelEmailFormatType,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel_phone_config import (
+    NotificationChannelPhoneConfig,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel_phone_config_type import (
+    NotificationChannelPhoneConfigType,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel_push_config import NotificationChannelPushConfig
+from datadog_api_client_incident_response.v2.model.notification_channel_push_config_type import (
+    NotificationChannelPushConfigType,
+)
+from datadog_api_client_incident_response.v2.model.notification_channel_type import NotificationChannelType
+from datadog_api_client_incident_response.v2.model.nullable_relationship_to_user import NullableRelationshipToUser
+from datadog_api_client_incident_response.v2.model.nullable_relationship_to_user_data import (
+    NullableRelationshipToUserData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule import OnCallNotificationRule
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_attributes import (
+    OnCallNotificationRuleAttributes,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_category import (
+    OnCallNotificationRuleCategory,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_channel_relationship import (
+    OnCallNotificationRuleChannelRelationship,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_channel_relationship_data import (
+    OnCallNotificationRuleChannelRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_channel_settings import (
+    OnCallNotificationRuleChannelSettings,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_data import OnCallNotificationRuleData
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_relationships import (
+    OnCallNotificationRuleRelationships,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_request_attributes import (
+    OnCallNotificationRuleRequestAttributes,
+)
+from datadog_api_client_incident_response.v2.model.on_call_notification_rule_type import OnCallNotificationRuleType
+from datadog_api_client_incident_response.v2.model.on_call_notification_rules_included import (
+    OnCallNotificationRulesIncluded,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_author_relationship import OnCallPageAuthorRelationship
+from datadog_api_client_incident_response.v2.model.on_call_page_author_relationship_data import (
+    OnCallPageAuthorRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_comment_type import OnCallPageCommentType
+from datadog_api_client_incident_response.v2.model.on_call_page_data import OnCallPageData
+from datadog_api_client_incident_response.v2.model.on_call_page_data_attributes import OnCallPageDataAttributes
+from datadog_api_client_incident_response.v2.model.on_call_page_data_relationships import OnCallPageDataRelationships
+from datadog_api_client_incident_response.v2.model.on_call_page_data_type import OnCallPageDataType
+from datadog_api_client_incident_response.v2.model.on_call_page_jira_issue_relationship import (
+    OnCallPageJiraIssueRelationship,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_jira_issue_relationship_data import (
+    OnCallPageJiraIssueRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_jira_issue_type import OnCallPageJiraIssueType
+from datadog_api_client_incident_response.v2.model.on_call_page_link import OnCallPageLink
+from datadog_api_client_incident_response.v2.model.on_call_page_link_attributes import OnCallPageLinkAttributes
+from datadog_api_client_incident_response.v2.model.on_call_page_link_entity_type import OnCallPageLinkEntityType
+from datadog_api_client_incident_response.v2.model.on_call_page_link_relationship_data import (
+    OnCallPageLinkRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_link_relationship_type import (
+    OnCallPageLinkRelationshipType,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_link_type import OnCallPageLinkType
+from datadog_api_client_incident_response.v2.model.on_call_page_links_relationship import OnCallPageLinksRelationship
+from datadog_api_client_incident_response.v2.model.on_call_page_live_call import OnCallPageLiveCall
+from datadog_api_client_incident_response.v2.model.on_call_page_live_call_outcome import OnCallPageLiveCallOutcome
+from datadog_api_client_incident_response.v2.model.on_call_page_live_call_over import OnCallPageLiveCallOver
+from datadog_api_client_incident_response.v2.model.on_call_page_release_origin import OnCallPageReleaseOrigin
+from datadog_api_client_incident_response.v2.model.on_call_page_responders_relationship import (
+    OnCallPageRespondersRelationship,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_response import OnCallPageResponse
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action import OnCallPageScheduledAction
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_attributes import (
+    OnCallPageScheduledActionAttributes,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_attributes_type import (
+    OnCallPageScheduledActionAttributesType,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_relationship import (
+    OnCallPageScheduledActionRelationship,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_relationship_data import (
+    OnCallPageScheduledActionRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_relationships import (
+    OnCallPageScheduledActionRelationships,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_relationships_schedules import (
+    OnCallPageScheduledActionRelationshipsSchedules,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_relationships_schedules_data import (
+    OnCallPageScheduledActionRelationshipsSchedulesData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_relationships_users import (
+    OnCallPageScheduledActionRelationshipsUsers,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_scheduled_action_type import (
+    OnCallPageScheduledActionType,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_service_now_incident_relationship import (
+    OnCallPageServiceNowIncidentRelationship,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_service_now_incident_relationship_data import (
+    OnCallPageServiceNowIncidentRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_service_now_incident_type import (
+    OnCallPageServiceNowIncidentType,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_status import OnCallPageStatus
+from datadog_api_client_incident_response.v2.model.on_call_page_target_relationship import OnCallPageTargetRelationship
+from datadog_api_client_incident_response.v2.model.on_call_page_target_relationship_data import (
+    OnCallPageTargetRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_target_relationship_data_type import (
+    OnCallPageTargetRelationshipDataType,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_target_type import OnCallPageTargetType
+from datadog_api_client_incident_response.v2.model.on_call_page_team_routing_rule_relationship import (
+    OnCallPageTeamRoutingRuleRelationship,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_team_routing_rule_relationship_data import (
+    OnCallPageTeamRoutingRuleRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_page_user_relationship_data import (
+    OnCallPageUserRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.on_call_pages_included import OnCallPagesIncluded
+from datadog_api_client_incident_response.v2.model.on_call_pages_response import OnCallPagesResponse
+from datadog_api_client_incident_response.v2.model.on_call_pages_sort import OnCallPagesSort
+from datadog_api_client_incident_response.v2.model.on_call_phone_notification_rule_method import (
+    OnCallPhoneNotificationRuleMethod,
+)
+from datadog_api_client_incident_response.v2.model.on_call_phone_notification_rule_settings import (
+    OnCallPhoneNotificationRuleSettings,
+)
+from datadog_api_client_incident_response.v2.model.on_call_team_attributes import OnCallTeamAttributes
+from datadog_api_client_incident_response.v2.model.on_call_team_data import OnCallTeamData
+from datadog_api_client_incident_response.v2.model.on_call_team_data_type import OnCallTeamDataType
+from datadog_api_client_incident_response.v2.model.on_call_team_response import OnCallTeamResponse
+from datadog_api_client_incident_response.v2.model.on_call_teams_response import OnCallTeamsResponse
+from datadog_api_client_incident_response.v2.model.organizations_type import OrganizationsType
+from datadog_api_client_incident_response.v2.model.override_attributes import OverrideAttributes
+from datadog_api_client_incident_response.v2.model.override_create_response import OverrideCreateResponse
+from datadog_api_client_incident_response.v2.model.override_data import OverrideData
+from datadog_api_client_incident_response.v2.model.override_data_type import OverrideDataType
+from datadog_api_client_incident_response.v2.model.override_included import OverrideIncluded
+from datadog_api_client_incident_response.v2.model.override_relationships import OverrideRelationships
+from datadog_api_client_incident_response.v2.model.override_relationships_schedule import OverrideRelationshipsSchedule
+from datadog_api_client_incident_response.v2.model.override_relationships_schedule_data import (
+    OverrideRelationshipsScheduleData,
+)
+from datadog_api_client_incident_response.v2.model.override_relationships_schedule_data_type import (
+    OverrideRelationshipsScheduleDataType,
+)
+from datadog_api_client_incident_response.v2.model.override_relationships_user import OverrideRelationshipsUser
+from datadog_api_client_incident_response.v2.model.override_relationships_user_data import OverrideRelationshipsUserData
+from datadog_api_client_incident_response.v2.model.override_relationships_user_data_type import (
+    OverrideRelationshipsUserDataType,
+)
+from datadog_api_client_incident_response.v2.model.overrides import Overrides
+from datadog_api_client_incident_response.v2.model.page_urgency import PageUrgency
+from datadog_api_client_incident_response.v2.model.patch_attachment_request import PatchAttachmentRequest
+from datadog_api_client_incident_response.v2.model.patch_attachment_request_data import PatchAttachmentRequestData
+from datadog_api_client_incident_response.v2.model.patch_attachment_request_data_attributes import (
+    PatchAttachmentRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.patch_attachment_request_data_attributes_attachment import (
+    PatchAttachmentRequestDataAttributesAttachment,
+)
+from datadog_api_client_incident_response.v2.model.patch_incident_notification_template_request import (
+    PatchIncidentNotificationTemplateRequest,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_attachment_request import PostmortemAttachmentRequest
+from datadog_api_client_incident_response.v2.model.postmortem_attachment_request_attributes import (
+    PostmortemAttachmentRequestAttributes,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_attachment_request_data import (
+    PostmortemAttachmentRequestData,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_cell import PostmortemCell
+from datadog_api_client_incident_response.v2.model.postmortem_cell_attributes import PostmortemCellAttributes
+from datadog_api_client_incident_response.v2.model.postmortem_cell_definition import PostmortemCellDefinition
+from datadog_api_client_incident_response.v2.model.postmortem_cell_definition_type import PostmortemCellDefinitionType
+from datadog_api_client_incident_response.v2.model.postmortem_cell_type import PostmortemCellType
+from datadog_api_client_incident_response.v2.model.postmortem_template_attributes_request import (
+    PostmortemTemplateAttributesRequest,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_attributes_response import (
+    PostmortemTemplateAttributesResponse,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_create_relationships import (
+    PostmortemTemplateCreateRelationships,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_data_request import PostmortemTemplateDataRequest
+from datadog_api_client_incident_response.v2.model.postmortem_template_data_response import (
+    PostmortemTemplateDataResponse,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_incident_type_relationship import (
+    PostmortemTemplateIncidentTypeRelationship,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_incident_type_relationship_data import (
+    PostmortemTemplateIncidentTypeRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_location import PostmortemTemplateLocation
+from datadog_api_client_incident_response.v2.model.postmortem_template_request import PostmortemTemplateRequest
+from datadog_api_client_incident_response.v2.model.postmortem_template_response import PostmortemTemplateResponse
+from datadog_api_client_incident_response.v2.model.postmortem_template_response_relationships import (
+    PostmortemTemplateResponseRelationships,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_type import PostmortemTemplateType
+from datadog_api_client_incident_response.v2.model.postmortem_template_user_relationship import (
+    PostmortemTemplateUserRelationship,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_template_user_relationship_data import (
+    PostmortemTemplateUserRelationshipData,
+)
+from datadog_api_client_incident_response.v2.model.postmortem_templates_response import PostmortemTemplatesResponse
+from datadog_api_client_incident_response.v2.model.put_incident_notification_rule_request import (
+    PutIncidentNotificationRuleRequest,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident import RelationshipToIncident
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_attachment import (
+    RelationshipToIncidentAttachment,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_attachment_data import (
+    RelationshipToIncidentAttachmentData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_data import RelationshipToIncidentData
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_impact_data import (
+    RelationshipToIncidentImpactData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_impacts import RelationshipToIncidentImpacts
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_integration_metadata_data import (
+    RelationshipToIncidentIntegrationMetadataData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_integration_metadatas import (
+    RelationshipToIncidentIntegrationMetadatas,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_notification_template import (
+    RelationshipToIncidentNotificationTemplate,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_notification_template_data import (
+    RelationshipToIncidentNotificationTemplateData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_postmortem import (
+    RelationshipToIncidentPostmortem,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_postmortem_data import (
+    RelationshipToIncidentPostmortemData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_responder_data import (
+    RelationshipToIncidentResponderData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_responders import (
+    RelationshipToIncidentResponders,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_type import RelationshipToIncidentType
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_type_data import (
+    RelationshipToIncidentTypeData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_user_defined_field_data import (
+    RelationshipToIncidentUserDefinedFieldData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_incident_user_defined_fields import (
+    RelationshipToIncidentUserDefinedFields,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_organization import RelationshipToOrganization
+from datadog_api_client_incident_response.v2.model.relationship_to_organization_data import (
+    RelationshipToOrganizationData,
+)
+from datadog_api_client_incident_response.v2.model.relationship_to_organizations import RelationshipToOrganizations
+from datadog_api_client_incident_response.v2.model.relationship_to_role_data import RelationshipToRoleData
+from datadog_api_client_incident_response.v2.model.relationship_to_roles import RelationshipToRoles
+from datadog_api_client_incident_response.v2.model.relationship_to_user import RelationshipToUser
+from datadog_api_client_incident_response.v2.model.relationship_to_user_data import RelationshipToUserData
+from datadog_api_client_incident_response.v2.model.relationship_to_users import RelationshipToUsers
+from datadog_api_client_incident_response.v2.model.reroute_on_call_page_request import RerouteOnCallPageRequest
+from datadog_api_client_incident_response.v2.model.reroute_on_call_page_request_data import RerouteOnCallPageRequestData
+from datadog_api_client_incident_response.v2.model.reroute_on_call_page_request_data_attributes import (
+    RerouteOnCallPageRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.reroute_on_call_page_request_data_type import (
+    RerouteOnCallPageRequestDataType,
+)
+from datadog_api_client_incident_response.v2.model.roles_type import RolesType
+from datadog_api_client_incident_response.v2.model.routing_rule import RoutingRule
+from datadog_api_client_incident_response.v2.model.routing_rule_action import RoutingRuleAction
+from datadog_api_client_incident_response.v2.model.routing_rule_attributes import RoutingRuleAttributes
+from datadog_api_client_incident_response.v2.model.routing_rule_escalation_policy_action import (
+    RoutingRuleEscalationPolicyAction,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_escalation_policy_action_support_hours import (
+    RoutingRuleEscalationPolicyActionSupportHours,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_escalation_policy_action_type import (
+    RoutingRuleEscalationPolicyActionType,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_relationships import RoutingRuleRelationships
+from datadog_api_client_incident_response.v2.model.routing_rule_relationships_policy import (
+    RoutingRuleRelationshipsPolicy,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_relationships_policy_data import (
+    RoutingRuleRelationshipsPolicyData,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_relationships_policy_data_type import (
+    RoutingRuleRelationshipsPolicyDataType,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_reroute_to_team_action import (
+    RoutingRuleRerouteToTeamAction,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_reroute_to_team_action_type import (
+    RoutingRuleRerouteToTeamActionType,
+)
+from datadog_api_client_incident_response.v2.model.routing_rule_type import RoutingRuleType
+from datadog_api_client_incident_response.v2.model.schedule import Schedule
+from datadog_api_client_incident_response.v2.model.schedule_create_request import ScheduleCreateRequest
+from datadog_api_client_incident_response.v2.model.schedule_create_request_data import ScheduleCreateRequestData
+from datadog_api_client_incident_response.v2.model.schedule_create_request_data_attributes import (
+    ScheduleCreateRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.schedule_create_request_data_attributes_layers_items import (
+    ScheduleCreateRequestDataAttributesLayersItems,
+)
+from datadog_api_client_incident_response.v2.model.schedule_create_request_data_relationships import (
+    ScheduleCreateRequestDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.schedule_create_request_data_type import (
+    ScheduleCreateRequestDataType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_data import ScheduleData
+from datadog_api_client_incident_response.v2.model.schedule_data_attributes import ScheduleDataAttributes
+from datadog_api_client_incident_response.v2.model.schedule_data_included_item import ScheduleDataIncludedItem
+from datadog_api_client_incident_response.v2.model.schedule_data_relationships import ScheduleDataRelationships
+from datadog_api_client_incident_response.v2.model.schedule_data_relationships_layers import (
+    ScheduleDataRelationshipsLayers,
+)
+from datadog_api_client_incident_response.v2.model.schedule_data_relationships_layers_data_items import (
+    ScheduleDataRelationshipsLayersDataItems,
+)
+from datadog_api_client_incident_response.v2.model.schedule_data_relationships_layers_data_items_type import (
+    ScheduleDataRelationshipsLayersDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_data_type import ScheduleDataType
+from datadog_api_client_incident_response.v2.model.schedule_list_item import ScheduleListItem
+from datadog_api_client_incident_response.v2.model.schedule_list_item_relationships import ScheduleListItemRelationships
+from datadog_api_client_incident_response.v2.model.schedule_member import ScheduleMember
+from datadog_api_client_incident_response.v2.model.schedule_member_relationships import ScheduleMemberRelationships
+from datadog_api_client_incident_response.v2.model.schedule_member_relationships_user import (
+    ScheduleMemberRelationshipsUser,
+)
+from datadog_api_client_incident_response.v2.model.schedule_member_relationships_user_data import (
+    ScheduleMemberRelationshipsUserData,
+)
+from datadog_api_client_incident_response.v2.model.schedule_member_relationships_user_data_type import (
+    ScheduleMemberRelationshipsUserDataType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_member_type import ScheduleMemberType
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data import ScheduleOnCallResponderData
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data_attributes import (
+    ScheduleOnCallResponderDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data_relationships import (
+    ScheduleOnCallResponderDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data_relationships_shifts import (
+    ScheduleOnCallResponderDataRelationshipsShifts,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data_relationships_shifts_data_items import (
+    ScheduleOnCallResponderDataRelationshipsShiftsDataItems,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data_relationships_shifts_data_items_type import (
+    ScheduleOnCallResponderDataRelationshipsShiftsDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responder_data_type import (
+    ScheduleOnCallResponderDataType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders import ScheduleOnCallResponders
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data import ScheduleOnCallRespondersData
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_attributes import (
+    ScheduleOnCallRespondersDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships import (
+    ScheduleOnCallRespondersDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships_responders import (
+    ScheduleOnCallRespondersDataRelationshipsResponders,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships_responders_data_items import (
+    ScheduleOnCallRespondersDataRelationshipsRespondersDataItems,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships_responders_data_items_type import (
+    ScheduleOnCallRespondersDataRelationshipsRespondersDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships_schedule import (
+    ScheduleOnCallRespondersDataRelationshipsSchedule,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships_schedule_data import (
+    ScheduleOnCallRespondersDataRelationshipsScheduleData,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_relationships_schedule_data_type import (
+    ScheduleOnCallRespondersDataRelationshipsScheduleDataType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_data_type import (
+    ScheduleOnCallRespondersDataType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_on_call_responders_included import (
+    ScheduleOnCallRespondersIncluded,
+)
+from datadog_api_client_incident_response.v2.model.schedule_request_data_attributes_layers_items_members_items import (
+    ScheduleRequestDataAttributesLayersItemsMembersItems,
+)
+from datadog_api_client_incident_response.v2.model.schedule_request_data_attributes_layers_items_members_items_user import (
+    ScheduleRequestDataAttributesLayersItemsMembersItemsUser,
+)
+from datadog_api_client_incident_response.v2.model.schedule_target import ScheduleTarget
+from datadog_api_client_incident_response.v2.model.schedule_target_position import ScheduleTargetPosition
+from datadog_api_client_incident_response.v2.model.schedule_target_type import ScheduleTargetType
+from datadog_api_client_incident_response.v2.model.schedule_update_request import ScheduleUpdateRequest
+from datadog_api_client_incident_response.v2.model.schedule_update_request_data import ScheduleUpdateRequestData
+from datadog_api_client_incident_response.v2.model.schedule_update_request_data_attributes import (
+    ScheduleUpdateRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.schedule_update_request_data_attributes_layers_items import (
+    ScheduleUpdateRequestDataAttributesLayersItems,
+)
+from datadog_api_client_incident_response.v2.model.schedule_update_request_data_relationships import (
+    ScheduleUpdateRequestDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.schedule_update_request_data_type import (
+    ScheduleUpdateRequestDataType,
+)
+from datadog_api_client_incident_response.v2.model.schedule_user import ScheduleUser
+from datadog_api_client_incident_response.v2.model.schedule_user_attributes import ScheduleUserAttributes
+from datadog_api_client_incident_response.v2.model.schedule_user_type import ScheduleUserType
+from datadog_api_client_incident_response.v2.model.schedules import Schedules
+from datadog_api_client_incident_response.v2.model.schedules_response_meta import SchedulesResponseMeta
+from datadog_api_client_incident_response.v2.model.schedules_response_meta_page import SchedulesResponseMetaPage
+from datadog_api_client_incident_response.v2.model.send_slack_message_action import SendSlackMessageAction
+from datadog_api_client_incident_response.v2.model.send_slack_message_action_customizable_content import (
+    SendSlackMessageActionCustomizableContent,
+)
+from datadog_api_client_incident_response.v2.model.send_slack_message_action_type import SendSlackMessageActionType
+from datadog_api_client_incident_response.v2.model.send_teams_message_action import SendTeamsMessageAction
+from datadog_api_client_incident_response.v2.model.send_teams_message_action_type import SendTeamsMessageActionType
+from datadog_api_client_incident_response.v2.model.shift import Shift
+from datadog_api_client_incident_response.v2.model.shift_data import ShiftData
+from datadog_api_client_incident_response.v2.model.shift_data_attributes import ShiftDataAttributes
+from datadog_api_client_incident_response.v2.model.shift_data_relationships import ShiftDataRelationships
+from datadog_api_client_incident_response.v2.model.shift_data_relationships_user import ShiftDataRelationshipsUser
+from datadog_api_client_incident_response.v2.model.shift_data_relationships_user_data import (
+    ShiftDataRelationshipsUserData,
+)
+from datadog_api_client_incident_response.v2.model.shift_data_relationships_user_data_type import (
+    ShiftDataRelationshipsUserDataType,
+)
+from datadog_api_client_incident_response.v2.model.shift_data_type import ShiftDataType
+from datadog_api_client_incident_response.v2.model.shift_included import ShiftIncluded
+from datadog_api_client_incident_response.v2.model.slack_integration_metadata import SlackIntegrationMetadata
+from datadog_api_client_incident_response.v2.model.slack_integration_metadata_channel_item import (
+    SlackIntegrationMetadataChannelItem,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders import TeamOnCallResponders
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data import TeamOnCallRespondersData
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships import (
+    TeamOnCallRespondersDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships_escalations import (
+    TeamOnCallRespondersDataRelationshipsEscalations,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships_escalations_data_items import (
+    TeamOnCallRespondersDataRelationshipsEscalationsDataItems,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships_escalations_data_items_type import (
+    TeamOnCallRespondersDataRelationshipsEscalationsDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships_responders import (
+    TeamOnCallRespondersDataRelationshipsResponders,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships_responders_data_items import (
+    TeamOnCallRespondersDataRelationshipsRespondersDataItems,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_relationships_responders_data_items_type import (
+    TeamOnCallRespondersDataRelationshipsRespondersDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_data_type import TeamOnCallRespondersDataType
+from datadog_api_client_incident_response.v2.model.team_on_call_responders_included import TeamOnCallRespondersIncluded
+from datadog_api_client_incident_response.v2.model.team_reference import TeamReference
+from datadog_api_client_incident_response.v2.model.team_reference_attributes import TeamReferenceAttributes
+from datadog_api_client_incident_response.v2.model.team_reference_type import TeamReferenceType
+from datadog_api_client_incident_response.v2.model.team_routing_rules import TeamRoutingRules
+from datadog_api_client_incident_response.v2.model.team_routing_rules_data import TeamRoutingRulesData
+from datadog_api_client_incident_response.v2.model.team_routing_rules_data_relationships import (
+    TeamRoutingRulesDataRelationships,
+)
+from datadog_api_client_incident_response.v2.model.team_routing_rules_data_relationships_rules import (
+    TeamRoutingRulesDataRelationshipsRules,
+)
+from datadog_api_client_incident_response.v2.model.team_routing_rules_data_relationships_rules_data_items import (
+    TeamRoutingRulesDataRelationshipsRulesDataItems,
+)
+from datadog_api_client_incident_response.v2.model.team_routing_rules_data_relationships_rules_data_items_type import (
+    TeamRoutingRulesDataRelationshipsRulesDataItemsType,
+)
+from datadog_api_client_incident_response.v2.model.team_routing_rules_data_type import TeamRoutingRulesDataType
+from datadog_api_client_incident_response.v2.model.team_routing_rules_included import TeamRoutingRulesIncluded
+from datadog_api_client_incident_response.v2.model.team_routing_rules_request import TeamRoutingRulesRequest
+from datadog_api_client_incident_response.v2.model.team_routing_rules_request_data import TeamRoutingRulesRequestData
+from datadog_api_client_incident_response.v2.model.team_routing_rules_request_data_attributes import (
+    TeamRoutingRulesRequestDataAttributes,
+)
+from datadog_api_client_incident_response.v2.model.team_routing_rules_request_data_type import (
+    TeamRoutingRulesRequestDataType,
+)
+from datadog_api_client_incident_response.v2.model.team_routing_rules_request_rule import TeamRoutingRulesRequestRule
+from datadog_api_client_incident_response.v2.model.team_target import TeamTarget
+from datadog_api_client_incident_response.v2.model.team_target_type import TeamTargetType
+from datadog_api_client_incident_response.v2.model.time_restriction import TimeRestriction
+from datadog_api_client_incident_response.v2.model.time_restrictions import TimeRestrictions
+from datadog_api_client_incident_response.v2.model.trigger_workflow_automation_action import (
+    TriggerWorkflowAutomationAction,
+)
+from datadog_api_client_incident_response.v2.model.trigger_workflow_automation_action_type import (
+    TriggerWorkflowAutomationActionType,
+)
+from datadog_api_client_incident_response.v2.model.update_on_call_notification_rule_request import (
+    UpdateOnCallNotificationRuleRequest,
+)
+from datadog_api_client_incident_response.v2.model.update_on_call_notification_rule_request_attributes import (
+    UpdateOnCallNotificationRuleRequestAttributes,
+)
+from datadog_api_client_incident_response.v2.model.update_on_call_notification_rule_request_data import (
+    UpdateOnCallNotificationRuleRequestData,
+)
+from datadog_api_client_incident_response.v2.model.urgency import Urgency
+from datadog_api_client_incident_response.v2.model.user import User
+from datadog_api_client_incident_response.v2.model.user_attributes import UserAttributes
+from datadog_api_client_incident_response.v2.model.user_attributes_status import UserAttributesStatus
+from datadog_api_client_incident_response.v2.model.user_response_relationships import UserResponseRelationships
+from datadog_api_client_incident_response.v2.model.user_target import UserTarget
+from datadog_api_client_incident_response.v2.model.user_target_type import UserTargetType
+from datadog_api_client_incident_response.v2.model.users_type import UsersType
+from datadog_api_client_incident_response.v2.model.weekday import Weekday
+from datadog_api_client_incident_response.v2.model.zoom_configuration_reference import ZoomConfigurationReference
+from datadog_api_client_incident_response.v2.model.zoom_configuration_reference_data import (
+    ZoomConfigurationReferenceData,
+)
+
+__all__ = [
+    "APIErrorResponse",
+    "Attachment",
+    "AttachmentArray",
+    "AttachmentData",
+    "AttachmentDataAttributes",
+    "AttachmentDataAttributesAttachment",
+    "AttachmentDataAttributesAttachmentType",
+    "AttachmentDataRelationships",
+    "AttachmentIncluded",
+    "ConfiguredSchedule",
+    "ConfiguredScheduleTarget",
+    "ConfiguredScheduleTargetAttributes",
+    "ConfiguredScheduleTargetRelationships",
+    "ConfiguredScheduleTargetRelationshipsSchedule",
+    "ConfiguredScheduleTargetType",
+    "ConfluencePostmortemSettings",
+    "CreateAttachmentRequest",
+    "CreateAttachmentRequestData",
+    "CreateAttachmentRequestDataAttributes",
+    "CreateAttachmentRequestDataAttributesAttachment",
+    "CreateEmailNotificationChannelConfig",
+    "CreateIncidentNotificationRuleRequest",
+    "CreateIncidentNotificationTemplateRequest",
+    "CreateNotificationChannelAttributes",
+    "CreateNotificationChannelConfig",
+    "CreateNotificationChannelData",
+    "CreateOnCallNotificationRuleRequest",
+    "CreateOnCallNotificationRuleRequestData",
+    "CreateOnCallPageCommentRequest",
+    "CreateOnCallPageCommentRequestAttributes",
+    "CreateOnCallPageCommentRequestData",
+    "CreateOverrideRequestAttributes",
+    "CreateOverrideRequestData",
+    "CreateOverrideRequestRelationships",
+    "CreateOverridesRequest",
+    "CreatePageRequest",
+    "CreatePageRequestData",
+    "CreatePageRequestDataAttributes",
+    "CreatePageRequestDataAttributesTarget",
+    "CreatePageRequestDataType",
+    "CreatePageResponse",
+    "CreatePageResponseData",
+    "CreatePageResponseDataType",
+    "CreatePhoneNotificationChannelConfig",
+    "CreateUserNotificationChannelRequest",
+    "DataRelationshipsTeams",
+    "DataRelationshipsTeamsDataItems",
+    "DataRelationshipsTeamsDataItemsType",
+    "Escalation",
+    "EscalationPolicies",
+    "EscalationPoliciesResponseMeta",
+    "EscalationPoliciesResponseMetaPage",
+    "EscalationPolicy",
+    "EscalationPolicyCreateRequest",
+    "EscalationPolicyCreateRequestData",
+    "EscalationPolicyCreateRequestDataAttributes",
+    "EscalationPolicyCreateRequestDataAttributesStepsItems",
+    "EscalationPolicyCreateRequestDataRelationships",
+    "EscalationPolicyCreateRequestDataType",
+    "EscalationPolicyData",
+    "EscalationPolicyDataAttributes",
+    "EscalationPolicyDataRelationships",
+    "EscalationPolicyDataRelationshipsSteps",
+    "EscalationPolicyDataRelationshipsStepsDataItems",
+    "EscalationPolicyDataRelationshipsStepsDataItemsType",
+    "EscalationPolicyDataType",
+    "EscalationPolicyIncluded",
+    "EscalationPolicyListItem",
+    "EscalationPolicyStep",
+    "EscalationPolicyStepAttributes",
+    "EscalationPolicyStepAttributesAssignment",
+    "EscalationPolicyStepRelationships",
+    "EscalationPolicyStepTarget",
+    "EscalationPolicyStepTargetConfig",
+    "EscalationPolicyStepTargetConfigSchedule",
+    "EscalationPolicyStepTargetType",
+    "EscalationPolicyStepType",
+    "EscalationPolicyUpdateRequest",
+    "EscalationPolicyUpdateRequestData",
+    "EscalationPolicyUpdateRequestDataAttributes",
+    "EscalationPolicyUpdateRequestDataAttributesStepsItems",
+    "EscalationPolicyUpdateRequestDataRelationships",
+    "EscalationPolicyUpdateRequestDataType",
+    "EscalationPolicyUser",
+    "EscalationPolicyUserAttributes",
+    "EscalationPolicyUserType",
+    "EscalationRelationships",
+    "EscalationRelationshipsResponders",
+    "EscalationRelationshipsRespondersDataItems",
+    "EscalationRelationshipsRespondersDataItemsType",
+    "EscalationTarget",
+    "EscalationTargets",
+    "EscalationType",
+    "GlobalIncidentSettingsAttributesRequest",
+    "GlobalIncidentSettingsAttributesResponse",
+    "GlobalIncidentSettingsDataRequest",
+    "GlobalIncidentSettingsDataResponse",
+    "GlobalIncidentSettingsRequest",
+    "GlobalIncidentSettingsResponse",
+    "GlobalIncidentSettingsType",
+    "GoogleDocsPostmortemSettings",
+    "GoogleMeetConfigurationReference",
+    "GoogleMeetConfigurationReferenceData",
+    "IncidentAIPostmortemDataAttributesResponse",
+    "IncidentAIPostmortemDataResponse",
+    "IncidentAIPostmortemResponse",
+    "IncidentAIPostmortemResponseType",
+    "IncidentAttachmentType",
+    "IncidentConfigurationDataAttributesRequest",
+    "IncidentConfigurationDataAttributesResponse",
+    "IncidentConfigurationDataRequest",
+    "IncidentConfigurationDataResponse",
+    "IncidentConfigurationPatchDataAttributesRequest",
+    "IncidentConfigurationPatchDataRequest",
+    "IncidentConfigurationPatchRequest",
+    "IncidentConfigurationRelationships",
+    "IncidentConfigurationRequest",
+    "IncidentConfigurationResponse",
+    "IncidentConfigurationType",
+    "IncidentCreateAttributes",
+    "IncidentCreateData",
+    "IncidentCreateOnCallPageDataAttributesRequest",
+    "IncidentCreateOnCallPageDataRequest",
+    "IncidentCreateOnCallPageRequest",
+    "IncidentCreatePageFromIncidentDataAttributesRequest",
+    "IncidentCreatePageFromIncidentDataRequest",
+    "IncidentCreatePageFromIncidentRequest",
+    "IncidentCreatePageFromIncidentType",
+    "IncidentCreateRelationships",
+    "IncidentCreateRequest",
+    "IncidentFieldAttributes",
+    "IncidentFieldAttributesMultipleValue",
+    "IncidentFieldAttributesSingleValue",
+    "IncidentFieldAttributesSingleValueType",
+    "IncidentFieldAttributesValueType",
+    "IncidentGoogleChatConfigurationDataAttributesRequest",
+    "IncidentGoogleChatConfigurationDataAttributesResponse",
+    "IncidentGoogleChatConfigurationDataRequest",
+    "IncidentGoogleChatConfigurationDataResponse",
+    "IncidentGoogleChatConfigurationPatchDataAttributesRequest",
+    "IncidentGoogleChatConfigurationPatchDataRequest",
+    "IncidentGoogleChatConfigurationPatchRequest",
+    "IncidentGoogleChatConfigurationRelationships",
+    "IncidentGoogleChatConfigurationRelationshipsRequest",
+    "IncidentGoogleChatConfigurationRequest",
+    "IncidentGoogleChatConfigurationResponse",
+    "IncidentGoogleChatConfigurationType",
+    "IncidentGoogleMeetConfigurationDataAttributesRequest",
+    "IncidentGoogleMeetConfigurationDataAttributesResponse",
+    "IncidentGoogleMeetConfigurationDataRequest",
+    "IncidentGoogleMeetConfigurationDataResponse",
+    "IncidentGoogleMeetConfigurationPatchDataAttributesRequest",
+    "IncidentGoogleMeetConfigurationPatchDataRequest",
+    "IncidentGoogleMeetConfigurationPatchRequest",
+    "IncidentGoogleMeetConfigurationRelationships",
+    "IncidentGoogleMeetConfigurationRelationshipsRequest",
+    "IncidentGoogleMeetConfigurationRequest",
+    "IncidentGoogleMeetConfigurationResponse",
+    "IncidentGoogleMeetConfigurationType",
+    "IncidentHandleAttributesFields",
+    "IncidentHandleAttributesRequest",
+    "IncidentHandleAttributesResponse",
+    "IncidentHandleDataRequest",
+    "IncidentHandleDataResponse",
+    "IncidentHandleIncludedItemResponse",
+    "IncidentHandleRelationship",
+    "IncidentHandleRelationshipData",
+    "IncidentHandleRelationships",
+    "IncidentHandleRelationshipsRequest",
+    "IncidentHandleRequest",
+    "IncidentHandleResponse",
+    "IncidentHandleType",
+    "IncidentHandlesResponse",
+    "IncidentImpactAttributes",
+    "IncidentImpactCreateAttributes",
+    "IncidentImpactCreateData",
+    "IncidentImpactCreateRequest",
+    "IncidentImpactFieldChoice",
+    "IncidentImpactFieldDataAttributesRequest",
+    "IncidentImpactFieldDataAttributesResponse",
+    "IncidentImpactFieldDataRequest",
+    "IncidentImpactFieldDataResponse",
+    "IncidentImpactFieldRelationships",
+    "IncidentImpactFieldRelationshipsRequest",
+    "IncidentImpactFieldRequest",
+    "IncidentImpactFieldResponse",
+    "IncidentImpactFieldType",
+    "IncidentImpactFieldValueType",
+    "IncidentImpactFieldsObject",
+    "IncidentImpactFieldsResponse",
+    "IncidentImpactPatchAttributes",
+    "IncidentImpactPatchData",
+    "IncidentImpactPatchRequest",
+    "IncidentImpactRelatedObject",
+    "IncidentImpactRelationships",
+    "IncidentImpactResponse",
+    "IncidentImpactResponseData",
+    "IncidentImpactType",
+    "IncidentImpactsResponse",
+    "IncidentImpactsType",
+    "IncidentImportFieldAttributes",
+    "IncidentImportFieldAttributesMultipleValue",
+    "IncidentImportFieldAttributesSingleValue",
+    "IncidentImportRelatedObject",
+    "IncidentImportRelationships",
+    "IncidentImportRequest",
+    "IncidentImportRequestAttributes",
+    "IncidentImportRequestData",
+    "IncidentImportResponse",
+    "IncidentImportResponseAttributes",
+    "IncidentImportResponseData",
+    "IncidentImportResponseIncludedItem",
+    "IncidentImportResponseRelationships",
+    "IncidentImportVisibility",
+    "IncidentIntegrationMetadataAttributes",
+    "IncidentIntegrationMetadataCreateData",
+    "IncidentIntegrationMetadataCreateRequest",
+    "IncidentIntegrationMetadataListResponse",
+    "IncidentIntegrationMetadataMetadata",
+    "IncidentIntegrationMetadataPatchData",
+    "IncidentIntegrationMetadataPatchRequest",
+    "IncidentIntegrationMetadataResponse",
+    "IncidentIntegrationMetadataResponseData",
+    "IncidentIntegrationMetadataResponseIncludedItem",
+    "IncidentIntegrationMetadataType",
+    "IncidentIntegrationRelationships",
+    "IncidentNonDatadogCreator",
+    "IncidentNotificationHandle",
+    "IncidentNotificationRule",
+    "IncidentNotificationRuleArray",
+    "IncidentNotificationRuleArrayMeta",
+    "IncidentNotificationRuleArrayMetaPage",
+    "IncidentNotificationRuleAttributes",
+    "IncidentNotificationRuleAttributesVisibility",
+    "IncidentNotificationRuleConditionsItems",
+    "IncidentNotificationRuleCreateAttributes",
+    "IncidentNotificationRuleCreateAttributesVisibility",
+    "IncidentNotificationRuleCreateData",
+    "IncidentNotificationRuleCreateDataRelationships",
+    "IncidentNotificationRuleIncludedItems",
+    "IncidentNotificationRuleRelationships",
+    "IncidentNotificationRuleResponseData",
+    "IncidentNotificationRuleType",
+    "IncidentNotificationRuleUpdateData",
+    "IncidentNotificationTemplate",
+    "IncidentNotificationTemplateArray",
+    "IncidentNotificationTemplateArrayMeta",
+    "IncidentNotificationTemplateArrayMetaPage",
+    "IncidentNotificationTemplateAttributes",
+    "IncidentNotificationTemplateCreateAttributes",
+    "IncidentNotificationTemplateCreateData",
+    "IncidentNotificationTemplateCreateDataRelationships",
+    "IncidentNotificationTemplateIncludedItems",
+    "IncidentNotificationTemplateObject",
+    "IncidentNotificationTemplateRelationships",
+    "IncidentNotificationTemplateResponseData",
+    "IncidentNotificationTemplateType",
+    "IncidentNotificationTemplateUpdateAttributes",
+    "IncidentNotificationTemplateUpdateData",
+    "IncidentOnCallPageDataAttributesRequest",
+    "IncidentOnCallPageDataRequest",
+    "IncidentOnCallPageLinkRequest",
+    "IncidentOnCallPageTarget",
+    "IncidentOnCallPageType",
+    "IncidentOrgSettingsDataAttributesResponse",
+    "IncidentOrgSettingsDataResponse",
+    "IncidentOrgSettingsListResponse",
+    "IncidentOrgSettingsMeta",
+    "IncidentOrgSettingsRelationships",
+    "IncidentOrgSettingsResponse",
+    "IncidentOrgSettingsType",
+    "IncidentPageRoleReference",
+    "IncidentPageRoleType",
+    "IncidentPageTarget",
+    "IncidentPageTargetType",
+    "IncidentPageUUIDDataResponse",
+    "IncidentPageUUIDResponse",
+    "IncidentPageUUIDType",
+    "IncidentPostmortemType",
+    "IncidentRelatedObject",
+    "IncidentResponderDataAttributesResponse",
+    "IncidentResponderDataRequest",
+    "IncidentResponderDataResponse",
+    "IncidentResponderIncludedItem",
+    "IncidentResponderRelatedObject",
+    "IncidentResponderRelationships",
+    "IncidentResponderRelationshipsRequest",
+    "IncidentResponderRequest",
+    "IncidentResponderResponse",
+    "IncidentResponderRoleAssignmentRelationshipData",
+    "IncidentResponderRoleAssignmentsRelationship",
+    "IncidentResponderType",
+    "IncidentResponderUserRelationship",
+    "IncidentResponderUserRelationshipData",
+    "IncidentRespondersPagination",
+    "IncidentRespondersResponse",
+    "IncidentRespondersResponseMeta",
+    "IncidentRespondersResponseMetaPage",
+    "IncidentRespondersType",
+    "IncidentResponse",
+    "IncidentResponseAttributes",
+    "IncidentResponseData",
+    "IncidentResponseIncludedItem",
+    "IncidentResponseMeta",
+    "IncidentResponseMetaPagination",
+    "IncidentResponseRelationships",
+    "IncidentRoleAssignmentDataAttributesResponse",
+    "IncidentRoleAssignmentDataResponse",
+    "IncidentRoleAssignmentRelationshipsResponse",
+    "IncidentRoleAssignmentResponderRelationship",
+    "IncidentRoleAssignmentResponderRelationshipData",
+    "IncidentRoleAssignmentRoleRelationship",
+    "IncidentRoleAssignmentRoleRelationshipData",
+    "IncidentRoleAssignmentType",
+    "IncidentRuleCondition",
+    "IncidentRuleDataAttributesRequest",
+    "IncidentRuleDataAttributesResponse",
+    "IncidentRuleDataRequest",
+    "IncidentRuleDataResponse",
+    "IncidentRuleExecutionType",
+    "IncidentRulePatchDataAttributesRequest",
+    "IncidentRulePatchDataRequest",
+    "IncidentRulePatchRequest",
+    "IncidentRuleQueryCondition",
+    "IncidentRuleRequest",
+    "IncidentRuleResponse",
+    "IncidentRuleResponseType",
+    "IncidentRuleTaskIDType",
+    "IncidentRuleTriggerType",
+    "IncidentRuleType",
+    "IncidentRulesResponse",
+    "IncidentSearchResponse",
+    "IncidentSearchResponseAttributes",
+    "IncidentSearchResponseData",
+    "IncidentSearchResponseFacetsData",
+    "IncidentSearchResponseFieldFacetData",
+    "IncidentSearchResponseIncidentsData",
+    "IncidentSearchResponseMeta",
+    "IncidentSearchResponseNumericFacetData",
+    "IncidentSearchResponseNumericFacetDataAggregates",
+    "IncidentSearchResponsePropertyFieldFacetData",
+    "IncidentSearchResponseUserFacetData",
+    "IncidentSearchResultsType",
+    "IncidentSearchSortOrder",
+    "IncidentServiceNowRecordDataAttributesRequest",
+    "IncidentServiceNowRecordDataRequest",
+    "IncidentServiceNowRecordPromptType",
+    "IncidentServiceNowRecordRequest",
+    "IncidentSeverity",
+    "IncidentTimelineCellCreateAttributes",
+    "IncidentTimelineCellMarkdownContentType",
+    "IncidentTimelineCellMarkdownCreateAttributes",
+    "IncidentTimelineCellMarkdownCreateAttributesContent",
+    "IncidentTimestampOverrideDataAttributesRequest",
+    "IncidentTimestampOverrideDataAttributesResponse",
+    "IncidentTimestampOverrideDataRequest",
+    "IncidentTimestampOverrideDataResponse",
+    "IncidentTimestampOverridePatchDataAttributesRequest",
+    "IncidentTimestampOverridePatchDataRequest",
+    "IncidentTimestampOverridePatchRequest",
+    "IncidentTimestampOverrideRelationships",
+    "IncidentTimestampOverrideRequest",
+    "IncidentTimestampOverrideResponse",
+    "IncidentTimestampOverrideType",
+    "IncidentTimestampOverridesResponse",
+    "IncidentTimestampType",
+    "IncidentTodoAnonymousAssignee",
+    "IncidentTodoAnonymousAssigneeSource",
+    "IncidentTodoAssignee",
+    "IncidentTodoAssigneeArray",
+    "IncidentTodoAttributes",
+    "IncidentTodoCreateData",
+    "IncidentTodoCreateRequest",
+    "IncidentTodoListResponse",
+    "IncidentTodoPatchData",
+    "IncidentTodoPatchRequest",
+    "IncidentTodoRelationships",
+    "IncidentTodoResponse",
+    "IncidentTodoResponseData",
+    "IncidentTodoResponseIncludedItem",
+    "IncidentTodoType",
+    "IncidentType",
+    "IncidentTypeAttributes",
+    "IncidentTypeConfiguration",
+    "IncidentTypeCreateData",
+    "IncidentTypeCreateRequest",
+    "IncidentTypeListResponse",
+    "IncidentTypeObject",
+    "IncidentTypePatchData",
+    "IncidentTypePatchRequest",
+    "IncidentTypeRelationships",
+    "IncidentTypeResponse",
+    "IncidentTypeSlugSource",
+    "IncidentTypeType",
+    "IncidentTypeUpdateAttributes",
+    "IncidentUpdateAttributes",
+    "IncidentUpdateData",
+    "IncidentUpdateRelationships",
+    "IncidentUpdateRequest",
+    "IncidentUserAttributes",
+    "IncidentUserData",
+    "IncidentUserDefinedFieldAttributesCreateRequest",
+    "IncidentUserDefinedFieldAttributesResponse",
+    "IncidentUserDefinedFieldAttributesUpdateRequest",
+    "IncidentUserDefinedFieldCategory",
+    "IncidentUserDefinedFieldCollected",
+    "IncidentUserDefinedFieldCreateData",
+    "IncidentUserDefinedFieldCreateRelationships",
+    "IncidentUserDefinedFieldCreateRequest",
+    "IncidentUserDefinedFieldFieldType",
+    "IncidentUserDefinedFieldListMeta",
+    "IncidentUserDefinedFieldListResponse",
+    "IncidentUserDefinedFieldMetadata",
+    "IncidentUserDefinedFieldRelationships",
+    "IncidentUserDefinedFieldResponse",
+    "IncidentUserDefinedFieldResponseData",
+    "IncidentUserDefinedFieldType",
+    "IncidentUserDefinedFieldUpdateData",
+    "IncidentUserDefinedFieldUpdateRequest",
+    "IncidentUserDefinedFieldValidValue",
+    "IncidentUserDefinedRoleDataAttributesRequest",
+    "IncidentUserDefinedRoleDataAttributesResponse",
+    "IncidentUserDefinedRoleDataRequest",
+    "IncidentUserDefinedRoleDataResponse",
+    "IncidentUserDefinedRoleIncidentTypeRelationship",
+    "IncidentUserDefinedRoleIncidentTypeRelationshipData",
+    "IncidentUserDefinedRoleIncludedItem",
+    "IncidentUserDefinedRolePatchDataAttributesRequest",
+    "IncidentUserDefinedRolePatchDataRequest",
+    "IncidentUserDefinedRolePatchRequest",
+    "IncidentUserDefinedRolePolicy",
+    "IncidentUserDefinedRoleRelationshipsRequest",
+    "IncidentUserDefinedRoleRelationshipsResponse",
+    "IncidentUserDefinedRoleRequest",
+    "IncidentUserDefinedRoleResponse",
+    "IncidentUserDefinedRoleType",
+    "IncidentUserDefinedRolesResponse",
+    "IncidentsResponse",
+    "JSONAPIErrorItem",
+    "JSONAPIErrorItemSource",
+    "JSONAPIErrorResponse",
+    "JiraIntegrationMetadata",
+    "JiraIntegrationMetadataIssuesItem",
+    "Layer",
+    "LayerAttributes",
+    "LayerAttributesInterval",
+    "LayerRelationships",
+    "LayerRelationshipsMembers",
+    "LayerRelationshipsMembersDataItems",
+    "LayerRelationshipsMembersDataItemsType",
+    "LayerType",
+    "ListNotificationChannelsResponse",
+    "ListOnCallNotificationRulesResponse",
+    "MSTeamsIntegrationMetadata",
+    "MSTeamsIntegrationMetadataTeamsItem",
+    "MicrosoftTeamsConfigurationReference",
+    "MicrosoftTeamsConfigurationReferenceData",
+    "NotificationChannel",
+    "NotificationChannelAttributes",
+    "NotificationChannelConfig",
+    "NotificationChannelData",
+    "NotificationChannelEmailConfig",
+    "NotificationChannelEmailConfigType",
+    "NotificationChannelEmailFormatType",
+    "NotificationChannelPhoneConfig",
+    "NotificationChannelPhoneConfigType",
+    "NotificationChannelPushConfig",
+    "NotificationChannelPushConfigType",
+    "NotificationChannelType",
+    "NullableRelationshipToUser",
+    "NullableRelationshipToUserData",
+    "OnCallNotificationRule",
+    "OnCallNotificationRuleAttributes",
+    "OnCallNotificationRuleCategory",
+    "OnCallNotificationRuleChannelRelationship",
+    "OnCallNotificationRuleChannelRelationshipData",
+    "OnCallNotificationRuleChannelSettings",
+    "OnCallNotificationRuleData",
+    "OnCallNotificationRuleRelationships",
+    "OnCallNotificationRuleRequestAttributes",
+    "OnCallNotificationRuleType",
+    "OnCallNotificationRulesIncluded",
+    "OnCallPageAuthorRelationship",
+    "OnCallPageAuthorRelationshipData",
+    "OnCallPageCommentType",
+    "OnCallPageData",
+    "OnCallPageDataAttributes",
+    "OnCallPageDataRelationships",
+    "OnCallPageDataType",
+    "OnCallPageJiraIssueRelationship",
+    "OnCallPageJiraIssueRelationshipData",
+    "OnCallPageJiraIssueType",
+    "OnCallPageLink",
+    "OnCallPageLinkAttributes",
+    "OnCallPageLinkEntityType",
+    "OnCallPageLinkRelationshipData",
+    "OnCallPageLinkRelationshipType",
+    "OnCallPageLinkType",
+    "OnCallPageLinksRelationship",
+    "OnCallPageLiveCall",
+    "OnCallPageLiveCallOutcome",
+    "OnCallPageLiveCallOver",
+    "OnCallPageReleaseOrigin",
+    "OnCallPageRespondersRelationship",
+    "OnCallPageResponse",
+    "OnCallPageScheduledAction",
+    "OnCallPageScheduledActionAttributes",
+    "OnCallPageScheduledActionAttributesType",
+    "OnCallPageScheduledActionRelationship",
+    "OnCallPageScheduledActionRelationshipData",
+    "OnCallPageScheduledActionRelationships",
+    "OnCallPageScheduledActionRelationshipsSchedules",
+    "OnCallPageScheduledActionRelationshipsSchedulesData",
+    "OnCallPageScheduledActionRelationshipsUsers",
+    "OnCallPageScheduledActionType",
+    "OnCallPageServiceNowIncidentRelationship",
+    "OnCallPageServiceNowIncidentRelationshipData",
+    "OnCallPageServiceNowIncidentType",
+    "OnCallPageStatus",
+    "OnCallPageTargetRelationship",
+    "OnCallPageTargetRelationshipData",
+    "OnCallPageTargetRelationshipDataType",
+    "OnCallPageTargetType",
+    "OnCallPageTeamRoutingRuleRelationship",
+    "OnCallPageTeamRoutingRuleRelationshipData",
+    "OnCallPageUserRelationshipData",
+    "OnCallPagesIncluded",
+    "OnCallPagesResponse",
+    "OnCallPagesSort",
+    "OnCallPhoneNotificationRuleMethod",
+    "OnCallPhoneNotificationRuleSettings",
+    "OnCallTeamAttributes",
+    "OnCallTeamData",
+    "OnCallTeamDataType",
+    "OnCallTeamResponse",
+    "OnCallTeamsResponse",
+    "OrganizationsType",
+    "OverrideAttributes",
+    "OverrideCreateResponse",
+    "OverrideData",
+    "OverrideDataType",
+    "OverrideIncluded",
+    "OverrideRelationships",
+    "OverrideRelationshipsSchedule",
+    "OverrideRelationshipsScheduleData",
+    "OverrideRelationshipsScheduleDataType",
+    "OverrideRelationshipsUser",
+    "OverrideRelationshipsUserData",
+    "OverrideRelationshipsUserDataType",
+    "Overrides",
+    "PageUrgency",
+    "PatchAttachmentRequest",
+    "PatchAttachmentRequestData",
+    "PatchAttachmentRequestDataAttributes",
+    "PatchAttachmentRequestDataAttributesAttachment",
+    "PatchIncidentNotificationTemplateRequest",
+    "PostmortemAttachmentRequest",
+    "PostmortemAttachmentRequestAttributes",
+    "PostmortemAttachmentRequestData",
+    "PostmortemCell",
+    "PostmortemCellAttributes",
+    "PostmortemCellDefinition",
+    "PostmortemCellDefinitionType",
+    "PostmortemCellType",
+    "PostmortemTemplateAttributesRequest",
+    "PostmortemTemplateAttributesResponse",
+    "PostmortemTemplateCreateRelationships",
+    "PostmortemTemplateDataRequest",
+    "PostmortemTemplateDataResponse",
+    "PostmortemTemplateIncidentTypeRelationship",
+    "PostmortemTemplateIncidentTypeRelationshipData",
+    "PostmortemTemplateLocation",
+    "PostmortemTemplateRequest",
+    "PostmortemTemplateResponse",
+    "PostmortemTemplateResponseRelationships",
+    "PostmortemTemplateType",
+    "PostmortemTemplateUserRelationship",
+    "PostmortemTemplateUserRelationshipData",
+    "PostmortemTemplatesResponse",
+    "PutIncidentNotificationRuleRequest",
+    "RelationshipToIncident",
+    "RelationshipToIncidentAttachment",
+    "RelationshipToIncidentAttachmentData",
+    "RelationshipToIncidentData",
+    "RelationshipToIncidentImpactData",
+    "RelationshipToIncidentImpacts",
+    "RelationshipToIncidentIntegrationMetadataData",
+    "RelationshipToIncidentIntegrationMetadatas",
+    "RelationshipToIncidentNotificationTemplate",
+    "RelationshipToIncidentNotificationTemplateData",
+    "RelationshipToIncidentPostmortem",
+    "RelationshipToIncidentPostmortemData",
+    "RelationshipToIncidentResponderData",
+    "RelationshipToIncidentResponders",
+    "RelationshipToIncidentType",
+    "RelationshipToIncidentTypeData",
+    "RelationshipToIncidentUserDefinedFieldData",
+    "RelationshipToIncidentUserDefinedFields",
+    "RelationshipToOrganization",
+    "RelationshipToOrganizationData",
+    "RelationshipToOrganizations",
+    "RelationshipToRoleData",
+    "RelationshipToRoles",
+    "RelationshipToUser",
+    "RelationshipToUserData",
+    "RelationshipToUsers",
+    "RerouteOnCallPageRequest",
+    "RerouteOnCallPageRequestData",
+    "RerouteOnCallPageRequestDataAttributes",
+    "RerouteOnCallPageRequestDataType",
+    "RolesType",
+    "RoutingRule",
+    "RoutingRuleAction",
+    "RoutingRuleAttributes",
+    "RoutingRuleEscalationPolicyAction",
+    "RoutingRuleEscalationPolicyActionSupportHours",
+    "RoutingRuleEscalationPolicyActionType",
+    "RoutingRuleRelationships",
+    "RoutingRuleRelationshipsPolicy",
+    "RoutingRuleRelationshipsPolicyData",
+    "RoutingRuleRelationshipsPolicyDataType",
+    "RoutingRuleRerouteToTeamAction",
+    "RoutingRuleRerouteToTeamActionType",
+    "RoutingRuleType",
+    "Schedule",
+    "ScheduleCreateRequest",
+    "ScheduleCreateRequestData",
+    "ScheduleCreateRequestDataAttributes",
+    "ScheduleCreateRequestDataAttributesLayersItems",
+    "ScheduleCreateRequestDataRelationships",
+    "ScheduleCreateRequestDataType",
+    "ScheduleData",
+    "ScheduleDataAttributes",
+    "ScheduleDataIncludedItem",
+    "ScheduleDataRelationships",
+    "ScheduleDataRelationshipsLayers",
+    "ScheduleDataRelationshipsLayersDataItems",
+    "ScheduleDataRelationshipsLayersDataItemsType",
+    "ScheduleDataType",
+    "ScheduleListItem",
+    "ScheduleListItemRelationships",
+    "ScheduleMember",
+    "ScheduleMemberRelationships",
+    "ScheduleMemberRelationshipsUser",
+    "ScheduleMemberRelationshipsUserData",
+    "ScheduleMemberRelationshipsUserDataType",
+    "ScheduleMemberType",
+    "ScheduleOnCallResponderData",
+    "ScheduleOnCallResponderDataAttributes",
+    "ScheduleOnCallResponderDataRelationships",
+    "ScheduleOnCallResponderDataRelationshipsShifts",
+    "ScheduleOnCallResponderDataRelationshipsShiftsDataItems",
+    "ScheduleOnCallResponderDataRelationshipsShiftsDataItemsType",
+    "ScheduleOnCallResponderDataType",
+    "ScheduleOnCallResponders",
+    "ScheduleOnCallRespondersData",
+    "ScheduleOnCallRespondersDataAttributes",
+    "ScheduleOnCallRespondersDataRelationships",
+    "ScheduleOnCallRespondersDataRelationshipsResponders",
+    "ScheduleOnCallRespondersDataRelationshipsRespondersDataItems",
+    "ScheduleOnCallRespondersDataRelationshipsRespondersDataItemsType",
+    "ScheduleOnCallRespondersDataRelationshipsSchedule",
+    "ScheduleOnCallRespondersDataRelationshipsScheduleData",
+    "ScheduleOnCallRespondersDataRelationshipsScheduleDataType",
+    "ScheduleOnCallRespondersDataType",
+    "ScheduleOnCallRespondersIncluded",
+    "ScheduleRequestDataAttributesLayersItemsMembersItems",
+    "ScheduleRequestDataAttributesLayersItemsMembersItemsUser",
+    "ScheduleTarget",
+    "ScheduleTargetPosition",
+    "ScheduleTargetType",
+    "ScheduleUpdateRequest",
+    "ScheduleUpdateRequestData",
+    "ScheduleUpdateRequestDataAttributes",
+    "ScheduleUpdateRequestDataAttributesLayersItems",
+    "ScheduleUpdateRequestDataRelationships",
+    "ScheduleUpdateRequestDataType",
+    "ScheduleUser",
+    "ScheduleUserAttributes",
+    "ScheduleUserType",
+    "Schedules",
+    "SchedulesResponseMeta",
+    "SchedulesResponseMetaPage",
+    "SendSlackMessageAction",
+    "SendSlackMessageActionCustomizableContent",
+    "SendSlackMessageActionType",
+    "SendTeamsMessageAction",
+    "SendTeamsMessageActionType",
+    "Shift",
+    "ShiftData",
+    "ShiftDataAttributes",
+    "ShiftDataRelationships",
+    "ShiftDataRelationshipsUser",
+    "ShiftDataRelationshipsUserData",
+    "ShiftDataRelationshipsUserDataType",
+    "ShiftDataType",
+    "ShiftIncluded",
+    "SlackIntegrationMetadata",
+    "SlackIntegrationMetadataChannelItem",
+    "TeamOnCallResponders",
+    "TeamOnCallRespondersData",
+    "TeamOnCallRespondersDataRelationships",
+    "TeamOnCallRespondersDataRelationshipsEscalations",
+    "TeamOnCallRespondersDataRelationshipsEscalationsDataItems",
+    "TeamOnCallRespondersDataRelationshipsEscalationsDataItemsType",
+    "TeamOnCallRespondersDataRelationshipsResponders",
+    "TeamOnCallRespondersDataRelationshipsRespondersDataItems",
+    "TeamOnCallRespondersDataRelationshipsRespondersDataItemsType",
+    "TeamOnCallRespondersDataType",
+    "TeamOnCallRespondersIncluded",
+    "TeamReference",
+    "TeamReferenceAttributes",
+    "TeamReferenceType",
+    "TeamRoutingRules",
+    "TeamRoutingRulesData",
+    "TeamRoutingRulesDataRelationships",
+    "TeamRoutingRulesDataRelationshipsRules",
+    "TeamRoutingRulesDataRelationshipsRulesDataItems",
+    "TeamRoutingRulesDataRelationshipsRulesDataItemsType",
+    "TeamRoutingRulesDataType",
+    "TeamRoutingRulesIncluded",
+    "TeamRoutingRulesRequest",
+    "TeamRoutingRulesRequestData",
+    "TeamRoutingRulesRequestDataAttributes",
+    "TeamRoutingRulesRequestDataType",
+    "TeamRoutingRulesRequestRule",
+    "TeamTarget",
+    "TeamTargetType",
+    "TimeRestriction",
+    "TimeRestrictions",
+    "TriggerWorkflowAutomationAction",
+    "TriggerWorkflowAutomationActionType",
+    "UpdateOnCallNotificationRuleRequest",
+    "UpdateOnCallNotificationRuleRequestAttributes",
+    "UpdateOnCallNotificationRuleRequestData",
+    "Urgency",
+    "User",
+    "UserAttributes",
+    "UserAttributesStatus",
+    "UserResponseRelationships",
+    "UserTarget",
+    "UserTargetType",
+    "UsersType",
+    "Weekday",
+    "ZoomConfigurationReference",
+    "ZoomConfigurationReferenceData",
+]

@@ -1,0 +1,2355 @@
+{
+  "feature": "RUM Operations",
+  "recordings": [
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:16.398Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testcreatearumoperationlinkreturnsbadrequestresponse1795704076"
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"At least one of operation_id or operation_name must be provided\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation link returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:16.619Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"f7e-kvr-9rg\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:16.817201Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"ycy-8ad-a9j\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"nht-bv3-pw6\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076",
+                    "operation_id": "f7e-kvr-9rg",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"f7e-kvr-9rg:bdd-testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:17.226912Z\",\"feature_id\":\"bdd-testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076\",\"operation_id\":\"f7e-kvr-9rg\",\"status\":\"DRAFT\",\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076",
+                    "operation_id": "f7e-kvr-9rg",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"409\",\"title\":\"Conflict\",\"detail\":\"Strong link for this operation and feature already exists\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Conflict",
+            "status": 409
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/f7e-kvr-9rg/bdd-testcreatearumoperationlinkreturnsconflictalinkbetweenthisoperationandjourneyalreadyexist1795704076",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/f7e-kvr-9rg",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation link returns \"Conflict. A link between this operation and journey already exists.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:18.130Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testcreatearumoperationlinkreturnscreatedresponse1795704078",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"bvq-f4n-gvw\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:18.318552Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testcreatearumoperationlinkreturnscreatedresponse1795704078\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"g8m-wm6-6e8\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"v24-b44-35w\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testcreatearumoperationlinkreturnscreatedresponse1795704078\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testcreatearumoperationlinkreturnscreatedresponse1795704078",
+                    "operation_id": "bvq-f4n-gvw",
+                    "status": "DRAFT",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"bvq-f4n-gvw:bdd-testcreatearumoperationlinkreturnscreatedresponse1795704078\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:18.822085Z\",\"feature_id\":\"bdd-testcreatearumoperationlinkreturnscreatedresponse1795704078\",\"operation_id\":\"bvq-f4n-gvw\",\"status\":\"DRAFT\",\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/bvq-f4n-gvw/bdd-testcreatearumoperationlinkreturnscreatedresponse1795704078",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/bvq-f4n-gvw",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation link returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:19.552Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testcreatearumoperationlinkreturnsnotfoundthereferencedoperationiddoesnotexistresponse1795704079",
+                    "operation_id": "00000000-0000-0000-0000-000000000000",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Operation not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation link returns \"Not Found. The referenced `operation_id` does not exist.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:19.794Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "composite": {
+                            "kind": "all_of",
+                            "predicates": [
+                              {
+                                "query": "@type:action"
+                              }
+                            ]
+                          },
+                          "type": "start"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testcreatearumoperationreturnsbadrequestresponse1795704079",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"step 0: composite.predicates must have between 2 and 16 entries, got 1\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:20.012Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testcreatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704080",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"exn-zfm-8vp\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:20.201381Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testcreatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704080\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"sz4-kcr-8hg\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"2kd-yp2-hyc\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testcreatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704080\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testcreatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704080",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"409\",\"title\":\"Conflict\",\"detail\":\"Operation with this name already exists\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Conflict",
+            "status": 409
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/exn-zfm-8vp",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation returns \"Conflict. An operation with this name already exists.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:21.174Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testcreatearumoperationreturnsokresponse1795704081",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"hue-w9s-f5f\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:21.374189Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"BDD operation\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"hk8-gh6-mfy\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"2a4-muk-zyw\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testcreatearumoperationreturnsokresponse1795704081\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/hue-w9s-f5f",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a RUM operation returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:22.013Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testdeletearumoperationlinkreturnsnocontentresponse1795704082",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"7xc-at6-8qp\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:22.19863Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testdeletearumoperationlinkreturnsnocontentresponse1795704082\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"grc-pkd-paq\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"kmk-8x8-qr7\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testdeletearumoperationlinkreturnsnocontentresponse1795704082\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testdeletearumoperationlinkreturnsnocontentresponse1795704082",
+                    "operation_id": "7xc-at6-8qp",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"7xc-at6-8qp:bdd-testdeletearumoperationlinkreturnsnocontentresponse1795704082\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:22.678205Z\",\"feature_id\":\"bdd-testdeletearumoperationlinkreturnsnocontentresponse1795704082\",\"operation_id\":\"7xc-at6-8qp\",\"status\":\"DRAFT\",\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/7xc-at6-8qp/bdd-testdeletearumoperationlinkreturnsnocontentresponse1795704082",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/7xc-at6-8qp/bdd-testdeletearumoperationlinkreturnsnocontentresponse1795704082",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Strong link not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/7xc-at6-8qp",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Delete a RUM operation link returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:23.836Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/00000000-0000-0000-0000-000000000000/bdd-testdeletearumoperationlinkreturnsnotfoundresponse1795704083",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Strong link not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Delete a RUM operation link returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:24.090Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testdeletearumoperationreturnsnocontentresponse1795704084",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"abw-qn4-m8m\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:24.319345Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testdeletearumoperationreturnsnocontentresponse1795704084\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"wkz-zce-m5n\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"4yx-z9m-5nn\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testdeletearumoperationreturnsnocontentresponse1795704084\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/abw-qn4-m8m",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/abw-qn4-m8m",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Operation not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Delete a RUM operation returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:25.221Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/00000000-0000-0000-0000-000000000000",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Operation not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Delete a RUM operation returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:25.471Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/by-name/bdd_missing_testgetarumoperationbynamereturnsnotfoundresponse1795704085",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Operation not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Get a RUM operation by name returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:25.692Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testgetarumoperationbynamereturnsokresponse1795704085",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"n48-eg5-8tn\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:25.91735Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testgetarumoperationbynamereturnsokresponse1795704085\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"wh3-p58-26s\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"rvr-q6e-wqc\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testgetarumoperationbynamereturnsokresponse1795704085\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/by-name/bdd_testgetarumoperationbynamereturnsokresponse1795704085",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"n48-eg5-8tn\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:25.91735Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testgetarumoperationbynamereturnsokresponse1795704085\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"wh3-p58-26s\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"rvr-q6e-wqc\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testgetarumoperationbynamereturnsokresponse1795704085\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/n48-eg5-8tn",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get a RUM operation by name returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:26.824Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/00000000-0000-0000-0000-000000000000",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Operation not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Get a RUM operation returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:27.058Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testgetarumoperationreturnsokresponse1795704087",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"gpp-nhj-cb3\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:27.25572Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testgetarumoperationreturnsokresponse1795704087\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"7kn-7et-cqk\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"kym-5dt-zuj\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testgetarumoperationreturnsokresponse1795704087\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/gpp-nhj-cb3",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"gpp-nhj-cb3\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:27.25572Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testgetarumoperationreturnsokresponse1795704087\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"7kn-7et-cqk\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"kym-5dt-zuj\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testgetarumoperationreturnsokresponse1795704087\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/gpp-nhj-cb3",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get a RUM operation returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:28.228Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"At least one of operation_id or feature_id must be provided\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "List RUM operation links returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-12-09T10:28:11.674Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testlistrumoperationlinksreturnsokresponse1796812091",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"j4p-z79-8ze\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-12-09T10:28:13.607451Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testlistrumoperationlinksreturnsokresponse1796812091\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"3uf-4p6-pnw\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"arv-zx9-cw3\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testlistrumoperationlinksreturnsokresponse1796812091\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testlistrumoperationlinksreturnsokresponse1796812091",
+                    "operation_id": "j4p-z79-8ze",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"j4p-z79-8ze:bdd-testlistrumoperationlinksreturnsokresponse1796812091\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-12-09T10:28:14.017942Z\",\"feature_id\":\"bdd-testlistrumoperationlinksreturnsokresponse1796812091\",\"operation_id\":\"j4p-z79-8ze\",\"status\":\"DRAFT\",\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": [
+              [
+                "operation_id",
+                "j4p-z79-8ze"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"j4p-z79-8ze:bdd-testlistrumoperationlinksreturnsokresponse1796812091\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-12-09T10:28:14.017942Z\",\"feature_id\":\"bdd-testlistrumoperationlinksreturnsokresponse1796812091\",\"operation_id\":\"j4p-z79-8ze\",\"status\":\"DRAFT\",\"tags\":[]}}],\"meta\":{\"total\":1,\"offset\":0,\"limit\":50}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/j4p-z79-8ze/bdd-testlistrumoperationlinksreturnsokresponse1796812091",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/j4p-z79-8ze",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "List RUM operation links returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:30.001Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/search",
+            "query": [
+              [
+                "application_id",
+                "invalid-uuid"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"application_id must be a valid UUID\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Search RUM operations returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:30.224Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testsearchrumoperationsreturnsokresponse1795704090",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"kxn-wr5-ufg\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:30.406711Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testsearchrumoperationsreturnsokresponse1795704090\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"bvt-ec4-tnp\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"ren-5gy-txx\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testsearchrumoperationsreturnsokresponse1795704090\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/search",
+            "query": [
+              [
+                "query",
+                "bdd_testsearchrumoperationsreturnsokresponse1795704090"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"kxn-wr5-ufg\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:30.406711Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testsearchrumoperationsreturnsokresponse1795704090\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"bvt-ec4-tnp\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"ren-5gy-txx\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testsearchrumoperationsreturnsokresponse1795704090\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}],\"meta\":{\"page\":{\"type\":\"offset_limit\",\"offset\":0,\"limit\":50,\"total\":1,\"first_offset\":0,\"prev_offset\":null,\"next_offset\":null,\"last_offset\":0}},\"links\":{\"self\":\"https://api.datadoghq.com/api/v2/rum/operations/search?query=bdd_testsearchrumoperationsreturnsokresponse1795704090\",\"first\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=50\\u0026page[offset]=0\\u0026query=bdd_testsearchrumoperationsreturnsokresponse1795704090\",\"last\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=50\\u0026page[offset]=0\\u0026query=bdd_testsearchrumoperationsreturnsokresponse1795704090\"}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/kxn-wr5-ufg",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Search RUM operations returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:31.305Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "status": "REJECTED"
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/operations/strong_links/00000000-0000-0000-0000-000000000000/bdd-testupdatearumoperationlinkreturnsnotfoundresponse1795704091",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Strong link not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Update a RUM operation link returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:31.528Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationlinkreturnsokresponse1795704091",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"xsp-vpg-fry\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:31.710037Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testupdatearumoperationlinkreturnsokresponse1795704091\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"qt7-yjp-v4t\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"xzc-9sq-rkw\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testupdatearumoperationlinkreturnsokresponse1795704091\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testupdatearumoperationlinkreturnsokresponse1795704091",
+                    "operation_id": "xsp-vpg-fry",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"xsp-vpg-fry:bdd-testupdatearumoperationlinkreturnsokresponse1795704091\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:32.180334Z\",\"feature_id\":\"bdd-testupdatearumoperationlinkreturnsokresponse1795704091\",\"operation_id\":\"xsp-vpg-fry\",\"status\":\"DRAFT\",\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "status": "REJECTED"
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/operations/strong_links/xsp-vpg-fry/bdd-testupdatearumoperationlinkreturnsokresponse1795704091",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"xsp-vpg-fry:bdd-testupdatearumoperationlinkreturnsokresponse1795704091\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:32.180334Z\",\"feature_id\":\"bdd-testupdatearumoperationlinkreturnsokresponse1795704091\",\"operation_id\":\"xsp-vpg-fry\",\"status\":\"REJECTED\",\"tags\":[],\"updated_at\":\"2026-11-26T14:41:32.395545Z\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/xsp-vpg-fry/bdd-testupdatearumoperationlinkreturnsokresponse1795704091",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/xsp-vpg-fry",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a RUM operation link returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:33.107Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationreturnsbadrequestresponse1795704093",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"4p3-7nr-akg\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:33.29555Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testupdatearumoperationreturnsbadrequestresponse1795704093\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"akg-r7c-hxc\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"jw2-mrh-r48\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testupdatearumoperationreturnsbadrequestresponse1795704093\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "composite": {
+                            "kind": "all_of",
+                            "predicates": [
+                              {
+                                "query": "@type:action"
+                              }
+                            ]
+                          },
+                          "type": "start"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationreturnsbadrequestresponse1795704093",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "id": "4p3-7nr-akg",
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/operations/4p3-7nr-akg",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"step 0: composite.predicates must have between 2 and 16 entries, got 1\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/4p3-7nr-akg",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a RUM operation returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:34.277Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"t8x-fsj-kgq\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:34.470832Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"u7b-vba-kyc\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"ksn-yt3-ugs\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_b_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"hyk-zbw-2c9\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:34.939863Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_b_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"32z-tf9-yxf\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"k9p-s8k-tfx\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_b_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_b_testupdatearumoperationreturnsconflictanoperationwiththisnamealreadyexistsresponse1795704094",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "id": "t8x-fsj-kgq",
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/operations/t8x-fsj-kgq",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"409\",\"title\":\"Conflict\",\"detail\":\"Operation with this name already exists\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Conflict",
+            "status": 409
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/hyk-zbw-2c9",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/t8x-fsj-kgq",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a RUM operation returns \"Conflict. An operation with this name already exists.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:36.386Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationreturnsnotfoundresponse1795704096",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "id": "00000000-0000-0000-0000-000000000000",
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/operations/00000000-0000-0000-0000-000000000000",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Operation not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Update a RUM operation returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-11-26T14:41:36.607Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationreturnsokresponse1795704096",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"54n-twm-3jv\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:36.79007Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"bdd_testupdatearumoperationreturnsokresponse1795704096\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"bpz-mgv-bnn\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"nzd-cgb-qp6\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testupdatearumoperationreturnsokresponse1795704096\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "display_name": "BDD operation updated",
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testupdatearumoperationreturnsokresponse1795704096",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "id": "54n-twm-3jv",
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/operations/54n-twm-3jv",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"54n-twm-3jv\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-11-26T14:41:36.79007Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"},\"display_name\":\"BDD operation updated\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"bpz-mgv-bnn\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"nzd-cgb-qp6\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testupdatearumoperationreturnsokresponse1795704096\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"],\"updated_at\":\"2026-11-26T14:41:37.210455Z\",\"updated_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"frog@datadoghq.com\",\"handle\":\"frog@datadoghq.com\"}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/54n-twm-3jv",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a RUM operation returns \"OK\" response",
+      "version": "v2"
+    }
+  ],
+  "schema_version": 1,
+  "version": "v2"
+}

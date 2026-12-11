@@ -1,0 +1,2233 @@
+[
+  {
+    "key": "schedule",
+    "operationId": "CreateFleetSchedule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"schedule\",\n    \"attributes\": {\n      \"name\": \"Weekly {{ unique }} Updates\",\n      \"query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"status\": \"active\",\n      \"version_to_latest\": 0,\n      \"rule\": {\n        \"days_of_week\": [\"Mon\"],\n        \"start_maintenance_window\": \"02:00\",\n        \"maintenance_window_duration\": 120,\n        \"timezone\": \"America/New_York\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"fleet_schedule\" in the system",
+    "tag": "Fleet Automation"
+  },
+  {
+    "key": "datastore",
+    "operationId": "CreateDatastore",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"datastores\",\n    \"attributes\": {\n      \"name\": \"Test Datastore\",\n      \"primary_column_name\": \"id\",\n      \"primary_key_generation_strategy\": \"none\",\n      \"description\": \"\",\n      \"org_access\": \"contributor\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"datastore\" in the system",
+    "tag": "Actions Datastores"
+  },
+  {
+    "key": "datastore_item",
+    "operationId": "BulkWriteDatastoreItems",
+    "parameters": [
+      {
+        "name": "datastore_id",
+        "source": "datastore.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"items\",\n    \"attributes\": {\n      \"conflict_mode\": \"fail_on_conflict\",\n      \"values\": [\n        {\n          \"id\": \"test-key\",\n          \"data\": \"test-value\"\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"datastore_item\" in the system",
+    "tag": "Actions Datastores"
+  },
+  {
+    "key": "action_connection",
+    "operationId": "CreateActionConnection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"action_connection\",\n    \"attributes\": {\n        \"name\": \"Cassette Connection {{ unique_lower_alnum }}\",\n        \"integration\": {\n            \"type\": \"AWS\",\n            \"credentials\": {\n                \"type\": \"AWSAssumeRole\",\n                \"role\": \"MyRole\",\n                \"account_id\": \"123456789123\"\n            }\n        }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"action_connection\" in the system",
+    "tag": "Action Connection"
+  },
+  {
+    "key": "gcp_action_connection",
+    "operationId": "CreateActionConnection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"action_connection\",\n    \"attributes\": {\n      \"name\": \"GCP Secrets Manager Connection {{ unique_lower_alnum }}\",\n      \"external_secrets_manager\": {\n        \"type\": \"aws_secrets_manager\",\n        \"connection_id\": \"{{ action_connection.data.id }}\",\n        \"region\": \"us-east-1\"\n      },\n      \"integration\": {\n        \"type\": \"GCP\",\n        \"credentials\": {\n          \"type\": \"GCPServiceAccount\",\n          \"private_key\": {\n            \"type\": \"aws_secrets_manager\",\n            \"secret_id\": \"example/gcp/service-account\",\n            \"key\": \"private_key\"\n          },\n          \"service_account_email\": {\n            \"type\": \"aws_secrets_manager\",\n            \"secret_id\": \"example/gcp/service-account\",\n            \"key\": \"client_email\"\n          }\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"gcp_action_connection\" in the system",
+    "tag": "Action Connection"
+  },
+  {
+    "key": "github_app_action_connection",
+    "operationId": "CreateActionConnection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"action_connection\",\n    \"attributes\": {\n      \"name\": \"GitHub App Connection {{ unique_lower_alnum }}\",\n      \"integration\": {\n        \"type\": \"Github\",\n        \"credentials\": {\n          \"type\": \"GithubApp\",\n          \"github_app_id\": \"123456\",\n          \"github_installation_id\": \"789012\",\n          \"private_key\": \"example-private-key\",\n          \"hostname\": \"github.example.com\"\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"github_app_action_connection\" in the system",
+    "tag": "Action Connection"
+  },
+  {
+    "key": "github_pat_action_connection",
+    "operationId": "CreateActionConnection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"action_connection\",\n    \"attributes\": {\n      \"name\": \"GitHub personal access token Connection {{ unique_lower_alnum }}\",\n      \"integration\": {\n        \"type\": \"Github\",\n        \"credentials\": {\n          \"type\": \"GithubPersonalAccessToken\",\n          \"access_token\": \"example-token\",\n          \"hostname\": \"github.example.com\"\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"github_pat_action_connection\" in the system",
+    "tag": "Action Connection"
+  },
+  {
+    "key": "execution_policy",
+    "operationId": "CreateExecutionPolicy",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"execution_policy\",\n    \"attributes\": {\n      \"name\": \"Cassette Execution Policy {{ unique_lower_alnum }}\",\n      \"effect\": \"allow\",\n      \"action_pattern\": {\n        \"integration\": \"INTEGRATION_SCRIPT\",\n        \"action_fqns\": [\"com.datadoghq.script.*\"]\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"execution_policy\" in the system",
+    "tag": "Execution Policy"
+  },
+  {
+    "key": "aws_scan_options",
+    "operationId": "ListAwsScanOptions",
+    "source": "data[0]",
+    "step": "there is a valid \"aws_scan_options\" in the system",
+    "tag": "Agentless Scanning"
+  },
+  {
+    "key": "gcp_scan_options",
+    "operationId": "ListGcpScanOptions",
+    "source": "data[0]",
+    "step": "there is a valid \"gcp_scan_options\" in the system",
+    "tag": "Agentless Scanning"
+  },
+  {
+    "key": "annotation",
+    "operationId": "CreateAnnotation",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"color\": \"blue\",\n      \"description\": \"Deployed v2.3.1 to production.\",\n      \"page_id\": \"dashboard:abc-def-xyz\",\n      \"start_time\": 1704067200000,\n      \"type\": \"pointInTime\"\n    },\n    \"type\": \"annotation\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"annotation\" in the system",
+    "tag": "Annotations"
+  },
+  {
+    "key": "api_key",
+    "operationId": "CreateAPIKey",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\"\n    },\n    \"type\": \"api_keys\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"api_key\" in the system",
+    "tag": "Key Management"
+  },
+  {
+    "key": "managed_api",
+    "operationId": "CreateOpenAPI",
+    "parameters": [
+      {
+        "name": "openapi_spec_file",
+        "value": "\"openapi-spec.yaml\""
+      }
+    ],
+    "step": "there is a valid \"managed_api\" in the system",
+    "tag": "API Management"
+  },
+  {
+    "key": "spans_metric",
+    "operationId": "CreateSpansMetric",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"{{ unique }}\",\n    \"attributes\": {\n      \"filter\": {\n        \"query\": \"source:{{ unique }}\"\n      },\n      \"compute\": {\n        \"aggregation_type\": \"distribution\",\n        \"path\": \"@duration\",\n        \"include_percentiles\": false\n      },\n      \"group_by\": [\n        {\n            \"path\": \"resource_name\",\n            \"tag_name\": \"resource_name\"\n        }\n      ]\n    },\n    \"type\": \"spans_metrics\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"spans_metric\" in the system",
+    "tag": "Spans Metrics"
+  },
+  {
+    "key": "retention_filter",
+    "operationId": "CreateApmRetentionFilter",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n    \"data\": {\n        \"attributes\": {\n            \"name\": \"demo retention filter\",\n            \"rate\": 0.90,\n            \"filter\": {\n                \"query\": \"@_top_level:1 test:service-demo\"\n            },\n            \"enabled\": true,\n            \"filter_type\": \"spans-sampling-processor\"\n        },\n        \"type\": \"apm_retention_filter\"\n    }\n}"
+      }
+    ],
+    "step": "there is a valid \"retention_filter\" in the system",
+    "tag": "APM Retention Filters"
+  },
+  {
+    "key": "app",
+    "operationId": "CreateApp",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"appDefinitions\",\"attributes\":{\"rootInstanceName\":\"grid0\",\"components\":[{\"name\":\"grid0\",\"type\":\"grid\",\"properties\":{\"children\":[{\"type\":\"gridCell\",\"name\":\"gridCell0\",\"properties\":{\"children\":[{\"name\":\"text0\",\"type\":\"text\",\"properties\":{\"content\":\"# Cat Facts\",\"contentType\":\"markdown\",\"textAlign\":\"left\",\"verticalAlign\":\"top\",\"isVisible\":true},\"events\":[]}],\"isVisible\":\"true\",\"layout\":{\"default\":{\"x\":0,\"y\":0,\"width\":4,\"height\":5}}},\"events\":[]},{\"type\":\"gridCell\",\"name\":\"gridCell2\",\"properties\":{\"children\":[{\"name\":\"table0\",\"type\":\"table\",\"properties\":{\"data\":\"${fetchFacts?.outputs?.body?.data}\",\"columns\":[{\"dataPath\":\"fact\",\"header\":\"fact\",\"isHidden\":false,\"id\":\"0ae2ae9e-0280-4389-83c6-1c5949f7e674\"},{\"dataPath\":\"length\",\"header\":\"length\",\"isHidden\":true,\"id\":\"c9048611-0196-4a00-9366-1ef9e3ec0408\"},{\"id\":\"8fa9284b-7a58-4f13-9959-57b7d8a7fe8f\",\"dataPath\":\"Due Date\",\"header\":\"Unused Old Column\",\"disableSortBy\":false,\"formatter\":{\"type\":\"formatted_time\",\"format\":\"LARGE_WITHOUT_TIME\"},\"isDeleted\":true}],\"summary\":true,\"pageSize\":\"${pageSize?.value}\",\"paginationType\":\"server_side\",\"isLoading\":\"${fetchFacts?.isLoading}\",\"rowButtons\":[],\"isWrappable\":false,\"isScrollable\":\"vertical\",\"isSubRowsEnabled\":false,\"globalFilter\":false,\"isVisible\":true,\"totalCount\":\"${fetchFacts?.outputs?.body?.total}\"},\"events\":[]}],\"isVisible\":\"true\",\"layout\":{\"default\":{\"x\":0,\"y\":5,\"width\":12,\"height\":96}}},\"events\":[]},{\"type\":\"gridCell\",\"name\":\"gridCell1\",\"properties\":{\"children\":[{\"name\":\"text1\",\"type\":\"text\",\"properties\":{\"content\":\"## Random Fact\\n\\n${randomFact?.outputs?.fact}\",\"contentType\":\"markdown\",\"textAlign\":\"left\",\"verticalAlign\":\"top\",\"isVisible\":true},\"events\":[]}],\"isVisible\":\"true\",\"layout\":{\"default\":{\"x\":0,\"y\":101,\"width\":12,\"height\":16}}},\"events\":[]},{\"type\":\"gridCell\",\"name\":\"gridCell3\",\"properties\":{\"children\":[{\"name\":\"button0\",\"type\":\"button\",\"properties\":{\"label\":\"Increase Page Size\",\"level\":\"default\",\"isPrimary\":true,\"isBorderless\":false,\"isLoading\":false,\"isDisabled\":false,\"isVisible\":true,\"iconLeft\":\"angleUp\",\"iconRight\":\"\"},\"events\":[{\"variableName\":\"pageSize\",\"value\":\"${pageSize?.value + 1}\",\"name\":\"click\",\"type\":\"setStateVariableValue\"}]}],\"isVisible\":\"true\",\"layout\":{\"default\":{\"x\":10,\"y\":134,\"width\":2,\"height\":4}}},\"events\":[]},{\"type\":\"gridCell\",\"name\":\"gridCell4\",\"properties\":{\"children\":[{\"name\":\"button1\",\"type\":\"button\",\"properties\":{\"label\":\"Decrease Page Size\",\"level\":\"default\",\"isPrimary\":true,\"isBorderless\":false,\"isLoading\":false,\"isDisabled\":false,\"isVisible\":true,\"iconLeft\":\"angleDown\",\"iconRight\":\"\"},\"events\":[{\"variableName\":\"pageSize\",\"value\":\"${pageSize?.value - 1}\",\"name\":\"click\",\"type\":\"setStateVariableValue\"}]}],\"isVisible\":\"true\",\"layout\":{\"default\":{\"x\":10,\"y\":138,\"width\":2,\"height\":4}}},\"events\":[]}],\"backgroundColor\":\"default\"},\"events\":[]}],\"queries\":[{\"id\":\"92ff0bb8-553b-4f31-87c7-ef5bd16d47d5\",\"type\":\"action\",\"name\":\"fetchFacts\",\"events\":[],\"properties\":{\"spec\":{\"fqn\":\"com.datadoghq.http.request\",\"connectionId\":\"5e63f4a8-4ce6-47de-ba11-f6617c1d54f3\",\"inputs\":{\"verb\":\"GET\",\"url\":\"https://catfact.ninja/facts\",\"urlParams\":[{\"key\":\"limit\",\"value\":\"${pageSize.value.toString()}\"},{\"key\":\"page\",\"value\":\"${(table0.pageIndex + 1).toString()}\"}]}}}},{\"type\":\"stateVariable\",\"name\":\"pageSize\",\"properties\":{\"defaultValue\":\"${20}\"},\"id\":\"afd03c81-4075-4432-8618-ba09d52d2f2d\"},{\"type\":\"dataTransform\",\"name\":\"randomFact\",\"properties\":{\"outputs\":\"${(() => {const facts = fetchFacts.outputs.body.data\\nreturn facts[Math.floor(Math.random()*facts.length)]\\n})()}\"},\"id\":\"0fb22859-47dc-4137-9e41-7b67d04c525c\"}],\"name\":\"Example Cat Facts Viewer\",\"description\":\"This is a slightly complicated example app that fetches and displays cat facts\"}}}"
+      }
+    ],
+    "step": "there is a valid \"app\" in the system",
+    "tag": "App Builder"
+  },
+  {
+    "key": "authn_mapping",
+    "operationId": "CreateAuthNMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n     \"attribute_key\": \"{{ unique_lower_alnum }}\",\n     \"attribute_value\": \"{{ unique }}\"\n    },\n    \"relationships\": {\n       \"role\": {\n         \"data\": {\n           \"id\": \"{{ role.data.id }}\",\n           \"type\": \"{{ role.data.type }}\"\n         }\n      }\n    },\n    \"type\": \"authn_mappings\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"authn_mapping\" in the system",
+    "tag": "AuthN Mappings"
+  },
+  {
+    "key": "case",
+    "operationId": "CreateCase",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"title\": \"My new case\",\n      \"type_id\": \"00000000-0000-0000-0000-000000000001\",\n      \"priority\": \"P4\"\n    },\n    \"relationships\": {\n      \"project\": {\n        \"data\": {\n          \"id\": \"d4bbe1af-f36e-42f1-87c1-493ca35c320e\",\n          \"type\": \"project\"\n        }\n      }\n    },\n    \"type\": \"case\"\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"case\" in the system",
+    "tag": "Case Management"
+  },
+  {
+    "key": "case_with_type",
+    "operationId": "CreateCase",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"title\": \"My new case\",\n      \"type_id\": \"{{ case_type.id }}\",\n      \"priority\": \"P4\"\n    },\n    \"relationships\": {\n      \"project\": {\n        \"data\": {\n          \"id\": \"d4bbe1af-f36e-42f1-87c1-493ca35c320e\",\n          \"type\": \"project\"\n        }\n      }\n    },\n    \"type\": \"case\"\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"case\" with a custom \"case_type\" in the system",
+    "tag": "Case Management"
+  },
+  {
+    "key": "case_type",
+    "operationId": "CreateCaseType",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"case_type\",\n    \"attributes\": {\n      \"description\": \"Worldwide case type\",\n      \"emoji\": \"\ud83c\udf0d\",\n      \"name\": \"World\"\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"case_type\" in the system",
+    "tag": "Case Management Type"
+  },
+  {
+    "key": "custom_attribute",
+    "operationId": "CreateCustomAttributeConfig",
+    "parameters": [
+      {
+        "name": "case_type_id",
+        "source": "case_type.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"custom_attribute\",\n    \"attributes\": {\n      \"display_name\":\"Attribute {{uuid}}\",\n      \"key\":\"attribute_{{unique_hash}}\",\n      \"description\":\"And its brand new description\",\n      \"type\":\"TEXT\",\n      \"is_multi\":true\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"custom_attribute\" in the system",
+    "tag": "Case Management Attribute"
+  },
+  {
+    "key": "comment",
+    "operationId": "CommentCase",
+    "parameters": [
+      {
+        "name": "case_id",
+        "source": "case.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"case\",\n    \"attributes\": {\n      \"comment\": \"This is my new comment !\"\n    }\n  }\n}"
+      }
+    ],
+    "source": "data[0]",
+    "step": "there is a valid \"comment\" in the system",
+    "tag": "Case Management"
+  },
+  {
+    "key": "custom_framework",
+    "operationId": "CreateCustomFramework",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\":\"custom_framework\",\n    \"attributes\":{\n      \"name\":\"name\",\n      \"handle\":\"create-framework-new\",\n      \"version\":\"10\",\n      \"icon_url\":\"test-url\",\n      \"requirements\":[{\n        \"name\":\"requirement\",\n        \"controls\":[{\n          \"name\":\"control\",\n          \"rules_id\":\n            [\"def-000-be9\"]\n        }]\n      }]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"custom_framework\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "custom_costs_file",
+    "operationId": "UploadCustomCostsFile",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "[{\"ProviderName\": \"my_provider\", \"ChargePeriodStart\": \"2026-10-01\", \"ChargePeriodEnd\": \"2026-10-31\", \"ChargeDescription\": \"my_description\", \"BilledCost\": 250, \"BillingCurrency\": \"USD\"}]"
+      }
+    ],
+    "step": "there is a valid \"custom_costs_file\" in the system",
+    "tag": "Cloud Cost Management"
+  },
+  {
+    "key": "application_key",
+    "operationId": "CreateCurrentUserApplicationKey",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\"\n    },\n    \"type\": \"application_keys\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"application_key\" in the system",
+    "tag": "Key Management"
+  },
+  {
+    "key": "dashboard_list_dashboard",
+    "operationId": "CreateDashboardListItems",
+    "parameters": [
+      {
+        "name": "dashboard_list_id",
+        "source": "dashboard_list.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"dashboards\": [\n    {\n      \"id\": \"{{ dashboard.id }}\",\n      \"type\": \"custom_timeboard\"\n    }\n  ]\n}"
+      }
+    ],
+    "step": "the \"dashboard_list\" has the \"dashboard\"",
+    "tag": "Dashboard Lists"
+  },
+  {
+    "key": "dashboard_list_screenboard_dashboard",
+    "operationId": "CreateDashboardListItems",
+    "parameters": [
+      {
+        "name": "dashboard_list_id",
+        "source": "dashboard_list.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"dashboards\": [\n    {\n      \"id\": \"{{ screenboard_dashboard.id }}\",\n      \"type\": \"custom_screenboard\"\n    }\n  ]\n}"
+      }
+    ],
+    "step": "the \"dashboard_list\" has the \"screenboard_dashboard\"",
+    "tag": "Dashboard Lists"
+  },
+  {
+    "key": "dataset",
+    "operationId": "CreateDataset",
+    "parameters": [
+      {
+        "name": "body",
+        "origin": "request",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"Security Audit Dataset\",\n      \"principals\": [\n        \"role:94172442-be03-11e9-a77a-3b7612558ac1\"\n      ],\n      \"product_filters\": [\n        {\n          \"filters\": [\n            \"@application.id:ABCD\"\n          ],\n          \"product\": \"metrics\"\n        }\n      ]\n    },\n    \"type\": \"dataset\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"dataset\" in the system",
+    "tag": "Datasets"
+  },
+  {
+    "key": "deletion_request",
+    "operationId": "CreateDataDeletionRequest",
+    "parameters": [
+      {
+        "name": "product",
+        "value": "\"logs\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"from\": 1672527600000,\n      \"to\": 1704063600000,\n      \"indexes\": [\"test-index\", \"test-index-2\"],\n      \"query\": {\"host\": \"abc\", \"service\": \"xyz\"},\n      \"displayed_total\": 100\n    },\n    \"type\": \"create_deletion_req\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"deletion_request\" in the system",
+    "tag": "Data Deletion"
+  },
+  {
+    "key": "deployment_gate",
+    "operationId": "CreateDeploymentGate",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"deployment_gate\",\n    \"attributes\": {\n      \"service\": \"my-service\",\n      \"env\": \"production\",\n      \"identifier\": \"my-gate-{{ unique_lower_alnum }}\",\n      \"dry_run\": false\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"deployment_gate\" in the system",
+    "tag": "Deployment Gates"
+  },
+  {
+    "key": "deployment_rule",
+    "operationId": "CreateDeploymentRule",
+    "parameters": [
+      {
+        "name": "gate_id",
+        "source": "deployment_gate.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"deployment_rule\",\n    \"attributes\": {\n      \"name\": \"My deployment rule\",\n      \"type\": \"faulty_deployment_detection\",\n      \"options\": {\n        \"excluded_resources\": []\n      },\n      \"dry_run\": false\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"deployment_rule\" in the system",
+    "tag": "Deployment Gates"
+  },
+  {
+    "key": "deployment_gates_evaluation",
+    "operationId": "TriggerDeploymentGatesEvaluation",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"deployment_gates_evaluation_request\",\n    \"attributes\": {\n      \"service\": \"my-service\",\n      \"env\": \"production\",\n      \"identifier\": \"{{ deployment_gate.data.attributes.identifier }}\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"deployment_gates_evaluation\" in the system",
+    "tag": "Deployment Gates"
+  },
+  {
+    "key": "downtime_v2",
+    "operationId": "CreateDowntime",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"message\": \"test message\",\n      \"monitor_identifier\": {\n        \"monitor_tags\": [\"cat:hat\"]\n      },\n      \"scope\": \"test:{{ unique_lower_alnum }}\",\n      \"schedule\": {\n        \"start\": null\n      }\n    },\n    \"type\": \"downtime\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"downtime_v2\" in the system",
+    "tag": "Downtimes"
+  },
+  {
+    "key": "issue",
+    "operationId": "SearchIssues",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"query\": \"service:synthetics-browser\",\n      \"from\": {{ timestamp(\"now - 15d\") }}000,\n      \"to\": {{ timestamp(\"now\") }}000,\n      \"track\": \"rum\"\n    },\n    \"type\": \"search_request\"\n  }\n}"
+      }
+    ],
+    "source": "data[0]",
+    "step": "there is a valid \"issue\" in the system",
+    "tag": "Error Tracking"
+  },
+  {
+    "key": "configured_experiment",
+    "operationId": "CreateExperiment",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"experiments\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\", \"subject_type_id\": \"{{ experiment_subject_type.data.id }}\", \"decision_metrics\": [{\"metric_id\": \"{{ experiment_metric.data.id }}\", \"is_primary\": true}], \"assignments_start_date\": null, \"assignments_end_date\": null, \"events_start_date\": null, \"events_end_date\": null, \"datadog_flag_configuration\": {\"feature_flag_id\": \"{{ feature_flag.data.id }}\", \"environment_id\": \"{{ environment.data.id }}\", \"targeting_rules\": [], \"entry_point\": null}, \"variants\": [{\"feature_flag_variant_id\": \"{{ feature_flag.data.attributes.variants[0].id }}\", \"key\": \"{{ feature_flag.data.attributes.variants[0].key }}\", \"name\": \"{{ feature_flag.data.attributes.variants[0].name }}\", \"is_active\": true, \"is_control\": true, \"weight\": 50}, {\"feature_flag_variant_id\": \"{{ feature_flag.data.attributes.variants[1].id }}\", \"key\": \"{{ feature_flag.data.attributes.variants[1].key }}\", \"name\": \"{{ feature_flag.data.attributes.variants[1].name }}\", \"is_active\": true, \"is_control\": false, \"weight\": 50}], \"traffic_exposure\": {\"mode\": \"STATIC\", \"fraction\": 1}}}}"
+      }
+    ],
+    "step": "there is a valid \"configured_experiment\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment",
+    "operationId": "CreateExperiment",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"experiments\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "bandit",
+    "operationId": "CreateBandit",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"bandits\", \"attributes\": {\"name\": \"bandit-{{ unique_hash }}\", \"datadog_flag_configuration\": {\"feature_flag_id\": \"{{ feature_flag.data.id }}\", \"environment_id\": \"{{ environment.data.id }}\", \"targeting_rules\": []}, \"variants\": [{\"feature_flag_variant_id\": \"{{ feature_flag.data.attributes.variants[0].id }}\", \"is_fallback\": true}, {\"feature_flag_variant_id\": \"{{ feature_flag.data.attributes.variants[1].id }}\"}]}}}"
+      }
+    ],
+    "step": "there is a valid \"bandit\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_metric_collection",
+    "operationId": "CreateMetricCollection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"metric-collections\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_metric_collection\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_metric_collection_with_metric",
+    "operationId": "CreateMetricCollection",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"metric-collections\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\", \"metrics\": [{\"metric_id\": \"{{ experiment_metric.data.id }}\"}]}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_metric_collection_with_metric\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_metric",
+    "operationId": "CreateMetric",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"metrics\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\", \"data_source_type\": \"DATADOG\", \"desired_change\": \"METRIC_INCREASES\", \"numerator_aggregation\": {\"operation\": \"sum\", \"datadog_metric_measure\": {\"name\": \"ex-{{ unique_hash }} view duration\", \"source_type\": \"PRODUCT_ANALYTICS\", \"source_subtype\": \"RUM_VIEWS\", \"column_type\": \"double\", \"column_name\": \"@view.time_spent\"}}}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_metric\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_protocol",
+    "operationId": "CreateExperimentProtocol",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"protocols\", \"attributes\": {\"name\": \"ex-protocol-{{ unique_hash }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_protocol\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "configured_experiment_protocol",
+    "operationId": "PatchExperimentProtocol",
+    "parameters": [
+      {
+        "name": "protocol_id",
+        "value": "\"{{ experiment_protocol.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"protocols\", \"id\": \"{{ experiment_protocol.data.id }}\", \"attributes\": {\"subject_type_id\": \"{{ experiment_subject_type.data.id }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"configured_experiment_protocol\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "published_protocol",
+    "operationId": "PublishExperimentProtocol",
+    "parameters": [
+      {
+        "name": "protocol_id",
+        "value": "\"{{ configured_experiment_protocol.data.id }}\""
+      }
+    ],
+    "step": "there is a valid \"published_protocol\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_subject_type",
+    "operationId": "CreateSubjectType",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"subject-types\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\", \"product_analytics_attribute\": \"@account.id\", \"warehouse_column_names\": [\"account_id\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_subject_type\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_start_analysis_plan",
+    "operationId": "UpdateExperimentAnalysisPlanAttributes",
+    "parameters": [
+      {
+        "name": "experiment_id",
+        "value": "\"{{ configured_experiment.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"analysis-plans\", \"attributes\": {\"target_duration_days\": 14}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_start_analysis_plan\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "experiment_metric_group",
+    "operationId": "CreateExperimentMetricGroup",
+    "parameters": [
+      {
+        "name": "experiment_id",
+        "value": "\"{{ experiment.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"experiment-metric-groups\", \"attributes\": {\"name\": \"ex-{{ unique_hash }}\", \"metrics\": [{\"metric_id\": \"{{ experiment_metric.data.id }}\"}]}}}"
+      }
+    ],
+    "step": "there is a valid \"experiment_metric_group\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "feature_flag",
+    "operationId": "CreateFeatureFlag",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"feature-flags\", \"attributes\": {\"key\": \"test-feature-flag-{{ unique }}\", \"name\": \"Test Feature Flag {{ unique }}\", \"description\": \"Test feature flag for BDD scenarios\", \"value_type\": \"BOOLEAN\", \"variants\": [{\"key\": \"variant-{{ unique }}-1\", \"name\": \"Variant {{ unique }} A\", \"value\": \"true\"}, {\"key\": \"variant-{{ unique }}-2\", \"name\": \"Variant {{ unique }} B\", \"value\": \"false\"}]}}}"
+      }
+    ],
+    "step": "there is a valid \"feature_flag\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "feature_flag_list_a",
+    "operationId": "CreateFeatureFlag",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"feature-flags\", \"attributes\": {\"key\": \"list-a-{{ unique_lower }}\", \"name\": \"List A {{ unique }}\", \"description\": \"Feature flag for list API tests.\", \"value_type\": \"BOOLEAN\", \"variants\": [{\"key\": \"on\", \"name\": \"On\", \"value\": \"true\"}, {\"key\": \"off\", \"name\": \"Off\", \"value\": \"false\"}], \"default_variant_key\": \"off\", \"distribution_channel\": \"CLIENT\", \"staleness_status\": \"PERMANENT\", \"require_approval\": false, \"tags\": [\"list-test:{{ unique_lower }}\", \"color:blue\", \"team:api-client-test-a\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"feature_flag_list_a\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "feature_flag_list_b",
+    "operationId": "CreateFeatureFlag",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"feature-flags\", \"attributes\": {\"key\": \"list-b-{{ unique_lower }}\", \"name\": \"List B {{ unique }}\", \"description\": \"Feature flag for list API tests.\", \"value_type\": \"BOOLEAN\", \"variants\": [{\"key\": \"on\", \"name\": \"On\", \"value\": \"true\"}, {\"key\": \"off\", \"name\": \"Off\", \"value\": \"false\"}], \"default_variant_key\": \"off\", \"distribution_channel\": \"ALL\", \"staleness_status\": \"ACTIVE\", \"require_approval\": false, \"tags\": [\"list-test:{{ unique_lower }}\", \"color:red\", \"team:api-client-test-b\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"feature_flag_list_b\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "feature_flag_list_c",
+    "operationId": "CreateFeatureFlag",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"feature-flags\", \"attributes\": {\"key\": \"list-c-{{ unique_lower }}\", \"name\": \"List C {{ unique }}\", \"description\": \"Feature flag for list API tests.\", \"value_type\": \"BOOLEAN\", \"variants\": [{\"key\": \"on\", \"name\": \"On\", \"value\": \"true\"}, {\"key\": \"off\", \"name\": \"Off\", \"value\": \"false\"}], \"default_variant_key\": \"off\", \"distribution_channel\": \"SERVER\", \"staleness_status\": \"ACTIVE\", \"require_approval\": false, \"tags\": [\"list-test:{{ unique_lower }}\", \"color:green\", \"team:api-client-test-c\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"feature_flag_list_c\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "environment",
+    "operationId": "CreateFeatureFlagsEnvironment",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"environments\", \"attributes\": {\"name\": \"Test Environment {{ unique }}\", \"queries\": [\"test-{{ unique }}\", \"env-{{ unique }}\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"environment\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "environment_with_full_evaluation_data",
+    "operationId": "CreateFeatureFlagsEnvironment",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"environments\", \"attributes\": {\"name\": \"Full Evaluation Data {{ unique }}\", \"queries\": [\"full-evaluation-data-{{ unique_lower }}\"], \"is_production\": true, \"require_feature_flag_approval\": true, \"observe_full_evaluation_data\": true}}}"
+      }
+    ],
+    "step": "there is a valid \"environment_with_full_evaluation_data\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "production_environment",
+    "operationId": "CreateFeatureFlagsEnvironment",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"environments\", \"attributes\": {\"name\": \"List Production {{ unique }}\", \"queries\": [\"list-production-{{ unique_lower }}\"], \"is_production\": true, \"require_feature_flag_approval\": false}}}"
+      }
+    ],
+    "step": "there is a valid \"production_environment\" in the system",
+    "tag": "Feature Flags"
+  },
+  {
+    "key": "deployment",
+    "operationId": "CreateFleetDeploymentConfigureV2",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"deployment\",\n    \"attributes\": {\n      \"filter_query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"config_operations\": [\n        {\n          \"file_op\": \"merge-patch\",\n          \"file_path\": \"/datadog.yaml\",\n          \"patch\": {\n            \"log_level\": \"info\"\n          }\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"deployment\" in the system",
+    "tag": "Fleet Automation"
+  },
+  {
+    "key": "package_deployment",
+    "operationId": "CreateFleetDeploymentUpgradeV2",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"deployment\",\n    \"attributes\": {\n      \"filter_query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"target_packages\": [\n        {\n          \"name\": \"datadog-agent\",\n          \"version\": \"7.52.0\"\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"package_deployment\" in the system",
+    "tag": "Fleet Automation"
+  },
+  {
+    "key": "form",
+    "operationId": "CreateForm",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"forms\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"description\": \"A simple test form.\",\n      \"anonymous\": false,\n      \"single_response\": false,\n      \"idp_survey\": false,\n      \"data_definition\": {},\n      \"ui_definition\": {}\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"form\" in the system",
+    "tag": "Forms"
+  },
+  {
+    "key": "incident",
+    "operationId": "CreateIncident",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"title\": \"{{ unique }}\",\n      \"customer_impacted\": false\n     },\n     \"type\": \"incidents\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"incident\" in the system",
+    "tag": "Incidents"
+  },
+  {
+    "key": "incident_with_commander",
+    "operationId": "CreateIncident",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"incidents\",\"attributes\":{\"title\":\"{{ unique }}\",\"customer_impacted\":false},\"relationships\":{\"commander_user\":{\"data\":{\"id\":\"{{ user.data.id }}\",\"type\":\"users\"}}}}}"
+      }
+    ],
+    "step": "there is a valid \"incident_with_commander\" in the system",
+    "tag": "Incidents"
+  },
+  {
+    "key": "notification_rule",
+    "operationId": "CreateIncidentNotificationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"conditions\": [{\"field\": \"severity\", \"values\": [\"SEV-1\", \"SEV-2\"]}],\n      \"handles\": [\"@test-email@company.com\"],\n      \"visibility\": \"organization\",\n      \"trigger\": \"incident_created_trigger\",\n      \"enabled\": true\n    },\n    \"relationships\": {\n      \"incident_type\": {\n        \"data\": {\n          \"id\": \"{{ incident_type.data.id }}\",\n          \"type\": \"incident_types\"\n        }\n      }\n    },\n    \"type\": \"incident_notification_rules\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"notification_rule\" in the system",
+    "tag": "Incidents"
+  },
+  {
+    "key": "notification_template",
+    "operationId": "CreateIncidentNotificationTemplate",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"category\": \"alert\",\n      \"content\": \"Test notification template\",\n      \"name\": \"Test Template {{ unique }}\",\n      \"subject\": \"Test Subject\"\n    },\n    \"relationships\": {\n      \"incident_type\": {\n        \"data\": {\n          \"id\": \"{{ incident_type.data.id }}\",\n          \"type\": \"incident_types\"\n        }\n      }\n    },\n    \"type\": \"notification_templates\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"notification_template\" in the system",
+    "tag": "Incidents"
+  },
+  {
+    "key": "incident_type",
+    "operationId": "CreateIncidentType",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"Security Incident\",\n      \"description\": \"Any incidents that harm (or have the potential to) the confidentiality, integrity, or availability of our data.\",\n      \"is_default\": false\n    },\n    \"type\": \"incident_types\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"incident_type\" in the system",
+    "tag": "Incidents"
+  },
+  {
+    "key": "incident_attachment",
+    "operationId": "CreateIncidentAttachment",
+    "parameters": [
+      {
+        "name": "incident_id",
+        "source": "incident.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"incident_attachments\",\n    \"attributes\": {\n      \"attachment_type\": \"postmortem\",\n      \"attachment\": {\n        \"title\": \"{{ unique }}\",\n        \"documentUrl\": \"https://app.datadoghq.com/notebook/{{ unique_alnum }}/{{ unique }}\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"incident_attachment\" in the system",
+    "tag": "Incidents"
+  },
+  {
+    "key": "incident_impact",
+    "operationId": "CreateIncidentImpact",
+    "parameters": [
+      {
+        "name": "incident_id",
+        "source": "incident.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"incident_impacts\",\n    \"attributes\": {\n      \"start_at\": \"2025-09-12T13:50:00.000Z\",\n      \"end_at\": \"2025-09-12T14:50:00.000Z\",\n      \"description\": \"Outage in the us-east-1 region\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "the \"incident\" has an \"incident_impact\"",
+    "tag": "Incidents"
+  },
+  {
+    "key": "incident_integration_metadata",
+    "operationId": "CreateIncidentIntegration",
+    "parameters": [
+      {
+        "name": "incident_id",
+        "source": "incident.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"integration_type\": 1,\n      \"incident_id\": \"{{ incident.data.id }}\",\n      \"status\": 2,\n      \"metadata\": {\n        \"channels\": [\n          {\n            \"channel_id\": \"C0123456789\",\n            \"team_id\": \"T01234567\",\n            \"channel_name\": \"#example-channel-name\",\n            \"redirect_url\": \"https://slack.com/app_redirect?channel=C0123456789&team=T01234567\"\n          }\n        ]\n      }\n    },\n    \"type\": \"incident_integrations\"\n  }\n}"
+      }
+    ],
+    "step": "the \"incident\" has an \"incident_integration_metadata\"",
+    "tag": "Incidents"
+  },
+  {
+    "key": "incident_todo",
+    "operationId": "CreateIncidentTodo",
+    "parameters": [
+      {
+        "name": "incident_id",
+        "source": "incident.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"content\": \"Follow up with customer about the impact they saw.\",\n      \"assignees\": [\n        \"@test.user@test.com\",\n        {\n          \"icon\": \"https://a.slack-edge.com/80588/img/slackbot_48.png\",\n          \"id\": \"USLACKBOT\",\n          \"name\": \"Slackbot\",\n          \"source\": \"slack\"\n        }\n      ]\n    },\n    \"type\": \"incident_todos\"\n  }\n}"
+      }
+    ],
+    "step": "the \"incident\" has an \"incident_todo\"",
+    "tag": "Incidents"
+  },
+  {
+    "key": "aws_wif_account_v2",
+    "operationId": "ListAWSAccounts",
+    "step": "there is an integrated AWS test account for WIF",
+    "tag": "AWS Integration"
+  },
+  {
+    "key": "aws_account_v2",
+    "operationId": "CreateAWSAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"account\",\n    \"attributes\": {\n      \"account_tags\": [\n        \"key:value\"\n      ],\n      \"auth_config\": {\n        \"role_name\": \"DatadogIntegrationRole\"\n      },\n      \"aws_account_id\": \"123456789012\",\n      \"aws_partition\": \"aws\",\n      \"aws_regions\": {\n        \"include_only\": [\n          \"us-east-1\"\n        ]\n      },\n      \"logs_config\": {\n        \"lambda_forwarder\": {\n          \"lambdas\": [\n            \"arn:aws:lambda:us-east-1:123456789012:function:DatadogLambdaLogForwarder\"\n          ],\n          \"sources\": [\n            \"s3\"\n          ],\n          \"log_source_config\": {\n            \"tag_filters\": [\n              {\n                \"source\": \"s3\",\n                \"tags\": [\"test:test\"]\n              }\n            ]\n          }\n        }\n      },\n      \"metrics_config\": {\n        \"enabled\": true,\n        \"automute_enabled\": true,\n        \"collect_custom_metrics\": false,\n        \"collect_cloudwatch_alarms\": false,\n        \"resource_type_tag_filters\": [\n          {\n            \"service\": \"ec2\",\n            \"resource_types\": [\n              \"instance\"\n            ],\n            \"expression\": \"env:production\"\n          }\n        ],\n        \"namespace_filters\": {\n          \"include_only\": [\n            \"AWS/EC2\"\n          ]\n        }\n      },\n      \"resources_config\": {\n        \"cloud_security_posture_management_collection\": false,\n        \"extended_collection\": false\n      },\n      \"traces_config\": {\n        \"xray_services\": {\n          \"include_only\": [\n            \"AWS/AppSync\"\n          ]\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"aws_account_v2\" in the system",
+    "tag": "AWS Integration"
+  },
+  {
+    "key": "gcp_sts_account",
+    "operationId": "CreateGCPSTSAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"client_email\": \"Test-{{ unique_hash }}@example.com\",\n      \"host_filters\": []\n    },\n    \"type\": \"gcp_service_account\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"gcp_sts_account\" in the system",
+    "tag": "GCP Integration"
+  },
+  {
+    "key": "organization_handle",
+    "operationId": "CreateOrganizationHandle",
+    "parameters": [
+      {
+        "name": "organization_binding_id",
+        "value": "\"e54cb570-c674-529c-769d-84b312288ed7\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"type\": \"google-chat-organization-handle\",\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"space_resource_name\": \"spaces/AAQA-zFIks8\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"organization_handle\" in the system",
+    "tag": "Google Chat Integration"
+  },
+  {
+    "key": "tenant_based_handle",
+    "operationId": "CreateTenantBasedHandle",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"tenant_id\": \"4d3bac44-0230-4732-9e70-cc00736f0a97\",\n      \"team_id\": \"e5f50a58-c929-4fb3-8866-e2cd836de3c2\",\n      \"channel_id\": \"19:iD_D2xy_sAa-JV851JJYwIa6mlW9F9Nxm3SLyZq68qY1@thread.tacv2\"\n     },\n     \"type\": \"tenant-based-handle\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"tenant_based_handle\" in the system",
+    "tag": "Microsoft Teams Integration"
+  },
+  {
+    "key": "workflows_webhook_handle",
+    "operationId": "CreateWorkflowsWebhookHandle",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"url\": \"https://prod-100.westus.logic.azure.com:443/workflows/abcd1234\"\n     },\n     \"type\": \"workflows-webhook-handle\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"workflows_webhook_handle\" in the system",
+    "tag": "Microsoft Teams Integration"
+  },
+  {
+    "key": "opsgenie_service",
+    "operationId": "CreateOpsgenieService",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"opsgenie_api_key\": \"00000000-0000-0000-0000-000000000000\",\n      \"region\": \"us\"\n     },\n     \"type\": \"opsgenie-service\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"opsgenie_service\" in the system",
+    "tag": "Opsgenie Integration"
+  },
+  {
+    "key": "cloudflare_account",
+    "operationId": "CreateCloudflareAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"cloudflare-accounts\",\n    \"attributes\": {\n      \"api_key\": \"fakekey\",\n      \"name\": \"{{ unique_lower_alnum }}\",\n      \"email\": \"dev@datadog.com\",\n      \"zones\": [\"zone-id-1\", \"zone-id-2\"],\n      \"resources\": [\"web\", \"dns\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"cloudflare_account\" in the system",
+    "tag": "Cloudflare Integration"
+  },
+  {
+    "key": "confluent_account",
+    "operationId": "CreateConfluentAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"confluent-cloud-accounts\",\n    \"attributes\": {\n      \"api_key\": \"{{ unique_alnum }}\",\n      \"api_secret\": \"test-api-secret\",\n      \"tags\": [\n        \"tag1\",\n        \"tag2:val2\"\n      ],\n      \"resources\": [\n        {\n          \"id\": \"test-resource-id\",\n          \"resource_type\": \"kafka\",\n          \"tags\": [\n            \"tag1\",\n            \"tag2:val2\"\n          ]\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"confluent_account\" in the system",
+    "tag": "Confluent Cloud"
+  },
+  {
+    "key": "fastly_account",
+    "operationId": "CreateFastlyAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"fastly-accounts\",\n    \"attributes\": {\n      \"api_key\": \"{{ unique_alnum }}\",\n      \"name\": \"{{ unique }}\",\n      \"services\": []\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"fastly_account\" in the system",
+    "tag": "Fastly Integration"
+  },
+  {
+    "key": "okta_account",
+    "operationId": "CreateOktaAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"okta-accounts\",\n    \"attributes\": {\n      \"auth_method\": \"oauth\",\n      \"name\": \"{{ unique_lower_alnum }}\",\n      \"domain\": \"https://dev-test.okta.com/\",\n      \"client_id\": \"fakeclientid\",\n      \"client_secret\": \"fakeclientsecret\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"okta_account\" in the system",
+    "tag": "Okta Integration"
+  },
+  {
+    "key": "ip_allowlist_empty_disabled",
+    "operationId": "UpdateIPAllowlist",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"enabled\": false,\n      \"entries\": []\n    },\n    \"type\": \"ip_allowlist\"\n  }\n}"
+      }
+    ],
+    "step": "the \"ip_allowlist_empty_disabled\" has no entries and is disabled",
+    "tag": "IP Allowlist"
+  },
+  {
+    "key": "ip_allowlist_nonempty_disabled",
+    "operationId": "UpdateIPAllowlist",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"enabled\": false,\n      \"entries\": [\n        {\n          \"data\": {\n            \"attributes\": {\n              \"cidr_block\": \"127.0.0.1\",\n              \"note\": \"{{ unique }}\"\n            },\n            \"type\": \"ip_allowlist_entry\"\n          }\n        },\n        {\n          \"data\": {\n            \"attributes\": {\n              \"cidr_block\": \"0.0.0.0\",\n              \"note\": \"{{ unique }}\"\n            },\n            \"type\": \"ip_allowlist_entry\"\n          }\n        }\n      ]\n    },\n    \"type\": \"ip_allowlist\"\n  }\n}"
+      }
+    ],
+    "step": "the \"ip_allowlist_nonempty_disabled\" has two entries and is disabled",
+    "tag": "IP Allowlist"
+  },
+  {
+    "key": "custom_destination",
+    "operationId": "CreateLogsCustomDestination",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"query\": \"source:nginx\",\n      \"enabled\": false,\n      \"forwarder_destination\": {\n        \"type\": \"http\",\n        \"endpoint\": \"https://example.com\",\n        \"auth\": {\n          \"type\": \"basic\",\n          \"username\": \"my-username\",\n          \"password\": \"my-password\"\n        }\n      },\n      \"forward_tags_restriction_list_type\": \"BLOCK_LIST\",\n      \"forward_tags_restriction_list\": [\"host\"],\n      \"forward_tags\": false\n    },\n    \"type\": \"custom_destination\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"custom_destination\" in the system",
+    "tag": "Logs Custom Destinations"
+  },
+  {
+    "key": "custom_destination_splunk",
+    "operationId": "CreateLogsCustomDestination",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"query\": \"source:nginx\",\n      \"enabled\": false,\n      \"forwarder_destination\": {\n        \"type\": \"splunk_hec\",\n        \"endpoint\": \"https://example.com\",\n        \"access_token\": \"my-access-token\"\n      },\n      \"forward_tags\": false\n    },\n    \"type\": \"custom_destination\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"custom_destination_splunk\" in the system",
+    "tag": "Logs Custom Destinations"
+  },
+  {
+    "key": "custom_destination_splunk_with_null_sourcetype",
+    "operationId": "CreateLogsCustomDestination",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"query\": \"source:nginx\",\n      \"enabled\": false,\n      \"forwarder_destination\": {\n        \"type\": \"splunk_hec\",\n        \"endpoint\": \"https://example.com\",\n        \"access_token\": \"my-access-token\",\n        \"sourcetype\": null\n      },\n      \"forward_tags\": false\n    },\n    \"type\": \"custom_destination\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"custom_destination_splunk_with_null_sourcetype\" in the system",
+    "tag": "Logs Custom Destinations"
+  },
+  {
+    "key": "custom_destination_splunk_with_sourcetype",
+    "operationId": "CreateLogsCustomDestination",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"query\": \"source:nginx\",\n      \"enabled\": false,\n      \"forwarder_destination\": {\n        \"type\": \"splunk_hec\",\n        \"endpoint\": \"https://example.com\",\n        \"access_token\": \"my-access-token\",\n        \"sourcetype\": \"my-sourcetype\"\n      },\n      \"forward_tags\": false\n    },\n    \"type\": \"custom_destination\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"custom_destination_splunk_with_sourcetype\" in the system",
+    "tag": "Logs Custom Destinations"
+  },
+  {
+    "key": "logs_metric",
+    "operationId": "CreateLogsMetric",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"{{ unique }}\",\n    \"attributes\": {\n      \"filter\": {\n        \"query\": \"source:{{ unique }}\"\n      },\n      \"compute\": {\n        \"aggregation_type\": \"count\"\n      }\n    },\n    \"type\": \"logs_metrics\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"logs_metric\" in the system",
+    "tag": "Logs Metrics"
+  },
+  {
+    "key": "logs_metric_percentile",
+    "operationId": "CreateLogsMetric",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"{{ unique }}\",\n    \"attributes\": {\n      \"filter\": {\n        \"query\": \"source:{{ unique }}\"\n      },\n      \"compute\": {\n        \"aggregation_type\": \"distribution\",\n        \"path\": \"@duration\",\n        \"include_percentiles\": true\n      }\n    },\n    \"type\": \"logs_metrics\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"logs_metric_percentile\" in the system",
+    "tag": "Logs Metrics"
+  },
+  {
+    "key": "restriction_query",
+    "operationId": "CreateRestrictionQuery",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"attributes\": {\"restriction_query\": \"env:sandbox\"}, \"type\": \"logs_restriction_queries\"}}"
+      }
+    ],
+    "step": "there is a valid \"restriction_query\" in the system",
+    "tag": "Logs Restriction Queries"
+  },
+  {
+    "key": "derived_metric",
+    "operationId": "CreateDerivedMetric",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"test.derived.{{ unique_lower_alnum }}\",\n    \"type\": \"derived_metrics\",\n    \"attributes\": {\n      \"definition\": {\n        \"formula\": \"a\",\n        \"queries\": [{\"data_source\": \"metrics\", \"name\": \"a\", \"query\": \"avg:system.cpu.user{*}\"}]\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"derived_metric\" in the system",
+    "tag": "Metrics"
+  },
+  {
+    "key": "tag_indexing_rule",
+    "operationId": "CreateTagIndexingRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"tag_indexing_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique_alnum }}\",\n      \"metric_name_matches\": [\"dd.{{ unique_alnum }}.*\"],\n      \"tags\": [\"env\", \"service\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"tag_indexing_rule\" in the system",
+    "tag": "Metrics"
+  },
+  {
+    "key": "tag_indexing_rule_exclude_mode",
+    "operationId": "CreateTagIndexingRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"tag_indexing_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique_alnum }}\",\n      \"exclude_tags_mode\": true,\n      \"metric_name_matches\": [\"dd.{{ unique_alnum }}.*\"],\n      \"tags\": [\"env\", \"service\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"tag_indexing_rule_exclude_mode\" in the system",
+    "tag": "Metrics"
+  },
+  {
+    "key": "metric_tag_configuration",
+    "operationId": "CreateTagConfiguration",
+    "parameters": [
+      {
+        "name": "metric_name",
+        "value": "\"{{ unique_alnum }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"tags\":[\"app\", \"datacenter\", \"{{ unique_alnum }}\"],\n      \"metric_type\":\"gauge\"\n     },\n     \"type\": \"manage_tags\",\n     \"id\": \"{{ unique_alnum }}\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"metric_tag_configuration\" in the system",
+    "tag": "Metrics"
+  },
+  {
+    "key": "monitor_notification_rule",
+    "operationId": "CreateMonitorNotificationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"monitor-notification-rule\",\n    \"attributes\": {\n      \"name\":\"test rule\",\n      \"filter\": {\n        \"tags\": [\n          \"app:{{ unique_lower }}\"\n        ]\n      },\n      \"recipients\":[\n        \"slack-monitor-app\"\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"monitor_notification_rule\" in the system",
+    "tag": "Monitors"
+  },
+  {
+    "key": "monitor_configuration_policy",
+    "operationId": "CreateMonitorConfigPolicy",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"monitor-config-policy\",\n    \"attributes\": {\n      \"policy_type\": \"tag\",\n      \"policy\": {\n        \"tag_key\": \"{{ unique_lower_alnum }}\", \"tag_key_required\": false, \"valid_tag_values\": [\"prod\", \"staging\"]\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"monitor_configuration_policy\" in the system",
+    "tag": "Monitors"
+  },
+  {
+    "key": "monitor_user_template",
+    "operationId": "CreateMonitorUserTemplate",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"monitor-user-template\",\n    \"attributes\": {\n      \"description\": \"It's a threshold\",\n      \"title\": \"api spec given template {{ unique_lower }}\",\n      \"monitor_definition\": {\n        \"message\": \"cats\",\n        \"name\": \"High Error Rate on service\",\n        \"query\": \"avg(last_5m):sum:system.net.bytes_rcvd{host:host0} > 100\",\n        \"type\": \"query alert\"\n      },\n      \"template_variables\": [{\"name\": \"scope\", \"available_values\": [], \"defaults\": [\"cats\"]}],\n      \"tags\": [\"category:test\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"monitor_user_template\" in the system",
+    "tag": "Monitors"
+  },
+  {
+    "key": "pipeline",
+    "operationId": "CreatePipeline",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n   \"data\":{\n      \"attributes\":{\n         \"config\":{\n            \"destinations\":[\n               {\n                  \"id\":\"datadog-logs-destination\",\n                  \"inputs\":[\n                     \"processor-group-0\"\n                  ],\n                  \"type\":\"datadog_logs\"\n               }\n            ],\n            \"processor_groups\":[\n               {\n                  \"id\":\"processor-group-0\",\n                  \"include\":\"service:my-service\",\n                  \"display_name\": \"My Processor Group\",\n                  \"inputs\":[\n                     \"datadog-agent-source\"\n                  ],\n                  \"enabled\": true,\n                  \"processors\": [\n                    {\n                      \"id\": \"filter-processor\",\n                      \"type\": \"filter\",\n                      \"include\": \"status:error\",\n                      \"display_name\": \"My Filter Processor\",\n                      \"enabled\": true\n                    }\n                  ]\n               }\n            ],\n            \"sources\":[\n               {\n                  \"id\":\"datadog-agent-source\",\n                  \"type\":\"datadog_agent\"\n               }\n            ]\n         },\n         \"name\":\"Main Observability Pipeline\"\n      },\n      \"type\":\"pipelines\"\n   }\n}"
+      }
+    ],
+    "step": "there is a valid \"pipeline\" in the system",
+    "tag": "Observability Pipelines"
+  },
+  {
+    "key": "pipeline_with_ui_metadata",
+    "operationId": "CreatePipeline",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata {{ unique }}\",\"config\":{\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"processor_groups\":[{\"id\":\"group-1\",\"inputs\":[\"source-1\"],\"enabled\":true,\"include\":\"*\",\"processors\":[{\"id\":\"filter-1\",\"type\":\"filter\",\"include\":\"*\",\"enabled\":true}]}],\"destinations\":[{\"id\":\"destination-1\",\"type\":\"datadog_logs\",\"inputs\":[\"group-1\"]}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}"
+      }
+    ],
+    "step": "there is a valid \"pipeline_with_ui_metadata\" in the system",
+    "tag": "Observability Pipelines"
+  },
+  {
+    "key": "escalation_policy",
+    "operationId": "CreateOnCallEscalationPolicy",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"resolve_page_on_policy_end\": true,\n      \"retries\": 2,\n      \"steps\": [\n        {\n          \"assignment\": \"default\",\n          \"escalate_after_seconds\": 3600,\n          \"targets\": [\n            {\n              \"id\": \"{{ dd_team.data.id }}\",\n              \"type\": \"teams\"\n            },\n            {\n              \"id\": \"{{ schedule.data.id }}\",\n              \"type\": \"schedules\"\n            },\n            {\n              \"id\": \"{{ schedule.data.id }}\",\n              \"type\": \"schedules\",\n              \"config\": {\n                \"schedule\": {\n                  \"position\": \"previous\"\n                }\n              }\n            },\n            {\n              \"id\": \"{{ user.data.id }}\",\n              \"type\": \"users\"\n            }\n          ]\n        },\n        {\n          \"assignment\": \"round-robin\",\n          \"escalate_after_seconds\": 3600,\n          \"targets\": [\n            {\n              \"id\": \"{{ dd_team.data.id }}\",\n              \"type\": \"teams\"\n            }\n          ]\n        }\n      ]\n    },\n    \"relationships\": {\n      \"teams\": {\n        \"data\": [\n          {\n            \"id\": \"{{ dd_team.data.id }}\",\n            \"type\": \"teams\"\n          }\n        ]\n      }\n    },\n    \"type\": \"policies\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"escalation_policy\" in the system",
+    "tag": "On-Call"
+  },
+  {
+    "key": "schedule",
+    "operationId": "CreateOnCallSchedule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"layers\": [\n        {\n          \"effective_date\": \"{{ timeISO('now - 10d') }}\",\n          \"end_date\": \"{{ timeISO('now + 10d') }}\",\n          \"interval\": {\n            \"days\": 1\n          },\n          \"members\": [\n            {\n              \"user\": {\n                \"id\": \"{{ user.data.id }}\"\n              }\n            }\n          ],\n          \"name\": \"Layer 1\",\n          \"restrictions\": [\n            {\n              \"end_day\": \"friday\",\n              \"end_time\": \"17:00:00\",\n              \"start_day\": \"monday\",\n              \"start_time\": \"09:00:00\"\n            }\n          ],\n          \"rotation_start\": \"{{ timeISO('now - 5d') }}\"\n        }\n      ],\n      \"name\": \"{{ unique }}\",\n      \"time_zone\": \"America/New_York\"\n    },\n    \"relationships\": {\n      \"teams\": {\n        \"data\": [\n          {\n            \"id\": \"65aea9d0-941c-4607-bf8a-14fc0dac2820\",\n            \"type\": \"teams\"\n          }\n        ]\n      }\n    },\n    \"type\": \"schedules\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"schedule\" in the system",
+    "tag": "On-Call"
+  },
+  {
+    "key": "override",
+    "operationId": "CreateScheduleOverrides",
+    "parameters": [
+      {
+        "name": "schedule_id",
+        "source": "schedule.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": [\n    {\n      \"type\": \"overrides\",\n      \"attributes\": {\n        \"start\": \"{{ timeISO('now') }}\",\n        \"end\": \"{{ timeISO('now + 1d') }}\"\n      },\n      \"relationships\": {\n        \"user\": {\n          \"data\": {\n            \"id\": \"{{ user.data.id }}\",\n            \"type\": \"users\"\n          }\n        }\n      }\n    }\n  ]\n}"
+      }
+    ],
+    "step": "there is a valid \"override\" in the system",
+    "tag": "On-Call"
+  },
+  {
+    "key": "routing_rules",
+    "operationId": "SetOnCallTeamRoutingRules",
+    "parameters": [
+      {
+        "name": "team_id",
+        "source": "dd_team.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"team_routing_rules\",\n    \"id\": \"{{ dd_team.data.id }}\",\n    \"attributes\": {\n      \"rules\": [\n        {\n          \"query\": \"\",\n          \"policy_id\": \"{{ escalation_policy.data.id }}\",\n          \"urgency\": \"low\",\n          \"actions\": []\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there are valid \"routing_rules\" in the system",
+    "tag": "On-Call"
+  },
+  {
+    "key": "oncall_email_notification_channel",
+    "operationId": "CreateUserNotificationChannel",
+    "parameters": [
+      {
+        "name": "user_id",
+        "source": "user.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"config\": {\n        \"type\": \"email\",\n        \"address\": \"{{ user.data.attributes.email }}\",\n        \"formats\": [\n          \"html\"\n        ]\n      }\n    },\n    \"type\": \"notification_channels\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"oncall_email_notification_channel\" in the system",
+    "tag": "On-Call"
+  },
+  {
+    "key": "oncall_email_notification_rule",
+    "operationId": "CreateUserNotificationRule",
+    "parameters": [
+      {
+        "name": "user_id",
+        "source": "user.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"notification_rules\",\n    \"attributes\": {\n      \"delay_minutes\": 0,\n      \"category\": \"high_urgency\"\n    },\n    \"relationships\": {\n      \"channel\": {\n        \"data\": {\n          \"id\": \"{{ oncall_email_notification_channel.data.id }}\",\n          \"type\": \"notification_channels\"\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"oncall_email_notification_rule\" in the system",
+    "tag": "On-Call"
+  },
+  {
+    "key": "org_connection",
+    "operationId": "CreateOrgConnections",
+    "parameters": [
+      {
+        "name": "body",
+        "origin": "request",
+        "value": "{\n  \"data\": {\n    \"type\": \"org_connection\",\n    \"relationships\": {\n      \"sink_org\": {\n        \"data\": {\n          \"type\": \"orgs\",\n          \"id\": \"83999dcd-7f97-11f0-8de1-1ecf66f1aa85\"\n        }\n      }\n    },\n    \"attributes\": {\n      \"connection_types\": [\"logs\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"org_connection\" in the system",
+    "tag": "Org Connections"
+  },
+  {
+    "key": "permission",
+    "operationId": "ListPermissions",
+    "source": "data[4]",
+    "step": "there is a valid \"permission\" in the system",
+    "tag": "Roles"
+  },
+  {
+    "key": "personal_access_token",
+    "operationId": "CreatePersonalAccessToken",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"scopes\": [\"dashboards_read\"],\n      \"expires_at\": \"{{ timeISO('now+365d') }}\"\n    },\n    \"type\": \"personal_access_tokens\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"personal_access_token\" in the system",
+    "tag": "Key Management"
+  },
+  {
+    "key": "powerpack",
+    "operationId": "CreatePowerpack",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n    \"data\": {\n        \"attributes\": {\n            \"description\": \"Sample powerpack\",\n            \"group_widget\": {\n                \"definition\": {\n                    \"layout_type\": \"ordered\",\n                    \"show_title\": true,\n                    \"title\": \"Sample Powerpack\",\n                    \"type\": \"group\",\n                    \"widgets\": [\n                        {\n                            \"definition\": {\n                                \"content\": \"test\",\n                                \"type\": \"note\"\n                            }\n                        }\n                    ]\n                },\n                \"layout\": {\n                    \"height\": 3,\n                    \"width\": 12,\n                    \"x\": 0,\n                    \"y\": 0\n                },\n                \"live_span\": \"1h\"\n            },\n            \"name\": \"{{ unique }}\",\n            \"tags\": [\n                \"tag:sample\"\n            ],\n            \"template_variables\": [\n                {\n                    \"defaults\": [\n                        \"*\"\n                    ],\n                    \"name\": \"sample\"\n                }\n            ]\n        },\n        \"type\": \"powerpack\"\n    }\n}"
+      }
+    ],
+    "step": "there is a valid \"powerpack\" in the system",
+    "tag": "Powerpack"
+  },
+  {
+    "key": "rate_limit_template",
+    "operationId": "CreateAiGatewayRateLimit",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"rate-limits\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"selector\": [{\"dim\": \"user_id\", \"per_value\": true}],\n      \"requests_per_minute\": 1000000,\n      \"mode\": \"ALERT\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"rate_limit_template\" in the system",
+    "tag": "AI Gateway"
+  },
+  {
+    "key": "custom_rule",
+    "operationId": "CreateApplicationSecurityWafCustomRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"custom_rule\",\n    \"attributes\": {\n      \"blocking\": false,\n      \"conditions\": [\n        {\n          \"operator\": \"match_regex\",\n          \"parameters\": {\n            \"inputs\": [\n              {\n                \"address\": \"server.request.query\",\n                \"key_path\": [\n                  \"id\"\n                ]\n              }\n            ],\n            \"regex\": \"badactor\"\n          }\n        }\n      ],\n      \"enabled\": true,\n      \"name\": \"test\",\n      \"path_glob\": \"/test\",\n      \"scope\": [\n        {\n          \"env\": \"test\",\n          \"service\": \"test\"\n        }\n      ],\n      \"tags\": {\n        \"category\": \"attack_attempt\",\n        \"type\": \"test\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"custom_rule\" in the system",
+    "tag": "Application Security"
+  },
+  {
+    "key": "exclusion_filter",
+    "operationId": "CreateApplicationSecurityWafExclusionFilter",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"exclusion_filter\",\n    \"attributes\": {\n      \"description\": \"My Exclusion Filter\",\n      \"enabled\": true,\n      \"path_glob\": \"*\",\n      \"parameters\": [\n        \"list.search.query\"\n      ],\n      \"rules_target\": [\n        {\n          \"tags\": {\n            \"category\":\"attack_attempt\",\n            \"type\":\"xss\"\n          }\n        }\n      ],\n      \"scope\": [\n        {\n          \"env\": \"staging\",\n          \"service\": \"event-query\"\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"exclusion_filter\" in the system",
+    "tag": "Application Security"
+  },
+  {
+    "key": "policy",
+    "operationId": "CreateApplicationSecurityWafPolicy",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"policy\",\n    \"attributes\": {\n      \"name\": \"Test policy\",\n      \"description\": \"This is a test policy.\",\n      \"basedOn\": \"recommended\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"policy\" in the system",
+    "tag": "Application Security"
+  },
+  {
+    "key": "agent_rule",
+    "operationId": "CreateCSMThreatsAgentRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"agent_rule\",\n    \"attributes\": {\n      \"name\": \"{{ unique_lower_alnum }}\",\n      \"description\": \"My Agent rule\",\n      \"expression\": \"exec.file.name == \\\"sh\\\"\",\n      \"enabled\": true,\n      \"product_tags\": [\"security:attack\", \"technique:T1059\"],\n      \"actions\": [{\"set\": {\"name\": \"test_set\", \"value\": \"test_value\", \"scope\": \"process\"}}, {\"hash\": {}}],\n      \"policy_id\": \"{{ policy.data.id }}\"\n     }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"agent_rule_rc\" in the system",
+    "tag": "CSM Threats"
+  },
+  {
+    "key": "policy",
+    "operationId": "CreateCSMThreatsAgentPolicy",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"policy\",\n    \"attributes\": {\n      \"name\": \"{{ unique_lower_alnum }}\",\n      \"description\": \"My agent policy\",\n      \"hostTags\": [\"env:staging\"],\n      \"enabled\": false\n     }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"policy_rc\" in the system",
+    "tag": "CSM Threats"
+  },
+  {
+    "key": "role",
+    "operationId": "CreateRole",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\"\n     },\n     \"type\": \"roles\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"role\" in the system",
+    "tag": "Roles"
+  },
+  {
+    "key": "permission_role",
+    "operationId": "AddPermissionToRole",
+    "parameters": [
+      {
+        "name": "role_id",
+        "source": "role.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"{{ permission.id }}\",\n    \"type\": \"{{ permission.type }}\"\n  }\n}"
+      }
+    ],
+    "step": "the \"permission\" is granted to the \"role\"",
+    "tag": "Roles"
+  },
+  {
+    "key": "permission_role",
+    "operationId": "AddUserToRole",
+    "parameters": [
+      {
+        "name": "role_id",
+        "source": "role.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"{{ user.data.id }}\",\n    \"type\": \"{{ user.data.type }}\"\n  }\n}"
+      }
+    ],
+    "step": "the \"user\" has the \"role\"",
+    "tag": "Roles"
+  },
+  {
+    "key": "rum_application",
+    "operationId": "CreateRUMApplication",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{ \"data\": {\n    \"type\": \"rum_application_create\",\n    \"attributes\": {\n        \"name\": \"test-rum-{{ unique_hash }}\",\n        \"type\": \"ios\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"rum_application\" in the system",
+    "tag": "RUM"
+  },
+  {
+    "key": "rum_exclusion_filter",
+    "operationId": "CreateExclusionFilter",
+    "parameters": [
+      {
+        "name": "app_id",
+        "value": "\"a33671aa-24fd-4dcd-ba4b-5bbdbafe7690\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"exclusion_filters\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"event_type\": \"error\",\n      \"query\": \"@error.message:*extension*\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"rum_exclusion_filter\" in the system",
+    "tag": "Rum Retention Filters"
+  },
+  {
+    "key": "rum_metric",
+    "operationId": "CreateRumMetric",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"id\": \"{{ unique_lower_alnum }}\",\n    \"type\": \"rum_metrics\",\n    \"attributes\": {\n      \"event_type\": \"session\",\n      \"compute\": {\n        \"aggregation_type\": \"distribution\",\n        \"include_percentiles\": true,\n        \"path\": \"@duration\"\n      },\n      \"filter\": {\n        \"query\": \"source:{{ unique }}\"\n      },\n      \"group_by\": [{\n        \"path\": \"@browser.name\",\n        \"tag_name\": \"browser_name\"\n      }],\n      \"uniqueness\": {\n        \"when\": \"match\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"rum_metric\" in the system",
+    "tag": "Rum Metrics"
+  },
+  {
+    "key": "teams_ownership_mapping",
+    "operationId": "CreateTeamsOwnershipMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"teams_ownership_mappings\",\"attributes\":{\"team_handle\":\"team-rum\",\"view_name\":\"/checkout-{{ unique_lower_alnum }}\",\"service\":\"web-checkout-{{ unique_lower_alnum }}\",\"match_type\":\"exact\"}}}"
+      }
+    ],
+    "step": "there is a valid \"teams_ownership_mapping\" in the system",
+    "tag": "Rum Teams Ownership"
+  },
+  {
+    "key": "rum_operation",
+    "operationId": "CreateRUMOperation",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"operations\", \"attributes\": {\"name\": \"bdd_{{ unique_lower_alnum }}\", \"tags\": [\"team:rum-backend\"], \"journey_rum\": {\"rum_steps\": [{\"type\": \"start\", \"nodes\": [{\"query\": \"@type:action @action.type:click\"}]}, {\"type\": \"stop\", \"nodes\": [{\"query\": \"@type:view\"}]}]}}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_operation\" in the system",
+    "tag": "RUM Operations"
+  },
+  {
+    "key": "rum_operation_b",
+    "operationId": "CreateRUMOperation",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"operations\", \"attributes\": {\"name\": \"bdd_b_{{ unique_lower_alnum }}\", \"tags\": [\"team:rum-backend\"], \"journey_rum\": {\"rum_steps\": [{\"type\": \"start\", \"nodes\": [{\"query\": \"@type:action @action.type:click\"}]}, {\"type\": \"stop\", \"nodes\": [{\"query\": \"@type:view\"}]}]}}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_operation_b\" in the system",
+    "tag": "RUM Operations"
+  },
+  {
+    "key": "rum_operation_strong_link",
+    "operationId": "CreateRUMOperationStrongLink",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"strong_links\", \"attributes\": {\"operation_id\": \"{{ rum_operation.data.id }}\", \"feature_id\": \"bdd-{{ unique_lower_alnum }}\", \"status\": \"DRAFT\", \"tags\": []}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_operation_strong_link\" in the system",
+    "tag": "RUM Operations"
+  },
+  {
+    "key": "create_scorecard_rule",
+    "operationId": "CreateScorecardRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"rule\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"owner\": \"Datadog\",\n      \"scorecard_name\": \"OpenAPI Spec Test Best Practices\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"create_scorecard_rule\" in the system",
+    "tag": "Scorecards"
+  },
+  {
+    "key": "valid_due_date_rule",
+    "operationId": "CreateSecurityFindingsAutomationDueDateRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"due_date_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"action\": {\n        \"due_days_per_severity\": [\n          {\"severity\": \"critical\", \"due_in_days\": 7}\n        ],\n        \"due_from\": \"first_seen\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_due_date_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_inbox_rule",
+    "operationId": "CreateSecurityFindingsAutomationInboxRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"inbox_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"action\": {\n        \"description\": \"Needs triage\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_inbox_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_mute_rule",
+    "operationId": "CreateSecurityFindingsAutomationMuteRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"mute_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"action\": {\n        \"reason\": \"risk_accepted\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_mute_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_severity_modifier_rule",
+    "operationId": "CreateSecurityFindingsAutomationSeverityModifierRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"severity_modifier_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"action\": {\n        \"type\": \"set\",\n        \"severity\": \"low\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_severity_modifier_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_ticket_creation_rule",
+    "operationId": "CreateSecurityFindingsAutomationTicketCreationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"ticket_creation_rules\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"action\": {\n        \"project_id\": \"11111111-1111-1111-1111-111111111111\",\n        \"target\": \"jira\",\n        \"max_tickets_per_day\": 10\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_ticket_creation_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_finding_notification_rule",
+    "operationId": "CreateSecurityFindingsNotificationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"notification_rules\",\n    \"attributes\": {\n      \"name\": \"Rule {{ unique }}\",\n      \"enabled\": true,\n      \"rule\": {\n        \"finding_types\": [\"misconfiguration\"],\n        \"query\": \"env:staging\"\n      },\n      \"aggregation\": {\n        \"window\": 0\n      },\n      \"routing\": {\n        \"mode\": \"manual\",\n        \"targets\": [\"@email@email.com\"]\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_finding_notification_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_signal_notification_rule",
+    "operationId": "CreateSignalNotificationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"notification_rules\",\n    \"attributes\": {\n      \"name\": \"Rule {{ uuid }}\",\n      \"selectors\": {\n        \"rule_types\": [\"signal_correlation\"],\n        \"trigger_source\": \"security_signals\",\n        \"severities\": [\"critical\"],\n        \"query\": \"env:test\"\n      },\n      \"targets\": [\"@email@email.com\"],\n      \"enabled\": true\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_signal_notification_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "valid_vulnerability_notification_rule",
+    "operationId": "CreateVulnerabilityNotificationRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"notification_rules\",\n    \"attributes\": {\n      \"name\": \"Rule {{ uuid }}\",\n      \"selectors\": {\n        \"rule_types\": [\"misconfiguration\", \"attack_path\"],\n        \"trigger_source\": \"security_findings\",\n        \"severities\": [\"critical\"],\n        \"query\": \"env:test\"\n      },\n      \"time_aggregation\": 86400,\n      \"targets\": [\"@email@email.com\"],\n      \"enabled\": true\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"valid_vulnerability_notification_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "batch_migration",
+    "operationId": "CreateSecurityMonitoringBatchMigration",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"batchMigration\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"description\": \"Rules imported from Splunk\",\n      \"tags\": [\"source:splunk\"],\n      \"resources\": [\n        {\n          \"name\": \"Repeated Windows login failures\",\n          \"inputType\": \"spl\",\n          \"input\": \"index=wineventlog EventCode=4625\"\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"batch_migration\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "batch_migration_resource",
+    "operationId": "ListSecurityMonitoringBatchMigrationResources",
+    "parameters": [
+      {
+        "name": "batch_id",
+        "value": "\"{{ batch_migration.data.id }}\""
+      }
+    ],
+    "source": "data[0]",
+    "step": "there is a valid \"batch_migration_resource\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "critical_asset",
+    "operationId": "CreateSecurityMonitoringCriticalAsset",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"critical_assets\",\n    \"attributes\": {\n      \"query\":\"security:monitoring\",\n      \"severity\":\"medium\",\n      \"rule_query\":\"source:k9\",\n      \"tags\":[\"team:security\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"critical_asset\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "security_filter",
+    "operationId": "CreateSecurityFilter",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"security_filters\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"query\": \"service:{{ unique_alnum }}\",\n      \"exclusion_filters\":[\n        {\n          \"name\": \"Exclude logs from staging\",\n          \"query\": \"source:staging\"\n        }\n     ],\n      \"filtered_data_type\":\"logs\",\n      \"is_enabled\": true\n     }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"security_filter\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "suppression",
+    "operationId": "CreateSecurityMonitoringSuppression",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"suppressions\",\n    \"attributes\": {\n      \"enabled\": true,\n      \"name\": \"suppression {{ unique_hash }}\",\n      \"description\": \"{{ unique }}\",\n      \"rule_query\": \"source:cloudtrail\",\n      \"suppression_query\": \"env:test\",\n      \"tags\": [\"technique:T1110-brute-force\", \"source:cloudtrail\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"suppression\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "suppression2",
+    "operationId": "CreateSecurityMonitoringSuppression",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"suppressions\",\n    \"attributes\": {\n      \"enabled\": true,\n      \"name\": \"suppression2 {{ unique_hash }}\",\n      \"description\": \"{{ unique }}\",\n      \"rule_query\": \"source:cloudtrail\",\n      \"suppression_query\": \"env:test\",\n      \"tags\": [\"technique:T1110-brute-force\", \"source:cloudtrail\"]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"suppression2\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "cloud_configuration_rule",
+    "operationId": "CreateSecurityMonitoringRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique }}_cloud\",\n  \"tags\": [\"a:tag\"],\n  \"type\": \"cloud_configuration\",\n  \"isEnabled\": false,\n  \"message\": \"Cloud configuration rule\",\n  \"options\": {\n    \"complianceRuleOptions\": {\n      \"resourceType\": \"gcp_compute_disk\",\n      \"regoRule\": {\n        \"policy\": \"package datadog\\n\\nimport data.datadog.output as dd_output\\n\\nimport future.keywords.contains\\nimport future.keywords.if\\nimport future.keywords.in\\n\\nmilliseconds_in_a_day := ((1000 * 60) * 60) * 24\\n\\neval(iam_service_account_key) = \\\"skip\\\" if {\\n\\tiam_service_account_key.disabled\\n} else = \\\"pass\\\" if {\\n\\t(iam_service_account_key.resource_seen_at / milliseconds_in_a_day) - (iam_service_account_key.valid_after_time / milliseconds_in_a_day) <= 90\\n} else = \\\"fail\\\"\\n\\n# This part remains unchanged for all rules\\nresults contains result if {\\n\\tsome resource in input.resources[input.main_resource_type]\\n\\tresult := dd_output.format(resource, eval(resource))\\n}\\n\",\n        \"resourceTypes\": [\n          \"gcp_compute_disk\"\n        ]\n      },\n      \"complexRule\": false\n    }\n  },\n  \"complianceSignalOptions\": {\n    \"userActivationStatus\": true,\n    \"userGroupByFields\": [\"@account_id\"]\n  },\n  \"cases\": [\n    {\n      \"status\": \"info\",\n      \"notifications\": [\"channel\"]\n    }\n  ]\n}"
+      }
+    ],
+    "step": "there is a valid \"cloud_configuration_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "security_rule",
+    "operationId": "CreateSecurityMonitoringRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique }}\",\n  \"queries\": [{\n    \"query\": \"@test:true\",\n    \"aggregation\": \"count\",\n    \"groupByFields\": [],\n    \"distinctFields\": [],\n    \"metrics\": []\n  }],\n  \"filters\": [],\n  \"cases\": [{\n    \"name\": \"\",\n    \"status\": \"info\",\n    \"condition\": \"a > 0\",\n    \"notifications\": []\n  }],\n  \"options\": {\n    \"evaluationWindow\": 900,\n    \"keepAlive\": 3600,\n    \"maxSignalDuration\": 86400\n  },\n  \"message\": \"Test rule\",\n  \"tags\": [],\n  \"isEnabled\": true,\n  \"type\": \"log_detection\"\n}"
+      }
+    ],
+    "step": "there is a valid \"security_rule\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "security_rule_hash",
+    "operationId": "CreateSecurityMonitoringRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"_{{ unique_hash }}\",\n  \"queries\": [{\n    \"query\": \"@test:true\",\n    \"aggregation\": \"count\",\n    \"groupByFields\": [],\n    \"distinctFields\": [],\n    \"metrics\": []\n  }],\n  \"filters\": [],\n  \"cases\": [{\n    \"name\": \"\",\n    \"status\": \"info\",\n    \"condition\": \"a > 0\",\n    \"notifications\": []\n  }],\n  \"options\": {\n    \"evaluationWindow\": 900,\n    \"keepAlive\": 3600,\n    \"maxSignalDuration\": 86400\n  },\n  \"message\": \"Test rule\",\n  \"tags\": [],\n  \"isEnabled\": true,\n  \"type\": \"log_detection\"\n}"
+      }
+    ],
+    "step": "there is a valid \"security_rule_hash\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "rule_proposal",
+    "operationId": "StartSecurityMonitoringRuleProposal",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"rule_proposals\",\n    \"attributes\": {\n      \"inputType\": \"natural_language\",\n      \"input\": \"Detect repeated failed Okta logins followed by a successful login from the same IP.\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"rule_proposal\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "security_rule_updated",
+    "operationId": "UpdateSecurityMonitoringRule",
+    "parameters": [
+      {
+        "name": "rule_id",
+        "source": "security_rule.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"name\": \"{{ unique }}-updated\",\n  \"queries\": [{\n    \"query\": \"@test:true\",\n    \"aggregation\": \"count\",\n    \"groupByFields\": [],\n    \"distinctFields\": [],\n    \"metrics\": []\n  }],\n  \"filters\": [],\n  \"cases\": [{\n    \"name\": \"\",\n    \"status\": \"info\",\n    \"condition\": \"a > 0\",\n    \"notifications\": []\n  }],\n  \"options\": {\n    \"evaluationWindow\": 900,\n    \"keepAlive\": 3600,\n    \"maxSignalDuration\": 86400\n  },\n  \"message\": \"Test rule updated\",\n  \"tags\": [],\n  \"isEnabled\": true\n}"
+      }
+    ],
+    "step": "there is a valid \"security_rule_updated\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "configuration",
+    "operationId": "ListScanningGroups",
+    "step": "a valid \"configuration\" in the system",
+    "tag": "Sensitive Data Scanner"
+  },
+  {
+    "key": "group",
+    "operationId": "CreateScanningGroup",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"sensitive_data_scanner_group\",\n    \"attributes\": {\n      \"name\": \"my-test-group\",\n      \"is_enabled\": false,\n      \"product_list\": [\n          \"logs\"\n      ],\n      \"filter\": {\n          \"query\": \"*\"\n      },\n      \"samplings\": [{\"product\": \"logs\", \"rate\": 100}]\n    },\n    \"relationships\": {\n      \"configuration\": {\n        \"data\": {\n          \"id\": \"{{ configuration.data.id }}\",\n          \"type\": \"{{ configuration.data.type }}\"\n        }\n      },\n      \"rules\": {\n          \"data\": []\n      }\n    }\n  },\n  \"meta\": {}\n}"
+      }
+    ],
+    "step": "there is a valid \"scanning_group\" in the system",
+    "tag": "Sensitive Data Scanner"
+  },
+  {
+    "key": "rule",
+    "operationId": "CreateScanningRule",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"sensitive_data_scanner_rule\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"pattern\": \"pattern\",\n      \"namespaces\": [\"admin.email\"],\n      \"text_replacement\": {\n        \"type\": \"none\"\n      },\n      \"tags\":[\n        \"sensitive_data:true\"\n      ],\n      \"is_enabled\":true\n    },\n    \"relationships\": {\n      \"group\": {\n        \"data\": {\n          \"id\": \"{{ group.data.id }}\",\n          \"type\": \"{{ group.data.type }}\"\n        }\n      }\n    }\n  },\n  \"meta\": {}\n}"
+      }
+    ],
+    "step": "the \"scanning_group\" has a \"scanning_rule\"",
+    "tag": "Sensitive Data Scanner"
+  },
+  {
+    "key": "service_account_user",
+    "operationId": "CreateServiceAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"email\": \"{{ unique }}@datadoghq.com\",\n      \"title\": \"user title\",\n      \"service_account\": true\n     },\n     \"type\": \"users\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"service_account_user\" in the system",
+    "tag": "Service Accounts"
+  },
+  {
+    "key": "service_account_user_with_role",
+    "operationId": "CreateServiceAccount",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"users\",\n    \"attributes\": {\n      \"email\": \"{{ unique }}@datadoghq.com\",\n      \"service_account\": true\n    },\n    \"relationships\": {\n      \"roles\": {\"data\": [{\"type\": \"roles\", \"id\": \"{{ role.data.id }}\"}]}\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"service_account_user_with_role\" in the system",
+    "tag": "Service Accounts"
+  },
+  {
+    "key": "service_account_access_token",
+    "operationId": "CreateServiceAccountAccessToken",
+    "parameters": [
+      {
+        "name": "service_account_id",
+        "value": "\"{{ service_account_user.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"scopes\": [\"dashboards_read\"]\n    },\n    \"type\": \"service_access_tokens\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"service_account_access_token\" for \"service_account_user\"",
+    "tag": "Service Accounts"
+  },
+  {
+    "key": "service_account_application_key",
+    "operationId": "CreateServiceAccountApplicationKey",
+    "parameters": [
+      {
+        "name": "service_account_id",
+        "value": "\"{{ service_account_user.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"{{ unique }}\"\n    },\n    \"type\": \"application_keys\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"service_account_application_key\" for \"service_account_user\"",
+    "tag": "Service Accounts"
+  },
+  {
+    "key": "historical_job",
+    "operationId": "RunHistoricalJob",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"historicalDetectionsJobCreate\",\n    \"attributes\": {\n      \"jobDefinition\": {\n        \"type\": \"log_detection\",\n        \"name\": \"Excessive number of failed attempts.\",\n        \"queries\": [\n          {\n            \"query\": \"source:non_existing_src_weekend\",\n            \"aggregation\": \"count\",\n            \"groupByFields\": [],\n            \"distinctFields\": []\n          }\n        ],\n        \"cases\": [\n          {\n            \"name\": \"Condition 1\",\n            \"status\": \"info\",\n            \"notifications\": [],\n            \"condition\": \"a > 1\"\n          }\n        ],\n        \"options\": {\n          \"keepAlive\": 3600,\n          \"maxSignalDuration\": 86400,\n          \"evaluationWindow\": 900\n        },\n        \"message\": \"A large number of failed login attempts.\",\n        \"tags\": [],\n        \"from\": 1730387522611,\n        \"to\": 1730387532611,\n        \"index\": \"main\"\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"historical_job\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "report",
+    "operationId": "CreateSLOReportJob",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"query\": \"slo_type:metric \\\"SLO Reporting Test\\\"\",\n      \"interval\": \"monthly\",\n      \"from_ts\": {{ timestamp(\"now - 21d\") }},\n      \"to_ts\":  {{ timestamp(\"now\") }}\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"report\" in the system",
+    "tag": "Service Level Objectives"
+  },
+  {
+    "key": "private_status_page",
+    "operationId": "CreateStatusPage",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"A Private Status Page\",\n      \"domain_prefix\": \"private-{{ unique_hash }}\",\n      \"type\": \"private\",\n      \"visualization_type\": \"bars_and_uptime_percentage\"\n    },\n    \"type\": \"status_pages\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"private_status_page\" in the system",
+    "tag": "Status Pages"
+  },
+  {
+    "key": "status_page",
+    "operationId": "CreateStatusPage",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"name\": \"A Status Page\",\n      \"domain_prefix\": \"{{ unique_hash }}\",\n      \"components\": [{\"name\": \"Application\", \"type\": \"group\", \"components\":[{\"name\": \"Login\", \"type\": \"component\", \"position\": 0},{\"name\": \"Settings\", \"type\": \"component\", \"position\": 1}]}],\n      \"type\": \"internal\",\n      \"visualization_type\": \"bars_and_uptime_percentage\"\n    },\n    \"type\": \"status_pages\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"status_page\" in the system",
+    "tag": "Status Pages"
+  },
+  {
+    "key": "email_access_policy",
+    "operationId": "CreateEmailAccessPolicy",
+    "parameters": [
+      {
+        "name": "page_id",
+        "value": "\"{{ private_status_page.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"email_access_policies\",\n    \"attributes\": {\n      \"effect\": \"allow\",\n      \"pattern\": \"@example.com\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"email_access_policy\" in the system",
+    "tag": "Status Pages"
+  },
+  {
+    "key": "degradation",
+    "operationId": "CreateDegradation",
+    "parameters": [
+      {
+        "name": "page_id",
+        "value": "\"{{ status_page.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"title\": \"Elevated API Latency\",\n      \"description\": \"Our API is experiencing elevated latency. We are investigating the issue.\",\n      \"status\": \"investigating\",\n      \"components_affected\": [\n        {\n          \"id\": \"{{ status_page.data.attributes.components[0].components[0].id }}\",\n          \"status\": \"major_outage\"\n        }\n      ]\n    },\n    \"type\": \"degradations\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"degradation\" in the system",
+    "tag": "Status Pages"
+  },
+  {
+    "key": "maintenance",
+    "operationId": "CreateMaintenance",
+    "parameters": [
+      {
+        "name": "page_id",
+        "value": "\"{{ status_page.data.id }}\""
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"title\": \"API Maintenance\",\n      \"scheduled_description\": \"We will be performing maintenance on the API to improve performance.\",\n      \"in_progress_description\": \"We are currently performing maintenance on the API to improve performance.\",\n      \"completed_description\": \"We have completed maintenance on the API to improve performance.\",\n      \"start_date\": \"{{ timeISO('now + 1h') }}\",\n      \"completed_date\": \"{{ timeISO('now + 2h') }}\",\n      \"components_affected\": [\n        {\n          \"id\": \"{{ status_page.data.attributes.components[0].components[0].id }}\",\n          \"status\": \"operational\"\n        }\n      ]\n    },\n    \"type\": \"maintenances\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"maintenance\" in the system",
+    "tag": "Status Pages"
+  },
+  {
+    "key": "dd_team",
+    "operationId": "CreateTeam",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"handle\": \"test-handle-{{ unique_hash }}\",\n      \"name\": \"test-name-{{ unique_hash }}\"\n    },\n    \"type\": \"team\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"dd_team\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "dd_team_2",
+    "operationId": "CreateTeam",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"handle\": \"test-handle-2-{{ unique_hash }}\",\n      \"name\": \"test-name-2-{{ unique_hash }}\"\n    },\n    \"type\": \"team\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"dd_team_2\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_hierarchy_link",
+    "operationId": "AddTeamHierarchyLink",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n    \"data\": {\n        \"type\": \"team_hierarchy_links\",\n        \"relationships\": {\n            \"parent_team\": {\n                \"data\": {\n                    \"id\": \"{{ dd_team.data.id }}\",\n                    \"type\": \"team\"\n                }\n            },\n            \"sub_team\": {\n                \"data\": {\n                    \"id\": \"{{ dd_team_2.data.id }}\",\n                    \"type\": \"team\"\n                }\n            }\n        }\n    }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_hierarchy_link\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_connection",
+    "operationId": "CreateTeamConnections",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": [{\n    \"type\": \"team_connection\",\n    \"attributes\": {\n      \"source\": \"github\",\n      \"managed_by\": \"datadog\"\n    },\n    \"relationships\": {\n      \"team\": {\n        \"data\": {\n          \"id\": \"{{ dd_team.data.id }}\",\n          \"type\": \"team\"\n        }\n      },\n      \"connected_team\": {\n        \"data\": {\n          \"id\": \"@MyGitHubAccount/my-team-name\",\n          \"type\": \"github_team\"\n        }\n      }\n    }\n  }]\n}"
+      }
+    ],
+    "source": "data[0]",
+    "step": "there is a valid \"team_connection\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_link",
+    "operationId": "CreateTeamLink",
+    "parameters": [
+      {
+        "name": "team_id",
+        "source": "dd_team.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"label\": \"{{unique}}\",\n      \"url\": \"https://example.com\",\n      \"position\": 0\n    },\n    \"type\": \"team_links\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_link\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_hierarchy_child_membership",
+    "operationId": "CreateTeamMembership",
+    "parameters": [
+      {
+        "name": "team_id",
+        "source": "dd_team_2.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"role\": \"admin\"\n    },\n    \"relationships\": {\n      \"user\": {\n        \"data\": {\n          \"id\": \"{{team_hierarchy_user.data.id}}\",\n          \"type\": \"users\"\n        }\n      }\n    },\n    \"type\": \"team_memberships\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_hierarchy_child_membership\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_hierarchy_duplicate_membership",
+    "operationId": "CreateTeamMembership",
+    "parameters": [
+      {
+        "name": "team_id",
+        "source": "dd_team_2.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"role\": \"admin\"\n    },\n    \"relationships\": {\n      \"user\": {\n        \"data\": {\n          \"id\": \"{{user.data.id}}\",\n          \"type\": \"users\"\n        }\n      }\n    },\n    \"type\": \"team_memberships\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_hierarchy_duplicate_membership\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_membership",
+    "operationId": "CreateTeamMembership",
+    "parameters": [
+      {
+        "name": "team_id",
+        "source": "dd_team.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"role\": \"admin\"\n    },\n    \"relationships\": {\n      \"user\": {\n        \"data\": {\n          \"id\": \"{{user.data.id}}\",\n          \"type\": \"users\"\n        }\n      }\n    },\n    \"type\": \"team_memberships\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_membership\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "team_notification_rule",
+    "operationId": "CreateTeamNotificationRule",
+    "parameters": [
+      {
+        "name": "team_id",
+        "source": "dd_team.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n    \"data\": {\n        \"type\": \"team_notification_rules\",\n        \"attributes\": {\n            \"email\": {\n                \"enabled\": true\n            },\n            \"slack\": {\n                \"workspace\": \"Datadog\",\n                \"channel\": \"aaa-omg-ops\"\n            }\n        }\n    }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_notification_rule\" in the system",
+    "tag": "Teams"
+  },
+  {
+    "key": "quota",
+    "operationId": "CreateQuotas",
+    "parameters": [
+      {
+        "name": "quota_namespace",
+        "value": "\"ai_credits\""
+      },
+      {
+        "name": "include_descendants",
+        "value": "false"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": [{\"type\": \"quotas\", \"attributes\": {\"scope\": {\"role_uuid\": \"{{ role.data.id }}\"}, \"usage_limit\": 100, \"enforced\": false}}]}"
+      }
+    ],
+    "step": "there is a valid \"quota\" in the system",
+    "tag": "Usage Metering"
+  },
+  {
+    "key": "temporary_grant_request",
+    "operationId": "CreateTemporaryGrantRequest",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"temporary_grant_requests\", \"attributes\": {\"total\": 200, \"justification\": \"Credits needed for {{ unique }}.\"}}}"
+      }
+    ],
+    "step": "there is a valid \"temporary_grant_request\" in the system",
+    "tag": "Usage Metering"
+  },
+  {
+    "key": "user_invitation",
+    "operationId": "SendInvitations",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": [\n    {\n      \"relationships\": {\"user\": {\"data\": {\n        \"id\": \"{{ user.data.id }}\",\n        \"type\": \"{{ user.data.type }}\"\n      }}},\n      \"type\": \"user_invitations\"\n    }\n  ]\n}"
+      }
+    ],
+    "source": "data[0]",
+    "step": "the \"user\" has a \"user_invitation\"",
+    "tag": "Users"
+  },
+  {
+    "key": "team_hierarchy_user",
+    "operationId": "CreateUser",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"users\",\n    \"attributes\": {\n      \"email\": \"hierarchy-{{ unique }}@datadoghq.com\",\n      \"name\": \"Hierarchy member\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"team_hierarchy_user\" in the system",
+    "tag": "Users"
+  },
+  {
+    "key": "user",
+    "operationId": "CreateUser",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"attributes\": {\n      \"email\": \"{{ unique }}@datadoghq.com\",\n      \"title\": \"user title\"\n     },\n     \"type\": \"users\"\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"user\" in the system",
+    "tag": "Users"
+  },
+  {
+    "key": "aws_cloud_auth_intake_mapping",
+    "operationId": "CreateAWSCloudAuthIntakeMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"aws_cloud_auth_intake_mapping\",\"attributes\":{\"arn_pattern\":\"arn:aws:sts::{{ aws_wif_account_v2.data[0].attributes.aws_account_id }}:assumed-role/DatadogAgent-{{ unique_hash }}/*\"}}}"
+      }
+    ],
+    "step": "there is a valid \"aws_cloud_auth_intake_mapping\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
+    "key": "aws_cloud_auth_intake_mapping_with_par",
+    "operationId": "CreateAWSCloudAuthIntakeMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"aws_cloud_auth_intake_mapping\",\"attributes\":{\"arn_pattern\":\"arn:aws:sts::{{ aws_wif_account_v2.data[0].attributes.aws_account_id }}:assumed-role/DatadogAgent-par-{{ unique_hash }}/*\",\"capabilities\":[\"par_enrollment\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"aws_cloud_auth_intake_mapping_with_par\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
+    "key": "oidc_cloud_auth_intake_mapping",
+    "operationId": "CreateOIDCCloudAuthIntakeMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"custom_oidc_intake_mapping\", \"attributes\": {\"provider_id\": \"{{ oidc_cloud_auth_provider.data.id }}\", \"claim_matchers\": [{\"claim\": \"sub\", \"mode\": \"exact\", \"values\": [\"system:serviceaccount:agents:example-agent\"]}]}}}"
+      }
+    ],
+    "step": "there is a valid \"oidc_cloud_auth_intake_mapping\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
+    "key": "oidc_cloud_auth_persona_mapping",
+    "operationId": "CreateOIDCCloudAuthPersonaMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"custom_oidc_identity_mapping\", \"attributes\": {\"provider_id\": \"{{ oidc_cloud_auth_provider.data.id }}\", \"account_uuid\": \"{{ service_account_user_with_role.data.id }}\", \"claim_matchers\": [{\"claim\": \"sub\", \"mode\": \"exact\", \"values\": [\"system:serviceaccount:controllers:example-controller\"]}]}}}"
+      }
+    ],
+    "step": "there is a valid \"oidc_cloud_auth_persona_mapping\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
+    "key": "oidc_cloud_auth_provider",
+    "operationId": "CreateOIDCCloudAuthProvider",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"custom_oidc_provider_config\", \"attributes\": {\"provider_name\": \"oidc-{{ unique_hash }}\", \"issuer_url\": \"https://oidc-{{ unique_hash }}.example.com\", \"discovery_type\": \"oidc_discovery\", \"audiences\": [\"sdk-test\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"oidc_cloud_auth_provider\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
+    "key": "terraform_cloud_auth_persona_mapping",
+    "operationId": "CreateTerraformCloudAuthPersonaMapping",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"terraform_cloud_auth_config\", \"attributes\": {\"issuer_url\": \"https://app.terraform.io\", \"sub_pattern\": \"organization:datadog-api-spec:project:Default Project:workspace:sdk-{{ unique_lower_alnum }}:run_phase:*\", \"account_identifier\": \"{{ service_account_user_with_role.data.attributes.email }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"terraform_cloud_auth_persona_mapping\" in the system",
+    "tag": "Cloud Authentication"
+  },
+  {
+    "key": "workflow",
+    "operationId": "CreateWorkflow",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"workflows\",\n    \"attributes\": {\n        \"name\": \"Cassette Workflow x-given\",\n        \"runAs\": {\"type\": \"owner\"},\n        \"spec\": {\n            \"triggers\": [\n                {\n                    \"startStepNames\": [\"No_op\"],\n                    \"workflowTrigger\": {}\n                }\n            ],\n            \"steps\": [\n              {\n                \"name\": \"No_op\",\n                \"actionId\": \"com.datadoghq.core.noop\"\n              }\n            ]\n        }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"workflow\" in the system",
+    "tag": "Workflow Automation"
+  }
+]
