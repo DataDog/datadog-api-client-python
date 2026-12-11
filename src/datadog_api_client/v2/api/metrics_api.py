@@ -1501,9 +1501,10 @@ class MetricsApi:
 
         Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and
         historical metrics settings, how the metric is ingested, and the product that reports it.
-        Results are returned in the order the metrics were requested. Metrics that don't exist are left out of ``data``.
-        The request doesn't fail, and no not-found entry is returned. To find missing metrics, compare the returned ``id``
-        values with the names you requested.
+        Results are returned in the order the metrics were requested. Metrics that don't exist are left out of ``data`` ,
+        and no not-found entry is returned. To find missing metrics, compare the returned ``id`` values with the names you
+        requested. If the service can't check which of the requested metrics belong to your organization, the whole
+        request fails with a server error instead of leaving metrics out; retry the request.
 
         :param filter_metric_name: Comma-separated list of metric names, at most 50 distinct names of up to 350 characters each, and at most
             17,549 characters in total. Duplicate names are removed before counting, and results keep the order of each
