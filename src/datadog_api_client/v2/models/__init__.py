@@ -1616,6 +1616,8 @@ from datadog_api_client.v2.model.case_create_request import CaseCreateRequest
 from datadog_api_client.v2.model.case_data_type import CaseDataType
 from datadog_api_client.v2.model.case_empty import CaseEmpty
 from datadog_api_client.v2.model.case_empty_request import CaseEmptyRequest
+from datadog_api_client.v2.model.case_included_user import CaseIncludedUser
+from datadog_api_client.v2.model.case_included_user_attributes import CaseIncludedUserAttributes
 from datadog_api_client.v2.model.case_insight import CaseInsight
 from datadog_api_client.v2.model.case_insight_type import CaseInsightType
 from datadog_api_client.v2.model.case_insights_attributes import CaseInsightsAttributes
@@ -7588,6 +7590,8 @@ from datadog_api_client.v2.model.licenses_list_response_data_attributes_licenses
     LicensesListResponseDataAttributesLicensesItems,
 )
 from datadog_api_client.v2.model.licenses_list_response_data_type import LicensesListResponseDataType
+from datadog_api_client.v2.model.linear_issue import LinearIssue
+from datadog_api_client.v2.model.linear_issue_result import LinearIssueResult
 from datadog_api_client.v2.model.linear_issues_data_type import LinearIssuesDataType
 from datadog_api_client.v2.model.links import Links
 from datadog_api_client.v2.model.list_apis_response import ListAPIsResponse
@@ -14691,7 +14695,14 @@ from datadog_api_client.v2.model.timeline_cell_author_user import TimelineCellAu
 from datadog_api_client.v2.model.timeline_cell_author_user_content import TimelineCellAuthorUserContent
 from datadog_api_client.v2.model.timeline_cell_author_user_type import TimelineCellAuthorUserType
 from datadog_api_client.v2.model.timeline_cell_content import TimelineCellContent
+from datadog_api_client.v2.model.timeline_cell_content_attribute_change import TimelineCellContentAttributeChange
+from datadog_api_client.v2.model.timeline_cell_content_attribute_update import TimelineCellContentAttributeUpdate
+from datadog_api_client.v2.model.timeline_cell_content_case_created import TimelineCellContentCaseCreated
 from datadog_api_client.v2.model.timeline_cell_content_comment import TimelineCellContentComment
+from datadog_api_client.v2.model.timeline_cell_content_custom_attribute_update import (
+    TimelineCellContentCustomAttributeUpdate,
+)
+from datadog_api_client.v2.model.timeline_cell_content_lifecycle import TimelineCellContentLifecycle
 from datadog_api_client.v2.model.timeline_cell_resource import TimelineCellResource
 from datadog_api_client.v2.model.timeline_cell_resource_type import TimelineCellResourceType
 from datadog_api_client.v2.model.timeline_cell_type import TimelineCellType
@@ -16671,6 +16682,8 @@ __all__ = [
     "CaseDataType",
     "CaseEmpty",
     "CaseEmptyRequest",
+    "CaseIncludedUser",
+    "CaseIncludedUserAttributes",
     "CaseInsight",
     "CaseInsightType",
     "CaseInsightsAttributes",
@@ -20663,6 +20676,8 @@ __all__ = [
     "LicensesListResponseDataAttributes",
     "LicensesListResponseDataAttributesLicensesItems",
     "LicensesListResponseDataType",
+    "LinearIssue",
+    "LinearIssueResult",
     "LinearIssuesDataType",
     "Links",
     "ListAPIsResponse",
@@ -25036,7 +25051,12 @@ __all__ = [
     "TimelineCellAuthorUserContent",
     "TimelineCellAuthorUserType",
     "TimelineCellContent",
+    "TimelineCellContentAttributeChange",
+    "TimelineCellContentAttributeUpdate",
+    "TimelineCellContentCaseCreated",
     "TimelineCellContentComment",
+    "TimelineCellContentCustomAttributeUpdate",
+    "TimelineCellContentLifecycle",
     "TimelineCellResource",
     "TimelineCellResourceType",
     "TimelineCellType",

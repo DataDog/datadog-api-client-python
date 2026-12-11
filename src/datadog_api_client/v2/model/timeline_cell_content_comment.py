@@ -3,13 +3,10 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
-    unset,
-    UnsetType,
 )
 
 
@@ -24,13 +21,13 @@ class TimelineCellContentComment(ModelNormal):
         "message": "message",
     }
 
-    def __init__(self_, message: Union[str, UnsetType] = unset, **kwargs):
+    def __init__(self_, message: str, **kwargs):
         """
         The content of a comment timeline cell.
 
         :param message: The text content of the comment. Supports Markdown formatting.
-        :type message: str, optional
+        :type message: str
         """
-        if message is not unset:
-            kwargs["message"] = message
         super().__init__(kwargs)
+
+        self_.message = message
