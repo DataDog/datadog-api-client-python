@@ -16,7 +16,7 @@ class SyntheticsStepType(ModelSimple):
     """
     Step type used in your Synthetic test.
 
-    :param value: Must be one of ["assertCurrentUrl", "assertElementAttribute", "assertElementContent", "assertElementPresent", "assertEmail", "assertFileDownload", "assertFromJavascript", "assertPageContains", "assertPageLacks", "assertRequests", "click", "drag", "drop", "extractFromJavascript", "extractFromEmailBody", "extractVariable", "goToEmailLink", "goToUrl", "goToUrlAndMeasureTti", "hover", "playSubTest", "pressKey", "refresh", "runApiTest", "scroll", "selectOption", "typeText", "uploadFiles", "wait"].
+    :param value: Must be one of ["assertCurrentUrl", "assertElementAttribute", "assertElementContent", "assertElementPresent", "assertEmail", "assertFileDownload", "assertFromJavascript", "assertPageContains", "assertPageLacks", "assertRequests", "assertVideoPlaying", "click", "drag", "drop", "extractFromJavascript", "extractFromEmailBody", "extractVariable", "goToEmailLink", "goToUrl", "goToUrlAndMeasureTti", "hover", "playSubTest", "pressKey", "refresh", "runApiTest", "scroll", "selectOption", "typeText", "uploadFiles", "wait"].
     :type value: str
     """
 
@@ -31,6 +31,7 @@ class SyntheticsStepType(ModelSimple):
         "assertPageContains",
         "assertPageLacks",
         "assertRequests",
+        "assertVideoPlaying",
         "click",
         "drag",
         "drop",
@@ -61,6 +62,7 @@ class SyntheticsStepType(ModelSimple):
     ASSERT_PAGE_CONTAINS: ClassVar["SyntheticsStepType"]
     ASSERT_PAGE_LACKS: ClassVar["SyntheticsStepType"]
     ASSERT_REQUESTS: ClassVar["SyntheticsStepType"]
+    ASSERT_VIDEO_PLAYING: ClassVar["SyntheticsStepType"]
     CLICK: ClassVar["SyntheticsStepType"]
     DRAG: ClassVar["SyntheticsStepType"]
     DROP: ClassVar["SyntheticsStepType"]
@@ -98,6 +100,7 @@ SyntheticsStepType.ASSERT_FROM_JAVASCRIPT = SyntheticsStepType("assertFromJavasc
 SyntheticsStepType.ASSERT_PAGE_CONTAINS = SyntheticsStepType("assertPageContains")
 SyntheticsStepType.ASSERT_PAGE_LACKS = SyntheticsStepType("assertPageLacks")
 SyntheticsStepType.ASSERT_REQUESTS = SyntheticsStepType("assertRequests")
+SyntheticsStepType.ASSERT_VIDEO_PLAYING = SyntheticsStepType("assertVideoPlaying")
 SyntheticsStepType.CLICK = SyntheticsStepType("click")
 SyntheticsStepType.DRAG = SyntheticsStepType("drag")
 SyntheticsStepType.DROP = SyntheticsStepType("drop")
