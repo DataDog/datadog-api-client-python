@@ -3,7 +3,7 @@
   "recordings": [
     {
       "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:18.593Z",
+      "frozen_at": "2026-11-26T12:29:11.045Z",
       "interactions": [
         {
           "request": {
@@ -20,7 +20,45 @@
             },
             "content_type": "application/json",
             "method": "PATCH",
-            "path": "/api/v2/rum/recover/requests/17938944-0000-0000-0000-179389441800",
+            "path": "/api/v2/rum/recover/requests/not-a-uuid",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"requestId must be a valid UUID: not-a-uuid\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Cancel a batch recovery request returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "frozen_at": "2026-11-26T12:29:12.709Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "status": "cancelled"
+                  },
+                  "type": "rum_recovery_request"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PATCH",
+            "path": "/api/v2/rum/recover/requests/17956961-0000-0000-0000-179569615200",
             "query": []
           },
           "response": {
@@ -36,12 +74,12 @@
           }
         }
       ],
-      "scenario": "Cancel an unknown batch recovery returns \"Not Found\" response",
+      "scenario": "Cancel a batch recovery request returns \"Not Found\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:18.702Z",
+      "frozen_at": "2026-11-26T12:29:12.866Z",
       "interactions": [
         {
           "request": {
@@ -50,90 +88,10 @@
               "value": {
                 "data": {
                   "attributes": {
-                    "from": 1778342418000,
-                    "query": "service:rum18600-fixture",
-                    "to": 1793894418000
-                  },
-                  "type": "rum_recovery_count"
-                }
-              }
-            },
-            "content_type": "application/json",
-            "method": "POST",
-            "path": "/api/v2/rum/recover/count",
-            "query": []
-          },
-          "response": {
-            "body": {
-              "encoding": "text",
-              "value": "{\"data\":{\"id\":\"count\",\"type\":\"rum_recovery_count\",\"attributes\":{\"estimated_count\":0,\"max_recoverable_sessions\":100000}}}"
-            },
-            "headers": {
-              "content-type": "application/vnd.api+json"
-            },
-            "reason": "OK",
-            "status": 200
-          }
-        }
-      ],
-      "scenario": "Count recoverable sessions accepts exactly 180 days",
-      "version": "v2"
-    },
-    {
-      "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:21.115Z",
-      "interactions": [
-        {
-          "request": {
-            "body": {
-              "type": "json",
-              "value": {
-                "data": {
-                  "attributes": {
-                    "from": 1778256021000,
-                    "query": "service:rum18600-fixture",
-                    "to": 1793894421000
-                  },
-                  "type": "rum_recovery_count"
-                }
-              }
-            },
-            "content_type": "application/json",
-            "method": "POST",
-            "path": "/api/v2/rum/recover/count",
-            "query": []
-          },
-          "response": {
-            "body": {
-              "encoding": "text",
-              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"time range cannot exceed 180 days\"}]}"
-            },
-            "headers": {
-              "content-type": "application/vnd.api+json"
-            },
-            "reason": "Bad Request",
-            "status": 400
-          }
-        }
-      ],
-      "scenario": "Count recoverable sessions rejects a range wider than 180 days",
-      "version": "v2"
-    },
-    {
-      "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:21.255Z",
-      "interactions": [
-        {
-          "request": {
-            "body": {
-              "type": "json",
-              "value": {
-                "data": {
-                  "attributes": {
-                    "from": 1778256021000,
+                    "from": 1780057752000,
                     "query": "service:rum18600-fixture",
                     "request_type": "batch",
-                    "to": 1793894421000
+                    "to": 1795696152000
                   },
                   "type": "rum_recovery_request"
                 }
@@ -157,7 +115,51 @@
           }
         }
       ],
-      "scenario": "Create batch recovery rejects a range wider than 180 days",
+      "scenario": "Create a recovery request returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "frozen_at": "2026-11-26T12:29:13.056Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "request_type": "sessions",
+                    "sessions": [
+                      {
+                        "application_id": "00000000-0000-4000-8000-000000000000",
+                        "session_id": "00000000-0000-4000-8000-000000000001"
+                      }
+                    ]
+                  },
+                  "type": "rum_recovery_request"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/recover/requests",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"sessions not found in cold storage: [00000000-0000-4000-8000-000000000001]\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Create a recovery request returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -200,71 +202,72 @@
     },
     {
       "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:21.550Z",
+      "frozen_at": "2026-11-26T12:29:13.208Z",
       "interactions": [
         {
           "request": {
             "body": {
-              "type": "empty",
-              "value": null
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "from": 1780057753000,
+                    "query": "service:rum18600-fixture",
+                    "to": 1795696153000
+                  },
+                  "type": "rum_recovery_count"
+                }
+              }
             },
-            "content_type": "",
-            "method": "GET",
-            "path": "/api/v2/rum/recover/requests/17938944-0000-0000-0000-179389442100",
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/recover/count",
             "query": []
           },
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"rehydration request not found: 17938944-0000-0000-0000-179389442100\"}]}"
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"time range cannot exceed 180 days\"}]}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
             },
-            "reason": "Not Found",
-            "status": 404
+            "reason": "Bad Request",
+            "status": 400
           }
         }
       ],
-      "scenario": "Get an unknown recovery request returns \"Not Found\" response",
+      "scenario": "Estimate recoverable sessions returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:21.704Z",
+      "frozen_at": "2026-11-26T12:29:13.362Z",
       "interactions": [
         {
           "request": {
             "body": {
-              "type": "empty",
-              "value": null
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "from": 1780144153000,
+                    "query": "service:rum18600-fixture",
+                    "to": 1795696153000
+                  },
+                  "type": "rum_recovery_count"
+                }
+              }
             },
-            "content_type": "",
-            "method": "GET",
-            "path": "/api/v2/rum/recover/requests",
-            "query": [
-              [
-                "from",
-                "1"
-              ],
-              [
-                "query",
-                "service:rum18600-fixture AND @usr.id:(123 OR 456)"
-              ],
-              [
-                "to",
-                "2"
-              ],
-              [
-                "type",
-                "batch"
-              ]
-            ]
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/recover/count",
+            "query": []
           },
           "response": {
             "body": {
               "encoding": "text",
-              "value": "{\"data\":[],\"meta\":{}}"
+              "value": "{\"data\":{\"id\":\"count\",\"type\":\"rum_recovery_count\",\"attributes\":{\"estimated_count\":0,\"max_recoverable_sessions\":100000}}}"
             },
             "headers": {
               "content-type": "application/vnd.api+json"
@@ -274,7 +277,69 @@
           }
         }
       ],
-      "scenario": "List batch history filters request creation time independently of session time",
+      "scenario": "Estimate recoverable sessions returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "frozen_at": "2026-11-26T12:29:14.294Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/recover/requests/not-a-uuid",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"requestId must be a valid UUID: not-a-uuid\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Get recovery request progress returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "frozen_at": "2026-11-26T12:29:14.450Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/recover/requests/17956961-0000-0000-0000-179569615400",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"rehydration request not found: 17956961-0000-0000-0000-179569615400\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Get recovery request progress returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -315,46 +380,6 @@
         }
       ],
       "scenario": "List batch history rejects OR between filter terms",
-      "version": "v2"
-    },
-    {
-      "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:21.939Z",
-      "interactions": [
-        {
-          "request": {
-            "body": {
-              "type": "empty",
-              "value": null
-            },
-            "content_type": "",
-            "method": "GET",
-            "path": "/api/v2/rum/recover/requests",
-            "query": [
-              [
-                "cursor",
-                "invalid"
-              ],
-              [
-                "type",
-                "batch"
-              ]
-            ]
-          },
-          "response": {
-            "body": {
-              "encoding": "text",
-              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"invalid cursor: invalid character '\\\\x8a' looking for beginning of value\"}]}"
-            },
-            "headers": {
-              "content-type": "application/vnd.api+json"
-            },
-            "reason": "Bad Request",
-            "status": 400
-          }
-        }
-      ],
-      "scenario": "List batch history rejects an invalid cursor",
       "version": "v2"
     },
     {
@@ -403,7 +428,95 @@
     },
     {
       "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:22.212Z",
+      "frozen_at": "2026-11-26T12:29:14.579Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/recover/requests",
+            "query": [
+              [
+                "cursor",
+                "invalid"
+              ],
+              [
+                "type",
+                "batch"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"invalid cursor: invalid character '\\\\x8a' looking for beginning of value\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "List batch recovery requests returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "frozen_at": "2026-11-26T12:29:14.729Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/recover/requests",
+            "query": [
+              [
+                "from",
+                "1"
+              ],
+              [
+                "query",
+                "service:rum18600-fixture AND @usr.id:(123 OR 456)"
+              ],
+              [
+                "to",
+                "2"
+              ],
+              [
+                "type",
+                "batch"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[],\"meta\":{}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "List batch recovery requests returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "frozen_at": "2026-11-26T12:29:14.869Z",
       "interactions": [
         {
           "request": {
@@ -438,12 +551,12 @@
           }
         }
       ],
-      "scenario": "Search archived sessions rejects an empty query",
+      "scenario": "Search archived sessions returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
-      "frozen_at": "2026-11-05T16:00:22.317Z",
+      "frozen_at": "2026-11-26T12:29:15.002Z",
       "interactions": [
         {
           "request": {
@@ -452,10 +565,10 @@
               "value": {
                 "data": {
                   "attributes": {
-                    "from": 1793289622000,
+                    "from": 1795091355000,
                     "limit": 1,
                     "query": "service:rum18600-fixture",
-                    "to": 1793894422000
+                    "to": 1795696155000
                   },
                   "type": "rum_archive_sessions_request"
                 }
@@ -479,7 +592,7 @@
           }
         }
       ],
-      "scenario": "Search archived sessions returns canonical data and first-page metadata",
+      "scenario": "Search archived sessions returns \"OK\" response",
       "version": "v2"
     }
   ],

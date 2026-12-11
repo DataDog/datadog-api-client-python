@@ -2,7 +2,7 @@
   "api": "RUMRecovery",
   "expected_status": 404,
   "feature": "RUM Recovery",
-  "id": "v2/RUM Recovery/Get an unknown recovery request returns \"Not Found\" response",
+  "id": "v2/RUM Recovery/Get recovery request progress returns \"Not Found\" response",
   "operation_id": "GetRUMRecoveryRequest",
   "request": {
     "body": null,
@@ -29,7 +29,7 @@
     ],
     "path": "/api/v2/rum/recover/requests/{request_id}"
   },
-  "scenario": "Get an unknown recovery request returns \"Not Found\" response",
+  "scenario": "Get recovery request progress returns \"Not Found\" response",
   "schema_version": 1,
   "version": "v2"
 }

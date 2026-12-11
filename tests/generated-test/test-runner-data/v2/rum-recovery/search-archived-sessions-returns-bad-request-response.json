@@ -1,8 +1,8 @@
 {
   "api": "RUMRecovery",
-  "expected_status": 200,
+  "expected_status": 400,
   "feature": "RUM Recovery",
-  "id": "v2/RUM Recovery/Search archived sessions returns canonical data and first-page metadata",
+  "id": "v2/RUM Recovery/Search archived sessions returns \"Bad Request\" response",
   "operation_id": "SearchRUMArchiveSessions",
   "request": {
     "body": {
@@ -13,7 +13,14 @@
       },
       "source": "inline",
       "value": {
-        "$openapi_transformer_template": "{\"data\":{\"type\":\"rum_archive_sessions_request\",\"attributes\":{\"query\":\"service:rum18600-fixture\",\"from\":{{ timestamp(\"now - 7d\") }}000,\"to\":{{ timestamp(\"now\") }}000,\"limit\":1}}}"
+        "data": {
+          "attributes": {
+            "from": 1789905600000,
+            "query": "",
+            "to": 1789992000000
+          },
+          "type": "rum_archive_sessions_request"
+        }
       }
     },
     "content_type": "application/json",
@@ -22,7 +29,7 @@
     "parameters": [],
     "path": "/api/v2/rum/recover/sessions"
   },
-  "scenario": "Search archived sessions returns canonical data and first-page metadata",
+  "scenario": "Search archived sessions returns \"Bad Request\" response",
   "schema_version": 1,
   "version": "v2"
 }

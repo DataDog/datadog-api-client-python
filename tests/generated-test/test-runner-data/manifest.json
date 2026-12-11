@@ -11231,29 +11231,29 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/cancel-an-unknown-batch-recovery-returns-not-found-response.json",
-      "scenario": "Cancel an unknown batch recovery returns \"Not Found\" response",
+      "file": "v2/rum-recovery/cancel-a-batch-recovery-request-returns-bad-request-response.json",
+      "scenario": "Cancel a batch recovery request returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/count-recoverable-sessions-accepts-exactly-180-days.json",
-      "scenario": "Count recoverable sessions accepts exactly 180 days",
+      "file": "v2/rum-recovery/cancel-a-batch-recovery-request-returns-not-found-response.json",
+      "scenario": "Cancel a batch recovery request returns \"Not Found\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/count-recoverable-sessions-rejects-a-range-wider-than-180-days.json",
-      "scenario": "Count recoverable sessions rejects a range wider than 180 days",
+      "file": "v2/rum-recovery/create-a-recovery-request-returns-bad-request-response.json",
+      "scenario": "Create a recovery request returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/create-batch-recovery-rejects-a-range-wider-than-180-days.json",
-      "scenario": "Create batch recovery rejects a range wider than 180 days",
+      "file": "v2/rum-recovery/create-a-recovery-request-returns-not-found-response.json",
+      "scenario": "Create a recovery request returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -11266,15 +11266,29 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/get-an-unknown-recovery-request-returns-not-found-response.json",
-      "scenario": "Get an unknown recovery request returns \"Not Found\" response",
+      "file": "v2/rum-recovery/estimate-recoverable-sessions-returns-bad-request-response.json",
+      "scenario": "Estimate recoverable sessions returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/list-batch-history-filters-request-creation-time-independently-of-session-time.json",
-      "scenario": "List batch history filters request creation time independently of session time",
+      "file": "v2/rum-recovery/estimate-recoverable-sessions-returns-ok-response.json",
+      "scenario": "Estimate recoverable sessions returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/features/rum_recovery.feature",
+      "file": "v2/rum-recovery/get-recovery-request-progress-returns-bad-request-response.json",
+      "scenario": "Get recovery request progress returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/features/rum_recovery.feature",
+      "file": "v2/rum-recovery/get-recovery-request-progress-returns-not-found-response.json",
+      "scenario": "Get recovery request progress returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -11287,13 +11301,6 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/list-batch-history-rejects-an-invalid-cursor.json",
-      "scenario": "List batch history rejects an invalid cursor",
-      "version": "v2"
-    },
-    {
-      "feature": "RUM Recovery",
-      "feature_file": "../../v2/features/rum_recovery.feature",
       "file": "v2/rum-recovery/list-batch-history-rejects-equal-creation-time-bounds.json",
       "scenario": "List batch history rejects equal creation-time bounds",
       "version": "v2"
@@ -11301,15 +11308,29 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/search-archived-sessions-rejects-an-empty-query.json",
-      "scenario": "Search archived sessions rejects an empty query",
+      "file": "v2/rum-recovery/list-batch-recovery-requests-returns-bad-request-response.json",
+      "scenario": "List batch recovery requests returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/features/rum_recovery.feature",
-      "file": "v2/rum-recovery/search-archived-sessions-returns-canonical-data-and-first-page-metadata.json",
-      "scenario": "Search archived sessions returns canonical data and first-page metadata",
+      "file": "v2/rum-recovery/list-batch-recovery-requests-returns-ok-response.json",
+      "scenario": "List batch recovery requests returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/features/rum_recovery.feature",
+      "file": "v2/rum-recovery/search-archived-sessions-returns-bad-request-response.json",
+      "scenario": "Search archived sessions returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/features/rum_recovery.feature",
+      "file": "v2/rum-recovery/search-archived-sessions-returns-ok-response.json",
+      "scenario": "Search archived sessions returns \"OK\" response",
       "version": "v2"
     },
     {

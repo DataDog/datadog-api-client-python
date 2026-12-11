@@ -1,8 +1,8 @@
 {
   "api": "RUMRecovery",
-  "expected_status": 404,
+  "expected_status": 400,
   "feature": "RUM Recovery",
-  "id": "v2/RUM Recovery/Cancel an unknown batch recovery returns \"Not Found\" response",
+  "id": "v2/RUM Recovery/Cancel a batch recovery request returns \"Bad Request\" response",
   "operation_id": "UpdateRUMRecoveryBatchRequest",
   "request": {
     "body": {
@@ -37,14 +37,14 @@
         },
         "source": {
           "type": "literal",
-          "value": "{{ uuid }}"
+          "value": "not-a-uuid"
         },
         "style": null
       }
     ],
     "path": "/api/v2/rum/recover/requests/{request_id}"
   },
-  "scenario": "Cancel an unknown batch recovery returns \"Not Found\" response",
+  "scenario": "Cancel a batch recovery request returns \"Bad Request\" response",
   "schema_version": 1,
   "version": "v2"
 }

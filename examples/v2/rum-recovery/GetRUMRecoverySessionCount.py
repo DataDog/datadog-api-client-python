@@ -10,13 +10,12 @@ from datadog_api_client.v2.model.rum_recovery_count_request_data import RumRecov
 
 body = RumRecoveryCountRequest(
     data=RumRecoveryCountRequestData(
-        attributes=RumRecoveryCountAttributes(
-            _from=1789905600000,
-            query="service:web",
-            to=1789992000000,
-        ),
-        id="11111111-1111-4111-8111-111111111111",
         type="rum_recovery_count",
+        attributes=RumRecoveryCountAttributes(
+            query="service:rum18600-fixture",
+            _from=1621077071000,
+            to=1636629071000,
+        ),
     ),
 )
 
