@@ -365,6 +365,12 @@ class EventsApi:
 
         Use this endpoint to build complex events filtering and search.
 
+        To find a monitor’s events, set ``filter.query`` to ``@monitor.id:<monitor_id>`` and specify the time range
+        with ``filter.from`` and ``filter.to``. A value of ``renotify`` in
+        ``data[].attributes.attributes.monitor.transition.transition_type`` identifies a re-notification event.
+        When present, ``data[].attributes.attributes.monitor_notifications`` lists the destinations recorded for
+        the event. Confirm delivery separately.
+
         :type body: EventsListRequest, optional
         :rtype: EventsListResponse
         """

@@ -199341,6 +199341,12 @@ paths:
         [Results are paginated similarly to logs](https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).
 
         Use this endpoint to build complex events filtering and search.
+
+        To find a monitor’s events, set `filter.query` to `@monitor.id:<monitor_id>` and specify the time range
+        with `filter.from` and `filter.to`. A value of `renotify` in
+        `data[].attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.
+        When present, `data[].attributes.attributes.monitor_notifications` lists the destinations recorded for
+        the event. Confirm delivery separately.
       operationId: SearchEvents
       requestBody:
         content:
@@ -199356,6 +199362,16 @@ paths:
                     timezone: GMT
                   page:
                     cursor: eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==
+                    limit: 25
+                  sort: timestamp
+              monitor_events:
+                summary: Find alert, recovery, and re-notification events for a monitor
+                value:
+                  filter:
+                    from: now-2h
+                    query: "@monitor.id:123456"
+                    to: now
+                  page:
                     limit: 25
                   sort: timestamp
             schema:
