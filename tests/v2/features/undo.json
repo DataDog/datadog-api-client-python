@@ -2424,6 +2424,19 @@
       "type": "unsafe"
     }
   },
+  "CreateOpenAIModelInferenceIntegrationAccount": {
+    "tag": "OpenAI Model Inference Integration",
+    "undo": {
+      "operationId": "DeleteOpenAIModelInferenceIntegrationAccount",
+      "parameters": [
+        {
+          "name": "account_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateOpenAPI": {
     "tag": "API Management",
     "undo": {
@@ -4664,6 +4677,12 @@
   },
   "DeleteOpenAICodexIntegrationAccount": {
     "tag": "OpenAI Codex Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteOpenAIModelInferenceIntegrationAccount": {
+    "tag": "OpenAI Model Inference Integration",
     "undo": {
       "type": "idempotent"
     }
@@ -6963,6 +6982,12 @@
   },
   "GetOpenAICodexIntegrationAccount": {
     "tag": "OpenAI Codex Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOpenAIModelInferenceIntegrationAccount": {
+    "tag": "OpenAI Model Inference Integration",
     "undo": {
       "type": "safe"
     }
@@ -9408,6 +9433,12 @@
   },
   "ListOpenAICodexIntegrationAccounts": {
     "tag": "OpenAI Codex Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOpenAIModelInferenceIntegrationAccounts": {
+    "tag": "OpenAI Model Inference Integration",
     "undo": {
       "type": "safe"
     }
@@ -12221,6 +12252,12 @@
   },
   "UpdateOpenAICodexIntegrationAccount": {
     "tag": "OpenAI Codex Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateOpenAIModelInferenceIntegrationAccount": {
+    "tag": "OpenAI Model Inference Integration",
     "undo": {
       "type": "idempotent"
     }
