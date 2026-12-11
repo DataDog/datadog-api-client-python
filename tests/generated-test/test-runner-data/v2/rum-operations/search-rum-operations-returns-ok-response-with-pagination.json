@@ -1,0 +1,51 @@
+{
+  "api": "RUMOperations",
+  "expected_status": 200,
+  "feature": "RUM Operations",
+  "id": "v2/RUM Operations/Search RUM operations returns \"OK\" response with pagination",
+  "operation_id": "ListRUMOperations",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": true,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "query",
+        "required": false,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "{{ unique_lower_alnum }}"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "page[limit]",
+        "required": false,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": 1
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/rum/operations/search"
+  },
+  "scenario": "Search RUM operations returns \"OK\" response with pagination",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -10902,6 +10902,13 @@
     {
       "feature": "RUM Managed Archives",
       "feature_file": "../../v2/features/rum_managed_archives.feature",
+      "file": "v2/rum-managed-archives/list-archive-configurations-returns-ok-response-with-pagination.json",
+      "scenario": "List archive configurations returns \"OK\" response with pagination",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Managed Archives",
+      "feature_file": "../../v2/features/rum_managed_archives.feature",
       "file": "v2/rum-managed-archives/update-archive-configuration-with-unsupported-enabled-retention-returns-bad-request-response.json",
       "scenario": "Update archive configuration with unsupported enabled retention returns \"Bad Request\" response",
       "version": "v2"
@@ -11112,6 +11119,13 @@
     {
       "feature": "RUM Operations",
       "feature_file": "../../v2/features/rum_operations.feature",
+      "file": "v2/rum-operations/list-rum-operation-links-returns-ok-response-with-pagination.json",
+      "scenario": "List RUM operation links returns \"OK\" response with pagination",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/features/rum_operations.feature",
       "file": "v2/rum-operations/search-rum-operations-returns-bad-request-response.json",
       "scenario": "Search RUM operations returns \"Bad Request\" response",
       "version": "v2"
@@ -11121,6 +11135,13 @@
       "feature_file": "../../v2/features/rum_operations.feature",
       "file": "v2/rum-operations/search-rum-operations-returns-ok-response.json",
       "scenario": "Search RUM operations returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/features/rum_operations.feature",
+      "file": "v2/rum-operations/search-rum-operations-returns-ok-response-with-pagination.json",
+      "scenario": "Search RUM operations returns \"OK\" response with pagination",
       "version": "v2"
     },
     {
