@@ -13,7 +13,10 @@ from datadog_api_client.model_utils import (
 class LogsGroupByMissing(ModelComposed):
     def __init__(self, **kwargs):
         """
-        The value to use for logs that don't have the facet used to group by
+        The value to use for logs that don't have the facet used to group by.
+        Logs that lack the facet are left out of the results unless this is set.
+        With several group-by entries, only logs that carry every facet without a ``missing`` value are counted,
+        so a combined grouping can come back empty.
         """
         super().__init__(kwargs)
 
