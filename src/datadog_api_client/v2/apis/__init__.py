@@ -31,7 +31,6 @@ from datadog_api_client.v2.api.csm_threats_api import CSMThreatsApi
 from datadog_api_client.v2.api.case_management_api import CaseManagementApi
 from datadog_api_client.v2.api.case_management_attribute_api import CaseManagementAttributeApi
 from datadog_api_client.v2.api.case_management_type_api import CaseManagementTypeApi
-from datadog_api_client.v2.api.change_management_api import ChangeManagementApi
 from datadog_api_client.v2.api.chat_gpt_enterprise_integration_api import ChatGPTEnterpriseIntegrationApi
 from datadog_api_client.v2.api.claude_compliance_integration_api import ClaudeComplianceIntegrationApi
 from datadog_api_client.v2.api.cloud_authentication_api import CloudAuthenticationApi
@@ -203,7 +202,6 @@ __all__ = [
     "CaseManagementApi",
     "CaseManagementAttributeApi",
     "CaseManagementTypeApi",
-    "ChangeManagementApi",
     "ChatGPTEnterpriseIntegrationApi",
     "ClaudeComplianceIntegrationApi",
     "CloudAuthenticationApi",

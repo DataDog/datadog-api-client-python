@@ -46,7 +46,7 @@ class CaseTypeResource(ModelNormal):
         """
         A work item type that defines a classification category for work items. Each work item type can have its own custom attributes, statuses, and automation rules.
 
-        :param attributes: Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident, Bug Report, Change Request).
+        :param attributes: Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).
         :type attributes: CaseTypeResourceAttributes, optional
 
         :param id: Work item type's identifier
