@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class OktaAPITokenUpdateApiToken(ModelComposed):
     def __init__(self, **kwargs):
         """
-        The ``OktaAPITokenUpdate`` ``api_token``.
+        Your `Okta API token <https://developer.okta.com/docs/guides/create-an-api-token/main/>`_. Note: don't provide the ``SSWS`` prefix.
 
         :param key: Top-level JSON key to extract from the secret string. Omit this field to use the entire secret string.
         :type key: str, optional
