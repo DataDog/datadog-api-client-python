@@ -329,6 +329,37 @@ Feature: On-Call
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/on-call
+  Scenario: Get On-Call team returns "Bad Request" response
+    Given new "GetOnCallTeam" request
+    And request contains "team_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/on-call
+  Scenario: Get On-Call team returns "Not Found" response
+    Given new "GetOnCallTeam" request
+    And there is a valid "dd_team" in the system
+    And request contains "team_id" parameter from "dd_team.data.id"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/on-call
+  Scenario: Get On-Call team returns "OK" response
+    Given new "GetOnCallTeam" request
+    And there is a valid "user" in the system
+    And there is a valid "dd_team" in the system
+    And there is a valid "schedule" in the system
+    And there is a valid "escalation_policy" in the system
+    And there are valid "routing_rules" in the system
+    And request contains "team_id" parameter from "routing_rules.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "{{ dd_team.data.id }}"
+    And the response "data.type" is equal to "teams"
+    And the response "data.attributes.handle" is equal to "{{ dd_team.data.attributes.handle }}"
+    And the response "data.attributes.name" is equal to "{{ dd_team.data.attributes.name }}"
+
+  @generated @skip @team:ddoghq/on-call
   Scenario: Get On-Call team routing rules returns "OK" response
     Given new "GetOnCallTeamRoutingRules" request
     And request contains "team_id" parameter from "REPLACE.ME"
@@ -629,6 +660,18 @@ Feature: On-Call
     Given new "ListOnCallSchedules" request
     When the request with pagination is sent
     Then the response status is 200 OK
+
+  @team:ddoghq/on-call
+  Scenario: List On-Call teams returns "OK" response
+    Given new "ListOnCallTeams" request
+    And there is a valid "user" in the system
+    And there is a valid "dd_team" in the system
+    And there is a valid "schedule" in the system
+    And there is a valid "escalation_policy" in the system
+    And there are valid "routing_rules" in the system
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data" has item with field "id" with value "{{ dd_team.data.id }}"
 
   @skip-python @team:ddoghq/on-call
   Scenario: Set On-Call team routing rules returns "OK" response

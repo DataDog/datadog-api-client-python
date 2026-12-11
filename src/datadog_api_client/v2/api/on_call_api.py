@@ -37,6 +37,8 @@ from datadog_api_client.v2.model.override_data import OverrideData
 from datadog_api_client.v2.model.override_create_response import OverrideCreateResponse
 from datadog_api_client.v2.model.create_overrides_request import CreateOverridesRequest
 from datadog_api_client.v2.model.schedule_on_call_responders import ScheduleOnCallResponders
+from datadog_api_client.v2.model.on_call_teams_response import OnCallTeamsResponse
+from datadog_api_client.v2.model.on_call_team_response import OnCallTeamResponse
 from datadog_api_client.v2.model.team_on_call_responders import TeamOnCallResponders
 from datadog_api_client.v2.model.team_routing_rules import TeamRoutingRules
 from datadog_api_client.v2.model.team_routing_rules_request import TeamRoutingRulesRequest
@@ -431,6 +433,29 @@ class OnCallApi:
             api_client=api_client,
         )
 
+        self._get_on_call_team_endpoint = _Endpoint(
+            settings={
+                "response_type": (OnCallTeamResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/teams/{team_id}",
+                "operation_id": "get_on_call_team",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "team_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "team_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_on_call_team_routing_rules_endpoint = _Endpoint(
             settings={
                 "response_type": (TeamRoutingRules,),
@@ -760,6 +785,22 @@ class OnCallApi:
                     "location": "query",
                 },
             },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_on_call_teams_endpoint = _Endpoint(
+            settings={
+                "response_type": (OnCallTeamsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/teams",
+                "operation_id": "list_on_call_teams",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
             headers_map={
                 "accept": ["application/json"],
             },
@@ -1302,6 +1343,23 @@ class OnCallApi:
 
         return self._get_on_call_schedule_endpoint.call_with_http_info(**kwargs)
 
+    def get_on_call_team(
+        self,
+        team_id: str,
+    ) -> OnCallTeamResponse:
+        """Get On-Call team.
+
+        Get a team that has On-Call configured. Returns ``404`` if the team doesn't exist or doesn't have On-Call configured.
+
+        :param team_id: The team ID
+        :type team_id: str
+        :rtype: OnCallTeamResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["team_id"] = team_id
+
+        return self._get_on_call_team_endpoint.call_with_http_info(**kwargs)
+
     def get_on_call_team_routing_rules(
         self,
         team_id: str,
@@ -1788,6 +1846,18 @@ class OnCallApi:
             "kwargs": kwargs,
         }
         return endpoint.call_with_http_info_paginated(pagination)
+
+    def list_on_call_teams(
+        self,
+    ) -> OnCallTeamsResponse:
+        """List On-Call teams.
+
+        List all teams in the organization that have On-Call configured.
+
+        :rtype: OnCallTeamsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_on_call_teams_endpoint.call_with_http_info(**kwargs)
 
     def list_schedule_overrides(
         self,

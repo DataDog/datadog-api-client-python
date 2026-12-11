@@ -9971,6 +9971,20 @@
     {
       "feature": "On-Call",
       "feature_file": "../../v2/features/on-call.feature",
+      "file": "v2/on-call/get-on-call-team-returns-not-found-response.json",
+      "scenario": "Get On-Call team returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "feature_file": "../../v2/features/on-call.feature",
+      "file": "v2/on-call/get-on-call-team-returns-ok-response.json",
+      "scenario": "Get On-Call team returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "feature_file": "../../v2/features/on-call.feature",
       "file": "v2/on-call/get-an-on-call-notification-channel-for-a-user-returns-ok-response.json",
       "scenario": "Get an On-Call notification channel for a user returns \"OK\" response",
       "version": "v2"
@@ -10043,6 +10057,13 @@
       "feature_file": "../../v2/features/on-call.feature",
       "file": "v2/on-call/list-on-call-schedules-returns-ok-response.json",
       "scenario": "List On-Call schedules returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "feature_file": "../../v2/features/on-call.feature",
+      "file": "v2/on-call/list-on-call-teams-returns-ok-response.json",
+      "scenario": "List On-Call teams returns \"OK\" response",
       "version": "v2"
     },
     {

@@ -2828,6 +2828,483 @@
     },
     {
       "feature": "On-Call",
+      "frozen_at": "2026-12-09T11:13:12.430Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "handle": "test-handle-6383cf6f7be33c1f",
+                    "name": "test-name-6383cf6f7be33c1f"
+                  },
+                  "type": "team"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/team",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"13897d6b-48cf-4646-9d6c-da5f662da727\",\"type\":\"team\",\"attributes\":{\"avatar\":null,\"banner\":6,\"created_at\":\"2026-12-09T11:13:12.565224+00:00\",\"description\":null,\"handle\":\"test-handle-6383cf6f7be33c1f\",\"hidden_modules\":null,\"is_managed\":false,\"link_count\":0,\"modified_at\":\"2026-12-09T11:13:12.565224+00:00\",\"name\":\"test-name-6383cf6f7be33c1f\",\"summary\":null,\"user_count\":0,\"visible_modules\":null},\"relationships\":{\"team_links\":{\"data\":[],\"links\":{\"related\":\"/api/v2/team/13897d6b-48cf-4646-9d6c-da5f662da727/links\"}},\"user_team_permissions\":{\"data\":null,\"links\":{\"related\":\"/api/v2/team/13897d6b-48cf-4646-9d6c-da5f662da727/permission-settings\"}}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/on-call/teams/13897d6b-48cf-4646-9d6c-da5f662da727",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Generic Error\",\"detail\":\"invalid team: 13897d6b-48cf-4646-9d6c-da5f662da727\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/team/13897d6b-48cf-4646-9d6c-da5f662da727",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get On-Call team returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "frozen_at": "2026-12-09T11:13:13.355Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "email": "Test-Get_On_Call_team_returns_OK_response-1796814793@datadoghq.com",
+                    "title": "user title"
+                  },
+                  "type": "users"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/users",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"type\":\"users\",\"id\":\"9e5dbcfc-2b4b-44c8-9843-479641bc57b2\",\"attributes\":{\"uuid\":\"9e5dbcfc-2b4b-44c8-9843-479641bc57b2\",\"name\":null,\"handle\":\"test-get_on_call_team_returns_ok_response-1796814793@datadoghq.com\",\"created_at\":\"2026-12-09T11:13:13.781505+00:00\",\"modified_at\":\"2026-12-09T11:13:13.781505+00:00\",\"email\":\"test-get_on_call_team_returns_ok_response-1796814793@datadoghq.com\",\"icon\":\"https://secure.gravatar.com/avatar/b2ba8360b0dd6b952d595e5577468106?s=48&d=retro\",\"title\":\"user title\",\"verified\":false,\"service_account\":false,\"disabled\":false,\"allowed_login_methods\":[],\"status\":\"Pending\",\"last_login_time\":null},\"relationships\":{\"roles\":{\"data\":[]},\"org\":{\"data\":{\"type\":\"orgs\",\"id\":\"4dee724d-00cc-11ea-a77b-570c9d03c6c5\"}}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "handle": "test-handle-5a9096b956905385",
+                    "name": "test-name-5a9096b956905385"
+                  },
+                  "type": "team"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/team",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"1d55f471-8628-4b0f-b2c8-ff295d5bb13a\",\"type\":\"team\",\"attributes\":{\"avatar\":null,\"banner\":3,\"created_at\":\"2026-12-09T11:13:14.184783+00:00\",\"description\":null,\"handle\":\"test-handle-5a9096b956905385\",\"hidden_modules\":null,\"is_managed\":false,\"link_count\":0,\"modified_at\":\"2026-12-09T11:13:14.184783+00:00\",\"name\":\"test-name-5a9096b956905385\",\"summary\":null,\"user_count\":0,\"visible_modules\":null},\"relationships\":{\"team_links\":{\"data\":[],\"links\":{\"related\":\"/api/v2/team/1d55f471-8628-4b0f-b2c8-ff295d5bb13a/links\"}},\"user_team_permissions\":{\"data\":null,\"links\":{\"related\":\"/api/v2/team/1d55f471-8628-4b0f-b2c8-ff295d5bb13a/permission-settings\"}}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "layers": [
+                      {
+                        "effective_date": "2026-11-29T11:13:13.355Z",
+                        "end_date": "2026-12-19T11:13:13.355Z",
+                        "interval": {
+                          "days": 1
+                        },
+                        "members": [
+                          {
+                            "user": {
+                              "id": "9e5dbcfc-2b4b-44c8-9843-479641bc57b2"
+                            }
+                          }
+                        ],
+                        "name": "Layer 1",
+                        "restrictions": [
+                          {
+                            "end_day": "friday",
+                            "end_time": "17:00:00",
+                            "start_day": "monday",
+                            "start_time": "09:00:00"
+                          }
+                        ],
+                        "rotation_start": "2026-12-04T11:13:13.355Z"
+                      }
+                    ],
+                    "name": "Test-Get_On_Call_team_returns_OK_response-1796814793",
+                    "time_zone": "America/New_York"
+                  },
+                  "relationships": {
+                    "teams": {
+                      "data": [
+                        {
+                          "id": "65aea9d0-941c-4607-bf8a-14fc0dac2820",
+                          "type": "teams"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "schedules"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/on-call/schedules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"79126235-919b-45d3-a48a-6c884bfd7b74\",\"type\":\"schedules\",\"attributes\":{\"max_responders\":1,\"name\":\"Test-Get_On_Call_team_returns_OK_response-1796814793\",\"tags\":[],\"time_zone\":\"America/New_York\"},\"relationships\":{\"layers\":{\"data\":[{\"id\":\"74df97c7-6bd6-4e8d-a97e-1c6b8913631d\",\"type\":\"layers\"}]},\"teams\":{\"data\":[{\"id\":\"65aea9d0-941c-4607-bf8a-14fc0dac2820\",\"type\":\"teams\"}]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test-Get_On_Call_team_returns_OK_response-1796814793",
+                    "resolve_page_on_policy_end": true,
+                    "retries": 2,
+                    "steps": [
+                      {
+                        "assignment": "default",
+                        "escalate_after_seconds": 3600,
+                        "targets": [
+                          {
+                            "id": "1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+                            "type": "teams"
+                          },
+                          {
+                            "id": "79126235-919b-45d3-a48a-6c884bfd7b74",
+                            "type": "schedules"
+                          },
+                          {
+                            "config": {
+                              "schedule": {
+                                "position": "previous"
+                              }
+                            },
+                            "id": "79126235-919b-45d3-a48a-6c884bfd7b74",
+                            "type": "schedules"
+                          },
+                          {
+                            "id": "9e5dbcfc-2b4b-44c8-9843-479641bc57b2",
+                            "type": "users"
+                          }
+                        ]
+                      },
+                      {
+                        "assignment": "round-robin",
+                        "escalate_after_seconds": 3600,
+                        "targets": [
+                          {
+                            "id": "1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+                            "type": "teams"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "relationships": {
+                    "teams": {
+                      "data": [
+                        {
+                          "id": "1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+                          "type": "teams"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "policies"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/on-call/escalation-policies",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"3eb210a2-2080-4bc7-991b-49d580a7bcf3\",\"type\":\"policies\",\"attributes\":{\"name\":\"Test-Get_On_Call_team_returns_OK_response-1796814793\",\"resolve_page_on_policy_end\":true,\"retries\":2,\"tags\":[]},\"relationships\":{\"steps\":{\"data\":[{\"id\":\"969762a6-e1e2-4888-9777-d2135260256c\",\"type\":\"steps\"},{\"id\":\"ca7858a9-e994-4318-a52c-eabb7a2311fc\",\"type\":\"steps\"}]},\"teams\":{\"data\":[{\"id\":\"1d55f471-8628-4b0f-b2c8-ff295d5bb13a\",\"type\":\"teams\"}]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "rules": [
+                      {
+                        "actions": [],
+                        "policy_id": "3eb210a2-2080-4bc7-991b-49d580a7bcf3",
+                        "query": "",
+                        "urgency": "low"
+                      }
+                    ]
+                  },
+                  "id": "1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+                  "type": "team_routing_rules"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/on-call/teams/1d55f471-8628-4b0f-b2c8-ff295d5bb13a/routing-rules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"1d55f471-8628-4b0f-b2c8-ff295d5bb13a\",\"type\":\"team_routing_rules\",\"relationships\":{\"rules\":{\"data\":[{\"id\":\"28510029-1fb4-4fd9-a8e9-861b4ea1e5ed\",\"type\":\"team_routing_rules\"}]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/on-call/teams/1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"1d55f471-8628-4b0f-b2c8-ff295d5bb13a\",\"type\":\"teams\",\"attributes\":{\"avatar\":\"\",\"description\":\"\",\"handle\":\"test-handle-5a9096b956905385\",\"name\":\"test-name-5a9096b956905385\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "rules": []
+                  },
+                  "id": "1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+                  "type": "team_routing_rules"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/on-call/teams/1d55f471-8628-4b0f-b2c8-ff295d5bb13a/routing-rules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"1d55f471-8628-4b0f-b2c8-ff295d5bb13a\",\"type\":\"team_routing_rules\",\"relationships\":{\"rules\":{\"data\":[]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/on-call/escalation-policies/3eb210a2-2080-4bc7-991b-49d580a7bcf3",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/on-call/schedules/79126235-919b-45d3-a48a-6c884bfd7b74",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/team/1d55f471-8628-4b0f-b2c8-ff295d5bb13a",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/users/9e5dbcfc-2b4b-44c8-9843-479641bc57b2",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get On-Call team returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
       "frozen_at": "2025-12-12T14:04:17.257Z",
       "interactions": [
         {
@@ -4772,6 +5249,400 @@
         }
       ],
       "scenario": "List On-Call schedules returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "frozen_at": "2026-12-09T11:13:18.097Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "email": "Test-List_On_Call_teams_returns_OK_response-1796814798@datadoghq.com",
+                    "title": "user title"
+                  },
+                  "type": "users"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/users",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"type\":\"users\",\"id\":\"f11235a3-01a8-4926-b383-03ad7df5ef6f\",\"attributes\":{\"uuid\":\"f11235a3-01a8-4926-b383-03ad7df5ef6f\",\"name\":null,\"handle\":\"test-list_on_call_teams_returns_ok_response-1796814798@datadoghq.com\",\"created_at\":\"2026-12-09T11:13:18.506314+00:00\",\"modified_at\":\"2026-12-09T11:13:18.506314+00:00\",\"email\":\"test-list_on_call_teams_returns_ok_response-1796814798@datadoghq.com\",\"icon\":\"https://secure.gravatar.com/avatar/8164878a7da5143a552950b8d461098a?s=48&d=retro\",\"title\":\"user title\",\"verified\":false,\"service_account\":false,\"disabled\":false,\"allowed_login_methods\":[],\"status\":\"Pending\",\"last_login_time\":null},\"relationships\":{\"roles\":{\"data\":[]},\"org\":{\"data\":{\"type\":\"orgs\",\"id\":\"4dee724d-00cc-11ea-a77b-570c9d03c6c5\"}}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "handle": "test-handle-569dc1a7a24be3e6",
+                    "name": "test-name-569dc1a7a24be3e6"
+                  },
+                  "type": "team"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/team",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"42f2f775-372d-402b-b94a-05b6a6f71616\",\"type\":\"team\",\"attributes\":{\"avatar\":null,\"banner\":2,\"created_at\":\"2026-12-09T11:13:18.957445+00:00\",\"description\":null,\"handle\":\"test-handle-569dc1a7a24be3e6\",\"hidden_modules\":null,\"is_managed\":false,\"link_count\":0,\"modified_at\":\"2026-12-09T11:13:18.957445+00:00\",\"name\":\"test-name-569dc1a7a24be3e6\",\"summary\":null,\"user_count\":0,\"visible_modules\":null},\"relationships\":{\"team_links\":{\"data\":[],\"links\":{\"related\":\"/api/v2/team/42f2f775-372d-402b-b94a-05b6a6f71616/links\"}},\"user_team_permissions\":{\"data\":null,\"links\":{\"related\":\"/api/v2/team/42f2f775-372d-402b-b94a-05b6a6f71616/permission-settings\"}}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "layers": [
+                      {
+                        "effective_date": "2026-11-29T11:13:18.097Z",
+                        "end_date": "2026-12-19T11:13:18.097Z",
+                        "interval": {
+                          "days": 1
+                        },
+                        "members": [
+                          {
+                            "user": {
+                              "id": "f11235a3-01a8-4926-b383-03ad7df5ef6f"
+                            }
+                          }
+                        ],
+                        "name": "Layer 1",
+                        "restrictions": [
+                          {
+                            "end_day": "friday",
+                            "end_time": "17:00:00",
+                            "start_day": "monday",
+                            "start_time": "09:00:00"
+                          }
+                        ],
+                        "rotation_start": "2026-12-04T11:13:18.097Z"
+                      }
+                    ],
+                    "name": "Test-List_On_Call_teams_returns_OK_response-1796814798",
+                    "time_zone": "America/New_York"
+                  },
+                  "relationships": {
+                    "teams": {
+                      "data": [
+                        {
+                          "id": "65aea9d0-941c-4607-bf8a-14fc0dac2820",
+                          "type": "teams"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "schedules"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/on-call/schedules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"eb4c2fa0-80ba-401d-aa8a-9955422b69db\",\"type\":\"schedules\",\"attributes\":{\"max_responders\":1,\"name\":\"Test-List_On_Call_teams_returns_OK_response-1796814798\",\"tags\":[],\"time_zone\":\"America/New_York\"},\"relationships\":{\"layers\":{\"data\":[{\"id\":\"9d52ea25-5513-4b54-826a-707505f70e7f\",\"type\":\"layers\"}]},\"teams\":{\"data\":[{\"id\":\"65aea9d0-941c-4607-bf8a-14fc0dac2820\",\"type\":\"teams\"}]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "Test-List_On_Call_teams_returns_OK_response-1796814798",
+                    "resolve_page_on_policy_end": true,
+                    "retries": 2,
+                    "steps": [
+                      {
+                        "assignment": "default",
+                        "escalate_after_seconds": 3600,
+                        "targets": [
+                          {
+                            "id": "42f2f775-372d-402b-b94a-05b6a6f71616",
+                            "type": "teams"
+                          },
+                          {
+                            "id": "eb4c2fa0-80ba-401d-aa8a-9955422b69db",
+                            "type": "schedules"
+                          },
+                          {
+                            "config": {
+                              "schedule": {
+                                "position": "previous"
+                              }
+                            },
+                            "id": "eb4c2fa0-80ba-401d-aa8a-9955422b69db",
+                            "type": "schedules"
+                          },
+                          {
+                            "id": "f11235a3-01a8-4926-b383-03ad7df5ef6f",
+                            "type": "users"
+                          }
+                        ]
+                      },
+                      {
+                        "assignment": "round-robin",
+                        "escalate_after_seconds": 3600,
+                        "targets": [
+                          {
+                            "id": "42f2f775-372d-402b-b94a-05b6a6f71616",
+                            "type": "teams"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "relationships": {
+                    "teams": {
+                      "data": [
+                        {
+                          "id": "42f2f775-372d-402b-b94a-05b6a6f71616",
+                          "type": "teams"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "policies"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/on-call/escalation-policies",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"7ea1fab4-4f48-4f49-a126-8815944f7d0e\",\"type\":\"policies\",\"attributes\":{\"name\":\"Test-List_On_Call_teams_returns_OK_response-1796814798\",\"resolve_page_on_policy_end\":true,\"retries\":2,\"tags\":[]},\"relationships\":{\"steps\":{\"data\":[{\"id\":\"5a88c8aa-a628-409d-87c6-7f0cbb6822f8\",\"type\":\"steps\"},{\"id\":\"73dc3888-0505-4860-b744-99ede0d1b639\",\"type\":\"steps\"}]},\"teams\":{\"data\":[{\"id\":\"42f2f775-372d-402b-b94a-05b6a6f71616\",\"type\":\"teams\"}]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "rules": [
+                      {
+                        "actions": [],
+                        "policy_id": "7ea1fab4-4f48-4f49-a126-8815944f7d0e",
+                        "query": "",
+                        "urgency": "low"
+                      }
+                    ]
+                  },
+                  "id": "42f2f775-372d-402b-b94a-05b6a6f71616",
+                  "type": "team_routing_rules"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/on-call/teams/42f2f775-372d-402b-b94a-05b6a6f71616/routing-rules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"42f2f775-372d-402b-b94a-05b6a6f71616\",\"type\":\"team_routing_rules\",\"relationships\":{\"rules\":{\"data\":[{\"id\":\"e86bf11c-a754-480c-9bde-6b9380f2af32\",\"type\":\"team_routing_rules\"}]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/on-call/teams",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"42f2f775-372d-402b-b94a-05b6a6f71616\",\"type\":\"teams\",\"attributes\":{\"avatar\":\"\",\"description\":\"\",\"handle\":\"test-handle-569dc1a7a24be3e6\",\"name\":\"test-name-569dc1a7a24be3e6\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "rules": []
+                  },
+                  "id": "42f2f775-372d-402b-b94a-05b6a6f71616",
+                  "type": "team_routing_rules"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/on-call/teams/42f2f775-372d-402b-b94a-05b6a6f71616/routing-rules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"42f2f775-372d-402b-b94a-05b6a6f71616\",\"type\":\"team_routing_rules\",\"relationships\":{\"rules\":{\"data\":[]}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/on-call/escalation-policies/7ea1fab4-4f48-4f49-a126-8815944f7d0e",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/on-call/schedules/eb4c2fa0-80ba-401d-aa8a-9955422b69db",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/team/42f2f775-372d-402b-b94a-05b6a6f71616",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/users/f11235a3-01a8-4926-b383-03ad7df5ef6f",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "List On-Call teams returns \"OK\" response",
       "version": "v2"
     },
     {

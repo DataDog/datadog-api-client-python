@@ -6943,6 +6943,12 @@
       "type": "safe"
     }
   },
+  "GetOnCallTeam": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetOnCallTeamRoutingRules": {
     "tag": "On-Call",
     "undo": {
@@ -9389,6 +9395,12 @@
     }
   },
   "ListOnCallSchedules": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOnCallTeams": {
     "tag": "On-Call",
     "undo": {
       "type": "safe"
