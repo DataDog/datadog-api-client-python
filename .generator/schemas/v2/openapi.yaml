@@ -94504,14 +94504,33 @@ components:
     LLMObsSpanEvaluationMetric:
       description: An evaluation metric associated with an Agent Observability span.
       properties:
+        action:
+          description: Action taken based on the evaluation result.
+          type: string
         assessment:
           description: Assessment result (e.g., pass or fail).
           example: pass
           type: string
+        error:
+          $ref: "#/components/schemas/LLMObsSpanEvaluationMetricError"
         eval_metric_type:
           description: Type of the evaluation metric (e.g., score, categorical, boolean).
           example: score
           type: string
+        eval_scope:
+          description: Granularity of the evaluation (e.g., span, trace, session).
+          example: span
+          type: string
+        eval_version:
+          description: Version of the custom evaluator configuration that produced this result.
+          type: string
+        llm_output:
+          description: Raw output from the LLM call used to determine the evaluation result.
+          type: string
+        metadata:
+          additionalProperties: {}
+          description: Arbitrary JSON data associated with the evaluation.
+          type: object
         reasoning:
           description: Human-readable reasoning for the evaluation result.
           type: string
@@ -94525,6 +94544,22 @@ components:
           type: array
         value:
           description: Value of the evaluation result.
+      type: object
+    LLMObsSpanEvaluationMetricError:
+      description: Error information for an evaluation that failed or was skipped.
+      properties:
+        message:
+          description: A description of the error. This may include reasons the evaluation was skipped or an error message generated while running the evaluation.
+          type: string
+        recommended_resolution:
+          description: The steps required to resolve the error.
+          type: string
+        stack:
+          description: The stack trace associated with the evaluation error.
+          type: string
+        type:
+          description: The error category. One of a fixed set of reasons indicating why the evaluation was skipped or failed.
+          type: string
       type: object
     LLMObsSpanFilter:
       description: Filter criteria for an Agent Observability span search.
