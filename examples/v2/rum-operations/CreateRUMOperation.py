@@ -8,7 +8,7 @@ from datadog_api_client.v2.api.rum_operations_api import RUMOperationsApi
 from datadog_api_client.v2.model.rum_operation_create_request import RUMOperationCreateRequest
 from datadog_api_client.v2.model.rum_operation_create_request_data import RUMOperationCreateRequestData
 from datadog_api_client.v2.model.rum_operation_journey_node import RUMOperationJourneyNode
-from datadog_api_client.v2.model.rum_operation_journey_rum import RUMOperationJourneyRum
+from datadog_api_client.v2.model.rum_operation_journey_rum import RUMOperationJourneyRUM
 from datadog_api_client.v2.model.rum_operation_journey_step import RUMOperationJourneyStep
 from datadog_api_client.v2.model.rum_operation_journey_step_type import RUMOperationJourneyStepType
 from datadog_api_client.v2.model.rum_operation_request_attributes import RUMOperationRequestAttributes
@@ -23,7 +23,7 @@ body = RUMOperationCreateRequest(
             tags=[
                 "team:rum-backend",
             ],
-            journey_rum=RUMOperationJourneyRum(
+            journey_rum=RUMOperationJourneyRUM(
                 rum_steps=[
                     RUMOperationJourneyStep(
                         type=RUMOperationJourneyStepType.START,

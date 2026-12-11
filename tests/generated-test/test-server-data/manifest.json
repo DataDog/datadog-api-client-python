@@ -486,6 +486,11 @@
       "version": "v2"
     },
     {
+      "feature": "RUM Metrics",
+      "file": "v2/rum-metrics.json",
+      "version": "v2"
+    },
+    {
       "feature": "RUM Operations",
       "file": "v2/rum-operations.json",
       "version": "v2"
@@ -501,6 +506,16 @@
       "version": "v2"
     },
     {
+      "feature": "RUM Retention Filters",
+      "file": "v2/rum-retention-filters.json",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Teams Ownership",
+      "file": "v2/rum-teams-ownership.json",
+      "version": "v2"
+    },
+    {
       "feature": "Reference Tables",
       "file": "v2/reference-tables.json",
       "version": "v2"
@@ -513,21 +528,6 @@
     {
       "feature": "Roles",
       "file": "v2/roles.json",
-      "version": "v2"
-    },
-    {
-      "feature": "Rum Metrics",
-      "file": "v2/rum-metrics.json",
-      "version": "v2"
-    },
-    {
-      "feature": "Rum Retention Filters",
-      "file": "v2/rum-retention-filters.json",
-      "version": "v2"
-    },
-    {
-      "feature": "Rum Teams Ownership",
-      "file": "v2/rum-teams-ownership.json",
       "version": "v2"
     },
     {

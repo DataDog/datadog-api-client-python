@@ -1,14 +1,14 @@
 {
-  "api": "RumRetentionFilters",
+  "api": "RUMRetentionFilters",
   "expected_status": 201,
-  "feature": "Rum Retention Filters",
-  "id": "v2/Rum Retention Filters/Create a RUM exclusion filter returns \"Created\" response",
+  "feature": "RUM Retention Filters",
+  "id": "v2/RUM Retention Filters/Create a RUM exclusion filter returns \"Created\" response",
   "operation_id": "CreateExclusionFilter",
   "request": {
     "body": {
       "schema": {
         "format": null,
-        "ref": "RumExclusionFilterCreateRequest",
+        "ref": "RUMExclusionFilterCreateRequest",
         "type": "object"
       },
       "source": "inline",

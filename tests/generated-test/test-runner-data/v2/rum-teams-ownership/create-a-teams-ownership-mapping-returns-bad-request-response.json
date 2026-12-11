@@ -1,8 +1,8 @@
 {
-  "api": "RumTeamsOwnership",
+  "api": "RUMTeamsOwnership",
   "expected_status": 400,
-  "feature": "Rum Teams Ownership",
-  "id": "v2/Rum Teams Ownership/Create a teams ownership mapping returns \"Bad Request\" response",
+  "feature": "RUM Teams Ownership",
+  "id": "v2/RUM Teams Ownership/Create a teams ownership mapping returns \"Bad Request\" response",
   "operation_id": "CreateTeamsOwnershipMapping",
   "request": {
     "body": {

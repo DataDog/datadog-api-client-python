@@ -1,8 +1,8 @@
 {
-  "feature": "Rum Retention Filters",
+  "feature": "RUM Retention Filters",
   "recordings": [
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:39.137Z",
       "interactions": [
         {
@@ -43,7 +43,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:41.089Z",
       "interactions": [
         {
@@ -105,7 +105,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:22.678Z",
       "interactions": [
         {
@@ -147,7 +147,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-18T09:34:10.044Z",
       "interactions": [
         {
@@ -210,7 +210,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:41.596Z",
       "interactions": [
         {
@@ -241,7 +241,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:41.832Z",
       "interactions": [
         {
@@ -326,7 +326,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:42.574Z",
       "interactions": [
         {
@@ -357,7 +357,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-05T20:03:40.119Z",
       "interactions": [
         {
@@ -386,7 +386,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:23.296Z",
       "interactions": [
         {
@@ -417,7 +417,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:42.850Z",
       "interactions": [
         {
@@ -448,7 +448,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:43.083Z",
       "interactions": [
         {
@@ -533,7 +533,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:23.382Z",
       "interactions": [
         {
@@ -564,7 +564,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-05T20:05:06.468Z",
       "interactions": [
         {
@@ -595,7 +595,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:43.827Z",
       "interactions": [
         {
@@ -626,7 +626,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:44.063Z",
       "interactions": [
         {
@@ -709,7 +709,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:45.176Z",
       "interactions": [
         {
@@ -792,7 +792,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:23.741Z",
       "interactions": [
         {
@@ -823,7 +823,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:46.347Z",
       "interactions": [
         {
@@ -906,7 +906,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:23.865Z",
       "interactions": [
         {
@@ -944,7 +944,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:23.931Z",
       "interactions": [
         {
@@ -990,7 +990,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:47.491Z",
       "interactions": [
         {
@@ -1029,7 +1029,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:47.727Z",
       "interactions": [
         {
@@ -1068,7 +1068,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:47.970Z",
       "interactions": [
         {
@@ -1107,7 +1107,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:48.205Z",
       "interactions": [
         {
@@ -1201,7 +1201,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-05T20:23:29.589Z",
       "interactions": [
         {
@@ -1244,7 +1244,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-03T21:21:24.104Z",
       "interactions": [
         {
@@ -1287,7 +1287,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2025-03-05T20:09:00.396Z",
       "interactions": [
         {
@@ -1330,7 +1330,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:48.959Z",
       "interactions": [
         {
@@ -1372,7 +1372,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:49.221Z",
       "interactions": [
         {
@@ -1414,7 +1414,7 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "frozen_at": "2026-11-26T12:37:49.543Z",
       "interactions": [
         {

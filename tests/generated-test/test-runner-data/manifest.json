@@ -10970,84 +10970,84 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/create-a-rum-based-metric-returns-bad-request-response.json",
       "scenario": "Create a RUM-based metric returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/create-a-rum-based-metric-returns-conflict-response.json",
       "scenario": "Create a RUM-based metric returns \"Conflict\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/create-a-rum-based-metric-returns-created-response.json",
       "scenario": "Create a RUM-based metric returns \"Created\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/delete-a-rum-based-metric-returns-no-content-response.json",
       "scenario": "Delete a RUM-based metric returns \"No Content\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/delete-a-rum-based-metric-returns-not-found-response.json",
       "scenario": "Delete a RUM-based metric returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/get-a-rum-based-metric-returns-not-found-response.json",
       "scenario": "Get a RUM-based metric returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/get-a-rum-based-metric-returns-ok-response.json",
       "scenario": "Get a RUM-based metric returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/get-all-rum-based-metrics-returns-ok-response.json",
       "scenario": "Get all RUM-based metrics returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/update-a-rum-based-metric-returns-bad-request-response.json",
       "scenario": "Update a RUM-based metric returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/update-a-rum-based-metric-returns-conflict-response.json",
       "scenario": "Update a RUM-based metric returns \"Conflict\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/update-a-rum-based-metric-returns-not-found-response.json",
       "scenario": "Update a RUM-based metric returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Metrics",
+      "feature": "RUM Metrics",
       "feature_file": "../../v2/features/rum_metrics.feature",
       "file": "v2/rum-metrics/update-a-rum-based-metric-returns-ok-response.json",
       "scenario": "Update a RUM-based metric returns \"OK\" response",
@@ -11348,308 +11348,308 @@
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/create-a-rum-exclusion-filter-returns-bad-request-response.json",
       "scenario": "Create a RUM exclusion filter returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/create-a-rum-exclusion-filter-returns-created-response.json",
       "scenario": "Create a RUM exclusion filter returns \"Created\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/create-a-rum-retention-filter-returns-bad-request-response.json",
       "scenario": "Create a RUM retention filter returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/create-a-rum-retention-filter-returns-created-response.json",
       "scenario": "Create a RUM retention filter returns \"Created\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/delete-a-rum-exclusion-filter-returns-method-not-allowed-response.json",
       "scenario": "Delete a RUM exclusion filter returns \"Method Not Allowed\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/delete-a-rum-exclusion-filter-returns-no-content-response.json",
       "scenario": "Delete a RUM exclusion filter returns \"No Content\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/delete-a-rum-exclusion-filter-returns-not-found-response.json",
       "scenario": "Delete a RUM exclusion filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/delete-a-rum-retention-filter-returns-no-content-response.json",
       "scenario": "Delete a RUM retention filter returns \"No Content\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/delete-a-rum-retention-filter-returns-not-found-response.json",
       "scenario": "Delete a RUM retention filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-rum-exclusion-filter-returns-not-found-response.json",
       "scenario": "Get a RUM exclusion filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-rum-exclusion-filter-returns-ok-response.json",
       "scenario": "Get a RUM exclusion filter returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-rum-retention-filter-returns-not-found-response.json",
       "scenario": "Get a RUM retention filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-rum-retention-filter-returns-ok-response.json",
       "scenario": "Get a RUM retention filter returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-permanent-rum-retention-filter-returns-not-found-response.json",
       "scenario": "Get a permanent RUM retention filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-permanent-rum-retention-filter-returns-ok-response.json",
       "scenario": "Get a permanent RUM retention filter returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-all-rum-exclusion-filters-returns-ok-response.json",
       "scenario": "Get all RUM exclusion filters returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-all-rum-retention-filters-returns-ok-response.json",
       "scenario": "Get all RUM retention filters returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-all-permanent-rum-retention-filters-returns-ok-response.json",
       "scenario": "Get all permanent RUM retention filters returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/order-rum-retention-filters-returns-bad-request-response.json",
       "scenario": "Order RUM retention filters returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/order-rum-retention-filters-returns-ordered-response.json",
       "scenario": "Order RUM retention filters returns \"Ordered\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-bad-request-response.json",
       "scenario": "Update a RUM exclusion filter returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-conflict-response.json",
       "scenario": "Update a RUM exclusion filter returns \"Conflict\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-not-found-response.json",
       "scenario": "Update a RUM exclusion filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-updated-response.json",
       "scenario": "Update a RUM exclusion filter returns \"Updated\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-retention-filter-returns-bad-request-response.json",
       "scenario": "Update a RUM retention filter returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-retention-filter-returns-not-found-response.json",
       "scenario": "Update a RUM retention filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-retention-filter-returns-updated-response.json",
       "scenario": "Update a RUM retention filter returns \"Updated\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-permanent-rum-retention-filter-returns-bad-request-response.json",
       "scenario": "Update a permanent RUM retention filter returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-permanent-rum-retention-filter-returns-not-found-response.json",
       "scenario": "Update a permanent RUM retention filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Retention Filters",
+      "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-permanent-rum-retention-filter-returns-updated-response.json",
       "scenario": "Update a permanent RUM retention filter returns \"Updated\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/bulk-create-and-remove-teams-ownership-mappings-returns-bad-request-one-or-more-operations-failed-validation-so-none-of-the-operations-were-applied-response.json",
       "scenario": "Bulk create and remove teams ownership mappings returns \"Bad Request. One or more operations failed validation, so none of the operations were applied.\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/bulk-create-and-remove-teams-ownership-mappings-returns-not-found-one-or-more-mappings-requested-for-removal-do-not-exist-response.json",
       "scenario": "Bulk create and remove teams ownership mappings returns \"Not Found. One or more mappings requested for removal do not exist.\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/bulk-create-and-remove-teams-ownership-mappings-returns-ok-response.json",
       "scenario": "Bulk create and remove teams ownership mappings returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/bulk-create-teams-ownership-mappings-without-a-service-or-application-id-returns-bad-request-response.json",
       "scenario": "Bulk create teams ownership mappings without a service or application ID returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/create-a-teams-ownership-mapping-returns-bad-request-response.json",
       "scenario": "Create a teams ownership mapping returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/create-a-teams-ownership-mapping-returns-created-response.json",
       "scenario": "Create a teams ownership mapping returns \"Created\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/delete-a-teams-ownership-mapping-returns-no-content-response.json",
       "scenario": "Delete a teams ownership mapping returns \"No Content\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/delete-a-teams-ownership-mapping-returns-not-found-response.json",
       "scenario": "Delete a teams ownership mapping returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/get-a-teams-ownership-mapping-returns-not-found-response.json",
       "scenario": "Get a teams ownership mapping returns \"Not Found\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/get-a-teams-ownership-mapping-returns-ok-response.json",
       "scenario": "Get a teams ownership mapping returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/list-teams-ownership-mappings-returns-bad-request-response.json",
       "scenario": "List teams ownership mappings returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/list-teams-ownership-mappings-returns-ok-response.json",
       "scenario": "List teams ownership mappings returns \"OK\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/list-teams-ownership-rules-returns-bad-request-response.json",
       "scenario": "List teams ownership rules returns \"Bad Request\" response",
       "version": "v2"
     },
     {
-      "feature": "Rum Teams Ownership",
+      "feature": "RUM Teams Ownership",
       "feature_file": "../../v2/features/rum_teams_ownership.feature",
       "file": "v2/rum-teams-ownership/list-teams-ownership-rules-returns-ok-response.json",
       "scenario": "List teams ownership rules returns \"OK\" response",
