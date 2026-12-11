@@ -44,7 +44,7 @@ class CaseTypeResourceAttributes(ModelNormal):
         **kwargs,
     ):
         """
-        Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident, Bug Report, Change Request).
+        Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).
 
         :param deleted_at: Timestamp when the work item type was marked as deleted. A null value indicates the work item type is active.
         :type deleted_at: datetime, none_type, optional

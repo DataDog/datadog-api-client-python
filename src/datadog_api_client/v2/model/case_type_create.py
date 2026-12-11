@@ -36,7 +36,7 @@ class CaseTypeCreate(ModelNormal):
         """
         Data object for creating a work item type.
 
-        :param attributes: Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident, Bug Report, Change Request).
+        :param attributes: Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).
         :type attributes: CaseTypeResourceAttributes
 
         :param type: JSON:API resource type for work item types.
