@@ -44,21 +44,21 @@ class ApplicationSecurityWafCustomRuleAction(ModelNormal):
 
     def __init__(
         self_,
-        action: Union[ApplicationSecurityWafCustomRuleActionAction, UnsetType] = unset,
+        action: ApplicationSecurityWafCustomRuleActionAction,
         parameters: Union[ApplicationSecurityWafCustomRuleActionParameters, UnsetType] = unset,
         **kwargs,
     ):
         """
-        The definition of ``ApplicationSecurityWafCustomRuleAction`` object.
+        The action to take when the WAF custom rule blocks a request. Cannot be combined with ``output``.
 
-        :param action: Override the default action to take when the WAF custom rule would block.
-        :type action: ApplicationSecurityWafCustomRuleActionAction, optional
+        :param action: The type of action to take when the WAF custom rule blocks a request.
+        :type action: ApplicationSecurityWafCustomRuleActionAction
 
-        :param parameters: The definition of ``ApplicationSecurityWafCustomRuleActionParameters`` object.
+        :param parameters: The parameters of the action. Required when the action is ``block_request`` or ``redirect_request``.
         :type parameters: ApplicationSecurityWafCustomRuleActionParameters, optional
         """
-        if action is not unset:
-            kwargs["action"] = action
         if parameters is not unset:
             kwargs["parameters"] = parameters
         super().__init__(kwargs)
+
+        self_.action = action

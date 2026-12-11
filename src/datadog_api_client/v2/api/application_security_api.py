@@ -3,10 +3,14 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Dict, Union
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
+from datadog_api_client.model_utils import (
+    UnsetType,
+    unset,
+)
 from datadog_api_client.v2.model.application_security_waf_custom_rule_list_response import (
     ApplicationSecurityWafCustomRuleListResponse,
 )
@@ -319,7 +323,18 @@ class ApplicationSecurityApi:
                 "http_method": "GET",
                 "version": "v2",
             },
-            params_map={},
+            params_map={
+                "filter_env": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[env]",
+                    "location": "query",
+                },
+                "filter_service": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[service]",
+                    "location": "query",
+                },
+            },
             headers_map={
                 "accept": ["application/json"],
             },
@@ -411,6 +426,9 @@ class ApplicationSecurityApi:
         """Create a WAF custom rule.
 
         Create a new WAF custom rule with the given parameters.
+        The server generates the rule ID; any ``id`` sent in the request is ignored.
+        If another rule has the same name, the new rule is renamed to ``<name> - N``.
+        Making a ``business_logic`` rule blocking returns a 403.
 
         :param body: The definition of the new WAF Custom Rule.
         :type body: ApplicationSecurityWafCustomRuleCreateRequest
@@ -428,6 +446,7 @@ class ApplicationSecurityApi:
         """Create a WAF exclusion filter.
 
         Create a new WAF exclusion filter with the given parameters.
+        The server generates the exclusion filter ID; any ``id`` sent in the request is ignored.
 
         A request matched by an exclusion filter will be ignored by the Application Security WAF product.
         Go to https://app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).
@@ -447,7 +466,8 @@ class ApplicationSecurityApi:
     ) -> ApplicationSecurityPolicyResponse:
         """Create a WAF Policy.
 
-        Create a new WAF policy.
+        Create a new WAF policy. The server generates the policy ID; any ``id`` sent in the request is ignored.
+        Set ``basedOn`` to clone an existing policy.
 
         :param body: The new WAF policy.
         :type body: ApplicationSecurityPolicyCreateRequest
@@ -607,14 +627,27 @@ class ApplicationSecurityApi:
 
     def list_application_security_waf_policies(
         self,
+        *,
+        filter_env: Union[str, UnsetType] = unset,
+        filter_service: Union[str, UnsetType] = unset,
     ) -> ApplicationSecurityPolicyListResponse:
         """List all WAF policies.
 
         Retrieve a list of WAF policies.
 
+        :param filter_env: Return only the WAF policy applied to this environment and service. Ignored unless ``filter[service]`` is also set.
+        :type filter_env: str, optional
+        :param filter_service: Return only the WAF policy applied to this environment and service. Ignored unless ``filter[env]`` is also set.
+        :type filter_service: str, optional
         :rtype: ApplicationSecurityPolicyListResponse
         """
         kwargs: Dict[str, Any] = {}
+        if filter_env is not unset:
+            kwargs["filter_env"] = filter_env
+
+        if filter_service is not unset:
+            kwargs["filter_service"] = filter_service
+
         return self._list_application_security_waf_policies_endpoint.call_with_http_info(**kwargs)
 
     def update_application_security_waf_custom_rule(
@@ -626,6 +659,8 @@ class ApplicationSecurityApi:
 
         Update a specific WAF custom Rule.
         Returns the Custom Rule object when the request is successful.
+        If no custom rule has the given ID, the rule is created with that ID.
+        Making a ``business_logic`` rule blocking returns a 403.
 
         :param custom_rule_id: The ID of the custom rule.
         :type custom_rule_id: str

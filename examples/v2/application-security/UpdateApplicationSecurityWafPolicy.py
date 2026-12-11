@@ -5,6 +5,9 @@ Update a WAF Policy returns "OK" response
 from os import environ
 from datadog_api_client import ApiClient, Configuration
 from datadog_api_client.v2.api.application_security_api import ApplicationSecurityApi
+from datadog_api_client.v2.model.application_security_policy_protection_preset import (
+    ApplicationSecurityPolicyProtectionPreset,
+)
 from datadog_api_client.v2.model.application_security_policy_rule_override import ApplicationSecurityPolicyRuleOverride
 from datadog_api_client.v2.model.application_security_policy_ruleset_override import (
     ApplicationSecurityPolicyRulesetOverride,
@@ -26,7 +29,7 @@ body = ApplicationSecurityPolicyUpdateRequest(
             is_default=False,
             name="Internal Network Policy",
             protection_presets=[
-                "attack-tools",
+                ApplicationSecurityPolicyProtectionPreset.ATTACK_TOOLS,
             ],
             rules=[
                 ApplicationSecurityPolicyRuleOverride(
