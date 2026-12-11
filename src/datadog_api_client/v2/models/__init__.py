@@ -103,6 +103,13 @@ from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_data_response imp
 )
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_response import AWSCloudAuthIntakeMappingResponse
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_type import AWSCloudAuthIntakeMappingType
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_attributes import (
+    AWSCloudAuthIntakeMappingUpdateAttributes,
+)
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_data import AWSCloudAuthIntakeMappingUpdateData
+from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_request import (
+    AWSCloudAuthIntakeMappingUpdateRequest,
+)
 from datadog_api_client.v2.model.aws_cloud_auth_intake_mappings_response import AWSCloudAuthIntakeMappingsResponse
 from datadog_api_client.v2.model.aws_cloud_auth_persona_mapping_attributes_response import (
     AWSCloudAuthPersonaMappingAttributesResponse,
@@ -15566,6 +15573,9 @@ __all__ = [
     "AWSCloudAuthIntakeMappingDataResponse",
     "AWSCloudAuthIntakeMappingResponse",
     "AWSCloudAuthIntakeMappingType",
+    "AWSCloudAuthIntakeMappingUpdateAttributes",
+    "AWSCloudAuthIntakeMappingUpdateData",
+    "AWSCloudAuthIntakeMappingUpdateRequest",
     "AWSCloudAuthIntakeMappingsResponse",
     "AWSCloudAuthPersonaMappingAttributesResponse",
     "AWSCloudAuthPersonaMappingCreateAttributes",
