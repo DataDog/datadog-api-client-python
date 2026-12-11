@@ -142919,7 +142919,7 @@ components:
       description: Result of the convert rule request containing Terraform content.
       properties:
         ruleId:
-          description: the ID of the rule.
+          description: The ID of the rule.
           type: string
         terraformContent:
           description: Terraform string as a result of converting the rule from JSON.
