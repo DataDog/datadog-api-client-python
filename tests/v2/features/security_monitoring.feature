@@ -1025,35 +1025,35 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a new signal-based notification rule returns "Bad Request" response
     Given new "CreateSignalNotificationRule" request
     And body with value {"data": {"attributes": {"enabled": true, "name": "Rule 1", "routing": {"mode": "manual"}, "selectors": {"query": "(source:production_service OR env:prod)", "rule_types": ["misconfiguration", "attack_path"], "severities": ["critical"], "trigger_source": "security_findings"}, "targets": ["@john.doe@email.com"], "time_aggregation": 86400}, "type": "notification_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Create a new signal-based notification rule returns "Successfully created the notification rule." response
     Given new "CreateSignalNotificationRule" request
     And body with value {"data": {"attributes": {"enabled": true, "name": "Rule {{ uuid }}", "selectors": {"query": "(source:production_service OR env:prod)", "rule_types": ["misconfiguration", "attack_path"], "severities": ["critical"], "trigger_source": "security_findings"}, "targets": ["@john.doe@email.com"], "time_aggregation": 86400}, "type": "notification_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the notification rule.
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Create a new vulnerability-based notification rule returns "Bad Request" response
     Given new "CreateVulnerabilityNotificationRule" request
     And body with value {"data": {"attributes": {"enabled": true, "name": "Rule 1", "routing": {"mode": "manual"}, "selectors": {"query": "(source:production_service OR env:prod)", "rule_types": ["misconfiguration", "attack_path"], "severities": ["critical"], "trigger_source": "security_findings"}, "targets": ["@john.doe@email.com"], "time_aggregation": 86400}, "type": "notification_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Create a new vulnerability-based notification rule returns "Successfully created the notification rule." response
     Given new "CreateVulnerabilityNotificationRule" request
     And body with value {"data": {"attributes": {"enabled": true, "name": "Rule {{ uuid }}", "selectors": {"query": "(source:production_service OR env:prod)", "rule_types": ["misconfiguration", "attack_path"], "severities": ["critical"], "trigger_source": "security_findings"}, "targets": ["@john.doe@email.com"], "time_aggregation": 86400}, "type": "notification_rules"}}
     When the request is sent
     Then the response status is 201 Successfully created the notification rule.
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Create a new vulnerability-based notification rule with sast and secret rule types returns "Successfully created the notification rule." response
     Given new "CreateVulnerabilityNotificationRule" request
     And body with value {"data": {"attributes": {"enabled": true, "name": "{{ unique }}", "selectors": {"query": "(source:production_service OR env:prod)", "rule_types": ["sast_vulnerability", "secret_vulnerability"], "severities": ["critical"], "trigger_source": "security_findings"}, "targets": ["@john.doe@email.com"], "time_aggregation": 86400}, "type": "notification_rules"}}
@@ -1568,14 +1568,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Delete a signal-based notification rule returns "Not Found" response
     Given new "DeleteSignalNotificationRule" request
     And request contains "id" parameter with value "000-000-000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Delete a signal-based notification rule returns "Rule successfully deleted." response
     Given there is a valid "valid_signal_notification_rule" in the system
     And new "DeleteSignalNotificationRule" request
@@ -1623,14 +1623,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 204 Successfully deleted the ticket creation rule
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Delete a vulnerability-based notification rule returns "Not Found" response
     Given new "DeleteVulnerabilityNotificationRule" request
     And request contains "id" parameter with value "000-000-000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Delete a vulnerability-based notification rule returns "Rule successfully deleted." response
     Given there is a valid "valid_vulnerability_notification_rule" in the system
     And new "DeleteVulnerabilityNotificationRule" request
@@ -2074,7 +2074,7 @@ Feature: Security Monitoring
     And the response "data.id" is equal to "{{ valid_due_date_rule.data.id }}"
     And the response "data.type" is equal to "due_date_rules"
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-findings-platform
   Scenario: Get a finding returns "Bad Request: The server cannot process the request due to invalid syntax in the request." response
     Given operation "GetFinding" enabled
     And new "GetFinding" request
@@ -2082,7 +2082,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 400 Bad Request: The server cannot process the request due to invalid syntax in the request.
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-findings-platform
   Scenario: Get a finding returns "Not Found: The requested finding cannot be found." response
     Given operation "GetFinding" enabled
     And new "GetFinding" request
@@ -2090,7 +2090,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 404 Not Found: The requested finding cannot be found.
 
-  @replay-only @team:ddoghq/cloud-security-posture-management
+  @replay-only @team:ddoghq/k9-findings-platform
   Scenario: Get a finding returns "OK" response
     Given operation "GetFinding" enabled
     And new "GetFinding" request
@@ -2732,21 +2732,21 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Get details of a signal-based notification rule returns "Bad Request" response
     Given new "GetSignalNotificationRule" request
     And request contains "id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Get details of a signal-based notification rule returns "Not Found" response
     Given new "GetSignalNotificationRule" request
     And request contains "id" parameter with value "000-000-000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Get details of a signal-based notification rule returns "Notification rule details." response
     Given there is a valid "valid_signal_notification_rule" in the system
     And new "GetSignalNotificationRule" request
@@ -2754,21 +2754,21 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 Notification rule details.
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Get details of a vulnerability notification rule returns "Bad Request" response
     Given new "GetVulnerabilityNotificationRule" request
     And request contains "id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Get details of a vulnerability notification rule returns "Not Found" response
     Given new "GetVulnerabilityNotificationRule" request
     And request contains "id" parameter with value "000-000-000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Get details of a vulnerability notification rule returns "Notification rule details." response
     Given there is a valid "valid_vulnerability_notification_rule" in the system
     And new "GetVulnerabilityNotificationRule" request
@@ -2968,14 +2968,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Get the list of signal-based notification rules returns "The list of notification rules." response
     Given there is a valid "valid_signal_notification_rule" in the system
     And new "GetSignalNotificationRules" request
     When the request is sent
     Then the response status is 200 The list of notification rules.
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Get the list of vulnerability notification rules returns "The list of notification rules." response
     Given there is a valid "valid_vulnerability_notification_rule" in the system
     And new "GetVulnerabilityNotificationRules" request
@@ -3153,21 +3153,21 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-findings-platform
   Scenario: List findings returns "Bad Request: The server cannot process the request due to invalid syntax in the request." response
     Given operation "ListFindings" enabled
     And new "ListFindings" request
     When the request is sent
     Then the response status is 400 Bad Request: The server cannot process the request due to invalid syntax in the request.
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-findings-platform
   Scenario: List findings returns "Not Found: The requested finding cannot be found." response
     Given operation "ListFindings" enabled
     And new "ListFindings" request
     When the request is sent
     Then the response status is 404 Not Found: The requested finding cannot be found.
 
-  @replay-only @team:ddoghq/cloud-security-posture-management
+  @replay-only @team:ddoghq/k9-findings-platform
   Scenario: List findings returns "OK" response
     Given operation "ListFindings" enabled
     And new "ListFindings" request
@@ -3175,7 +3175,7 @@ Feature: Security Monitoring
     Then the response status is 200 OK
     And the response "data[0].type" is equal to "finding"
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-findings-platform
   Scenario: List findings returns "OK" response with details
     Given operation "ListFindings" enabled
     And new "ListFindings" request
@@ -3183,14 +3183,14 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management @with-pagination
+  @generated @skip @team:ddoghq/k9-findings-platform @with-pagination
   Scenario: List findings returns "OK" response with pagination
     Given operation "ListFindings" enabled
     And new "ListFindings" request
     When the request with pagination is sent
     Then the response status is 200 OK
 
-  @skip-terraform-config @team:ddoghq/cloud-security-posture-management
+  @skip-terraform-config @team:ddoghq/k9-findings-platform
   Scenario: List findings with detection_type query param returns "OK" response
     Given operation "ListFindings" enabled
     And new "ListFindings" request
@@ -3307,20 +3307,20 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/cloud-security-posture-management @team:ddoghq/k9-findings-platform
+  @team:ddoghq/k9-findings-platform
   Scenario: List security findings returns "Bad Request" response
     Given new "ListSecurityFindings" request
     And request contains "page[cursor]" parameter with value "invalid_cursor"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management @team:ddoghq/k9-findings-platform
+  @team:ddoghq/k9-findings-platform
   Scenario: List security findings returns "OK" response
     Given new "ListSecurityFindings" request
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/cloud-security-posture-management @team:ddoghq/k9-findings-platform
+  @team:ddoghq/k9-findings-platform
   Scenario: List security findings returns "OK" response with pagination
     Given new "ListSecurityFindings" request
     And request contains "page[limit]" parameter with value 5
@@ -3497,7 +3497,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Patch a signal-based notification rule returns "Bad Request" response
     Given new "PatchSignalNotificationRule" request
     And there is a valid "valid_signal_notification_rule" in the system
@@ -3506,7 +3506,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Patch a signal-based notification rule returns "Not Found" response
     Given new "PatchSignalNotificationRule" request
     And request contains "id" parameter with value "000-000-000"
@@ -3514,7 +3514,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Patch a signal-based notification rule returns "Notification rule successfully patched." response
     Given new "PatchSignalNotificationRule" request
     And there is a valid "valid_signal_notification_rule" in the system
@@ -3523,7 +3523,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 Notification rule successfully patched.
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Patch a signal-based notification rule returns "The server cannot process the request because it contains invalid data." response
     Given new "PatchSignalNotificationRule" request
     And request contains "id" parameter from "REPLACE.ME"
@@ -3531,7 +3531,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 The server cannot process the request because it contains invalid data.
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Patch a vulnerability-based notification rule returns "Bad Request" response
     Given new "PatchVulnerabilityNotificationRule" request
     And there is a valid "valid_vulnerability_notification_rule" in the system
@@ -3540,7 +3540,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Patch a vulnerability-based notification rule returns "Not Found" response
     Given new "PatchVulnerabilityNotificationRule" request
     And request contains "id" parameter with value "000-000-000"
@@ -3548,7 +3548,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/cloud-security-posture-management
+  @team:ddoghq/k9-automation
   Scenario: Patch a vulnerability-based notification rule returns "Notification rule successfully patched." response
     Given new "PatchVulnerabilityNotificationRule" request
     And there is a valid "valid_vulnerability_notification_rule" in the system
@@ -3557,7 +3557,7 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 Notification rule successfully patched.
 
-  @generated @skip @team:ddoghq/cloud-security-posture-management
+  @generated @skip @team:ddoghq/k9-automation
   Scenario: Patch a vulnerability-based notification rule returns "The server cannot process the request because it contains invalid data." response
     Given new "PatchVulnerabilityNotificationRule" request
     And request contains "id" parameter from "REPLACE.ME"
@@ -3866,21 +3866,21 @@ Feature: Security Monitoring
     Then the response status is 200 OK
     And the response has 3 items
 
-  @team:ddoghq/cloud-security-posture-management @team:ddoghq/k9-findings-platform
+  @team:ddoghq/k9-findings-platform
   Scenario: Search security findings returns "Bad Request" response
     Given new "SearchSecurityFindings" request
     And body with value {"page": {"cursor": "invalid_cursor"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/cloud-security-posture-management @team:ddoghq/k9-findings-platform
+  @team:ddoghq/k9-findings-platform
   Scenario: Search security findings returns "OK" response
     Given new "SearchSecurityFindings" request
     And body with value {"data": {"attributes": {"filter": "@severity:(critical OR high)"}}}
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/cloud-security-posture-management @team:ddoghq/k9-findings-platform @with-pagination
+  @team:ddoghq/k9-findings-platform @with-pagination
   Scenario: Search security findings returns "OK" response with pagination
     Given new "SearchSecurityFindings" request
     And body with value {"data": {"attributes": {"filter": "@severity:(critical OR high)", "page": {"limit": 1}}}}
