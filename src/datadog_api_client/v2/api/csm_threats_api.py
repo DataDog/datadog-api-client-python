@@ -3,12 +3,15 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
+import collections
 from typing import Any, Dict, Union
 import warnings
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
+    set_attribute_from_path,
+    get_attribute_from_path,
     file_type,
     UnsetType,
     unset,
@@ -37,6 +40,9 @@ from datadog_api_client.v2.model.cloud_workload_security_agent_policy_create_req
 from datadog_api_client.v2.model.cloud_workload_security_agent_policy_update_request import (
     CloudWorkloadSecurityAgentPolicyUpdateRequest,
 )
+from datadog_api_client.v2.model.csm_threats_agent_events_response import CSMThreatsAgentEventsResponse
+from datadog_api_client.v2.model.csm_threats_agent_events_search_request import CSMThreatsAgentEventsSearchRequest
+from datadog_api_client.v2.model.csm_threats_agent_event import CSMThreatsAgentEvent
 
 
 class CSMThreatsApi:
@@ -283,6 +289,25 @@ class CSMThreatsApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._search_csm_threats_agent_events_endpoint = _Endpoint(
+            settings={
+                "response_type": (CSMThreatsAgentEventsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/cloud_workload_security/agent_events/search",
+                "operation_id": "search_csm_threats_agent_events",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "openapi_types": (CSMThreatsAgentEventsSearchRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -556,6 +581,60 @@ class CSMThreatsApi:
             kwargs["policy_id"] = policy_id
 
         return self._list_csm_threats_agent_rules_endpoint.call_with_http_info(**kwargs)
+
+    def search_csm_threats_agent_events(
+        self,
+        *,
+        body: Union[CSMThreatsAgentEventsSearchRequest, UnsetType] = unset,
+    ) -> CSMThreatsAgentEventsResponse:
+        """Search Workload Protection agent events.
+
+        Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.
+        Results are paginated `similarly to logs <https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination>`_ : pass ``meta.page.after`` from a response as ``page.cursor``
+        to get the next page.
+
+        The query is always scoped to Workload Protection agent events. Internal agent events are excluded
+        unless ``filter.include_internal_events`` is ``true``. Results respect the caller's data access restrictions.
+
+        :type body: CSMThreatsAgentEventsSearchRequest, optional
+        :rtype: CSMThreatsAgentEventsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if body is not unset:
+            kwargs["body"] = body
+
+        return self._search_csm_threats_agent_events_endpoint.call_with_http_info(**kwargs)
+
+    def search_csm_threats_agent_events_with_pagination(
+        self,
+        *,
+        body: Union[CSMThreatsAgentEventsSearchRequest, UnsetType] = unset,
+    ) -> collections.abc.Iterable[CSMThreatsAgentEvent]:
+        """Search Workload Protection agent events.
+
+        Provide a paginated version of :meth:`search_csm_threats_agent_events`, returning all items.
+
+        :type body: CSMThreatsAgentEventsSearchRequest, optional
+
+        :return: A generator of paginated results.
+        :rtype: collections.abc.Iterable[CSMThreatsAgentEvent]
+        """
+        kwargs: Dict[str, Any] = {}
+        if body is not unset:
+            kwargs["body"] = body
+
+        local_page_size = get_attribute_from_path(kwargs, "body.page.limit", 10)
+        endpoint = self._search_csm_threats_agent_events_endpoint
+        set_attribute_from_path(kwargs, "body.page.limit", local_page_size, endpoint.params_map)
+        pagination = {
+            "limit_value": local_page_size,
+            "results_path": "data",
+            "cursor_param": "body.page.cursor",
+            "cursor_path": "meta.page.after",
+            "endpoint": endpoint,
+            "kwargs": kwargs,
+        }
+        return endpoint.call_with_http_info_paginated(pagination)
 
     def update_csm_threats_agent_policy(
         self,

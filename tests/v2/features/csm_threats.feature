@@ -177,6 +177,27 @@ Feature: CSM Threats
     When the request is sent
     Then the response status is 200 OK
 
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Search Workload Protection agent events returns "Bad Request" response
+    Given new "SearchCSMThreatsAgentEvents" request
+    And body with value {"filter": {"from": "now-15m", "include_internal_events": false, "query": "@evt.name:exec", "to": "now"}, "options": {"time_offset": 3600}, "page": {"cursor": "eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==", "limit": 25}, "sort": "timestamp"}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Search Workload Protection agent events returns "OK" response
+    Given new "SearchCSMThreatsAgentEvents" request
+    And body with value {"filter": {"from": "now-15m", "include_internal_events": false, "query": "@evt.name:exec", "to": "now"}, "options": {"time_offset": 3600}, "page": {"cursor": "eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==", "limit": 25}, "sort": "timestamp"}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-cws-backend @with-pagination
+  Scenario: Search Workload Protection agent events returns "OK" response with pagination
+    Given new "SearchCSMThreatsAgentEvents" request
+    And body with value {"filter": {"from": "now-15m", "include_internal_events": false, "query": "@evt.name:exec", "to": "now"}, "options": {"time_offset": 3600}, "page": {"cursor": "eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==", "limit": 25}, "sort": "timestamp"}
+    When the request with pagination is sent
+    Then the response status is 200 OK
+
   @team:ddoghq/k9-cws-backend
   Scenario: Update a Workload Protection agent rule returns "Bad Request" response
     Given there is a valid "policy_rc" in the system

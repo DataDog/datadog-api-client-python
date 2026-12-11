@@ -1571,6 +1571,22 @@ from datadog_api_client.v2.model.ci_log_intake_errors import CILogIntakeErrors
 from datadog_api_client.v2.model.ci_log_item import CILogItem
 from datadog_api_client.v2.model.csm_agents_metadata import CSMAgentsMetadata
 from datadog_api_client.v2.model.csm_agents_type import CSMAgentsType
+from datadog_api_client.v2.model.csm_threats_agent_event import CSMThreatsAgentEvent
+from datadog_api_client.v2.model.csm_threats_agent_event_attributes import CSMThreatsAgentEventAttributes
+from datadog_api_client.v2.model.csm_threats_agent_event_custom_attributes import CSMThreatsAgentEventCustomAttributes
+from datadog_api_client.v2.model.csm_threats_agent_event_type import CSMThreatsAgentEventType
+from datadog_api_client.v2.model.csm_threats_agent_events_query_filter import CSMThreatsAgentEventsQueryFilter
+from datadog_api_client.v2.model.csm_threats_agent_events_query_options import CSMThreatsAgentEventsQueryOptions
+from datadog_api_client.v2.model.csm_threats_agent_events_query_page_options import (
+    CSMThreatsAgentEventsQueryPageOptions,
+)
+from datadog_api_client.v2.model.csm_threats_agent_events_response import CSMThreatsAgentEventsResponse
+from datadog_api_client.v2.model.csm_threats_agent_events_response_metadata import CSMThreatsAgentEventsResponseMetadata
+from datadog_api_client.v2.model.csm_threats_agent_events_response_page import CSMThreatsAgentEventsResponsePage
+from datadog_api_client.v2.model.csm_threats_agent_events_response_status import CSMThreatsAgentEventsResponseStatus
+from datadog_api_client.v2.model.csm_threats_agent_events_search_request import CSMThreatsAgentEventsSearchRequest
+from datadog_api_client.v2.model.csm_threats_agent_events_sort import CSMThreatsAgentEventsSort
+from datadog_api_client.v2.model.csm_threats_agent_events_warning import CSMThreatsAgentEventsWarning
 from datadog_api_client.v2.model.cvss import CVSS
 from datadog_api_client.v2.model.calculated_field import CalculatedField
 from datadog_api_client.v2.model.campaign_response import CampaignResponse
@@ -16640,6 +16656,20 @@ __all__ = [
     "CILogItem",
     "CSMAgentsMetadata",
     "CSMAgentsType",
+    "CSMThreatsAgentEvent",
+    "CSMThreatsAgentEventAttributes",
+    "CSMThreatsAgentEventCustomAttributes",
+    "CSMThreatsAgentEventType",
+    "CSMThreatsAgentEventsQueryFilter",
+    "CSMThreatsAgentEventsQueryOptions",
+    "CSMThreatsAgentEventsQueryPageOptions",
+    "CSMThreatsAgentEventsResponse",
+    "CSMThreatsAgentEventsResponseMetadata",
+    "CSMThreatsAgentEventsResponsePage",
+    "CSMThreatsAgentEventsResponseStatus",
+    "CSMThreatsAgentEventsSearchRequest",
+    "CSMThreatsAgentEventsSort",
+    "CSMThreatsAgentEventsWarning",
     "CVSS",
     "CalculatedField",
     "CampaignResponse",
