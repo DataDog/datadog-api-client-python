@@ -42,7 +42,7 @@ class RUMTimeseriesAttributes(ModelNormal):
         :param name: Requested timeseries name.
         :type name: str
 
-        :param schema: Stored timeseries schema ( ``object-v2`` ).
+        :param schema: Timeseries schema.
         :type schema: str
         """
         super().__init__(kwargs)
