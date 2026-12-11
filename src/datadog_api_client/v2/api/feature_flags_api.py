@@ -27,7 +27,9 @@ from datadog_api_client.v2.model.create_environment_request import CreateEnviron
 from datadog_api_client.v2.model.update_environment_request import UpdateEnvironmentRequest
 from datadog_api_client.v2.model.allocation_exposure_schedule_response import AllocationExposureScheduleResponse
 from datadog_api_client.v2.model.list_feature_flag_history_response import ListFeatureFlagHistoryResponse
+from datadog_api_client.v2.model.saved_filters_list_response import SavedFiltersListResponse
 from datadog_api_client.v2.model.saved_filter_response import SavedFilterResponse
+from datadog_api_client.v2.model.create_saved_filter_request import CreateSavedFilterRequest
 from datadog_api_client.v2.model.patch_saved_filter_request import PatchSavedFilterRequest
 from datadog_api_client.v2.model.feature_flag_suggestion_response import FeatureFlagSuggestionResponse
 from datadog_api_client.v2.model.approve_flag_suggestion_request import ApproveFlagSuggestionRequest
@@ -227,6 +229,26 @@ class FeatureFlagsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (CreateFlagSuggestionRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_saved_filter_endpoint = _Endpoint(
+            settings={
+                "response_type": (SavedFilterResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/feature-flags/saved-filters",
+                "operation_id": "create_saved_filter",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (CreateSavedFilterRequest,),
                     "location": "body",
                 },
             },
@@ -782,6 +804,46 @@ class FeatureFlagsApi:
                     },
                     "openapi_types": (int,),
                     "attribute": "offset",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_saved_filters_endpoint = _Endpoint(
+            settings={
+                "response_type": (SavedFiltersListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/feature-flags/saved-filters",
+                "operation_id": "list_saved_filters",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "search": {
+                    "openapi_types": (str,),
+                    "attribute": "search",
+                    "location": "query",
+                },
+                "offset": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "offset",
+                    "location": "query",
+                },
+                "include_archived": {
+                    "openapi_types": (bool,),
+                    "attribute": "include_archived",
+                    "location": "query",
+                },
+                "include_rules": {
+                    "openapi_types": (bool,),
+                    "attribute": "include_rules",
                     "location": "query",
                 },
             },
@@ -1349,6 +1411,31 @@ class FeatureFlagsApi:
 
         return self._create_flag_suggestion_endpoint.call_with_http_info(**kwargs)
 
+    def create_saved_filter(
+        self,
+        body: CreateSavedFilterRequest,
+    ) -> SavedFilterResponse:
+        """Create a saved filter.
+
+        Creates a saved filter: a reusable set of targeting conditions that many feature flags can reference.
+        Datadog generates the saved filter ID; use the ``data.id`` returned in the response to reference the filter
+        from dependent operations.
+        Supports both ``RULES`` and ``LIST`` filters. Must contain at least one targeting rule.
+        Filter names are unique within an organization, so a name that is already in use returns ``409 Conflict``.
+        Saved filters cannot reference other saved filters; a condition carrying a saved filter reference returns
+        ``400 Bad Request``. A saved filter can be referenced from a feature flag's allocation targeting rules and
+        from experiment protocol targeting rules.
+        The optional ``migration_metadata`` attribute is returned by this operation and by the list operation, which
+        lets a migration tool recognize the filters it has already imported and make a re-run idempotent.
+
+        :type body: CreateSavedFilterRequest
+        :rtype: SavedFilterResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_saved_filter_endpoint.call_with_http_info(**kwargs)
+
     def create_variant_for_feature_flag(
         self,
         feature_flag_id: UUID,
@@ -1892,6 +1979,46 @@ class FeatureFlagsApi:
             kwargs["offset"] = offset
 
         return self._list_feature_flags_environments_endpoint.call_with_http_info(**kwargs)
+
+    def list_saved_filters(
+        self,
+        *,
+        search: Union[str, UnsetType] = unset,
+        offset: Union[int, UnsetType] = unset,
+        include_archived: Union[bool, UnsetType] = unset,
+        include_rules: Union[bool, UnsetType] = unset,
+    ) -> SavedFiltersListResponse:
+        """List saved filters.
+
+        Returns a page of saved filters for the organization, each with the number of feature flags that reference it.
+        Page size is fixed at 50; paginate by stepping ``offset``. The ``meta.total`` field carries the full count.
+        Each item includes ``migration_metadata`` when present, which lets a migration tool match filters against its
+        source system without fetching each one individually.
+
+        :param search: Filter saved filters by a case-insensitive substring match on the name.
+        :type search: str, optional
+        :param offset: The page offset. Must be zero or greater. Page size is fixed at 50.
+        :type offset: int, optional
+        :param include_archived: If ``true`` , include archived saved filters. Defaults to ``false``.
+        :type include_archived: bool, optional
+        :param include_rules: If ``true`` , include the full targeting rules and conditions for each saved filter. Defaults to ``false``.
+        :type include_rules: bool, optional
+        :rtype: SavedFiltersListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if search is not unset:
+            kwargs["search"] = search
+
+        if offset is not unset:
+            kwargs["offset"] = offset
+
+        if include_archived is not unset:
+            kwargs["include_archived"] = include_archived
+
+        if include_rules is not unset:
+            kwargs["include_rules"] = include_rules
+
+        return self._list_saved_filters_endpoint.call_with_http_info(**kwargs)
 
     def pause_exposure_schedule(
         self,
