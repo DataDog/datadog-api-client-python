@@ -65,6 +65,7 @@ from datadog_api_client.v2.api.end_user_device_monitoring_api import EndUserDevi
 from datadog_api_client.v2.api.entity_integration_configs_api import EntityIntegrationConfigsApi
 from datadog_api_client.v2.api.entity_risk_scores_api import EntityRiskScoresApi
 from datadog_api_client.v2.api.error_tracking_api import ErrorTrackingApi
+from datadog_api_client.v2.api.event_pipelines_api import EventPipelinesApi
 from datadog_api_client.v2.api.events_api import EventsApi
 from datadog_api_client.v2.api.execution_policy_api import ExecutionPolicyApi
 from datadog_api_client.v2.api.experiments_api import ExperimentsApi
@@ -237,6 +238,7 @@ __all__ = [
     "EntityIntegrationConfigsApi",
     "EntityRiskScoresApi",
     "ErrorTrackingApi",
+    "EventPipelinesApi",
     "EventsApi",
     "ExecutionPolicyApi",
     "ExperimentsApi",

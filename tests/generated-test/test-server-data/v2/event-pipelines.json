@@ -1,0 +1,817 @@
+{
+  "feature": "Event Pipelines",
+  "recordings": [
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:28.104Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Create_an_event_pipeline_returns_Bad_Request_response-1797003208",
+                    "unknown_attribute": true
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"unknown attribute \\\"unknown_attribute\\\"\",\"source\":{\"pointer\":\"/data/attributes/unknown_attribute\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create an event pipeline returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:29.854Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Create_an_event_pipeline_returns_Created_response-1797003209",
+                    "processors": [
+                      {
+                        "is_enabled": true,
+                        "name": "Remap status",
+                        "sources": [
+                          "state"
+                        ],
+                        "type": "status-remapper"
+                      }
+                    ]
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"nOkUN0--Rxat2v6L0V98MA\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Create_an_event_pipeline_returns_Created_response-1797003209\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/nOkUN0--Rxat2v6L0V98MA",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create an event pipeline returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:30.114Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Create_an_event_pipeline_with_an_unknown_processor_type_returns_Bad_Request_response-1797003210",
+                    "processors": [
+                      {
+                        "is_enabled": false,
+                        "name": "Unknown processor",
+                        "type": "unknown-processor"
+                      }
+                    ]
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"unsupported processor type \\\"unknown-processor\\\". Supported types: aggregation-key-processor, arithmetic-processor, attribute-remapper, category-processor, date-remapper, grok-parser, lookup-processor, service-remapper, status-remapper, string-builder-processor\",\"source\":{\"pointer\":\"/data/attributes/processors/0\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Create an event pipeline with an unknown processor type returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:30.208Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Delete_an_event_pipeline_returns_No_Content_response-1797003210",
+                    "processors": [
+                      {
+                        "is_enabled": true,
+                        "name": "Remap status",
+                        "sources": [
+                          "state"
+                        ],
+                        "type": "status-remapper"
+                      }
+                    ]
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"vpM8ZzUVTIOjm5FkYFSl2g\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Delete_an_event_pipeline_returns_No_Content_response-1797003210\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/vpM8ZzUVTIOjm5FkYFSl2g",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/vpM8ZzUVTIOjm5FkYFSl2g",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Event pipeline not found.\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Delete an event pipeline returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:30.692Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/AAAAAAAAAAAAAAAAAAAAAA",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Event pipeline not found.\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Delete an event pipeline returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:30.811Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/events/config/pipelines/AAAAAAAAAAAAAAAAAAAAAA",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Get an event pipeline returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:30.931Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Get_an_event_pipeline_returns_OK_response-1797003210",
+                    "processors": [
+                      {
+                        "is_enabled": true,
+                        "name": "Remap status",
+                        "sources": [
+                          "state"
+                        ],
+                        "type": "status-remapper"
+                      }
+                    ]
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"e5htSnP9TlSPpaRwI9WXAw\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Get_an_event_pipeline_returns_OK_response-1797003210\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/events/config/pipelines/e5htSnP9TlSPpaRwI9WXAw",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"e5htSnP9TlSPpaRwI9WXAw\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Get_an_event_pipeline_returns_OK_response-1797003210\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/e5htSnP9TlSPpaRwI9WXAw",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get an event pipeline returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:31.558Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/events/config/pipeline_order",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"pipeline_order\",\"type\":\"event_pipeline_order\",\"attributes\":{\"pipeline_ids\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Get the event pipeline order returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:31.664Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "List event pipelines returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:31.780Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Update_an_event_pipeline_returns_Not_Found_response-1797003211"
+                  },
+                  "id": "AAAAAAAAAAAAAAAAAAAAAA",
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/events/config/pipelines/AAAAAAAAAAAAAAAAAAAAAA",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"Event pipeline not found.\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Update an event pipeline returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:31.913Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Update_an_event_pipeline_returns_OK_response-1797003211",
+                    "processors": [
+                      {
+                        "is_enabled": true,
+                        "name": "Remap status",
+                        "sources": [
+                          "state"
+                        ],
+                        "type": "status-remapper"
+                      }
+                    ]
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"MImFwq7PTZa4im_lXSWM6A\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Update_an_event_pipeline_returns_OK_response-1797003211\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Update_an_event_pipeline_returns_OK_response-1797003211-updated",
+                    "processors": [
+                      {
+                        "is_enabled": true,
+                        "name": "Remap status",
+                        "sources": [
+                          "state"
+                        ],
+                        "type": "status-remapper"
+                      }
+                    ]
+                  },
+                  "id": "MImFwq7PTZa4im_lXSWM6A",
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/events/config/pipelines/MImFwq7PTZa4im_lXSWM6A",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"MImFwq7PTZa4im_lXSWM6A\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Update_an_event_pipeline_returns_OK_response-1797003211-updated\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/MImFwq7PTZa4im_lXSWM6A",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update an event pipeline returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:32.298Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "pipeline_ids": [
+                      "not a valid pipeline ID!"
+                    ]
+                  },
+                  "type": "event_pipeline_order"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/events/config/pipeline_order",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"\\\"not a valid pipeline ID!\\\" is not a valid pipeline ID\",\"source\":{\"pointer\":\"/data/attributes/pipeline_ids/0\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Update the event pipeline order returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "frozen_at": "2026-12-11T15:33:32.380Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "filter": {
+                      "query": "source:datadog-api-client-test"
+                    },
+                    "is_enabled": false,
+                    "name": "Test-Update_the_event_pipeline_order_returns_OK_response-1797003212",
+                    "processors": [
+                      {
+                        "is_enabled": true,
+                        "name": "Remap status",
+                        "sources": [
+                          "state"
+                        ],
+                        "type": "status-remapper"
+                      }
+                    ]
+                  },
+                  "type": "event_pipeline"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/events/config/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"22BzLfb5S-KAqG2M78bJuA\",\"type\":\"event_pipeline\",\"attributes\":{\"description\":\"\",\"filter\":{\"query\":\"source:datadog-api-client-test\"},\"is_enabled\":false,\"is_read_only\":false,\"name\":\"Test-Update_the_event_pipeline_order_returns_OK_response-1797003212\",\"processors\":[{\"type\":\"status-remapper\",\"name\":\"Remap status\",\"is_enabled\":true,\"sources\":[\"state\"]}],\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/events/config/pipeline_order",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"pipeline_order\",\"type\":\"event_pipeline_order\",\"attributes\":{\"pipeline_ids\":[\"22BzLfb5S-KAqG2M78bJuA\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "pipeline_ids": [
+                      "22BzLfb5S-KAqG2M78bJuA"
+                    ]
+                  },
+                  "type": "event_pipeline_order"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/events/config/pipeline_order",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"pipeline_order\",\"type\":\"event_pipeline_order\",\"attributes\":{\"pipeline_ids\":[\"22BzLfb5S-KAqG2M78bJuA\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/events/config/pipelines/22BzLfb5S-KAqG2M78bJuA",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update the event pipeline order returns \"OK\" response",
+      "version": "v2"
+    }
+  ],
+  "schema_version": 1,
+  "version": "v2"
+}

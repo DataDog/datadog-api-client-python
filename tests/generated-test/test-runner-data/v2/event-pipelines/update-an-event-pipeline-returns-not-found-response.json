@@ -1,0 +1,55 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 404,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/Update an event pipeline returns \"Not Found\" response",
+  "operation_id": "UpdateEventPipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "EventPipelineUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "filter": {
+              "query": "source:datadog-api-client-test"
+            },
+            "is_enabled": false,
+            "name": "{{ unique }}"
+          },
+          "id": "AAAAAAAAAAAAAAAAAAAAAA",
+          "type": "event_pipeline"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "pipeline_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "AAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/events/config/pipelines/{pipeline_id}"
+  },
+  "scenario": "Update an event pipeline returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

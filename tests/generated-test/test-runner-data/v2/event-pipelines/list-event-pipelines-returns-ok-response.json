@@ -1,0 +1,18 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 200,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/List event pipelines returns \"OK\" response",
+  "operation_id": "ListEventPipelines",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/events/config/pipelines"
+  },
+  "scenario": "List event pipelines returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
