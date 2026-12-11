@@ -9756,6 +9756,11 @@ from datadog_api_client.v2.model.on_call_phone_notification_rule_method import O
 from datadog_api_client.v2.model.on_call_phone_notification_rule_settings import OnCallPhoneNotificationRuleSettings
 from datadog_api_client.v2.model.on_call_shift_change_trigger import OnCallShiftChangeTrigger
 from datadog_api_client.v2.model.on_call_shift_change_trigger_wrapper import OnCallShiftChangeTriggerWrapper
+from datadog_api_client.v2.model.on_call_team_attributes import OnCallTeamAttributes
+from datadog_api_client.v2.model.on_call_team_data import OnCallTeamData
+from datadog_api_client.v2.model.on_call_team_data_type import OnCallTeamDataType
+from datadog_api_client.v2.model.on_call_team_response import OnCallTeamResponse
+from datadog_api_client.v2.model.on_call_teams_response import OnCallTeamsResponse
 from datadog_api_client.v2.model.on_call_trigger import OnCallTrigger
 from datadog_api_client.v2.model.on_call_trigger_wrapper import OnCallTriggerWrapper
 from datadog_api_client.v2.model.on_demand_concurrency_cap import OnDemandConcurrencyCap
@@ -21813,6 +21818,11 @@ __all__ = [
     "OnCallPhoneNotificationRuleSettings",
     "OnCallShiftChangeTrigger",
     "OnCallShiftChangeTriggerWrapper",
+    "OnCallTeamAttributes",
+    "OnCallTeamData",
+    "OnCallTeamDataType",
+    "OnCallTeamResponse",
+    "OnCallTeamsResponse",
     "OnCallTrigger",
     "OnCallTriggerWrapper",
     "OnDemandConcurrencyCap",
