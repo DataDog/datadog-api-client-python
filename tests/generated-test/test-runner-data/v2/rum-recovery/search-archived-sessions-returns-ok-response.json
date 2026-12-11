@@ -1,8 +1,8 @@
 {
   "api": "RUMRecovery",
-  "expected_status": 400,
+  "expected_status": 200,
   "feature": "RUM Recovery",
-  "id": "v2/RUM Recovery/Search archived sessions rejects an empty query",
+  "id": "v2/RUM Recovery/Search archived sessions returns \"OK\" response",
   "operation_id": "SearchRUMArchiveSessions",
   "request": {
     "body": {
@@ -13,14 +13,7 @@
       },
       "source": "inline",
       "value": {
-        "data": {
-          "attributes": {
-            "from": 1789905600000,
-            "query": "",
-            "to": 1789992000000
-          },
-          "type": "rum_archive_sessions_request"
-        }
+        "$openapi_transformer_template": "{\"data\":{\"type\":\"rum_archive_sessions_request\",\"attributes\":{\"query\":\"service:rum18600-fixture\",\"from\":{{ timestamp(\"now - 7d\") }}000,\"to\":{{ timestamp(\"now\") }}000,\"limit\":1}}}"
       }
     },
     "content_type": "application/json",
@@ -29,7 +22,7 @@
     "parameters": [],
     "path": "/api/v2/rum/recover/sessions"
   },
-  "scenario": "Search archived sessions rejects an empty query",
+  "scenario": "Search archived sessions returns \"OK\" response",
   "schema_version": 1,
   "version": "v2"
 }

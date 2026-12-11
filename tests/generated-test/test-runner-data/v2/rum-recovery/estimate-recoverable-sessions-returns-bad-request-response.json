@@ -2,7 +2,7 @@
   "api": "RUMRecovery",
   "expected_status": 400,
   "feature": "RUM Recovery",
-  "id": "v2/RUM Recovery/Count recoverable sessions rejects a range wider than 180 days",
+  "id": "v2/RUM Recovery/Estimate recoverable sessions returns \"Bad Request\" response",
   "operation_id": "GetRUMRecoverySessionCount",
   "request": {
     "body": {
@@ -22,7 +22,7 @@
     "parameters": [],
     "path": "/api/v2/rum/recover/count"
   },
-  "scenario": "Count recoverable sessions rejects a range wider than 180 days",
+  "scenario": "Estimate recoverable sessions returns \"Bad Request\" response",
   "schema_version": 1,
   "version": "v2"
 }

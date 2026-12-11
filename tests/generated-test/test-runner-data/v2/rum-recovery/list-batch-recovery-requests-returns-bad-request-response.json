@@ -2,7 +2,7 @@
   "api": "RUMRecovery",
   "expected_status": 400,
   "feature": "RUM Recovery",
-  "id": "v2/RUM Recovery/List batch history rejects an invalid cursor",
+  "id": "v2/RUM Recovery/List batch recovery requests returns \"Bad Request\" response",
   "operation_id": "ListRUMRecoveryBatchRequests",
   "request": {
     "body": null,
@@ -45,7 +45,7 @@
     ],
     "path": "/api/v2/rum/recover/requests"
   },
-  "scenario": "List batch history rejects an invalid cursor",
+  "scenario": "List batch recovery requests returns \"Bad Request\" response",
   "schema_version": 1,
   "version": "v2"
 }

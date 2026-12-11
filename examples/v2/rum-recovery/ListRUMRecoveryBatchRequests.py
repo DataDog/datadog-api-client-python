@@ -11,6 +11,9 @@ with ApiClient(configuration) as api_client:
     api_instance = RUMRecoveryApi(api_client)
     response = api_instance.list_rum_recovery_batch_requests(
         type=RumRecoveryBatchRequestType.BATCH,
+        _from=1,
+        to=2,
+        query="service:rum18600-fixture AND @usr.id:(123 OR 456)",
     )
 
     print(response)
