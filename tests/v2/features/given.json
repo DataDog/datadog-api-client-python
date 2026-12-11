@@ -1458,6 +1458,18 @@
     "tag": "RUM"
   },
   {
+    "key": "rum_application_b",
+    "operationId": "CreateRUMApplication",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{ \"data\": {\n    \"type\": \"rum_application_create\",\n    \"attributes\": {\n        \"name\": \"test-rum-b-{{ unique_hash }}\",\n        \"type\": \"ios\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"rum_application_b\" in the system",
+    "tag": "RUM"
+  },
+  {
     "key": "rum_exclusion_filter",
     "operationId": "CreateExclusionFilter",
     "parameters": [
@@ -1472,6 +1484,38 @@
     ],
     "step": "there is a valid \"rum_exclusion_filter\" in the system",
     "tag": "Rum Retention Filters"
+  },
+  {
+    "key": "rum_archive_config",
+    "operationId": "UpdateRUMArchiveConfig",
+    "parameters": [
+      {
+        "name": "app_id",
+        "source": "rum_application.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"id\": \"{{ rum_application.data.id }}\", \"type\": \"rum_archive_config\", \"attributes\": {\"enabled\": false}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_archive_config\" in the system",
+    "tag": "RUM Managed Archives"
+  },
+  {
+    "key": "rum_archive_config_b",
+    "operationId": "UpdateRUMArchiveConfig",
+    "parameters": [
+      {
+        "name": "app_id",
+        "source": "rum_application_b.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"id\": \"{{ rum_application_b.data.id }}\", \"type\": \"rum_archive_config\", \"attributes\": {\"enabled\": false}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_archive_config_b\" in the system",
+    "tag": "RUM Managed Archives"
   },
   {
     "key": "rum_metric",
@@ -1531,6 +1575,18 @@
       }
     ],
     "step": "there is a valid \"rum_operation_strong_link\" in the system",
+    "tag": "RUM Operations"
+  },
+  {
+    "key": "rum_operation_strong_link_b",
+    "operationId": "CreateRUMOperationStrongLink",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"strong_links\", \"attributes\": {\"operation_id\": \"{{ rum_operation.data.id }}\", \"feature_id\": \"bdd-b-{{ unique_lower_alnum }}\", \"status\": \"DRAFT\", \"tags\": []}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_operation_strong_link_b\" in the system",
     "tag": "RUM Operations"
   },
   {

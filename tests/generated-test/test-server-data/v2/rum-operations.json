@@ -1458,6 +1458,300 @@
     },
     {
       "feature": "RUM Operations",
+      "frozen_at": "2026-12-10T21:15:26.403Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testlistrumoperationlinksreturnsokresponsewithpagination1796937326",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"a6u-8a9-dwm\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:26.496671Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"cedric.vanrompay@datadoghq.com\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"display_name\":\"bdd_testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"x66-3cd-5vb\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"bpn-n7n-f7g\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-testlistrumoperationlinksreturnsokresponsewithpagination1796937326",
+                    "operation_id": "a6u-8a9-dwm",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"a6u-8a9-dwm:bdd-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:26.783597Z\",\"feature_id\":\"bdd-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"operation_id\":\"a6u-8a9-dwm\",\"status\":\"DRAFT\",\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "feature_id": "bdd-b-testlistrumoperationlinksreturnsokresponsewithpagination1796937326",
+                    "operation_id": "a6u-8a9-dwm",
+                    "status": "DRAFT",
+                    "tags": []
+                  },
+                  "type": "strong_links"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"a6u-8a9-dwm:bdd-b-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:26.882297Z\",\"feature_id\":\"bdd-b-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"operation_id\":\"a6u-8a9-dwm\",\"status\":\"DRAFT\",\"tags\":[]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": [
+              [
+                "operation_id",
+                "a6u-8a9-dwm"
+              ],
+              [
+                "page[limit]",
+                "1"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"a6u-8a9-dwm:bdd-b-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:26.882297Z\",\"feature_id\":\"bdd-b-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"operation_id\":\"a6u-8a9-dwm\",\"status\":\"DRAFT\",\"tags\":[]}}],\"meta\":{\"total\":2,\"offset\":0,\"limit\":1}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": [
+              [
+                "operation_id",
+                "a6u-8a9-dwm"
+              ],
+              [
+                "page[limit]",
+                "1"
+              ],
+              [
+                "page[offset]",
+                "1"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"a6u-8a9-dwm:bdd-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"type\":\"strong_links\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:26.783597Z\",\"feature_id\":\"bdd-testlistrumoperationlinksreturnsokresponsewithpagination1796937326\",\"operation_id\":\"a6u-8a9-dwm\",\"status\":\"DRAFT\",\"tags\":[]}}],\"meta\":{\"total\":2,\"offset\":1,\"limit\":1}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/strong_links",
+            "query": [
+              [
+                "operation_id",
+                "a6u-8a9-dwm"
+              ],
+              [
+                "page[limit]",
+                "1"
+              ],
+              [
+                "page[offset]",
+                "2"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[],\"meta\":{\"total\":2,\"offset\":2,\"limit\":1}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/a6u-8a9-dwm/bdd-b-testlistrumoperationlinksreturnsokresponsewithpagination1796937326",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/strong_links/a6u-8a9-dwm/bdd-testlistrumoperationlinksreturnsokresponsewithpagination1796937326",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/a6u-8a9-dwm",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "List RUM operation links returns \"OK\" response with pagination",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
       "frozen_at": "2026-11-26T14:41:30.001Z",
       "interactions": [
         {
@@ -1600,6 +1894,266 @@
         }
       ],
       "scenario": "Search RUM operations returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "frozen_at": "2026-12-10T21:15:27.622Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_testsearchrumoperationsreturnsokresponsewithpagination1796937327",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"hhy-y9p-s2a\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:27.704551Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"cedric.vanrompay@datadoghq.com\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"display_name\":\"bdd_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"ed9-aea-d3p\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"y3u-3f6-2vh\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "journey_rum": {
+                      "rum_steps": [
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:action @action.type:click"
+                            }
+                          ],
+                          "type": "start"
+                        },
+                        {
+                          "nodes": [
+                            {
+                              "query": "@type:view"
+                            }
+                          ],
+                          "type": "stop"
+                        }
+                      ]
+                    },
+                    "name": "bdd_b_testsearchrumoperationsreturnsokresponsewithpagination1796937327",
+                    "tags": [
+                      "team:rum-backend"
+                    ]
+                  },
+                  "type": "operations"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/operations",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"5nu-wgq-68h\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:28.019284Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"cedric.vanrompay@datadoghq.com\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"display_name\":\"bdd_b_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"kay-cmk-r64\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"jc4-j73-gx7\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_b_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/search",
+            "query": [
+              [
+                "page[limit]",
+                "1"
+              ],
+              [
+                "query",
+                "testsearchrumoperationsreturnsokresponsewithpagination1796937327"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"5nu-wgq-68h\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:28.019284Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"cedric.vanrompay@datadoghq.com\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"display_name\":\"bdd_b_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"kay-cmk-r64\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"jc4-j73-gx7\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_b_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}],\"meta\":{\"page\":{\"type\":\"offset_limit\",\"offset\":0,\"limit\":1,\"total\":2,\"first_offset\":0,\"prev_offset\":null,\"next_offset\":1,\"last_offset\":1}},\"links\":{\"self\":\"https://api.datadoghq.com/api/v2/rum/operations/search?query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\\u0026page%5Blimit%5D=1\",\"first\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=0\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"last\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=1\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"next\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=1\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\"}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/search",
+            "query": [
+              [
+                "page[limit]",
+                "1"
+              ],
+              [
+                "page[offset]",
+                "1"
+              ],
+              [
+                "query",
+                "testsearchrumoperationsreturnsokresponsewithpagination1796937327"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"hhy-y9p-s2a\",\"type\":\"operations\",\"attributes\":{\"created_at\":\"2026-12-10T21:15:27.704551Z\",\"created_by\":{\"uuid\":\"028000b7-d90f-4d20-b4a9-6ff4a83b7950\",\"name\":\"C\u00e9dric Van Rompay\",\"email\":\"cedric.vanrompay@datadoghq.com\",\"handle\":\"cedric.vanrompay@datadoghq.com\"},\"display_name\":\"bdd_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"feature_ids\":[],\"journey_rum\":{\"rum_steps\":[{\"type\":\"start\",\"nodes\":[{\"id\":\"ed9-aea-d3p\",\"query\":\"@type:action @action.type:click\"}]},{\"type\":\"stop\",\"nodes\":[{\"id\":\"y3u-3f6-2vh\",\"query\":\"@type:view\"}]}]},\"name\":\"bdd_testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"org_id\":321813,\"tags\":[\"team:rum-backend\"]}}],\"meta\":{\"page\":{\"type\":\"offset_limit\",\"offset\":1,\"limit\":1,\"total\":2,\"first_offset\":0,\"prev_offset\":0,\"next_offset\":null,\"last_offset\":1}},\"links\":{\"self\":\"https://api.datadoghq.com/api/v2/rum/operations/search?query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\\u0026page%5Blimit%5D=1\\u0026page%5Boffset%5D=1\",\"first\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=0\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"last\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=1\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"prev\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=0\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\"}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/operations/search",
+            "query": [
+              [
+                "page[limit]",
+                "1"
+              ],
+              [
+                "page[offset]",
+                "2"
+              ],
+              [
+                "query",
+                "testsearchrumoperationsreturnsokresponsewithpagination1796937327"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[],\"meta\":{\"page\":{\"type\":\"offset_limit\",\"offset\":2,\"limit\":1,\"total\":2,\"first_offset\":0,\"prev_offset\":1,\"next_offset\":null,\"last_offset\":1}},\"links\":{\"self\":\"https://api.datadoghq.com/api/v2/rum/operations/search?query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\\u0026page%5Blimit%5D=1\\u0026page%5Boffset%5D=2\",\"first\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=0\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"last\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=1\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\",\"prev\":\"https://api.datadoghq.com/api/v2/rum/operations/search?page[limit]=1\\u0026page[offset]=1\\u0026query=testsearchrumoperationsreturnsokresponsewithpagination1796937327\"}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/5nu-wgq-68h",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/operations/hhy-y9p-s2a",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Search RUM operations returns \"OK\" response with pagination",
       "version": "v2"
     },
     {

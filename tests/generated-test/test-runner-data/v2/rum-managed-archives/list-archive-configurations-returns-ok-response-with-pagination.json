@@ -1,0 +1,35 @@
+{
+  "api": "RUMManagedArchives",
+  "expected_status": 200,
+  "feature": "RUM Managed Archives",
+  "id": "v2/RUM Managed Archives/List archive configurations returns \"OK\" response with pagination",
+  "operation_id": "ListRUMArchiveConfigs",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": true,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "page[size]",
+        "required": false,
+        "schema": {
+          "format": "int32",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": 1
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/rum/config/archive"
+  },
+  "scenario": "List archive configurations returns \"OK\" response with pagination",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -172,6 +172,318 @@
     },
     {
       "feature": "RUM Managed Archives",
+      "frozen_at": "2026-12-10T21:15:22.040Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "test-rum-8de10cb9acc62299",
+                    "type": "ios"
+                  },
+                  "type": "rum_application_create"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/applications",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"b8005e2b-d365-45ce-b9dc-0d70948ee115\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2471610,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"b8005e2b-d365-45ce-b9dc-0d70948ee115\",\"client_token\":\"pubc65bed3f0ca990f9c477df8862837985\",\"created_at\":1796937323804,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-8de10cb9acc62299\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796937323804},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796937323804}},\"short_name\":\"test_rum_8de10cb9acc62299\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796937323804,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "name": "test-rum-b-8de10cb9acc62299",
+                    "type": "ios"
+                  },
+                  "type": "rum_application_create"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/applications",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"30dce987-42e3-4d60-ac28-ac8b8c762580\",\"type\":\"rum_application\",\"attributes\":{\"api_key_id\":2471612,\"apm_rum_flat_sampling_replay_enabled\":true,\"apm_rum_flat_sampling_replay_sample_rate\":1,\"application_id\":\"30dce987-42e3-4d60-ac28-ac8b8c762580\",\"client_token\":\"pub9d4a7472cb920b5f4429d852a16322fe\",\"created_at\":1796937324293,\"created_by_handle\":\"cedric.vanrompay@datadoghq.com\",\"error_tracking_exclusion_filter_enabled\":false,\"external_feeds\":[],\"is_active\":false,\"name\":\"test-rum-b-8de10cb9acc62299\",\"ootb_metrics_installed\":false,\"org_id\":321813,\"product_analytics_replay_sample_rate\":100,\"product_scales\":{\"rum_event_processing_scale\":{\"state\":\"ALL\",\"last_modified_at\":1796937324293},\"product_analytics_retention_scale\":{\"state\":\"NONE\",\"last_modified_at\":1796937324293}},\"short_name\":\"test_rum_b_8de10cb9acc62299\",\"tags\":[],\"type\":\"ios\",\"updated_at\":1796937324293,\"updated_by_handle\":\"cedric.vanrompay@datadoghq.com\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "enabled": false
+                  },
+                  "id": "b8005e2b-d365-45ce-b9dc-0d70948ee115",
+                  "type": "rum_archive_config"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/config/archive/b8005e2b-d365-45ce-b9dc-0d70948ee115",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"b8005e2b-d365-45ce-b9dc-0d70948ee115\",\"type\":\"rum_archive_config\",\"attributes\":{\"enabled\":false,\"org_id\":321813,\"updated_at\":\"2026-12-10T21:15:24.607507Z\",\"updated_by\":\"cedric.vanrompay@datadoghq.com\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "enabled": false
+                  },
+                  "id": "30dce987-42e3-4d60-ac28-ac8b8c762580",
+                  "type": "rum_archive_config"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/rum/config/archive/30dce987-42e3-4d60-ac28-ac8b8c762580",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"30dce987-42e3-4d60-ac28-ac8b8c762580\",\"type\":\"rum_archive_config\",\"attributes\":{\"enabled\":false,\"org_id\":321813,\"updated_at\":\"2026-12-10T21:15:24.930721Z\",\"updated_by\":\"cedric.vanrompay@datadoghq.com\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/config/archive",
+            "query": [
+              [
+                "page[number]",
+                "0"
+              ],
+              [
+                "page[size]",
+                "1"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"30dce987-42e3-4d60-ac28-ac8b8c762580\",\"type\":\"rum_archive_config\",\"attributes\":{\"enabled\":false,\"org_id\":321813,\"updated_at\":\"2026-12-10T21:15:24.930721Z\",\"updated_by\":\"cedric.vanrompay@datadoghq.com\"}}],\"meta\":{\"page\":{\"total_filtered_count\":2}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/config/archive",
+            "query": [
+              [
+                "page[number]",
+                "1"
+              ],
+              [
+                "page[size]",
+                "1"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[{\"id\":\"b8005e2b-d365-45ce-b9dc-0d70948ee115\",\"type\":\"rum_archive_config\",\"attributes\":{\"enabled\":false,\"org_id\":321813,\"updated_at\":\"2026-12-10T21:15:24.607507Z\",\"updated_by\":\"cedric.vanrompay@datadoghq.com\"}}],\"meta\":{\"page\":{\"total_filtered_count\":2}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/rum/config/archive",
+            "query": [
+              [
+                "page[number]",
+                "2"
+              ],
+              [
+                "page[size]",
+                "1"
+              ]
+            ]
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":[],\"meta\":{\"page\":{\"total_filtered_count\":2}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/config/archive/30dce987-42e3-4d60-ac28-ac8b8c762580",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/config/archive/b8005e2b-d365-45ce-b9dc-0d70948ee115",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/applications/30dce987-42e3-4d60-ac28-ac8b8c762580",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/rum/applications/b8005e2b-d365-45ce-b9dc-0d70948ee115",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "List archive configurations returns \"OK\" response with pagination",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Managed Archives",
       "frozen_at": "2026-11-05T16:00:17.874Z",
       "interactions": [
         {

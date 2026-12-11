@@ -120,6 +120,18 @@ Feature: RUM Managed Archives
     Then the response status is 200 OK
     And the response "meta.page" has field "total_filtered_count"
 
+  @skip-terraform-config @team:ddoghq/rum-backend @with-pagination
+  Scenario: List archive configurations returns "OK" response with pagination
+    Given there is a valid "rum_application" in the system
+    And there is a valid "rum_application_b" in the system
+    And there is a valid "rum_archive_config" in the system
+    And there is a valid "rum_archive_config_b" in the system
+    And new "ListRUMArchiveConfigs" request
+    And request contains "page[size]" parameter with value 1
+    When the request with pagination is sent
+    Then the response status is 200 OK
+    And the response has 2 items
+
   @skip-terraform-config @team:ddoghq/rum-backend
   Scenario: Update archive configuration with unsupported enabled retention returns "Bad Request" response
     Given there is a valid "rum_application" in the system

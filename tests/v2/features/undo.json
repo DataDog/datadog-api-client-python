@@ -12361,7 +12361,14 @@
   "UpdateRUMArchiveConfig": {
     "tag": "RUM Managed Archives",
     "undo": {
-      "type": "idempotent"
+      "operationId": "DeleteRUMArchiveConfig",
+      "parameters": [
+        {
+          "name": "app_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
     }
   },
   "UpdateRUMOperation": {
