@@ -204,6 +204,37 @@
     },
     {
       "feature": "Application Security",
+      "frozen_at": "2026-12-09T18:02:56.092Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/remote_config/products/asm/waf/policies/recommended-blocking",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"failed to save sent config\",\"code\":\"400\"}]}\n"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Delete a WAF Policy returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Application Security",
       "frozen_at": "2025-02-25T21:02:08.258Z",
       "interactions": [
         {

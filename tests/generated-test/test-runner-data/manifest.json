@@ -3454,6 +3454,13 @@
     {
       "feature": "Application Security",
       "feature_file": "../../v2/features/application_security.feature",
+      "file": "v2/application-security/delete-a-waf-policy-returns-bad-request-response.json",
+      "scenario": "Delete a WAF Policy returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Application Security",
+      "feature_file": "../../v2/features/application_security.feature",
       "file": "v2/application-security/delete-a-waf-exclusion-filter-returns-not-found-response.json",
       "scenario": "Delete a WAF exclusion filter returns \"Not Found\" response",
       "version": "v2"

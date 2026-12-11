@@ -105,6 +105,13 @@ Feature: Application Security
     When the request is sent
     Then the response status is 404 Not Found
 
+  @team:ddoghq/k9-cws-backend
+  Scenario: Delete a WAF Policy returns "Bad Request" response
+    Given new "DeleteApplicationSecurityWafPolicy" request
+    And request contains "policy_id" parameter with value "recommended-blocking"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
   @generated @skip @team:ddoghq/k9-cws-backend
   Scenario: Delete a WAF Policy returns "Concurrent Modification" response
     Given new "DeleteApplicationSecurityWafPolicy" request
