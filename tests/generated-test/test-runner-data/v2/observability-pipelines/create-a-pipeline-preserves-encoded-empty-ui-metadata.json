@@ -1,0 +1,69 @@
+{
+  "api": "ObservabilityPipelines",
+  "expected_status": 201,
+  "feature": "Observability Pipelines",
+  "id": "v2/Observability Pipelines/Create a pipeline preserves encoded empty UI metadata",
+  "operation_id": "CreatePipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ObservabilityPipelineSpec",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "config": {
+              "destinations": [
+                {
+                  "id": "destination-1",
+                  "inputs": [
+                    "group-1"
+                  ],
+                  "type": "datadog_logs"
+                }
+              ],
+              "processor_groups": [
+                {
+                  "enabled": true,
+                  "id": "group-1",
+                  "include": "*",
+                  "inputs": [
+                    "source-1"
+                  ],
+                  "processors": [
+                    {
+                      "enabled": true,
+                      "id": "filter-1",
+                      "include": "*",
+                      "type": "filter"
+                    }
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "id": "source-1",
+                  "type": "datadog_agent"
+                }
+              ],
+              "ui_metadata": "e30="
+            },
+            "name": "UI metadata {{ unique }}"
+          },
+          "type": "pipelines"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/obs-pipelines/pipelines"
+  },
+  "scenario": "Create a pipeline preserves encoded empty UI metadata",
+  "schema_version": 1,
+  "version": "v2"
+}

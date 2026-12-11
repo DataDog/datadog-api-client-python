@@ -1,0 +1,39 @@
+{
+  "api": "RUMRecovery",
+  "expected_status": 404,
+  "feature": "RUM Recovery",
+  "id": "v2/RUM Recovery/Create a recovery request returns \"Not Found\" response",
+  "operation_id": "CreateRUMRecoveryRequest",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "RumRecoveryCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "request_type": "sessions",
+            "sessions": [
+              {
+                "application_id": "00000000-0000-4000-8000-000000000000",
+                "session_id": "00000000-0000-4000-8000-000000000001"
+              }
+            ]
+          },
+          "type": "rum_recovery_request"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/rum/recover/requests"
+  },
+  "scenario": "Create a recovery request returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
