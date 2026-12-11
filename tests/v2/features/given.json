@@ -1198,6 +1198,18 @@
     "tag": "Observability Pipelines"
   },
   {
+    "key": "pipeline_with_ui_metadata",
+    "operationId": "CreatePipeline",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\":{\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata {{ unique }}\",\"config\":{\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"processor_groups\":[{\"id\":\"group-1\",\"inputs\":[\"source-1\"],\"enabled\":true,\"include\":\"*\",\"processors\":[{\"id\":\"filter-1\",\"type\":\"filter\",\"include\":\"*\",\"enabled\":true}]}],\"destinations\":[{\"id\":\"destination-1\",\"type\":\"datadog_logs\",\"inputs\":[\"group-1\"]}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}"
+      }
+    ],
+    "step": "there is a valid \"pipeline_with_ui_metadata\" in the system",
+    "tag": "Observability Pipelines"
+  },
+  {
     "key": "escalation_policy",
     "operationId": "CreateOnCallEscalationPolicy",
     "parameters": [
