@@ -44,10 +44,22 @@ from datadog_api_client.v2.model.application_security_waf_custom_rule_create_dat
 from datadog_api_client.v2.model.application_security_waf_custom_rule_create_request import (
     ApplicationSecurityWafCustomRuleCreateRequest,
 )
+from datadog_api_client.v2.model.application_security_waf_custom_rule_output import (
+    ApplicationSecurityWafCustomRuleOutput,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_output_attribute import (
+    ApplicationSecurityWafCustomRuleOutputAttribute,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_policy import (
+    ApplicationSecurityWafCustomRulePolicy,
+)
 from datadog_api_client.v2.model.application_security_waf_custom_rule_scope import ApplicationSecurityWafCustomRuleScope
 from datadog_api_client.v2.model.application_security_waf_custom_rule_tags import ApplicationSecurityWafCustomRuleTags
 from datadog_api_client.v2.model.application_security_waf_custom_rule_tags_category import (
     ApplicationSecurityWafCustomRuleTagsCategory,
+)
+from datadog_api_client.v2.model.application_security_waf_custom_rule_transformer import (
+    ApplicationSecurityWafCustomRuleTransformer,
 )
 from datadog_api_client.v2.model.application_security_waf_custom_rule_type import ApplicationSecurityWafCustomRuleType
 
@@ -85,8 +97,30 @@ body = ApplicationSecurityWafCustomRuleCreateRequest(
                 ),
             ],
             enabled=False,
+            expire_at_seconds=1767225600,
             name="Block request from a bad useragent",
+            output=ApplicationSecurityWafCustomRuleOutput(
+                attributes=[
+                    ApplicationSecurityWafCustomRuleOutputAttribute(
+                        address=ApplicationSecurityWafCustomRuleConditionInputAddress.SERVER_DB_STATEMENT,
+                        key_path=[],
+                        path="custom.business_logic.login_method",
+                        transformers=[
+                            ApplicationSecurityWafCustomRuleTransformer.LOWERCASE,
+                        ],
+                    ),
+                ],
+                event=True,
+                keep=True,
+            ),
             path_glob="/api/search/*",
+            policies=[
+                ApplicationSecurityWafCustomRulePolicy(
+                    blocking=False,
+                    enabled=True,
+                    policy_id="recommended",
+                ),
+            ],
             scope=[
                 ApplicationSecurityWafCustomRuleScope(
                     env="prod",
@@ -97,6 +131,9 @@ body = ApplicationSecurityWafCustomRuleCreateRequest(
                 category=ApplicationSecurityWafCustomRuleTagsCategory.BUSINESS_LOGIC,
                 type="users.login.success",
             ),
+            transformers=[
+                ApplicationSecurityWafCustomRuleTransformer.LOWERCASE,
+            ],
         ),
         type=ApplicationSecurityWafCustomRuleType.CUSTOM_RULE,
     ),

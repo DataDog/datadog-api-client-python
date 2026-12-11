@@ -14,18 +14,20 @@ from typing import ClassVar
 
 class ApplicationSecurityWafCustomRuleActionAction(ModelSimple):
     """
-    Override the default action to take when the WAF custom rule would block.
+    The type of action to take when the WAF custom rule blocks a request.
 
-    :param value: If omitted defaults to "block_request". Must be one of ["redirect_request", "block_request"].
+    :param value: Must be one of ["redirect_request", "block_request", "block_by_auth"].
     :type value: str
     """
 
     allowed_values = {
         "redirect_request",
         "block_request",
+        "block_by_auth",
     }
     REDIRECT_REQUEST: ClassVar["ApplicationSecurityWafCustomRuleActionAction"]
     BLOCK_REQUEST: ClassVar["ApplicationSecurityWafCustomRuleActionAction"]
+    BLOCK_BY_AUTH: ClassVar["ApplicationSecurityWafCustomRuleActionAction"]
 
     @cached_property
     def openapi_types(_):
@@ -39,4 +41,7 @@ ApplicationSecurityWafCustomRuleActionAction.REDIRECT_REQUEST = ApplicationSecur
 )
 ApplicationSecurityWafCustomRuleActionAction.BLOCK_REQUEST = ApplicationSecurityWafCustomRuleActionAction(
     "block_request"
+)
+ApplicationSecurityWafCustomRuleActionAction.BLOCK_BY_AUTH = ApplicationSecurityWafCustomRuleActionAction(
+    "block_by_auth"
 )

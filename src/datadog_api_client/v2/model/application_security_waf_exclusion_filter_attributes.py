@@ -14,6 +14,12 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.application_security_waf_exclusion_filter_condition import (
+        ApplicationSecurityWafExclusionFilterCondition,
+    )
+    from datadog_api_client.v2.model.application_security_waf_exclusion_filter_input import (
+        ApplicationSecurityWafExclusionFilterInput,
+    )
     from datadog_api_client.v2.model.application_security_waf_exclusion_filter_metadata import (
         ApplicationSecurityWafExclusionFilterMetadata,
     )
@@ -31,6 +37,12 @@ if TYPE_CHECKING:
 class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.application_security_waf_exclusion_filter_condition import (
+            ApplicationSecurityWafExclusionFilterCondition,
+        )
+        from datadog_api_client.v2.model.application_security_waf_exclusion_filter_input import (
+            ApplicationSecurityWafExclusionFilterInput,
+        )
         from datadog_api_client.v2.model.application_security_waf_exclusion_filter_metadata import (
             ApplicationSecurityWafExclusionFilterMetadata,
         )
@@ -45,9 +57,11 @@ class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
         )
 
         return {
+            "conditions": ([ApplicationSecurityWafExclusionFilterCondition],),
             "description": (str,),
             "enabled": (bool,),
             "event_query": (str,),
+            "inputs": ([ApplicationSecurityWafExclusionFilterInput],),
             "ip_list": ([str],),
             "metadata": (ApplicationSecurityWafExclusionFilterMetadata,),
             "on_match": (ApplicationSecurityWafExclusionFilterOnMatch,),
@@ -59,9 +73,11 @@ class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
         }
 
     attribute_map = {
+        "conditions": "conditions",
         "description": "description",
         "enabled": "enabled",
         "event_query": "event_query",
+        "inputs": "inputs",
         "ip_list": "ip_list",
         "metadata": "metadata",
         "on_match": "on_match",
@@ -78,9 +94,11 @@ class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
 
     def __init__(
         self_,
+        conditions: Union[List[ApplicationSecurityWafExclusionFilterCondition], UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
         enabled: Union[bool, UnsetType] = unset,
         event_query: Union[str, UnsetType] = unset,
+        inputs: Union[List[ApplicationSecurityWafExclusionFilterInput], UnsetType] = unset,
         ip_list: Union[List[str], UnsetType] = unset,
         metadata: Union[ApplicationSecurityWafExclusionFilterMetadata, UnsetType] = unset,
         on_match: Union[ApplicationSecurityWafExclusionFilterOnMatch, UnsetType] = unset,
@@ -94,6 +112,9 @@ class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
         """
         Attributes describing a WAF exclusion filter.
 
+        :param conditions: Conditions on the request that must all match for the exclusion filter to apply, in addition to ``path_glob`` and ``ip_list``.
+        :type conditions: [ApplicationSecurityWafExclusionFilterCondition], optional
+
         :param description: A description for the exclusion filter.
         :type description: str, optional
 
@@ -103,13 +124,19 @@ class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
         :param event_query: The event query matched by the legacy exclusion filter. Cannot be created nor updated.
         :type event_query: str, optional
 
+        :param inputs: Request inputs excluded from the evaluation of the targeted WAF rules.
+        :type inputs: [ApplicationSecurityWafExclusionFilterInput], optional
+
         :param ip_list: The client IP addresses matched by the exclusion filter (CIDR notation is supported).
         :type ip_list: [str], optional
 
         :param metadata: Extra information about the exclusion filter.
         :type metadata: ApplicationSecurityWafExclusionFilterMetadata, optional
 
-        :param on_match: The action taken when the exclusion filter matches. When set to ``monitor`` , security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+        :param on_match: The action taken when the exclusion filter matches. When set to ``monitor`` , security traces are emitted but the
+            requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+            A ``monitor`` exclusion filter can match only on ``ip_list`` : it cannot have ``path_glob`` , ``parameters`` ,
+            ``rules_target`` , ``conditions`` , or ``inputs``.
         :type on_match: ApplicationSecurityWafExclusionFilterOnMatch, optional
 
         :param parameters: A list of parameters matched by the exclusion filter in the HTTP query string and HTTP request body. Nested parameters can be matched by joining fields with a dot character.
@@ -127,12 +154,16 @@ class ApplicationSecurityWafExclusionFilterAttributes(ModelNormal):
         :param search_query: Generated event search query for traces matching the exclusion filter.
         :type search_query: str, optional
         """
+        if conditions is not unset:
+            kwargs["conditions"] = conditions
         if description is not unset:
             kwargs["description"] = description
         if enabled is not unset:
             kwargs["enabled"] = enabled
         if event_query is not unset:
             kwargs["event_query"] = event_query
+        if inputs is not unset:
+            kwargs["inputs"] = inputs
         if ip_list is not unset:
             kwargs["ip_list"] = ip_list
         if metadata is not unset:
