@@ -11,16 +11,18 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Create a RUM exclusion filter returns "Bad Request" response
-    Given new "CreateExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "CreateExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And body with value {"data": {"type": "invalid_type", "attributes": {"name": "{{ unique }}", "enabled": true, "event_type": "error", "query": "@error.message:*extension*"}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/rum-backend
   Scenario: Create a RUM exclusion filter returns "Created" response
-    Given new "CreateExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "CreateExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And body with value {"data": {"type": "exclusion_filters", "attributes": {"name": "{{ unique }}", "enabled": true, "event_type": "error", "query": "@error.message:*extension*"}}}
     When the request is sent
     Then the response status is 201 Created
@@ -31,16 +33,18 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Create a RUM retention filter returns "Bad Request" response
-    Given new "CreateRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "CreateRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And body with value {"data":{"type":"invalid_type","attributes":{"name":"Test creating retention filter","event_type":"session","query":"","sample_rate":25,"enabled":true}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/rum-backend
   Scenario: Create a RUM retention filter returns "Created" response
-    Given new "CreateRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "CreateRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And body with value {"data":{"type":"retention_filters","attributes":{"name":"Test creating retention filter","event_type":"session","query":"custom_query","sample_rate":50,"enabled":true}}}
     When the request is sent
     Then the response status is 201 Created
@@ -52,26 +56,37 @@ Feature: Rum Retention Filters
     And the response "data.attributes.sample_rate" is equal to 50
 
   @team:ddoghq/rum-backend
+  Scenario: Create a RUM retention filter returns "Not Found" response
+    Given new "CreateRetentionFilter" request
+    And request contains "app_id" parameter with value "7c3e9f2a-5b1d-4a8e-9f60-2d4b8c1e7a35"
+    And body with value {"data":{"type":"retention_filters","attributes":{"name":"Test creating retention filter","event_type":"session","query":"custom_query","sample_rate":50,"enabled":true}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/rum-backend
   Scenario: Delete a RUM exclusion filter returns "Method Not Allowed" response
-    Given new "DeleteExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "DeleteExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter with value "error_tracking_exclusion_filter"
     When the request is sent
     Then the response status is 405 Method Not Allowed
 
   @team:ddoghq/rum-backend
   Scenario: Delete a RUM exclusion filter returns "No Content" response
-    Given there is a valid "rum_exclusion_filter" in the system
+    Given there is a valid "rum_application" in the system
+    And there is a valid "rum_exclusion_filter" in the system
     And new "DeleteExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter from "rum_exclusion_filter.data.id"
     When the request is sent
     Then the response status is 204 No Content
 
   @team:ddoghq/rum-backend
   Scenario: Delete a RUM exclusion filter returns "Not Found" response
-    Given new "DeleteExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "DeleteExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter with value "00000000-0000-0000-0000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
@@ -86,25 +101,28 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Delete a RUM retention filter returns "Not Found" response
-    Given new "DeleteRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "DeleteRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "rf_id" parameter with value "{{ unique }}"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/rum-backend
   Scenario: Get a RUM exclusion filter returns "Not Found" response
-    Given new "GetExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "GetExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter with value "00000000-0000-0000-0000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/rum-backend
   Scenario: Get a RUM exclusion filter returns "OK" response
-    Given there is a valid "rum_exclusion_filter" in the system
+    Given there is a valid "rum_application" in the system
+    And there is a valid "rum_exclusion_filter" in the system
     And new "GetExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter from "rum_exclusion_filter.data.id"
     When the request is sent
     Then the response status is 200 OK
@@ -113,8 +131,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Get a RUM retention filter returns "Not Found" response
-    Given new "GetRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "GetRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "rf_id" parameter with value "{{ unique }}"
     When the request is sent
     Then the response status is 404 Not Found
@@ -136,8 +155,9 @@ Feature: Rum Retention Filters
 
   @skip-ruby @skip-typescript @team:ddoghq/rum-backend
   Scenario: Get a permanent RUM retention filter returns "Not Found" response
-    Given new "GetPermanentRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "GetPermanentRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "permanent_rf_id" parameter with value "unknown_permanent_filter"
     When the request is sent
     Then the response status is 404 Not Found
@@ -180,8 +200,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Order RUM retention filters returns "Bad Request" response
-    Given new "OrderRetentionFilters" request
-    And request contains "app_id" parameter with value "1d4b9c34-7ac4-423a-91cf-9902d926e9b3"
+    Given there is a valid "rum_application" in the system
+    And new "OrderRetentionFilters" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And body with value {"data":[{"type":"retention_filters","id":"325631eb-94c9-49c0-93f9-ab7e4fd24529"}]}
     When the request is sent
     Then the response status is 400 Bad Request
@@ -199,8 +220,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a RUM exclusion filter returns "Bad Request" response
-    Given new "UpdateExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdateExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter with value "error_tracking_exclusion_filter"
     And body with value {"data": {"id": "error_tracking_exclusion_filter", "type": "exclusion_filters", "attributes": {"name": "{{ unique }}"}}}
     When the request is sent
@@ -208,8 +230,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a RUM exclusion filter returns "Conflict" response
-    Given new "UpdateExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdateExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter with value "error_tracking_exclusion_filter"
     And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "exclusion_filters", "attributes": {"enabled": true}}}
     When the request is sent
@@ -217,8 +240,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a RUM exclusion filter returns "Not Found" response
-    Given new "UpdateExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdateExclusionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter with value "00000000-0000-0000-0000-000000000000"
     And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "exclusion_filters", "attributes": {"enabled": false}}}
     When the request is sent
@@ -226,9 +250,10 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a RUM exclusion filter returns "Updated" response
-    Given there is a valid "rum_exclusion_filter" in the system
+    Given there is a valid "rum_application" in the system
+    And there is a valid "rum_exclusion_filter" in the system
     And new "UpdateExclusionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "ef_id" parameter from "rum_exclusion_filter.data.id"
     And body with value {"data": {"id": "{{ rum_exclusion_filter.data.id }}", "type": "exclusion_filters", "attributes": {"enabled": false, "name": "{{ unique }}-updated"}}}
     When the request is sent
@@ -238,8 +263,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a RUM retention filter returns "Bad Request" response
-    Given new "UpdateRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdateRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "rf_id" parameter with value "{{ unique }}"
     And body with value {"data":{"id":"{{ unique }}", "type":"invalid_type","attributes":{"name":"Test updating retention filter","event_type":"view","query":"","sample_rate":100,"enabled":true}}}
     When the request is sent
@@ -247,8 +273,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a RUM retention filter returns "Not Found" response
-    Given new "UpdateRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdateRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "rf_id" parameter with value "{{ unique }}"
     And body with value {"data":{"id":"{{ unique }}","type":"retention_filters","attributes":{"name":"Test updating retention filter","event_type":"view","query":"","sample_rate":100,"enabled":true}}}
     When the request is sent
@@ -272,8 +299,9 @@ Feature: Rum Retention Filters
 
   @team:ddoghq/rum-backend
   Scenario: Update a permanent RUM retention filter returns "Bad Request" response
-    Given new "UpdatePermanentRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdatePermanentRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "permanent_rf_id" parameter with value "rum_apm_flat_sampling"
     And body with value {"data": {"id": "rum_apm_flat_sampling", "type": "permanent_retention_filters", "attributes": {"cross_product_sampling": {"trace_enabled": true, "trace_sample_rate": 25.0}}}}
     When the request is sent
@@ -281,8 +309,9 @@ Feature: Rum Retention Filters
 
   @skip-ruby @skip-typescript @team:ddoghq/rum-backend
   Scenario: Update a permanent RUM retention filter returns "Not Found" response
-    Given new "UpdatePermanentRetentionFilter" request
-    And request contains "app_id" parameter with value "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+    Given there is a valid "rum_application" in the system
+    And new "UpdatePermanentRetentionFilter" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     And request contains "permanent_rf_id" parameter with value "unknown_permanent_filter"
     And body with value {"data": {"id": "unknown_permanent_filter", "type": "permanent_retention_filters", "attributes": {"cross_product_sampling": {"trace_enabled": true, "trace_sample_rate": 25.0}}}}
     When the request is sent
