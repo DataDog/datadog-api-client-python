@@ -311,6 +311,11 @@
       "version": "v2"
     },
     {
+      "feature": "Event Pipelines",
+      "file": "v2/event-pipelines.json",
+      "version": "v2"
+    },
+    {
       "feature": "Events",
       "file": "v2/events.json",
       "version": "v2"

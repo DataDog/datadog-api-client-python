@@ -4256,6 +4256,61 @@ from datadog_api_client.v2.model.event_create_response_payload_links import Even
 from datadog_api_client.v2.model.event_payload import EventPayload
 from datadog_api_client.v2.model.event_payload_attributes import EventPayloadAttributes
 from datadog_api_client.v2.model.event_payload_integration_id import EventPayloadIntegrationId
+from datadog_api_client.v2.model.event_pipeline_aggregation_key_processor import EventPipelineAggregationKeyProcessor
+from datadog_api_client.v2.model.event_pipeline_aggregation_key_processor_type import (
+    EventPipelineAggregationKeyProcessorType,
+)
+from datadog_api_client.v2.model.event_pipeline_arithmetic_processor import EventPipelineArithmeticProcessor
+from datadog_api_client.v2.model.event_pipeline_arithmetic_processor_type import EventPipelineArithmeticProcessorType
+from datadog_api_client.v2.model.event_pipeline_attribute_remapper import EventPipelineAttributeRemapper
+from datadog_api_client.v2.model.event_pipeline_attribute_remapper_target_format import (
+    EventPipelineAttributeRemapperTargetFormat,
+)
+from datadog_api_client.v2.model.event_pipeline_attribute_remapper_type import EventPipelineAttributeRemapperType
+from datadog_api_client.v2.model.event_pipeline_attributes import EventPipelineAttributes
+from datadog_api_client.v2.model.event_pipeline_category_processor import EventPipelineCategoryProcessor
+from datadog_api_client.v2.model.event_pipeline_category_processor_category import (
+    EventPipelineCategoryProcessorCategory,
+)
+from datadog_api_client.v2.model.event_pipeline_category_processor_type import EventPipelineCategoryProcessorType
+from datadog_api_client.v2.model.event_pipeline_create_attributes import EventPipelineCreateAttributes
+from datadog_api_client.v2.model.event_pipeline_create_data import EventPipelineCreateData
+from datadog_api_client.v2.model.event_pipeline_create_request import EventPipelineCreateRequest
+from datadog_api_client.v2.model.event_pipeline_data import EventPipelineData
+from datadog_api_client.v2.model.event_pipeline_date_remapper import EventPipelineDateRemapper
+from datadog_api_client.v2.model.event_pipeline_date_remapper_type import EventPipelineDateRemapperType
+from datadog_api_client.v2.model.event_pipeline_filter import EventPipelineFilter
+from datadog_api_client.v2.model.event_pipeline_grok_parser import EventPipelineGrokParser
+from datadog_api_client.v2.model.event_pipeline_grok_parser_rules import EventPipelineGrokParserRules
+from datadog_api_client.v2.model.event_pipeline_grok_parser_type import EventPipelineGrokParserType
+from datadog_api_client.v2.model.event_pipeline_lookup_processor import EventPipelineLookupProcessor
+from datadog_api_client.v2.model.event_pipeline_lookup_processor_type import EventPipelineLookupProcessorType
+from datadog_api_client.v2.model.event_pipeline_order_attributes import EventPipelineOrderAttributes
+from datadog_api_client.v2.model.event_pipeline_order_data import EventPipelineOrderData
+from datadog_api_client.v2.model.event_pipeline_order_response import EventPipelineOrderResponse
+from datadog_api_client.v2.model.event_pipeline_order_type import EventPipelineOrderType
+from datadog_api_client.v2.model.event_pipeline_order_update_data import EventPipelineOrderUpdateData
+from datadog_api_client.v2.model.event_pipeline_order_update_request import EventPipelineOrderUpdateRequest
+from datadog_api_client.v2.model.event_pipeline_processor import EventPipelineProcessor
+from datadog_api_client.v2.model.event_pipeline_reference_table_lookup_processor import (
+    EventPipelineReferenceTableLookupProcessor,
+)
+from datadog_api_client.v2.model.event_pipeline_response import EventPipelineResponse
+from datadog_api_client.v2.model.event_pipeline_service_remapper import EventPipelineServiceRemapper
+from datadog_api_client.v2.model.event_pipeline_service_remapper_type import EventPipelineServiceRemapperType
+from datadog_api_client.v2.model.event_pipeline_status_remapper import EventPipelineStatusRemapper
+from datadog_api_client.v2.model.event_pipeline_status_remapper_type import EventPipelineStatusRemapperType
+from datadog_api_client.v2.model.event_pipeline_string_builder_processor import EventPipelineStringBuilderProcessor
+from datadog_api_client.v2.model.event_pipeline_string_builder_processor_type import (
+    EventPipelineStringBuilderProcessorType,
+)
+from datadog_api_client.v2.model.event_pipeline_type import EventPipelineType
+from datadog_api_client.v2.model.event_pipeline_update_attributes import EventPipelineUpdateAttributes
+from datadog_api_client.v2.model.event_pipeline_update_data import EventPipelineUpdateData
+from datadog_api_client.v2.model.event_pipeline_update_request import EventPipelineUpdateRequest
+from datadog_api_client.v2.model.event_pipeline_vrl_processor import EventPipelineVrlProcessor
+from datadog_api_client.v2.model.event_pipeline_vrl_processor_type import EventPipelineVrlProcessorType
+from datadog_api_client.v2.model.event_pipelines_list_response import EventPipelinesListResponse
 from datadog_api_client.v2.model.event_priority import EventPriority
 from datadog_api_client.v2.model.event_response import EventResponse
 from datadog_api_client.v2.model.event_response_attributes import EventResponseAttributes
@@ -18434,6 +18489,51 @@ __all__ = [
     "EventPayload",
     "EventPayloadAttributes",
     "EventPayloadIntegrationId",
+    "EventPipelineAggregationKeyProcessor",
+    "EventPipelineAggregationKeyProcessorType",
+    "EventPipelineArithmeticProcessor",
+    "EventPipelineArithmeticProcessorType",
+    "EventPipelineAttributeRemapper",
+    "EventPipelineAttributeRemapperTargetFormat",
+    "EventPipelineAttributeRemapperType",
+    "EventPipelineAttributes",
+    "EventPipelineCategoryProcessor",
+    "EventPipelineCategoryProcessorCategory",
+    "EventPipelineCategoryProcessorType",
+    "EventPipelineCreateAttributes",
+    "EventPipelineCreateData",
+    "EventPipelineCreateRequest",
+    "EventPipelineData",
+    "EventPipelineDateRemapper",
+    "EventPipelineDateRemapperType",
+    "EventPipelineFilter",
+    "EventPipelineGrokParser",
+    "EventPipelineGrokParserRules",
+    "EventPipelineGrokParserType",
+    "EventPipelineLookupProcessor",
+    "EventPipelineLookupProcessorType",
+    "EventPipelineOrderAttributes",
+    "EventPipelineOrderData",
+    "EventPipelineOrderResponse",
+    "EventPipelineOrderType",
+    "EventPipelineOrderUpdateData",
+    "EventPipelineOrderUpdateRequest",
+    "EventPipelineProcessor",
+    "EventPipelineReferenceTableLookupProcessor",
+    "EventPipelineResponse",
+    "EventPipelineServiceRemapper",
+    "EventPipelineServiceRemapperType",
+    "EventPipelineStatusRemapper",
+    "EventPipelineStatusRemapperType",
+    "EventPipelineStringBuilderProcessor",
+    "EventPipelineStringBuilderProcessorType",
+    "EventPipelineType",
+    "EventPipelineUpdateAttributes",
+    "EventPipelineUpdateData",
+    "EventPipelineUpdateRequest",
+    "EventPipelineVrlProcessor",
+    "EventPipelineVrlProcessorType",
+    "EventPipelinesListResponse",
     "EventPriority",
     "EventResponse",
     "EventResponseAttributes",

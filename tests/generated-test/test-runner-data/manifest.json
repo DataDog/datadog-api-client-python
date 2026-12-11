@@ -5923,6 +5923,97 @@
       "version": "v2"
     },
     {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/create-an-event-pipeline-returns-bad-request-response.json",
+      "scenario": "Create an event pipeline returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/create-an-event-pipeline-returns-created-response.json",
+      "scenario": "Create an event pipeline returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/create-an-event-pipeline-with-an-unknown-processor-type-returns-bad-request-response.json",
+      "scenario": "Create an event pipeline with an unknown processor type returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/delete-an-event-pipeline-returns-no-content-response.json",
+      "scenario": "Delete an event pipeline returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/delete-an-event-pipeline-returns-not-found-response.json",
+      "scenario": "Delete an event pipeline returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/get-an-event-pipeline-returns-not-found-response.json",
+      "scenario": "Get an event pipeline returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/get-an-event-pipeline-returns-ok-response.json",
+      "scenario": "Get an event pipeline returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/get-the-event-pipeline-order-returns-ok-response.json",
+      "scenario": "Get the event pipeline order returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/list-event-pipelines-returns-ok-response.json",
+      "scenario": "List event pipelines returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/update-an-event-pipeline-returns-not-found-response.json",
+      "scenario": "Update an event pipeline returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/update-an-event-pipeline-returns-ok-response.json",
+      "scenario": "Update an event pipeline returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/update-the-event-pipeline-order-returns-bad-request-response.json",
+      "scenario": "Update the event pipeline order returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Event Pipelines",
+      "feature_file": "../../v2/features/event_pipelines.feature",
+      "file": "v2/event-pipelines/update-the-event-pipeline-order-returns-ok-response.json",
+      "scenario": "Update the event pipeline order returns \"OK\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Events",
       "feature_file": "../../v2/features/events.feature",
       "file": "v2/events/get-a-list-of-events-returns-ok-response.json",
