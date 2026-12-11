@@ -682,7 +682,8 @@ class MonitorsApi:
     ) -> Monitor:
         """Get a monitor's details.
 
-        Get details about the specified monitor from your organization.
+        Get a monitor’s configuration and current status. To see when it alerted, recovered, or recorded a
+        re-notification, use the Search events endpoint and filter by ``@monitor.id``.
 
         :param monitor_id: The ID of the monitor
         :type monitor_id: int
