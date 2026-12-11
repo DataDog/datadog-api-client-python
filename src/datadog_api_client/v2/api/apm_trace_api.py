@@ -139,7 +139,7 @@ class APMTraceApi:
         to keep rendering large traces in the UI practical.
         A ``400 Bad Request`` response means the trace ID is malformed. A ``404 Not Found`` response means
         no trace with this ID is available, such as when the trace is outside the retention period.
-        This endpoint is rate limited to ``60`` requests per minute per organization.
+        This endpoint is rate limited to ``200`` requests per minute per organization.
 
         :param trace_id: The trace ID. Accepts either a hexadecimal string of up to 32 characters (128-bit trace ID)
             or a decimal string of up to 39 digits. Hexadecimal IDs are case-insensitive, and shorter
@@ -208,7 +208,7 @@ class APMTraceApi:
         Traces are returned from live storage when available and fall back to longer-term storage.
         A ``400 Bad Request`` response means the trace ID is malformed. A ``404 Not Found`` response means
         no trace with this ID is available, such as when the trace is outside the retention period.
-        This endpoint is rate limited to ``60`` requests per minute per organization.
+        This endpoint is rate limited to ``200`` requests per minute per organization.
         For very large traces, use Get a pruned trace by ID, or set ``include_fields`` to keep only the tags you need.
 
         :param trace_id: The trace ID. Accepts either a hexadecimal string of up to 32 characters (128-bit trace ID)
