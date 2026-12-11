@@ -20,6 +20,12 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.timeline_cell_type import TimelineCellType
     from datadog_api_client.v2.model.timeline_cell_author_user import TimelineCellAuthorUser
     from datadog_api_client.v2.model.timeline_cell_content_comment import TimelineCellContentComment
+    from datadog_api_client.v2.model.timeline_cell_content_case_created import TimelineCellContentCaseCreated
+    from datadog_api_client.v2.model.timeline_cell_content_lifecycle import TimelineCellContentLifecycle
+    from datadog_api_client.v2.model.timeline_cell_content_attribute_update import TimelineCellContentAttributeUpdate
+    from datadog_api_client.v2.model.timeline_cell_content_custom_attribute_update import (
+        TimelineCellContentCustomAttributeUpdate,
+    )
 
 
 class TimelineCell(ModelNormal):
@@ -55,7 +61,15 @@ class TimelineCell(ModelNormal):
     def __init__(
         self_,
         author: Union[TimelineCellAuthor, TimelineCellAuthorUser, UnsetType] = unset,
-        cell_content: Union[TimelineCellContent, TimelineCellContentComment, UnsetType] = unset,
+        cell_content: Union[
+            TimelineCellContent,
+            TimelineCellContentComment,
+            TimelineCellContentCaseCreated,
+            TimelineCellContentLifecycle,
+            TimelineCellContentAttributeUpdate,
+            TimelineCellContentCustomAttributeUpdate,
+            UnsetType,
+        ] = unset,
         created_at: Union[datetime, UnsetType] = unset,
         deleted_at: Union[datetime, UnsetType] = unset,
         modified_at: Union[datetime, UnsetType] = unset,
@@ -68,7 +82,7 @@ class TimelineCell(ModelNormal):
         :param author: The author of the timeline cell. Currently only user authors are supported.
         :type author: TimelineCellAuthor, optional
 
-        :param cell_content: The content payload of a timeline cell, varying by cell type.
+        :param cell_content: The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their ``cell_content`` unparsed.
         :type cell_content: TimelineCellContent, optional
 
         :param created_at: Timestamp of when the cell was created
@@ -80,7 +94,7 @@ class TimelineCell(ModelNormal):
         :param modified_at: Timestamp of when the cell was last modified
         :type modified_at: datetime, optional
 
-        :param type: The type of content in the timeline cell. Currently only ``COMMENT`` is supported in this endpoint.
+        :param type: The type of the timeline event. ``COMMENT`` cells carry a comment message, ``CASE_CREATED`` the work item's initial fields, ``CASE_LIFECYCLE`` a status change, ``ATTRIBUTE_UPDATE`` and ``CUSTOM_ATTRIBUTE_UPDATED`` a field change. The other types have no typed content, so strictly typed clients receive their ``cell_content`` unparsed.
         :type type: TimelineCellType, optional
         """
         if author is not unset:
