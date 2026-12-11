@@ -581,8 +581,6 @@ class AsyncApiClient(ApiClient):
         return self
 
     async def __aexit__(self, exc_type, exc, tb):
-        if exc:
-            raise exc
         await self.rest_client._client.__aexit__(exc_type, exc, tb)
 
     def close(self):
