@@ -26,6 +26,7 @@ class ProjectUpdateAttributes(ModelNormal):
 
         return {
             "columns_config": (ProjectColumnsConfig,),
+            "default_work_type_id": (str,),
             "enabled_custom_case_types": ([str],),
             "name": (str,),
             "settings": (ProjectSettings,),
@@ -34,6 +35,7 @@ class ProjectUpdateAttributes(ModelNormal):
 
     attribute_map = {
         "columns_config": "columns_config",
+        "default_work_type_id": "default_work_type_id",
         "enabled_custom_case_types": "enabled_custom_case_types",
         "name": "name",
         "settings": "settings",
@@ -43,6 +45,7 @@ class ProjectUpdateAttributes(ModelNormal):
     def __init__(
         self_,
         columns_config: Union[ProjectColumnsConfig, UnsetType] = unset,
+        default_work_type_id: Union[str, UnsetType] = unset,
         enabled_custom_case_types: Union[List[str], UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
         settings: Union[ProjectSettings, UnsetType] = unset,
@@ -54,6 +57,9 @@ class ProjectUpdateAttributes(ModelNormal):
 
         :param columns_config: Project columns configuration.
         :type columns_config: ProjectColumnsConfig, optional
+
+        :param default_work_type_id: The project's default work item type ID. Must be the Standard work item type ID ( ``00000000-0000-0000-0000-000000000001`` ) or one of ``enabled_custom_case_types``. Omitting it or sending an empty string leaves the value unchanged; send the Standard type ID to reset it.
+        :type default_work_type_id: str, optional
 
         :param enabled_custom_case_types: List of enabled custom work item type IDs.
         :type enabled_custom_case_types: [str], optional
@@ -69,6 +75,8 @@ class ProjectUpdateAttributes(ModelNormal):
         """
         if columns_config is not unset:
             kwargs["columns_config"] = columns_config
+        if default_work_type_id is not unset:
+            kwargs["default_work_type_id"] = default_work_type_id
         if enabled_custom_case_types is not unset:
             kwargs["enabled_custom_case_types"] = enabled_custom_case_types
         if name is not unset:

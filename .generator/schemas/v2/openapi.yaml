@@ -24796,7 +24796,8 @@ components:
           example: "Security breach investigation"
           type: string
         type_id:
-          description: Work item type UUID
+          description: >-
+            Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
           example: "3b010bde-09ce-4449-b745-71dd5f861963"
           type: string
       required:
@@ -122554,6 +122555,11 @@ components:
       properties:
         columns_config:
           $ref: "#/components/schemas/ProjectColumnsConfig"
+        default_work_type_id:
+          description: >-
+            The project's default work item type ID. Pass it as `type_id` when creating a work item in this project. Defaults to the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) when no custom default is set.
+          example: "3b010bde-09ce-4449-b745-71dd5f861963"
+          type: string
         enabled_custom_case_types:
           description: List of enabled custom work item type IDs.
           items:
@@ -122620,6 +122626,11 @@ components:
     ProjectCreateAttributes:
       description: Project creation attributes.
       properties:
+        default_work_type_id:
+          description: >-
+            The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Defaults to the Standard type ID when omitted.
+          example: "00000000-0000-0000-0000-000000000001"
+          type: string
         enabled_custom_case_types:
           description: List of enabled custom work item type IDs.
           items:
@@ -122796,6 +122807,11 @@ components:
       properties:
         columns_config:
           $ref: "#/components/schemas/ProjectColumnsConfig"
+        default_work_type_id:
+          description: >-
+            The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Omitting it or sending an empty string leaves the value unchanged; send the Standard type ID to reset it.
+          example: "00000000-0000-0000-0000-000000000001"
+          type: string
         enabled_custom_case_types:
           description: List of enabled custom work item type IDs.
           items:

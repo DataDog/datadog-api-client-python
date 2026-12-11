@@ -301,21 +301,21 @@ Feature: Case Management
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a project returns "Bad Request" response
     Given new "CreateProject" request
-    And body with value {"data": {"attributes": {"enabled_custom_case_types": [], "key": "SEC", "name": "Security Investigation"}, "type": "project"}}
+    And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a project returns "CREATED" response
     Given new "CreateProject" request
-    And body with value {"data": {"attributes": {"enabled_custom_case_types": [], "key": "SEC", "name": "Security Investigation"}, "type": "project"}}
+    And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 201 CREATED
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a project returns "Not Found" response
     Given new "CreateProject" request
-    And body with value {"data": {"attributes": {"enabled_custom_case_types": [], "key": "SEC", "name": "Security Investigation"}, "type": "project"}}
+    And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1142,6 +1142,17 @@ Feature: Case Management
     Then the response status is 200 OK
     And the response "data" has field "id"
     And the response "data.attributes.name" is equal to "Updated Project Name {{ unique }}"
+
+  @team:ddoghq/case-management
+  Scenario: Update a project with a custom default work type returns "OK" response
+    Given there is a valid "case_type" in the system
+    And there is a valid "project" with a custom "case_type" in the system
+    And new "UpdateProject" request
+    And request contains "project_id" parameter from "project_with_type.id"
+    And body with value {"data": {"type": "project", "attributes": {"default_work_type_id": "{{ case_type.id }}"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.default_work_type_id" is equal to "{{ case_type.id }}"
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Update an automation rule returns "Bad Request" response
