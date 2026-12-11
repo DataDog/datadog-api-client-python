@@ -114,7 +114,7 @@ class RestrictionPoliciesApi:
         For AI Gateway provider and route policies, requires ``ai_gateway_config_write`` and standard restriction-policy authorization.
         Deleting a provider or route policy restores normal unrestricted defaults.
 
-        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``network-path-config``.
+        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``network-path-config``.
         :type resource_id: str
         :rtype: None
         """
@@ -132,7 +132,7 @@ class RestrictionPoliciesApi:
         Retrieves the restriction policy associated with a specified resource.
         For AI Gateway provider and route policies, requires ``ai_gateway_config_read``.
 
-        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``network-path-config``.
+        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``network-path-config``.
         :type resource_id: str
         :rtype: RestrictionPolicyResponse
         """
@@ -159,6 +159,7 @@ class RestrictionPoliciesApi:
         * AI Gateway Providers: ``ai-gateway-provider``
         * AI Gateway Routes: ``ai-gateway-route``
         * AI Gateway Capture Overrides: ``ai-gateway-capture-override``
+        * AI Gateway Budgets: ``ai-gateway-budget``
         * Dashboards: ``dashboard``
         * Integration Services: ``integration-service``
         * Integration Webhooks: ``integration-webhook``
@@ -190,11 +191,13 @@ class RestrictionPoliciesApi:
 
         AI Gateway provider policies control configuration and inherited model/catalog/pricing visibility. Route policies control route configuration and identifying nested references.
         Capture override policies control who can view and edit override configuration. Hidden overrides remain effective for traffic.
-        The editor relation includes View. Providers, routes, and capture overrides have no Run relation; restriction policies don't affect inference.
-        Reading provider, route, or capture override policies requires ``ai_gateway_config_read``. Updating or deleting them requires
+        Budget policies control management visibility and mutations, including inherited current-period and instance actions.
+        Hidden budgets still limit requests and contribute to complete organization spend. Archiving retains their restriction policies.
+        The editor relation includes View. Providers, routes, capture overrides, and budgets have no Run relation; restriction policies don't affect inference.
+        Reading provider, route, capture override, or budget policies requires ``ai_gateway_config_read``. Updating or deleting them requires
         ``ai_gateway_config_write`` and follows standard restriction-policy authorization, including
         administrator recovery and self-lockout checks.
-        Providers, routes, and capture overrides without a restriction policy retain the normal unrestricted defaults.
+        Providers, routes, capture overrides, and budgets without a restriction policy retain the normal unrestricted defaults.
 
         **Supported relations for resources**
 
@@ -208,6 +211,8 @@ class RestrictionPoliciesApi:
            * - AI Gateway Routes
              - ``viewer`` , ``editor``
            * - AI Gateway Capture Overrides
+             - ``viewer`` , ``editor``
+           * - AI Gateway Budgets
              - ``viewer`` , ``editor``
            * - Dashboards
              - ``viewer`` , ``editor``
@@ -267,7 +272,7 @@ class RestrictionPoliciesApi:
              - ``viewer`` , ``editor``
 
 
-        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``network-path-config``.
+        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``network-path-config``.
         :type resource_id: str
         :param body: Restriction policy payload
         :type body: RestrictionPolicyUpdateRequest
