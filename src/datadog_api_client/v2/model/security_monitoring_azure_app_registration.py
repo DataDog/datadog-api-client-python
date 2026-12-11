@@ -3,10 +3,13 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
+from typing import Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    unset,
+    UnsetType,
 )
 
 
@@ -15,6 +18,7 @@ class SecurityMonitoringAzureAppRegistration(ModelNormal):
     def openapi_types(_):
         return {
             "client_id": (str,),
+            "display_name": (str,),
             "error_count": (int,),
             "resource_collection_enabled": (bool,),
             "subscription_count": (int,),
@@ -23,6 +27,7 @@ class SecurityMonitoringAzureAppRegistration(ModelNormal):
 
     attribute_map = {
         "client_id": "client_id",
+        "display_name": "display_name",
         "error_count": "error_count",
         "resource_collection_enabled": "resource_collection_enabled",
         "subscription_count": "subscription_count",
@@ -36,6 +41,7 @@ class SecurityMonitoringAzureAppRegistration(ModelNormal):
         resource_collection_enabled: bool,
         subscription_count: int,
         tenant_id: str,
+        display_name: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -43,6 +49,9 @@ class SecurityMonitoringAzureAppRegistration(ModelNormal):
 
         :param client_id: The client ID of the App Registration.
         :type client_id: str
+
+        :param display_name: The display name of the App Registration, if known.
+        :type display_name: str, optional
 
         :param error_count: The number of errors encountered while crawling resources for this App Registration.
         :type error_count: int
@@ -56,6 +65,8 @@ class SecurityMonitoringAzureAppRegistration(ModelNormal):
         :param tenant_id: The Azure tenant ID of the App Registration.
         :type tenant_id: str
         """
+        if display_name is not unset:
+            kwargs["display_name"] = display_name
         super().__init__(kwargs)
 
         self_.client_id = client_id
