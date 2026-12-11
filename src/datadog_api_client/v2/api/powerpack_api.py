@@ -202,7 +202,8 @@ class PowerpackApi:
     ) -> PowerpackResponse:
         """Get a Powerpack.
 
-        Get a powerpack.
+        Get a powerpack definition by ID. Dashboard powerpack widgets already include their
+        ``powerpack_id`` , so you can fetch a referenced powerpack directly without listing all powerpacks.
 
         :param powerpack_id: ID of the powerpack.
         :type powerpack_id: str
@@ -221,7 +222,8 @@ class PowerpackApi:
     ) -> ListPowerpacksResponse:
         """Get all powerpacks.
 
-        Get a list of all powerpacks.
+        Get a paginated list of powerpacks in the organization. If you already have a ``powerpack_id``
+        from a dashboard widget, fetch it directly with the Get a powerpack endpoint.
 
         :param page_limit: Maximum number of powerpacks in the response.
         :type page_limit: int, optional
