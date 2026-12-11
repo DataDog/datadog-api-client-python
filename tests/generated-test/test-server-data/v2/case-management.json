@@ -2110,6 +2110,131 @@
     },
     {
       "feature": "Case Management",
+      "frozen_at": "2026-12-11T16:53:54.271Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "description": "Worldwide case type",
+                    "emoji": "\ud83c\udf0d",
+                    "name": "World"
+                  },
+                  "type": "case_type"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/cases/types",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"27125e68-dc2c-46af-bb17-e3d412672a3a\",\"type\":\"case_type\",\"attributes\":{\"description\":\"Worldwide case type\",\"emoji\":\"\ud83c\udf0d\",\"internal\":false,\"name\":\"World\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "enabled_custom_case_types": [
+                      "27125e68-dc2c-46af-bb17-e3d412672a3a"
+                    ],
+                    "key": "DEFWTYPE",
+                    "name": "Test Project Test-Update_a_project_with_a_custom_default_work_type_returns_OK_response-1797008034"
+                  },
+                  "type": "project"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/cases/projects",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"7774339f-477b-4dcd-b076-9c0d601c241e\",\"type\":\"project\",\"attributes\":{\"default_work_type_id\":\"00000000-0000-0000-0000-000000000001\",\"enabled_custom_case_types\":[\"27125e68-dc2c-46af-bb17-e3d412672a3a\"],\"key\":\"DEFWTYPE\",\"name\":\"Test Project Test-Update_a_project_with_a_custom_default_work_type_returns_OK_response-1797008034\",\"restricted\":false,\"settings\":{\"notification\":{\"enabled\":true,\"destinations\":[1],\"notify_on_case_assignment\":true,\"notify_on_case_unassignment\":true,\"notify_on_case_closed\":true,\"notify_on_case_priority_change\":true,\"notify_on_case_comment\":true,\"notify_on_case_comment_mention\":true,\"notify_on_case_status_change\":true}}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "default_work_type_id": "27125e68-dc2c-46af-bb17-e3d412672a3a"
+                  },
+                  "type": "project"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PATCH",
+            "path": "/api/v2/cases/projects/7774339f-477b-4dcd-b076-9c0d601c241e",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"7774339f-477b-4dcd-b076-9c0d601c241e\",\"type\":\"project\",\"attributes\":{\"default_work_type_id\":\"27125e68-dc2c-46af-bb17-e3d412672a3a\",\"enabled_custom_case_types\":[\"27125e68-dc2c-46af-bb17-e3d412672a3a\"],\"key\":\"DEFWTYPE\",\"name\":\"Test Project Test-Update_a_project_with_a_custom_default_work_type_returns_OK_response-1797008034\",\"restricted\":false,\"settings\":{\"notification\":{\"enabled\":true,\"destinations\":[1],\"notify_on_case_assignment\":true,\"notify_on_case_unassignment\":true,\"notify_on_case_closed\":true,\"notify_on_case_priority_change\":true,\"notify_on_case_comment\":true,\"notify_on_case_comment_mention\":true,\"notify_on_case_status_change\":true}}}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/cases/projects/7774339f-477b-4dcd-b076-9c0d601c241e",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a project with a custom default work type returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
       "frozen_at": "2025-07-21T08:23:41.749Z",
       "interactions": [
         {

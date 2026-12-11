@@ -3951,6 +3951,13 @@
     {
       "feature": "Case Management",
       "feature_file": "../../v2/features/case_management.feature",
+      "file": "v2/case-management/update-a-project-with-a-custom-default-work-type-returns-ok-response.json",
+      "scenario": "Update a project with a custom default work type returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
+      "feature_file": "../../v2/features/case_management.feature",
       "file": "v2/case-management/update-case-attributes-returns-not-found-response.json",
       "scenario": "Update case attributes returns \"Not Found\" response",
       "version": "v2"

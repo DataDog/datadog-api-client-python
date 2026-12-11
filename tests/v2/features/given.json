@@ -2241,5 +2241,18 @@
     ],
     "step": "there is a valid \"workflow\" in the system",
     "tag": "Workflow Automation"
+  },
+  {
+    "key": "project_with_type",
+    "operationId": "CreateProject",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"project\",\n    \"attributes\": {\n      \"key\": \"DEFWTYPE\",\n      \"name\": \"Test Project {{ unique }}\",\n      \"enabled_custom_case_types\": [\"{{ case_type.id }}\"]\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"project\" with a custom \"case_type\" in the system",
+    "tag": "Case Management"
   }
 ]

@@ -84,7 +84,7 @@ class CaseCreateAttributes(ModelNormal):
         :param title: Title
         :type title: str
 
-        :param type_id: Work item type UUID
+        :param type_id: Work item type UUID. Use the project's ``default_work_type_id`` (from the project endpoints) when there is no preference.
         :type type_id: str
         """
         if custom_attributes is not unset:
