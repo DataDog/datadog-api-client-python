@@ -21,8 +21,8 @@
           "type": "string"
         },
         "source": {
-          "type": "literal",
-          "value": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+          "path": "rum_application.data.id",
+          "type": "fixture"
         },
         "style": null
       },
