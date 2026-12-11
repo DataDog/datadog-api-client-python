@@ -172,6 +172,200 @@
     },
     {
       "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:17.608Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "e30="
+                    },
+                    "name": "UI metadata Test-Create_a_pipeline_preserves_encoded_empty_UI_metadata-1796814677"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"420fde7c-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Create_a_pipeline_preserves_encoded_empty_UI_metadata-1796814677\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"e30=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/420fde7c-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a pipeline preserves encoded empty UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:20.841Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "UI metadata Test-Create_a_pipeline_preserves_opaque_UI_metadata-1796814680"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"435f9132-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Create_a_pipeline_preserves_opaque_UI_metadata-1796814680\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/435f9132-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Create a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
       "frozen_at": "2026-02-09T09:53:31.840Z",
       "interactions": [
         {
@@ -527,6 +721,126 @@
     },
     {
       "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:22.222Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "UI metadata Test-Get_a_pipeline_preserves_opaque_UI_metadata-1796814682"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"442d2714-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Get_a_pipeline_preserves_opaque_UI_metadata-1796814682\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/obs-pipelines/pipelines/442d2714-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"442d2714-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Get_a_pipeline_preserves_opaque_UI_metadata-1796814682\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/442d2714-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Get a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
       "frozen_at": "2026-01-30T16:23:45.333Z",
       "interactions": [
         {
@@ -801,6 +1115,661 @@
         }
       ],
       "scenario": "List pipelines returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:24.621Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "UI metadata Test-Update_a_pipeline_discards_invalid_base64_UI_metadata-1796814684"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"459c575a-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Update_a_pipeline_discards_invalid_base64_UI_metadata-1796814684\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "not-base64"
+                    },
+                    "name": "Updated UI metadata Test-Update_a_pipeline_discards_invalid_base64_UI_metadata-1796814684"
+                  },
+                  "id": "459c575a-f3c1-11f1-9fc7-da7ad0900001",
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/obs-pipelines/pipelines/459c575a-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"459c575a-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"Updated UI metadata Test-Update_a_pipeline_discards_invalid_base64_UI_metadata-1796814684\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}]}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/459c575a-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a pipeline discards invalid base64 UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:28.521Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "UI metadata Test-Update_a_pipeline_discards_unknown_UI_metadata_properties-1796814688"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"47eed6ea-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Update_a_pipeline_discards_unknown_UI_metadata_properties-1796814688\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJ1bmtub3duIjoidmFsdWUifQ=="
+                    },
+                    "name": "Updated UI metadata Test-Update_a_pipeline_discards_unknown_UI_metadata_properties-1796814688"
+                  },
+                  "id": "47eed6ea-f3c1-11f1-9fc7-da7ad0900001",
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/obs-pipelines/pipelines/47eed6ea-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"47eed6ea-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"Updated UI metadata Test-Update_a_pipeline_discards_unknown_UI_metadata_properties-1796814688\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}]}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/47eed6ea-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a pipeline discards unknown UI metadata properties",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:30.488Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "UI metadata Test-Update_a_pipeline_preserves_opaque_UI_metadata-1796814690"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"491a3a5a-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Update_a_pipeline_preserves_opaque_UI_metadata-1796814690\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "Updated UI metadata Test-Update_a_pipeline_preserves_opaque_UI_metadata-1796814690"
+                  },
+                  "id": "491a3a5a-f3c1-11f1-9fc7-da7ad0900001",
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/obs-pipelines/pipelines/491a3a5a-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"491a3a5a-f3c1-11f1-9fc7-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"Updated UI metadata Test-Update_a_pipeline_preserves_opaque_UI_metadata-1796814690\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/491a3a5a-f3c1-11f1-9fc7-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "frozen_at": "2026-12-09T11:11:32.580Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ],
+                      "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
+                    },
+                    "name": "UI metadata Test-Update_a_pipeline_removes_omitted_UI_metadata-1796814692"
+                  },
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/obs-pipelines/pipelines",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"4a59e546-f3c1-11f1-b4fd-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"UI metadata Test-Update_a_pipeline_removes_omitted_UI_metadata-1796814692\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}],\"ui_metadata\":\"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0=\"}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "config": {
+                      "destinations": [
+                        {
+                          "id": "destination-1",
+                          "inputs": [
+                            "group-1"
+                          ],
+                          "type": "datadog_logs"
+                        }
+                      ],
+                      "processor_groups": [
+                        {
+                          "enabled": true,
+                          "id": "group-1",
+                          "include": "*",
+                          "inputs": [
+                            "source-1"
+                          ],
+                          "processors": [
+                            {
+                              "enabled": true,
+                              "id": "filter-1",
+                              "include": "*",
+                              "type": "filter"
+                            }
+                          ]
+                        }
+                      ],
+                      "sources": [
+                        {
+                          "id": "source-1",
+                          "type": "datadog_agent"
+                        }
+                      ]
+                    },
+                    "name": "Updated UI metadata Test-Update_a_pipeline_removes_omitted_UI_metadata-1796814692"
+                  },
+                  "id": "4a59e546-f3c1-11f1-b4fd-da7ad0900001",
+                  "type": "pipelines"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/obs-pipelines/pipelines/4a59e546-f3c1-11f1-b4fd-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"4a59e546-f3c1-11f1-b4fd-da7ad0900001\",\"type\":\"pipelines\",\"attributes\":{\"name\":\"Updated UI metadata Test-Update_a_pipeline_removes_omitted_UI_metadata-1796814692\",\"config\":{\"destinations\":[{\"id\":\"destination-1\",\"inputs\":[\"group-1\"],\"type\":\"datadog_logs\"}],\"processor_groups\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"processors\":[{\"enabled\":true,\"id\":\"group-1\",\"include\":\"*\",\"inputs\":[\"source-1\"],\"processors\":[{\"enabled\":true,\"id\":\"filter-1\",\"include\":\"*\",\"type\":\"filter\"}]}],\"sources\":[{\"id\":\"source-1\",\"type\":\"datadog_agent\"}]}}}}\n"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "DELETE",
+            "path": "/api/v2/obs-pipelines/pipelines/4a59e546-f3c1-11f1-b4fd-da7ad0900001",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Update a pipeline removes omitted UI metadata",
       "version": "v2"
     },
     {

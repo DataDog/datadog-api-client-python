@@ -20,7 +20,7 @@ Feature: Observability Pipelines
   @generated @skip @team:ddoghq/observability-pipelines
   Scenario: Create a new pipeline returns "Conflict" response
     Given new "CreatePipeline" request
-    And body with value {"data": {"attributes": {"config": {"anomaly_detection": {"enabled": true}, "destinations": [{"id": "datadog-logs-destination", "inputs": ["my-processor-group"], "type": "datadog_logs"}], "end_to_end_acknowledgements": false, "pipeline_type": "logs", "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["datadog-agent-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "status:error", "type": "filter"}, {"enabled": true, "field": "message", "id": "json-processor", "include": "*", "type": "parse_json"}]}], "processors": [], "sources": [{"id": "datadog-agent-source", "type": "datadog_agent"}]}, "name": "Main Observability Pipeline"}, "type": "pipelines"}}
+    And body with value {"data": {"attributes": {"config": {"anomaly_detection": {"enabled": true}, "destinations": [{"id": "datadog-logs-destination", "inputs": ["my-processor-group"], "type": "datadog_logs"}], "end_to_end_acknowledgements": false, "pipeline_type": "logs", "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["datadog-agent-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "status:error", "type": "filter"}, {"enabled": true, "field": "message", "id": "json-processor", "include": "*", "type": "parse_json"}]}], "processors": [], "sources": [{"id": "datadog-agent-source", "type": "datadog_agent"}], "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="}, "name": "Main Observability Pipeline"}, "type": "pipelines"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -36,6 +36,22 @@ Feature: Observability Pipelines
     And the response "data.attributes.config.sources" has length 1
     And the response "data.attributes.config.processor_groups" has length 1
     And the response "data.attributes.config.destinations" has length 1
+
+  @team:ddoghq/observability-pipelines
+  Scenario: Create a pipeline preserves encoded empty UI metadata
+    Given new "CreatePipeline" request
+    And body with value {"data":{"type":"pipelines","attributes":{"name":"UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"e30="}}}}
+    When the request is sent
+    Then the response status is 201 OK
+    And the response "data.attributes.config.ui_metadata" is equal to "e30="
+
+  @team:ddoghq/observability-pipelines
+  Scenario: Create a pipeline preserves opaque UI metadata
+    Given new "CreatePipeline" request
+    And body with value {"data":{"type":"pipelines","attributes":{"name":"UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="}}}}
+    When the request is sent
+    Then the response status is 201 OK
+    And the response "data.attributes.config.ui_metadata" is equal to "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="
 
   @team:ddoghq/observability-pipelines
   Scenario: Create a pipeline with dedupe processor with cache returns "OK" response
@@ -78,6 +94,15 @@ Feature: Observability Pipelines
     Then the response status is 204 OK
 
   @team:ddoghq/observability-pipelines
+  Scenario: Get a pipeline preserves opaque UI metadata
+    Given there is a valid "pipeline_with_ui_metadata" in the system
+    And new "GetPipeline" request
+    And request contains "pipeline_id" parameter from "pipeline_with_ui_metadata.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.config.ui_metadata" has the same value as "pipeline_with_ui_metadata.data.attributes.config.ui_metadata"
+
+  @team:ddoghq/observability-pipelines
   Scenario: Get a specific pipeline returns "OK" response
     Given there is a valid "pipeline" in the system
     And new "GetPipeline" request
@@ -111,6 +136,46 @@ Feature: Observability Pipelines
     And the response "data[0].attributes.config.destinations[0]" has field "id"
 
   @team:ddoghq/observability-pipelines
+  Scenario: Update a pipeline discards invalid base64 UI metadata
+    Given there is a valid "pipeline_with_ui_metadata" in the system
+    And new "UpdatePipeline" request
+    And request contains "pipeline_id" parameter from "pipeline_with_ui_metadata.data.id"
+    And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"not-base64"}}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.config" does not have field "ui_metadata"
+
+  @team:ddoghq/observability-pipelines
+  Scenario: Update a pipeline discards unknown UI metadata properties
+    Given there is a valid "pipeline_with_ui_metadata" in the system
+    And new "UpdatePipeline" request
+    And request contains "pipeline_id" parameter from "pipeline_with_ui_metadata.data.id"
+    And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"eyJ1bmtub3duIjoidmFsdWUifQ=="}}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.config" does not have field "ui_metadata"
+
+  @team:ddoghq/observability-pipelines
+  Scenario: Update a pipeline preserves opaque UI metadata
+    Given there is a valid "pipeline_with_ui_metadata" in the system
+    And new "UpdatePipeline" request
+    And request contains "pipeline_id" parameter from "pipeline_with_ui_metadata.data.id"
+    And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"{{ pipeline_with_ui_metadata.data.attributes.config.ui_metadata }}"}}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.config.ui_metadata" has the same value as "pipeline_with_ui_metadata.data.attributes.config.ui_metadata"
+
+  @team:ddoghq/observability-pipelines
+  Scenario: Update a pipeline removes omitted UI metadata
+    Given there is a valid "pipeline_with_ui_metadata" in the system
+    And new "UpdatePipeline" request
+    And request contains "pipeline_id" parameter from "pipeline_with_ui_metadata.data.id"
+    And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}]}}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.config" does not have field "ui_metadata"
+
+  @team:ddoghq/observability-pipelines
   Scenario: Update a pipeline returns "Bad Request" response
     Given new "UpdatePipeline" request
     And there is a valid "pipeline" in the system
@@ -123,7 +188,7 @@ Feature: Observability Pipelines
   Scenario: Update a pipeline returns "Conflict" response
     Given new "UpdatePipeline" request
     And request contains "pipeline_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"config": {"anomaly_detection": {"enabled": true}, "destinations": [{"id": "datadog-logs-destination", "inputs": ["my-processor-group"], "type": "datadog_logs"}], "end_to_end_acknowledgements": false, "pipeline_type": "logs", "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["datadog-agent-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "status:error", "type": "filter"}, {"enabled": true, "field": "message", "id": "json-processor", "include": "*", "type": "parse_json"}]}], "processors": [], "sources": [{"id": "datadog-agent-source", "type": "datadog_agent"}]}, "name": "Main Observability Pipeline"}, "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "type": "pipelines"}}
+    And body with value {"data": {"attributes": {"config": {"anomaly_detection": {"enabled": true}, "destinations": [{"id": "datadog-logs-destination", "inputs": ["my-processor-group"], "type": "datadog_logs"}], "end_to_end_acknowledgements": false, "pipeline_type": "logs", "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["datadog-agent-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "status:error", "type": "filter"}, {"enabled": true, "field": "message", "id": "json-processor", "include": "*", "type": "parse_json"}]}], "processors": [], "sources": [{"id": "datadog-agent-source", "type": "datadog_agent"}], "ui_metadata": "eyJzaGFyZWRQcm9jZXNzb3JHcm91cElkIjoiZ3JvdXAtMSIsInByZXByb2Nlc3Nvckdyb3VwSWRzIjpbXX0="}, "name": "Main Observability Pipeline"}, "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6", "type": "pipelines"}}
     When the request is sent
     Then the response status is 409 Conflict
 

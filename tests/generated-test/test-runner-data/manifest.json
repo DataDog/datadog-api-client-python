@@ -9544,6 +9544,20 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/create-a-pipeline-preserves-encoded-empty-ui-metadata.json",
+      "scenario": "Create a pipeline preserves encoded empty UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/create-a-pipeline-preserves-opaque-ui-metadata.json",
+      "scenario": "Create a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/create-a-pipeline-with-dedupe-processor-with-cache-returns-ok-response.json",
       "scenario": "Create a pipeline with dedupe processor with cache returns \"OK\" response",
       "version": "v2"
@@ -9572,6 +9586,13 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/get-a-pipeline-preserves-opaque-ui-metadata.json",
+      "scenario": "Get a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/get-a-specific-pipeline-returns-ok-response.json",
       "scenario": "Get a specific pipeline returns \"OK\" response",
       "version": "v2"
@@ -9588,6 +9609,34 @@
       "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/list-pipelines-returns-ok-response.json",
       "scenario": "List pipelines returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-discards-invalid-base64-ui-metadata.json",
+      "scenario": "Update a pipeline discards invalid base64 UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-discards-unknown-ui-metadata-properties.json",
+      "scenario": "Update a pipeline discards unknown UI metadata properties",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-preserves-opaque-ui-metadata.json",
+      "scenario": "Update a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-removes-omitted-ui-metadata.json",
+      "scenario": "Update a pipeline removes omitted UI metadata",
       "version": "v2"
     },
     {
