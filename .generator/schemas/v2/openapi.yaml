@@ -262297,7 +262297,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Not Found
+          description: |-
+            Not Found
+
+            No retention quota configuration exists for this scope. The scope ID is not checked, so an unknown application ID also returns this response.
         "429":
           $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Get a RUM retention quota configuration
