@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class GithubAppUpdateGithubInstallationId(ModelComposed):
     def __init__(self, **kwargs):
         """
-        The installation ID of the GitHub App.
+        The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
 
         :param key: Top-level JSON key to extract from the secret string. Omit this field to use the entire secret string.
         :type key: str, optional

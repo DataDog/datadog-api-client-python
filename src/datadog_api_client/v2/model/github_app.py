@@ -61,16 +61,16 @@ class GithubApp(ModelNormal):
         """
         GitHub App credentials.
 
-        :param github_app_id: The numeric ID of the GitHub App.
+        :param github_app_id: The numeric ID of your GitHub App, found on the app settings page.
         :type github_app_id: GithubAppGithubAppId
 
-        :param github_installation_id: The installation ID of the GitHub App.
+        :param github_installation_id: The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
         :type github_installation_id: GithubAppGithubInstallationId
 
-        :param hostname: Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+        :param hostname: Override for GitHub Enterprise Server (leave blank for github.com).
         :type hostname: GithubAppHostname, optional
 
-        :param private_key: PEM-encoded RSA private key for the GitHub App.
+        :param private_key: PEM-encoded RSA private key generated from the GitHub App settings page.
         :type private_key: GithubAppPrivateKey
 
         :param type: The credential type for ``GithubApp``.

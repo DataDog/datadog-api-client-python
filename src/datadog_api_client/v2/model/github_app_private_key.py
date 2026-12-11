@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class GithubAppPrivateKey(ModelComposed):
     def __init__(self, **kwargs):
         """
-        PEM-encoded RSA private key for the GitHub App.
+        PEM-encoded RSA private key generated from the GitHub App settings page.
 
         :param key: Top-level JSON key to extract from the secret string. Omit this field to use the entire secret string.
         :type key: str, optional

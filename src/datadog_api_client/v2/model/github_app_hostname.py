@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class GithubAppHostname(ModelComposed):
     def __init__(self, **kwargs):
         """
-        Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+        Override for GitHub Enterprise Server (leave blank for github.com).
 
         :param key: Top-level JSON key to extract from the secret string. Omit this field to use the entire secret string.
         :type key: str, optional

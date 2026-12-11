@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class GithubAppGithubAppId(ModelComposed):
     def __init__(self, **kwargs):
         """
-        The numeric ID of the GitHub App.
+        The numeric ID of your GitHub App, found on the app settings page.
 
         :param key: Top-level JSON key to extract from the secret string. Omit this field to use the entire secret string.
         :type key: str, optional

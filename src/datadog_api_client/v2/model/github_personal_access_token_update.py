@@ -66,7 +66,7 @@ class GithubPersonalAccessTokenUpdate(ModelNormal):
         :param access_token: GitHub personal access token.
         :type access_token: GithubPersonalAccessTokenUpdateAccessToken, optional
 
-        :param hostname: Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+        :param hostname: Override for GitHub Enterprise Server (leave blank for github.com).
         :type hostname: GithubPersonalAccessTokenUpdateHostname, optional
 
         :param type: The credential type for ``GithubPersonalAccessToken``.
