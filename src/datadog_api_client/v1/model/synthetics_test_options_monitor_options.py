@@ -64,11 +64,15 @@ class SyntheticsTestOptionsMonitorOptions(ModelNormal):
         :param notification_preset_name: The name of the preset for the notification for the monitor.
         :type notification_preset_name: SyntheticsTestOptionsMonitorOptionsNotificationPresetName, optional
 
-        :param renotify_interval: Time interval before renotifying if the test is still failing
-            (in minutes).
+        :param renotify_interval: Minimum wait in minutes from the last notification. The monitor can re-notify only if its current
+            status allows it.
+            If the stored value is ``0`` or the field is absent from the stored configuration, the monitor does not
+            re-notify.
         :type renotify_interval: int, optional
 
-        :param renotify_occurrences: The number of times to renotify if the test is still failing.
+        :param renotify_occurrences: Maximum number of re-notifications for the monitor’s current status, at the configured
+            ``renotify_interval``. If this field is ``0`` or absent in the saved configuration, there is no cap.
+            Re-notification requires a positive ``renotify_interval``.
         :type renotify_occurrences: int, optional
         """
         if escalation_message is not unset:
