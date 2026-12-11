@@ -30,6 +30,18 @@
       "type": "safe"
     }
   },
+  "AddFolderItemParent": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "AddFolderItems": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "AddMemberTeam": {
     "tag": "Teams",
     "undo": {
@@ -1635,6 +1647,19 @@
       "parameters": [
         {
           "name": "id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateFolder": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "operationId": "DeleteFolder",
+      "parameters": [
+        {
+          "name": "folder_id",
           "source": "data.id"
         }
       ],
@@ -4300,6 +4325,12 @@
       "type": "unsafe"
     }
   },
+  "DeleteFolder": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteForm": {
     "tag": "Forms",
     "undo": {
@@ -6429,6 +6460,12 @@
   },
   "GetFleetScheduleV2": {
     "tag": "Fleet Automation",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetFolder": {
+    "tag": "Notebook Folders",
     "undo": {
       "type": "safe"
     }
@@ -8842,6 +8879,18 @@
       "type": "safe"
     }
   },
+  "ListFolderItems": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListFolders": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListForms": {
     "tag": "Forms",
     "undo": {
@@ -10664,6 +10713,18 @@
       "type": "idempotent"
     }
   },
+  "RemoveFolderItemParent": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "RemoveFolderItems": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "RemoveMemberTeam": {
     "tag": "Teams",
     "undo": {
@@ -11866,6 +11927,18 @@
   },
   "UpdateFleetSchedule": {
     "tag": "Fleet Automation",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateFolder": {
+    "tag": "Notebook Folders",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateFolderItemParent": {
+    "tag": "Notebook Folders",
     "undo": {
       "type": "idempotent"
     }
