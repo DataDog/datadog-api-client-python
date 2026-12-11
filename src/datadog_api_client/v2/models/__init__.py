@@ -7576,6 +7576,7 @@ from datadog_api_client.v2.model.llm_obs_search_spans_request_type import LLMObs
 from datadog_api_client.v2.model.llm_obs_span_attributes import LLMObsSpanAttributes
 from datadog_api_client.v2.model.llm_obs_span_data import LLMObsSpanData
 from datadog_api_client.v2.model.llm_obs_span_evaluation_metric import LLMObsSpanEvaluationMetric
+from datadog_api_client.v2.model.llm_obs_span_evaluation_metric_error import LLMObsSpanEvaluationMetricError
 from datadog_api_client.v2.model.llm_obs_span_filter import LLMObsSpanFilter
 from datadog_api_client.v2.model.llm_obs_span_io import LLMObsSpanIO
 from datadog_api_client.v2.model.llm_obs_span_message import LLMObsSpanMessage
@@ -20680,6 +20681,7 @@ __all__ = [
     "LLMObsSpanAttributes",
     "LLMObsSpanData",
     "LLMObsSpanEvaluationMetric",
+    "LLMObsSpanEvaluationMetricError",
     "LLMObsSpanFilter",
     "LLMObsSpanIO",
     "LLMObsSpanMessage",
