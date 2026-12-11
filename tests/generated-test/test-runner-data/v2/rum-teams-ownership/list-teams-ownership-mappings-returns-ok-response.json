@@ -1,8 +1,8 @@
 {
-  "api": "RumTeamsOwnership",
+  "api": "RUMTeamsOwnership",
   "expected_status": 200,
-  "feature": "Rum Teams Ownership",
-  "id": "v2/Rum Teams Ownership/List teams ownership mappings returns \"OK\" response",
+  "feature": "RUM Teams Ownership",
+  "id": "v2/RUM Teams Ownership/List teams ownership mappings returns \"OK\" response",
   "operation_id": "ListTeamsOwnershipMappings",
   "request": {
     "body": null,

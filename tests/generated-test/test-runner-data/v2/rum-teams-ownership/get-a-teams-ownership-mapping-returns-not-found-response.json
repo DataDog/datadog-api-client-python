@@ -1,8 +1,8 @@
 {
-  "api": "RumTeamsOwnership",
+  "api": "RUMTeamsOwnership",
   "expected_status": 404,
-  "feature": "Rum Teams Ownership",
-  "id": "v2/Rum Teams Ownership/Get a teams ownership mapping returns \"Not Found\" response",
+  "feature": "RUM Teams Ownership",
+  "id": "v2/RUM Teams Ownership/Get a teams ownership mapping returns \"Not Found\" response",
   "operation_id": "GetTeamsOwnershipMapping",
   "request": {
     "body": null,

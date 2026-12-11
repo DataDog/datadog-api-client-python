@@ -3,12 +3,12 @@
   "expected_status": 200,
   "feature": "RUM Config",
   "id": "v2/RUM Config/Update the RUM configuration returns \"OK\" response",
-  "operation_id": "UpdateRumConfig",
+  "operation_id": "UpdateRUMConfig",
   "request": {
     "body": {
       "schema": {
         "format": null,
-        "ref": "RumConfigUpdateRequest",
+        "ref": "RUMConfigUpdateRequest",
         "type": "object"
       },
       "source": "inline",

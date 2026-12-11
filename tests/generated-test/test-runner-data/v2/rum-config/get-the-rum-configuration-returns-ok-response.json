@@ -3,7 +3,7 @@
   "expected_status": 200,
   "feature": "RUM Config",
   "id": "v2/RUM Config/Get the RUM configuration returns \"OK\" response",
-  "operation_id": "GetRumConfig",
+  "operation_id": "GetRUMConfig",
   "request": {
     "body": null,
     "content_type": null,
