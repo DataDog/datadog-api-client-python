@@ -12017,6 +12017,7 @@ from datadog_api_client.v2.model.security_automation_rules_links import Security
 from datadog_api_client.v2.model.security_automation_rules_meta import SecurityAutomationRulesMeta
 from datadog_api_client.v2.model.security_automation_rules_page_info import SecurityAutomationRulesPageInfo
 from datadog_api_client.v2.model.security_entity_config_risks import SecurityEntityConfigRisks
+from datadog_api_client.v2.model.security_entity_identity_attributes import SecurityEntityIdentityAttributes
 from datadog_api_client.v2.model.security_entity_metadata import SecurityEntityMetadata
 from datadog_api_client.v2.model.security_entity_risk_score import SecurityEntityRiskScore
 from datadog_api_client.v2.model.security_entity_risk_score_attributes import SecurityEntityRiskScoreAttributes
@@ -23480,6 +23481,7 @@ __all__ = [
     "SecurityAutomationRulesMeta",
     "SecurityAutomationRulesPageInfo",
     "SecurityEntityConfigRisks",
+    "SecurityEntityIdentityAttributes",
     "SecurityEntityMetadata",
     "SecurityEntityRiskScore",
     "SecurityEntityRiskScoreAttributes",
