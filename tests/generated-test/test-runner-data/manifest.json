@@ -8725,6 +8725,13 @@
     {
       "feature": "Metrics",
       "feature_file": "../../v2/features/metrics.feature",
+      "file": "v2/metrics/scalar-query-with-grouped-row-count-metadata-returns-ok-response.json",
+      "scenario": "Scalar query with grouped row count metadata returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Metrics",
+      "feature_file": "../../v2/features/metrics.feature",
       "file": "v2/metrics/submit-metrics-returns-payload-accepted-response.json",
       "scenario": "Submit metrics returns \"Payload accepted\" response",
       "version": "v2"
