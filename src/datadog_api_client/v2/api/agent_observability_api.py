@@ -16,9 +16,6 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
-from datadog_api_client.v2.model.llm_obs_custom_eval_config_list_response import LLMObsCustomEvalConfigListResponse
-from datadog_api_client.v2.model.llm_obs_custom_eval_config_response import LLMObsCustomEvalConfigResponse
-from datadog_api_client.v2.model.llm_obs_custom_eval_config_update_request import LLMObsCustomEvalConfigUpdateRequest
 from datadog_api_client.v2.model.llm_obs_annotated_interactions_by_trace_response import (
     LLMObsAnnotatedInteractionsByTraceResponse,
 )
@@ -48,6 +45,9 @@ from datadog_api_client.v2.model.llm_obs_annotation_queue_label_schema_response 
 from datadog_api_client.v2.model.llm_obs_annotation_queue_label_schema_update_request import (
     LLMObsAnnotationQueueLabelSchemaUpdateRequest,
 )
+from datadog_api_client.v2.model.llm_obs_custom_eval_config_list_response import LLMObsCustomEvalConfigListResponse
+from datadog_api_client.v2.model.llm_obs_custom_eval_config_response import LLMObsCustomEvalConfigResponse
+from datadog_api_client.v2.model.llm_obs_custom_eval_config_update_request import LLMObsCustomEvalConfigUpdateRequest
 from datadog_api_client.v2.model.llm_obs_experimentation_analytics_response import (
     LLMObsExperimentationAnalyticsResponse,
 )
@@ -543,7 +543,7 @@ class AgentObservabilityApi:
             settings={
                 "response_type": None,
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}",
+                "endpoint_path": "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}",
                 "operation_id": "delete_llm_obs_custom_eval_config",
                 "http_method": "DELETE",
                 "version": "v2",
@@ -883,7 +883,7 @@ class AgentObservabilityApi:
             settings={
                 "response_type": (LLMObsCustomEvalConfigResponse,),
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}",
+                "endpoint_path": "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}",
                 "operation_id": "get_llm_obs_custom_eval_config",
                 "http_method": "GET",
                 "version": "v2",
@@ -1062,7 +1062,7 @@ class AgentObservabilityApi:
             settings={
                 "response_type": (LLMObsCustomEvalConfigListResponse,),
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/unstable/llm-obs/config/evaluators/custom",
+                "endpoint_path": "/api/v2/llm-obs/v1/evaluators/custom",
                 "operation_id": "list_llm_obs_custom_eval_configs",
                 "http_method": "GET",
                 "version": "v2",
@@ -1935,7 +1935,7 @@ class AgentObservabilityApi:
             settings={
                 "response_type": None,
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}",
+                "endpoint_path": "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}",
                 "operation_id": "update_llm_obs_custom_eval_config",
                 "http_method": "PUT",
                 "version": "v2",

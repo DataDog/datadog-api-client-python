@@ -216,8 +216,7 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create or update a custom evaluator configuration returns "Bad Request" response
-    Given operation "UpdateLLMObsCustomEvalConfig" enabled
-    And new "UpdateLLMObsCustomEvalConfig" request
+    Given new "UpdateLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"category": "Custom", "eval_name": "my-custom-evaluator", "llm_judge_config": {"assessment_criteria": {"max_threshold": 1.0, "min_threshold": 0.7, "pass_values": ["pass", "yes"], "pass_when": true}, "context_query": "@input.context", "inference_params": {"frequency_penalty": 0.0, "max_tokens": 1024, "presence_penalty": 0.0, "temperature": 0.7, "top_k": 50, "top_p": 1.0}, "last_used_library_prompt_template_name": "sentiment-analysis-v1", "modified_library_prompt_template": false, "output_schema": null, "parsing_type": "structured_output", "prompt_template": [{"content": "Rate the quality of the following response:", "contents": [{"type": "text", "value": {"text": "What is the sentiment of this review?", "tool_call": {"arguments": "{\"location\": \"San Francisco\"}", "id": "call_abc123", "name": "get_weather", "type": "function"}, "tool_call_result": {"name": "get_weather", "result": "sunny, 72F", "tool_id": "call_abc123", "type": "function"}}}], "role": "user"}], "target_query": "@output.value", "user_specified_json_post_processing_function": null}, "llm_provider": {"bedrock": {"inference_profile": "arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc123", "region": "us-east-1"}, "integration_account_id": "my-account-id", "integration_provider": "openai", "model_name": "gpt-4o", "vertex_ai": {"location": "us-central1", "project": "my-gcp-project"}}, "target": {"application_name": "my-llm-app", "enabled": true, "eval_scope": "span", "experiment_project_ids": [], "filter": "@service:my-service", "root_spans_only": true, "sampling_percentage": 50.0}}, "id": "my-custom-evaluator", "type": "evaluator_config"}}
     When the request is sent
@@ -225,8 +224,7 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create or update a custom evaluator configuration returns "Not Found" response
-    Given operation "UpdateLLMObsCustomEvalConfig" enabled
-    And new "UpdateLLMObsCustomEvalConfig" request
+    Given new "UpdateLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"category": "Custom", "eval_name": "my-custom-evaluator", "llm_judge_config": {"assessment_criteria": {"max_threshold": 1.0, "min_threshold": 0.7, "pass_values": ["pass", "yes"], "pass_when": true}, "context_query": "@input.context", "inference_params": {"frequency_penalty": 0.0, "max_tokens": 1024, "presence_penalty": 0.0, "temperature": 0.7, "top_k": 50, "top_p": 1.0}, "last_used_library_prompt_template_name": "sentiment-analysis-v1", "modified_library_prompt_template": false, "output_schema": null, "parsing_type": "structured_output", "prompt_template": [{"content": "Rate the quality of the following response:", "contents": [{"type": "text", "value": {"text": "What is the sentiment of this review?", "tool_call": {"arguments": "{\"location\": \"San Francisco\"}", "id": "call_abc123", "name": "get_weather", "type": "function"}, "tool_call_result": {"name": "get_weather", "result": "sunny, 72F", "tool_id": "call_abc123", "type": "function"}}}], "role": "user"}], "target_query": "@output.value", "user_specified_json_post_processing_function": null}, "llm_provider": {"bedrock": {"inference_profile": "arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc123", "region": "us-east-1"}, "integration_account_id": "my-account-id", "integration_provider": "openai", "model_name": "gpt-4o", "vertex_ai": {"location": "us-central1", "project": "my-gcp-project"}}, "target": {"application_name": "my-llm-app", "enabled": true, "eval_scope": "span", "experiment_project_ids": [], "filter": "@service:my-service", "root_spans_only": true, "sampling_percentage": 50.0}}, "id": "my-custom-evaluator", "type": "evaluator_config"}}
     When the request is sent
@@ -234,8 +232,7 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create or update a custom evaluator configuration returns "OK" response
-    Given operation "UpdateLLMObsCustomEvalConfig" enabled
-    And new "UpdateLLMObsCustomEvalConfig" request
+    Given new "UpdateLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"category": "Custom", "eval_name": "my-custom-evaluator", "llm_judge_config": {"assessment_criteria": {"max_threshold": 1.0, "min_threshold": 0.7, "pass_values": ["pass", "yes"], "pass_when": true}, "context_query": "@input.context", "inference_params": {"frequency_penalty": 0.0, "max_tokens": 1024, "presence_penalty": 0.0, "temperature": 0.7, "top_k": 50, "top_p": 1.0}, "last_used_library_prompt_template_name": "sentiment-analysis-v1", "modified_library_prompt_template": false, "output_schema": null, "parsing_type": "structured_output", "prompt_template": [{"content": "Rate the quality of the following response:", "contents": [{"type": "text", "value": {"text": "What is the sentiment of this review?", "tool_call": {"arguments": "{\"location\": \"San Francisco\"}", "id": "call_abc123", "name": "get_weather", "type": "function"}, "tool_call_result": {"name": "get_weather", "result": "sunny, 72F", "tool_id": "call_abc123", "type": "function"}}}], "role": "user"}], "target_query": "@output.value", "user_specified_json_post_processing_function": null}, "llm_provider": {"bedrock": {"inference_profile": "arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc123", "region": "us-east-1"}, "integration_account_id": "my-account-id", "integration_provider": "openai", "model_name": "gpt-4o", "vertex_ai": {"location": "us-central1", "project": "my-gcp-project"}}, "target": {"application_name": "my-llm-app", "enabled": true, "eval_scope": "span", "experiment_project_ids": [], "filter": "@service:my-service", "root_spans_only": true, "sampling_percentage": 50.0}}, "id": "my-custom-evaluator", "type": "evaluator_config"}}
     When the request is sent
@@ -243,8 +240,7 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create or update a custom evaluator configuration returns "Unprocessable Entity" response
-    Given operation "UpdateLLMObsCustomEvalConfig" enabled
-    And new "UpdateLLMObsCustomEvalConfig" request
+    Given new "UpdateLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"category": "Custom", "eval_name": "my-custom-evaluator", "llm_judge_config": {"assessment_criteria": {"max_threshold": 1.0, "min_threshold": 0.7, "pass_values": ["pass", "yes"], "pass_when": true}, "context_query": "@input.context", "inference_params": {"frequency_penalty": 0.0, "max_tokens": 1024, "presence_penalty": 0.0, "temperature": 0.7, "top_k": 50, "top_p": 1.0}, "last_used_library_prompt_template_name": "sentiment-analysis-v1", "modified_library_prompt_template": false, "output_schema": null, "parsing_type": "structured_output", "prompt_template": [{"content": "Rate the quality of the following response:", "contents": [{"type": "text", "value": {"text": "What is the sentiment of this review?", "tool_call": {"arguments": "{\"location\": \"San Francisco\"}", "id": "call_abc123", "name": "get_weather", "type": "function"}, "tool_call_result": {"name": "get_weather", "result": "sunny, 72F", "tool_id": "call_abc123", "type": "function"}}}], "role": "user"}], "target_query": "@output.value", "user_specified_json_post_processing_function": null}, "llm_provider": {"bedrock": {"inference_profile": "arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc123", "region": "us-east-1"}, "integration_account_id": "my-account-id", "integration_provider": "openai", "model_name": "gpt-4o", "vertex_ai": {"location": "us-central1", "project": "my-gcp-project"}}, "target": {"application_name": "my-llm-app", "enabled": true, "eval_scope": "span", "experiment_project_ids": [], "filter": "@service:my-service", "root_spans_only": true, "sampling_percentage": 50.0}}, "id": "my-custom-evaluator", "type": "evaluator_config"}}
     When the request is sent
@@ -311,24 +307,21 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Delete a custom evaluator configuration returns "Bad Request" response
-    Given operation "DeleteLLMObsCustomEvalConfig" enabled
-    And new "DeleteLLMObsCustomEvalConfig" request
+    Given new "DeleteLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Delete a custom evaluator configuration returns "No Content" response
-    Given operation "DeleteLLMObsCustomEvalConfig" enabled
-    And new "DeleteLLMObsCustomEvalConfig" request
+    Given new "DeleteLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Delete a custom evaluator configuration returns "Not Found" response
-    Given operation "DeleteLLMObsCustomEvalConfig" enabled
-    And new "DeleteLLMObsCustomEvalConfig" request
+    Given new "DeleteLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
@@ -480,24 +473,21 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Get a custom evaluator configuration returns "Bad Request" response
-    Given operation "GetLLMObsCustomEvalConfig" enabled
-    And new "GetLLMObsCustomEvalConfig" request
+    Given new "GetLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Get a custom evaluator configuration returns "Not Found" response
-    Given operation "GetLLMObsCustomEvalConfig" enabled
-    And new "GetLLMObsCustomEvalConfig" request
+    Given new "GetLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Get a custom evaluator configuration returns "OK" response
-    Given operation "GetLLMObsCustomEvalConfig" enabled
-    And new "GetLLMObsCustomEvalConfig" request
+    Given new "GetLLMObsCustomEvalConfig" request
     And request contains "eval_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
@@ -857,8 +847,7 @@ Feature: Agent Observability
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: List custom evaluator configurations returns "OK" response
-    Given operation "ListLLMObsCustomEvalConfigs" enabled
-    And new "ListLLMObsCustomEvalConfigs" request
+    Given new "ListLLMObsCustomEvalConfigs" request
     When the request is sent
     Then the response status is 200 OK
 
