@@ -2253,5 +2253,17 @@
     ],
     "step": "there is a valid \"workflow\" in the system",
     "tag": "Workflow Automation"
+  },
+  {
+    "key": "situational_knowledge",
+    "operationId": "CreateSecurityAgentSituationalKnowledge",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"situational_knowledge\",\n    \"attributes\": {\n      \"title\": \"{{ unique }}\",\n      \"content\": \"Nightly backups run from 01:00 to 03:00 UTC and cause high S3 read volume. {{ unique }}\",\n      \"tags\": [\"service:backup\"],\n      \"status\": \"disabled\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"situational_knowledge\" in the system",
+    "tag": "Bits Security Analyst"
   }
 ]
