@@ -7,6 +7,9 @@ from typing import Any, Dict
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
+from datadog_api_client.model_utils import (
+    UUID,
+)
 from datadog_api_client.v2.model.rum_retention_quota_scope_type import RUMRetentionQuotaScopeType
 from datadog_api_client.v2.model.rum_retention_quota_config_response import RUMRetentionQuotaConfigResponse
 from datadog_api_client.v2.model.rum_retention_quota_config_update_request import RUMRetentionQuotaConfigUpdateRequest
@@ -40,7 +43,7 @@ class RUMRetentionQuotasApi:
                 },
                 "scope_id": {
                     "required": True,
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "scope_id",
                     "location": "path",
                 },
@@ -69,7 +72,7 @@ class RUMRetentionQuotasApi:
                 },
                 "scope_id": {
                     "required": True,
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "scope_id",
                     "location": "path",
                 },
@@ -98,7 +101,7 @@ class RUMRetentionQuotasApi:
                 },
                 "scope_id": {
                     "required": True,
-                    "openapi_types": (str,),
+                    "openapi_types": (UUID,),
                     "attribute": "scope_id",
                     "location": "path",
                 },
@@ -115,7 +118,7 @@ class RUMRetentionQuotasApi:
     def delete_rum_quota_config(
         self,
         scope_type: RUMRetentionQuotaScopeType,
-        scope_id: str,
+        scope_id: UUID,
     ) -> None:
         """Delete a RUM retention quota configuration.
 
@@ -126,7 +129,7 @@ class RUMRetentionQuotasApi:
         :type scope_type: RUMRetentionQuotaScopeType
         :param scope_id: The identifier of the scope the retention quota configuration applies to.
             For the ``application`` scope, this is the RUM application ID.
-        :type scope_id: str
+        :type scope_id: UUID
         :rtype: None
         """
         kwargs: Dict[str, Any] = {}
@@ -139,7 +142,7 @@ class RUMRetentionQuotasApi:
     def get_rum_quota_config(
         self,
         scope_type: RUMRetentionQuotaScopeType,
-        scope_id: str,
+        scope_id: UUID,
     ) -> RUMRetentionQuotaConfigResponse:
         """Get a RUM retention quota configuration.
 
@@ -150,7 +153,7 @@ class RUMRetentionQuotasApi:
         :type scope_type: RUMRetentionQuotaScopeType
         :param scope_id: The identifier of the scope the retention quota configuration applies to.
             For the ``application`` scope, this is the RUM application ID.
-        :type scope_id: str
+        :type scope_id: UUID
         :rtype: RUMRetentionQuotaConfigResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -163,7 +166,7 @@ class RUMRetentionQuotasApi:
     def upsert_rum_quota_config(
         self,
         scope_type: RUMRetentionQuotaScopeType,
-        scope_id: str,
+        scope_id: UUID,
         body: RUMRetentionQuotaConfigUpdateRequest,
     ) -> RUMRetentionQuotaConfigResponse:
         """Create or update a RUM retention quota config.
@@ -176,7 +179,7 @@ class RUMRetentionQuotasApi:
         :type scope_type: RUMRetentionQuotaScopeType
         :param scope_id: The identifier of the scope the retention quota configuration applies to.
             For the ``application`` scope, this is the RUM application ID.
-        :type scope_id: str
+        :type scope_id: UUID
         :param body: The definition of the RUM retention quota configuration to create or update.
         :type body: RUMRetentionQuotaConfigUpdateRequest
         :rtype: RUMRetentionQuotaConfigResponse

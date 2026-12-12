@@ -511,6 +511,11 @@
       "version": "v2"
     },
     {
+      "feature": "RUM Retention Quotas",
+      "file": "v2/rum-retention-quotas.json",
+      "version": "v2"
+    },
+    {
       "feature": "RUM Teams Ownership",
       "file": "v2/rum-teams-ownership.json",
       "version": "v2"

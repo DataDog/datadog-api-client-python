@@ -2192,6 +2192,7 @@ components:
       required: true
       schema:
         example: cd73a516-a481-4af5-8352-9b577465c77b
+        format: uuid
         type: string
     RUMRetentionQuotaScopeTypeParameter:
       description: |-
@@ -127654,6 +127655,7 @@ components:
         id:
           description: The identifier of the scope the retention quota configuration applies to.
           example: cd73a516-a481-4af5-8352-9b577465c77b
+          format: uuid
           type: string
         type:
           $ref: "#/components/schemas/RUMRetentionQuotaConfigType"
@@ -127698,6 +127700,7 @@ components:
             The identifier of the scope the retention quota configuration applies to.
             Must match `scope_id` in the path.
           example: cd73a516-a481-4af5-8352-9b577465c77b
+          format: uuid
           type: string
         type:
           $ref: "#/components/schemas/RUMRetentionQuotaConfigType"

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    UUID,
 )
 
 
@@ -28,7 +29,7 @@ class RUMRetentionQuotaConfigUpdateData(ModelNormal):
 
         return {
             "attributes": (RUMRetentionQuotaConfigUpdateAttributes,),
-            "id": (str,),
+            "id": (UUID,),
             "type": (RUMRetentionQuotaConfigType,),
         }
 
@@ -39,7 +40,11 @@ class RUMRetentionQuotaConfigUpdateData(ModelNormal):
     }
 
     def __init__(
-        self_, attributes: RUMRetentionQuotaConfigUpdateAttributes, id: str, type: RUMRetentionQuotaConfigType, **kwargs
+        self_,
+        attributes: RUMRetentionQuotaConfigUpdateAttributes,
+        id: UUID,
+        type: RUMRetentionQuotaConfigType,
+        **kwargs,
     ):
         """
         The RUM retention quota configuration to create or update.
@@ -49,7 +54,7 @@ class RUMRetentionQuotaConfigUpdateData(ModelNormal):
 
         :param id: The identifier of the scope the retention quota configuration applies to.
             Must match ``scope_id`` in the path.
-        :type id: str
+        :type id: UUID
 
         :param type: The type of the resource, always ``rum_quota_config``.
         :type type: RUMRetentionQuotaConfigType
