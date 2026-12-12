@@ -105,6 +105,60 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
+  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  Scenario: Create a procedural knowledge entry returns "Bad Request" response
+    Given operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And new "CreateSecurityAgentProceduralKnowledge" request
+    And body with value {"data": {"type": "procedural_knowledge", "attributes": {"name": "", "content": "1. Check the user's recent VPN logins.", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a procedural knowledge entry returns "Conflict" response
+    Given operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "CreateSecurityAgentProceduralKnowledge" request
+    And body with value {"data": {"type": "procedural_knowledge", "attributes": {"name": "{{ procedural_knowledge.data.attributes.name }}", "content": "1. Check the user's recent VPN logins.", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a procedural knowledge entry returns "Created" response
+    Given operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And new "CreateSecurityAgentProceduralKnowledge" request
+    And body with value {"data": {"type": "procedural_knowledge", "attributes": {"name": "{{ unique }}", "content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login. {{ unique }}", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.type" is equal to "procedural_knowledge"
+    And the response "data.attributes.name" is equal to "{{ unique }}"
+    And the response "data.attributes.version" is equal to 1
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a procedural knowledge entry returns "Bad Request" response
+    Given operation "DeleteSecurityAgentProceduralKnowledge" enabled
+    And new "DeleteSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter with value "not-a-uuid"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a procedural knowledge entry returns "No Content" response
+    Given operation "DeleteSecurityAgentProceduralKnowledge" enabled
+    And operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "DeleteSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "procedural_knowledge.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a procedural knowledge entry returns "Not Found" response
+    Given operation "DeleteSecurityAgentProceduralKnowledge" enabled
+    And new "DeleteSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
     Given operation "GetSecurityAgentInvestigation" enabled
@@ -129,6 +183,34 @@ Feature: Bits Security Analyst
     And request contains "investigation_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a procedural knowledge entry returns "Bad Request" response
+    Given operation "GetSecurityAgentProceduralKnowledge" enabled
+    And new "GetSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter with value "not-a-uuid"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a procedural knowledge entry returns "Not Found" response
+    Given operation "GetSecurityAgentProceduralKnowledge" enabled
+    And new "GetSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a procedural knowledge entry returns "OK" response
+    Given operation "GetSecurityAgentProceduralKnowledge" enabled
+    And operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "GetSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "procedural_knowledge.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "procedural_knowledge.data.id"
+    And the response "data.attributes.name" has the same value as "procedural_knowledge.data.attributes.name"
 
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Get the user outreach policy returns "Not Found" response
@@ -159,6 +241,26 @@ Feature: Bits Security Analyst
     Given operation "ListSecurityAgentInvestigations" enabled
     And new "ListSecurityAgentInvestigations" request
     And request contains "page[size]" parameter with value 1
+    When the request is sent
+    Then the response status is 200 OK
+
+  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  Scenario: List procedural knowledge returns "Bad Request" response
+    Given operation "ListSecurityAgentProceduralKnowledge" enabled
+    And new "ListSecurityAgentProceduralKnowledge" request
+    And request contains "page[size]" parameter with value 0
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  # Lists org-wide data; the list has no id filter.
+  @integration-only @skip @team:ddoghq/k9-bits-ai
+  Scenario: List procedural knowledge returns "OK" response
+    Given operation "ListSecurityAgentProceduralKnowledge" enabled
+    And operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "ListSecurityAgentProceduralKnowledge" request
+    And request contains "filter[status]" parameter with value "disabled"
+    And request contains "page[size]" parameter with value 50
     When the request is sent
     Then the response status is 200 OK
 
@@ -193,6 +295,59 @@ Feature: Bits Security Analyst
     And request contains "domain" parameter with value "acme.com"
     When the request is sent
     Then the response status is 200 OK
+
+  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Bad Request" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "procedural_knowledge.data.id"
+    And body with value {"data": {"id": "{{ procedural_knowledge.data.id }}", "type": "procedural_knowledge", "attributes": {"name": "", "content": "1. Check the user's recent VPN logins.", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Conflict" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f", "type": "procedural_knowledge", "attributes": {"name": "Impossible travel triage", "content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "tags": ["source:okta"], "status": "enabled"}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Not Found" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "procedural_knowledge", "attributes": {"name": "{{ unique }}", "content": "1. Check the user's recent VPN logins.", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "OK" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "procedural_knowledge.data.id"
+    And body with value {"data": {"id": "{{ procedural_knowledge.data.id }}", "type": "procedural_knowledge", "attributes": {"name": "{{ procedural_knowledge.data.attributes.name }}", "content": "1. Check the user's recent VPN logins.\n2. Check the device posture.\n3. Ask the user to confirm the login. {{ unique }}", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "procedural_knowledge.data.id"
+    And the response "data.attributes.version" is equal to 2
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a procedural knowledge entry returns "Unprocessable Entity" response
+    Given operation "UpdateSecurityAgentProceduralKnowledge" enabled
+    And operation "CreateSecurityAgentProceduralKnowledge" enabled
+    And there is a valid "procedural_knowledge" in the system
+    And new "UpdateSecurityAgentProceduralKnowledge" request
+    And request contains "knowledge_id" parameter from "procedural_knowledge.data.id"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "procedural_knowledge", "attributes": {"name": "{{ procedural_knowledge.data.attributes.name }}", "content": "1. Check the user's recent VPN logins.", "tags": ["source:okta"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Update outreach policy rules returns "Bad Request" response

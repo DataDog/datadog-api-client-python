@@ -12053,6 +12053,44 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_request_da
     SecurityAgentOutreachRulesUpdateRequestData,
 )
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_type import SecurityAgentOutreachRulesUpdateType
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_attributes import (
+    SecurityAgentProceduralKnowledgeAttributes,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_create_attributes import (
+    SecurityAgentProceduralKnowledgeCreateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_create_data import (
+    SecurityAgentProceduralKnowledgeCreateData,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_create_request import (
+    SecurityAgentProceduralKnowledgeCreateRequest,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_data import SecurityAgentProceduralKnowledgeData
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_list_meta import (
+    SecurityAgentProceduralKnowledgeListMeta,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_list_page import (
+    SecurityAgentProceduralKnowledgeListPage,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_list_response import (
+    SecurityAgentProceduralKnowledgeListResponse,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_response import (
+    SecurityAgentProceduralKnowledgeResponse,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_status import (
+    SecurityAgentProceduralKnowledgeStatus,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_type import SecurityAgentProceduralKnowledgeType
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_update_attributes import (
+    SecurityAgentProceduralKnowledgeUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_update_data import (
+    SecurityAgentProceduralKnowledgeUpdateData,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_update_request import (
+    SecurityAgentProceduralKnowledgeUpdateRequest,
+)
 from datadog_api_client.v2.model.security_automation_rules_links import SecurityAutomationRulesLinks
 from datadog_api_client.v2.model.security_automation_rules_meta import SecurityAutomationRulesMeta
 from datadog_api_client.v2.model.security_automation_rules_page_info import SecurityAutomationRulesPageInfo
@@ -23532,6 +23570,20 @@ __all__ = [
     "SecurityAgentOutreachRulesUpdateRequest",
     "SecurityAgentOutreachRulesUpdateRequestData",
     "SecurityAgentOutreachRulesUpdateType",
+    "SecurityAgentProceduralKnowledgeAttributes",
+    "SecurityAgentProceduralKnowledgeCreateAttributes",
+    "SecurityAgentProceduralKnowledgeCreateData",
+    "SecurityAgentProceduralKnowledgeCreateRequest",
+    "SecurityAgentProceduralKnowledgeData",
+    "SecurityAgentProceduralKnowledgeListMeta",
+    "SecurityAgentProceduralKnowledgeListPage",
+    "SecurityAgentProceduralKnowledgeListResponse",
+    "SecurityAgentProceduralKnowledgeResponse",
+    "SecurityAgentProceduralKnowledgeStatus",
+    "SecurityAgentProceduralKnowledgeType",
+    "SecurityAgentProceduralKnowledgeUpdateAttributes",
+    "SecurityAgentProceduralKnowledgeUpdateData",
+    "SecurityAgentProceduralKnowledgeUpdateRequest",
     "SecurityAutomationRulesLinks",
     "SecurityAutomationRulesMeta",
     "SecurityAutomationRulesPageInfo",

@@ -2633,6 +2633,44 @@ components:
       required: true
       schema:
         type: string
+    SecurityAgentProceduralKnowledgeFilterStatus:
+      description: Only return procedures with this status.
+      in: query
+      name: filter[status]
+      required: false
+      schema:
+        $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeStatus"
+    SecurityAgentProceduralKnowledgeID:
+      description: The ID of the procedure.
+      example: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+      in: path
+      name: knowledge_id
+      required: true
+      schema:
+        type: string
+    SecurityAgentProceduralKnowledgePageNumber:
+      description: Page number, starting at 1.
+      example: 1
+      in: query
+      name: page[number]
+      required: false
+      schema:
+        default: 1
+        format: int64
+        minimum: 1
+        type: integer
+    SecurityAgentProceduralKnowledgePageSize:
+      description: Number of procedures per page, at most 50. Larger values return `400`.
+      example: 10
+      in: query
+      name: page[size]
+      required: false
+      schema:
+        default: 10
+        format: int64
+        maximum: 50
+        minimum: 1
+        type: integer
     SecurityFilterID:
       description: The ID of the security filter.
       in: path
@@ -138738,6 +138776,256 @@ components:
       type: string
       x-enum-varnames:
         - OUTREACH_POLICY_RULES_UPDATE
+    SecurityAgentProceduralKnowledgeAttributes:
+      description: Attributes of a procedure, also called a playbook.
+      properties:
+        author_uuid:
+          description: The UUID of the user who saved this version.
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: string
+        content:
+          description: The steps Bits Security Analyst follows.
+          example: |-
+            1. Check the user's recent VPN logins.
+            2. Ask the user to confirm the login.
+          type: string
+        modified_at:
+          description: When this version was saved.
+          example: "2026-12-10T09:00:00Z"
+          format: date-time
+          type: string
+        name:
+          description: The name of the procedure, unique in the organization.
+          example: Impossible travel triage
+          type: string
+        status:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeStatus"
+        tags:
+          description: |-
+            The signal tags the procedure applies to, as `key:value` or `key:*`, in lowercase. Empty when the procedure
+            applies to every investigation.
+          example:
+            - source:okta
+          items:
+            type: string
+          type: array
+        version:
+          description: The version of the procedure, incremented by each change.
+          example: 1
+          format: int64
+          type: integer
+      required:
+        - name
+        - content
+        - tags
+        - status
+        - version
+        - author_uuid
+        - modified_at
+      type: object
+    SecurityAgentProceduralKnowledgeCreateAttributes:
+      description: Attributes of a procedure to create, also called a playbook.
+      properties:
+        content:
+          description: The steps Bits Security Analyst follows, at most 30000 characters. NUL characters return `400`.
+          example: |-
+            1. Check the user's recent VPN logins.
+            2. Ask the user to confirm the login.
+          maxLength: 30000
+          minLength: 1
+          type: string
+        name:
+          description: |-
+            The name of the procedure, at most 200 characters, unique in the organization. An empty name, or one with
+            leading or trailing whitespace, returns `400`.
+          example: Impossible travel triage
+          maxLength: 200
+          minLength: 1
+          type: string
+        status:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeStatus"
+        tags:
+          description: |-
+            The signal tags the procedure applies to, at most 20, each `key:value` or `key:*` of at most 60 characters.
+            Unlike situational tags, which are free-form and keep their case, procedure tags must be lowercase: a tag
+            with an uppercase letter returns `400`, including a non-ASCII one such as `É`, which the pattern does not
+            check. Tags with leading or trailing whitespace return `400`. Omit tags for a procedure that applies to
+            every investigation.
+          example:
+            - source:okta
+          items:
+            maxLength: 60
+            pattern: "^[^:A-Z]+:[^A-Z]+$"
+            type: string
+          maxItems: 20
+          type: array
+      required:
+        - name
+        - content
+        - status
+      type: object
+    SecurityAgentProceduralKnowledgeCreateData:
+      description: The procedure to create.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeCreateAttributes"
+        type:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeType"
+      required:
+        - type
+        - attributes
+      type: object
+    SecurityAgentProceduralKnowledgeCreateRequest:
+      description: Request to create a procedure.
+      properties:
+        data:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeCreateData"
+      required:
+        - data
+      type: object
+    SecurityAgentProceduralKnowledgeData:
+      description: A procedure, also called a playbook.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeAttributes"
+        id:
+          description: The ID of the procedure.
+          example: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+          type: string
+        type:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    SecurityAgentProceduralKnowledgeListMeta:
+      description: Metadata of a procedural knowledge list.
+      properties:
+        page:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeListPage"
+      required:
+        - page
+      type: object
+    SecurityAgentProceduralKnowledgeListPage:
+      description: Pagination information.
+      properties:
+        total_filtered_count:
+          description: The number of procedures that match the filters, across all pages.
+          example: 1
+          format: int64
+          type: integer
+      required:
+        - total_filtered_count
+      type: object
+    SecurityAgentProceduralKnowledgeListResponse:
+      description: Response containing one page of procedural knowledge.
+      properties:
+        data:
+          description: The procedures on this page.
+          items:
+            $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeData"
+          type: array
+        meta:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeListMeta"
+      required:
+        - data
+        - meta
+      type: object
+    SecurityAgentProceduralKnowledgeResponse:
+      description: Response containing a procedure.
+      properties:
+        data:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeData"
+      required:
+        - data
+      type: object
+    SecurityAgentProceduralKnowledgeStatus:
+      description: |-
+        The status of a procedure. Bits Security Analyst follows `enabled` procedures only. These operations only
+        ever return `enabled` or `disabled`: entries awaiting review in Datadog never appear in them.
+      enum:
+        - enabled
+        - disabled
+      example: enabled
+      type: string
+      x-enum-varnames:
+        - ENABLED
+        - DISABLED
+    SecurityAgentProceduralKnowledgeType:
+      default: procedural_knowledge
+      description: Type of the procedural knowledge resource.
+      enum:
+        - procedural_knowledge
+      example: procedural_knowledge
+      type: string
+      x-enum-varnames:
+        - PROCEDURAL_KNOWLEDGE
+    SecurityAgentProceduralKnowledgeUpdateAttributes:
+      description: Attributes that replace a procedure, also called a playbook.
+      properties:
+        content:
+          description: The steps Bits Security Analyst follows, at most 30000 characters. NUL characters return `400`.
+          example: |-
+            1. Check the user's recent VPN logins.
+            2. Ask the user to confirm the login.
+          maxLength: 30000
+          minLength: 1
+          type: string
+        name:
+          description: |-
+            The name of the procedure, at most 200 characters, unique in the organization. An empty name, or one with
+            leading or trailing whitespace, returns `400`.
+          example: Impossible travel triage
+          maxLength: 200
+          minLength: 1
+          type: string
+        status:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeStatus"
+        tags:
+          description: |-
+            The signal tags the procedure applies to, at most 20, each `key:value` or `key:*` of at most 60 characters.
+            Unlike situational tags, which are free-form and keep their case, procedure tags must be lowercase: a tag
+            with an uppercase letter returns `400`, including a non-ASCII one such as `É`, which the pattern does not
+            check. Tags with leading or trailing whitespace return `400`. Omit tags for a procedure that applies to
+            every investigation.
+          example:
+            - source:okta
+          items:
+            maxLength: 60
+            pattern: "^[^:A-Z]+:[^A-Z]+$"
+            type: string
+          maxItems: 20
+          type: array
+      required:
+        - name
+        - content
+        - status
+      type: object
+    SecurityAgentProceduralKnowledgeUpdateData:
+      description: The procedure to save.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeUpdateAttributes"
+        id:
+          description: The ID of the procedure. It must match the ID in the path. A request without it returns `400`.
+          example: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+          type: string
+        type:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    SecurityAgentProceduralKnowledgeUpdateRequest:
+      description: Request to replace a procedure.
+      properties:
+        data:
+          $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeUpdateData"
+      required:
+        - data
+      type: object
     SecurityAutomationRulesLinks:
       description: Pagination links for the list of automation rules.
       properties:
@@ -281147,6 +281435,378 @@ paths:
         - AuthZ:
             - bits_security_analyst_config_write
       summary: Update outreach policy rules
+      tags:
+        - Bits Security Analyst
+      "x-permission":
+        operator: OR
+        permissions:
+          - bits_security_analyst_config_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
+  /api/v2/security_monitoring/security_agent/procedural_knowledge:
+    get:
+      description: |-
+        List the organization's procedural knowledge: step-by-step procedures, also called playbooks, that Bits Security
+        Analyst follows in the investigations their tags match. Procedures are paginated, newest first. Deleted
+        procedures are not returned.
+      operationId: ListSecurityAgentProceduralKnowledge
+      parameters:
+        - $ref: "#/components/parameters/SecurityAgentProceduralKnowledgeFilterStatus"
+        - $ref: "#/components/parameters/SecurityAgentProceduralKnowledgePageNumber"
+        - $ref: "#/components/parameters/SecurityAgentProceduralKnowledgePageSize"
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  summary: One page of procedural knowledge
+                  value:
+                    data:
+                      - attributes:
+                          author_uuid: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                          content: |-
+                            1. Check the user's recent VPN logins.
+                            2. Check the device posture.
+                            3. Ask the user to confirm the login.
+                          modified_at: "2026-12-10T09:30:00Z"
+                          name: Impossible travel triage
+                          status: enabled
+                          tags:
+                            - source:okta
+                          version: 2
+                        id: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+                        type: procedural_knowledge
+                    meta:
+                      page:
+                        total_filtered_count: 1
+              schema:
+                $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeListResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - security_monitoring_signals_read
+      summary: List procedural knowledge
+      tags:
+        - Bits Security Analyst
+      "x-permission":
+        operator: OR
+        permissions:
+          - security_monitoring_signals_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
+    post:
+      description: |-
+        Create a procedure (also called a playbook). Returns `409` when another procedure has the same name, when
+        another entry in the organization already has this content ("An entry with this content already exists.",
+        including entries awaiting review in Datadog), or when the organization would have more than 5 enabled
+        procedures without tags.
+      operationId: CreateSecurityAgentProceduralKnowledge
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      content: |-
+                        1. Check the user's recent VPN logins.
+                        2. Ask the user to confirm the login.
+                      name: Impossible travel triage
+                      status: enabled
+                      tags:
+                        - source:okta
+                    type: procedural_knowledge
+            schema:
+              $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeCreateRequest"
+        description: The procedure to create.
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                default:
+                  summary: The created procedure
+                  value:
+                    data:
+                      attributes:
+                        author_uuid: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                        content: |-
+                          1. Check the user's recent VPN logins.
+                          2. Ask the user to confirm the login.
+                        modified_at: "2026-12-10T09:00:00Z"
+                        name: Impossible travel triage
+                        status: enabled
+                        tags:
+                          - source:okta
+                        version: 1
+                      id: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+                      type: procedural_knowledge
+              schema:
+                $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeResponse"
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Conflict
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - bits_security_analyst_config_write
+      summary: Create a procedural knowledge entry
+      tags:
+        - Bits Security Analyst
+      "x-permission":
+        operator: OR
+        permissions:
+          - bits_security_analyst_config_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
+  /api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}:
+    delete:
+      description: Delete a procedure (also called a playbook). Returns `404` for a procedure that is already deleted.
+      operationId: DeleteSecurityAgentProceduralKnowledge
+      parameters:
+        - $ref: "#/components/parameters/SecurityAgentProceduralKnowledgeID"
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - bits_security_analyst_config_write
+      summary: Delete a procedural knowledge entry
+      tags:
+        - Bits Security Analyst
+      "x-permission":
+        operator: OR
+        permissions:
+          - bits_security_analyst_config_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
+    get:
+      description: Get a procedure (also called a playbook) by its ID. Returns `404` for a deleted procedure.
+      operationId: GetSecurityAgentProceduralKnowledge
+      parameters:
+        - $ref: "#/components/parameters/SecurityAgentProceduralKnowledgeID"
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  summary: A procedure
+                  value:
+                    data:
+                      attributes:
+                        author_uuid: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                        content: |-
+                          1. Check the user's recent VPN logins.
+                          2. Check the device posture.
+                          3. Ask the user to confirm the login.
+                        modified_at: "2026-12-10T09:30:00Z"
+                        name: Impossible travel triage
+                        status: enabled
+                        tags:
+                          - source:okta
+                        version: 2
+                      id: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+                      type: procedural_knowledge
+              schema:
+                $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - security_monitoring_signals_read
+      summary: Get a procedural knowledge entry
+      tags:
+        - Bits Security Analyst
+      "x-permission":
+        operator: OR
+        permissions:
+          - security_monitoring_signals_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
+    put:
+      description: |-
+        Replace a procedure (also called a playbook). The request replaces the whole procedure: send `name`, `content`,
+        `status`, and the tags to keep, and omit `tags` to clear them. The procedure keeps its ID and gets a new version.
+        Returns `400` when the request body has no `id`, `422` when it does not match the ID in the path, and `409` when
+        another procedure has the new name, when another entry in the organization already has this content ("An entry
+        with this content already exists.", including entries awaiting review in Datadog), or when the organization
+        would have more than 5 enabled procedures without tags.
+      operationId: UpdateSecurityAgentProceduralKnowledge
+      parameters:
+        - $ref: "#/components/parameters/SecurityAgentProceduralKnowledgeID"
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      content: |-
+                        1. Check the user's recent VPN logins.
+                        2. Check the device posture.
+                        3. Ask the user to confirm the login.
+                      name: Impossible travel triage
+                      status: enabled
+                      tags:
+                        - source:okta
+                    id: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+                    type: procedural_knowledge
+            schema:
+              $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeUpdateRequest"
+        description: The new procedure.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  summary: The updated procedure
+                  value:
+                    data:
+                      attributes:
+                        author_uuid: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                        content: |-
+                          1. Check the user's recent VPN logins.
+                          2. Check the device posture.
+                          3. Ask the user to confirm the login.
+                        modified_at: "2026-12-10T09:30:00Z"
+                        name: Impossible travel triage
+                        status: enabled
+                        tags:
+                          - source:okta
+                        version: 2
+                      id: 5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f
+                      type: procedural_knowledge
+              schema:
+                $ref: "#/components/schemas/SecurityAgentProceduralKnowledgeResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Conflict
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unprocessable Entity
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - bits_security_analyst_config_write
+      summary: Update a procedural knowledge entry
       tags:
         - Bits Security Analyst
       "x-permission":
