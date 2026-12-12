@@ -375,7 +375,8 @@ class CSMThreatsApi:
         If ``policy_id`` is not set, the rule is added to the ``CWS_CUSTOM-canary`` policy. This policy is created if it does not exist yet.
         To add the rule to another policy, set ``policy_id`` to the ID of that policy, as returned by ``ListCSMThreatsAgentPolicies``.
 
-        This endpoint does not accept ``kill`` or ``network_filter`` actions, or ``blocking`` policies. A request that contains them returns a ``400`` error.
+        To add ``kill`` or ``network_filter`` actions, you need the ``security_monitoring_cws_agent_rules_actions`` permission.
+        Without it, a request that contains these actions returns a ``403`` error, even if the actions are disabled.
 
         :param body: The definition of the new agent rule
         :type body: CloudWorkloadSecurityAgentRuleCreateRequest
@@ -595,7 +596,8 @@ class CSMThreatsApi:
         The ``expression`` attribute is written in the Security Agent Expression Language (SECL).
         See `Agent expressions <https://docs.datadoghq.com/security/workload_protection/agent_expressions/>`_ for the syntax.
 
-        This endpoint does not accept ``kill`` or ``network_filter`` actions, or ``blocking`` policies. A request that contains them returns a ``400`` error.
+        To add ``kill`` or ``network_filter`` actions, you need the ``security_monitoring_cws_agent_rules_actions`` permission.
+        Without it, a request that contains these actions returns a ``403`` error, even if the actions are disabled.
 
         :param agent_rule_id: The ID of the Agent rule
         :type agent_rule_id: str
