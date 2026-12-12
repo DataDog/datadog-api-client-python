@@ -2959,6 +2959,19 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityAgentProceduralKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "operationId": "DeleteSecurityAgentProceduralKnowledge",
+      "parameters": [
+        {
+          "name": "knowledge_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {
@@ -4919,6 +4932,12 @@
   },
   "DeleteScorecardRule": {
     "tag": "Scorecards",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityAgentProceduralKnowledge": {
+    "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
     }
@@ -7334,6 +7353,12 @@
     }
   },
   "GetSecurityAgentOutreachPolicy": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityAgentProceduralKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -9755,6 +9780,12 @@
     }
   },
   "ListSecurityAgentInvestigations": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentProceduralKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -12503,6 +12534,12 @@
     }
   },
   "UpdateSecurityAgentOutreachPolicyRules": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentProceduralKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"

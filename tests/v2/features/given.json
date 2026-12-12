@@ -2253,5 +2253,17 @@
     ],
     "step": "there is a valid \"workflow\" in the system",
     "tag": "Workflow Automation"
+  },
+  {
+    "key": "procedural_knowledge",
+    "operationId": "CreateSecurityAgentProceduralKnowledge",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"procedural_knowledge\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"content\": \"1. Check the user's recent VPN logins.\\n2. Ask the user to confirm the login. {{ unique }}\",\n      \"tags\": [\"source:okta\"],\n      \"status\": \"disabled\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"procedural_knowledge\" in the system",
+    "tag": "Bits Security Analyst"
   }
 ]

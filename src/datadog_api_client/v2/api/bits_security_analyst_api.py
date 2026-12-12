@@ -32,6 +32,21 @@ from datadog_api_client.v2.model.security_agent_outreach_domain_add_request impo
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_request import (
     SecurityAgentOutreachRulesUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_list_response import (
+    SecurityAgentProceduralKnowledgeListResponse,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_status import (
+    SecurityAgentProceduralKnowledgeStatus,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_response import (
+    SecurityAgentProceduralKnowledgeResponse,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_create_request import (
+    SecurityAgentProceduralKnowledgeCreateRequest,
+)
+from datadog_api_client.v2.model.security_agent_procedural_knowledge_update_request import (
+    SecurityAgentProceduralKnowledgeUpdateRequest,
+)
 
 
 class BitsSecurityAnalystApi:
@@ -158,6 +173,49 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._create_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/procedural_knowledge",
+                "operation_id": "create_security_agent_procedural_knowledge",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentProceduralKnowledgeCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._delete_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}",
+                "operation_id": "delete_security_agent_procedural_knowledge",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_agent_investigation_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentInvestigationResponse,),
@@ -197,6 +255,29 @@ class BitsSecurityAnalystApi:
                 "version": "v2",
             },
             params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}",
+                "operation_id": "get_security_agent_procedural_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
             headers_map={
                 "accept": ["application/json"],
             },
@@ -302,6 +383,45 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._list_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/procedural_knowledge",
+                "operation_id": "list_security_agent_procedural_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_status": {
+                    "openapi_types": (SecurityAgentProceduralKnowledgeStatus,),
+                    "attribute": "filter[status]",
+                    "location": "query",
+                },
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 50,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._remove_security_agent_outreach_policy_domain_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentOutreachPolicyResponse,),
@@ -358,6 +478,32 @@ class BitsSecurityAnalystApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityAgentOutreachRulesUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_procedural_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentProceduralKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}",
+                "operation_id": "update_security_agent_procedural_knowledge",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentProceduralKnowledgeUpdateRequest,),
                     "location": "body",
                 },
             },
@@ -502,6 +648,43 @@ class BitsSecurityAnalystApi:
 
         return self._create_security_agent_investigation_endpoint.call_with_http_info(**kwargs)
 
+    def create_security_agent_procedural_knowledge(
+        self,
+        body: SecurityAgentProceduralKnowledgeCreateRequest,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Create a procedural knowledge entry.
+
+        Create a procedure (also called a playbook). Returns ``409`` when another procedure has the same name, when
+        another entry in the organization already has this content ("An entry with this content already exists.",
+        including entries awaiting review in Datadog), or when the organization would have more than 5 enabled
+        procedures without tags.
+
+        :param body: The procedure to create.
+        :type body: SecurityAgentProceduralKnowledgeCreateRequest
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def delete_security_agent_procedural_knowledge(
+        self,
+        knowledge_id: str,
+    ) -> None:
+        """Delete a procedural knowledge entry.
+
+        Delete a procedure (also called a playbook). Returns ``404`` for a procedure that is already deleted.
+
+        :param knowledge_id: The ID of the procedure.
+        :type knowledge_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._delete_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def get_security_agent_investigation(
         self,
         investigation_id: str,
@@ -544,6 +727,23 @@ class BitsSecurityAnalystApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_security_agent_outreach_policy_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_procedural_knowledge(
+        self,
+        knowledge_id: str,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Get a procedural knowledge entry.
+
+        Get a procedure (also called a playbook) by its ID. Returns ``404`` for a deleted procedure.
+
+        :param knowledge_id: The ID of the procedure.
+        :type knowledge_id: str
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._get_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -665,6 +865,39 @@ class BitsSecurityAnalystApi:
 
         return self._list_security_agent_investigations_endpoint.call_with_http_info(**kwargs)
 
+    def list_security_agent_procedural_knowledge(
+        self,
+        *,
+        filter_status: Union[SecurityAgentProceduralKnowledgeStatus, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> SecurityAgentProceduralKnowledgeListResponse:
+        """List procedural knowledge.
+
+        List the organization's procedural knowledge: step-by-step procedures, also called playbooks, that Bits Security
+        Analyst follows in the investigations their tags match. Procedures are paginated, newest first. Deleted
+        procedures are not returned.
+
+        :param filter_status: Only return procedures with this status.
+        :type filter_status: SecurityAgentProceduralKnowledgeStatus, optional
+        :param page_number: Page number, starting at 1.
+        :type page_number: int, optional
+        :param page_size: Number of procedures per page, at most 50. Larger values return ``400``.
+        :type page_size: int, optional
+        :rtype: SecurityAgentProceduralKnowledgeListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_status is not unset:
+            kwargs["filter_status"] = filter_status
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._list_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def remove_security_agent_outreach_policy_domain(
         self,
         domain: str,
@@ -719,3 +952,30 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_outreach_policy_rules_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_procedural_knowledge(
+        self,
+        knowledge_id: str,
+        body: SecurityAgentProceduralKnowledgeUpdateRequest,
+    ) -> SecurityAgentProceduralKnowledgeResponse:
+        """Update a procedural knowledge entry.
+
+        Replace a procedure (also called a playbook). The request replaces the whole procedure: send ``name`` , ``content`` ,
+        ``status`` , and the tags to keep, and omit ``tags`` to clear them. The procedure keeps its ID and gets a new version.
+        Returns ``400`` when the request body has no ``id`` , ``422`` when it does not match the ID in the path, and ``409`` when
+        another procedure has the new name, when another entry in the organization already has this content ("An entry
+        with this content already exists.", including entries awaiting review in Datadog), or when the organization
+        would have more than 5 enabled procedures without tags.
+
+        :param knowledge_id: The ID of the procedure.
+        :type knowledge_id: str
+        :param body: The new procedure.
+        :type body: SecurityAgentProceduralKnowledgeUpdateRequest
+        :rtype: SecurityAgentProceduralKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_procedural_knowledge_endpoint.call_with_http_info(**kwargs)
