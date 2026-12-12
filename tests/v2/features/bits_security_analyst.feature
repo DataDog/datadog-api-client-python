@@ -106,6 +106,60 @@ Feature: Bits Security Analyst
     Then the response status is 422 Unprocessable Entity
 
   @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a situational knowledge entry returns "Bad Request" response
+    Given operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And new "CreateSecurityAgentSituationalKnowledge" request
+    And body with value {"data": {"type": "situational_knowledge", "attributes": {"content": "Large S3 reads from role backup-runner are expected.", "expiration_time": "2020-01-01T00:00:00Z", "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a situational knowledge entry returns "Conflict" response
+    Given operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "CreateSecurityAgentSituationalKnowledge" request
+    And body with value {"data": {"type": "situational_knowledge", "attributes": {"title": "{{ unique }}", "content": "{{ situational_knowledge.data.attributes.content }}", "tags": ["service:backup"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Create a situational knowledge entry returns "Created" response
+    Given operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And new "CreateSecurityAgentSituationalKnowledge" request
+    And body with value {"data": {"type": "situational_knowledge", "attributes": {"title": "{{ unique }}", "content": "Large S3 reads from role backup-runner between 01:00 and 03:00 UTC are expected. {{ unique }}", "tags": ["service:backup"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.type" is equal to "situational_knowledge"
+    And the response "data.attributes.title" is equal to "{{ unique }}"
+    And the response "data.attributes.version" is equal to 1
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "Bad Request" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter with value "not-a-uuid"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "No Content" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "situational_knowledge.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete a situational knowledge entry returns "Not Found" response
+    Given operation "DeleteSecurityAgentSituationalKnowledge" enabled
+    And new "DeleteSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
     Given operation "GetSecurityAgentInvestigation" enabled
     And new "GetSecurityAgentInvestigation" request
@@ -129,6 +183,34 @@ Feature: Bits Security Analyst
     And request contains "investigation_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a situational knowledge entry returns "Bad Request" response
+    Given operation "GetSecurityAgentSituationalKnowledge" enabled
+    And new "GetSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter with value "not-a-uuid"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a situational knowledge entry returns "Not Found" response
+    Given operation "GetSecurityAgentSituationalKnowledge" enabled
+    And new "GetSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a situational knowledge entry returns "OK" response
+    Given operation "GetSecurityAgentSituationalKnowledge" enabled
+    And operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "GetSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "situational_knowledge.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "situational_knowledge.data.id"
+    And the response "data.attributes.title" has the same value as "situational_knowledge.data.attributes.title"
 
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Get the user outreach policy returns "Not Found" response
@@ -162,6 +244,27 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
 
+  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  Scenario: List situational knowledge returns "Bad Request" response
+    Given operation "ListSecurityAgentSituationalKnowledge" enabled
+    And new "ListSecurityAgentSituationalKnowledge" request
+    And request contains "page[size]" parameter with value 0
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: List situational knowledge returns "OK" response
+    Given operation "ListSecurityAgentSituationalKnowledge" enabled
+    And operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "ListSecurityAgentSituationalKnowledge" request
+    And request contains "filter[id]" parameter with value ["{{ situational_knowledge.data.id }}"]
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data" has length 1
+    And the response "data[0].id" has the same value as "situational_knowledge.data.id"
+    And the response "meta.page.total_filtered_count" is equal to 1
+
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Remove an allowed outreach domain returns "Bad Request" response
     Given operation "RemoveSecurityAgentOutreachPolicyDomain" enabled
@@ -193,6 +296,59 @@ Feature: Bits Security Analyst
     And request contains "domain" parameter with value "acme.com"
     When the request is sent
     Then the response status is 200 OK
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Bad Request" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "situational_knowledge.data.id"
+    And body with value {"data": {"id": "{{ situational_knowledge.data.id }}", "type": "situational_knowledge", "attributes": {"title": " Nightly backup job ", "content": "Large S3 reads from role backup-runner are expected.", "tags": ["service:backup"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Conflict" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "9b2c1f4e-6a7d-4e3b-8f21-0c5d9e8a7b61", "type": "situational_knowledge", "attributes": {"title": "Nightly backup job", "content": "Large S3 reads from role backup-runner between 01:00 and 03:00 UTC are expected.", "tags": ["service:backup"], "applicable_datasource": "cloudtrail", "expiration_time": "2027-06-30T00:00:00Z", "status": "enabled"}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Not Found" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "situational_knowledge", "attributes": {"content": "Large S3 reads from role backup-runner are expected.", "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "OK" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "situational_knowledge.data.id"
+    And body with value {"data": {"id": "{{ situational_knowledge.data.id }}", "type": "situational_knowledge", "attributes": {"title": "{{ unique }}", "content": "Large S3 reads from role backup-runner between 01:00 and 04:00 UTC are expected. {{ unique }}", "tags": ["service:backup"], "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "situational_knowledge.data.id"
+    And the response "data.attributes.version" is equal to 2
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a situational knowledge entry returns "Unprocessable Entity" response
+    Given operation "UpdateSecurityAgentSituationalKnowledge" enabled
+    And operation "CreateSecurityAgentSituationalKnowledge" enabled
+    And there is a valid "situational_knowledge" in the system
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "situational_knowledge.data.id"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "situational_knowledge", "attributes": {"content": "Large S3 reads from role backup-runner are expected.", "status": "disabled"}}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Update outreach policy rules returns "Bad Request" response
