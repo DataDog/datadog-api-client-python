@@ -7327,6 +7327,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentGlobalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityAgentInvestigation": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -12492,6 +12498,12 @@
   },
   "UpdateScorecardRule": {
     "tag": "Scorecards",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentGlobalKnowledge": {
+    "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
     }

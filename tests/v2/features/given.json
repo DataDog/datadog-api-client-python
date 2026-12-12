@@ -2253,5 +2253,17 @@
     ],
     "step": "there is a valid \"workflow\" in the system",
     "tag": "Workflow Automation"
+  },
+  {
+    "key": "global_knowledge",
+    "operationId": "UpdateSecurityAgentGlobalKnowledge",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"global_knowledge\",\n    \"attributes\": {\n      \"content\": \"Our security team is on call around the clock. {{ unique }}\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"global_knowledge\" in the system",
+    "tag": "Bits Security Analyst"
   }
 ]

@@ -11,6 +11,10 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
+from datadog_api_client.v2.model.security_agent_global_knowledge_response import SecurityAgentGlobalKnowledgeResponse
+from datadog_api_client.v2.model.security_agent_global_knowledge_update_request import (
+    SecurityAgentGlobalKnowledgeUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
 )
@@ -37,7 +41,8 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_request im
 class BitsSecurityAnalystApi:
     """
     Use the Bits Security Analyst endpoints to start investigations of your Cloud SIEM signals, find their
-    investigations, read an investigation's verdict and findings, and count investigations.
+    investigations, read an investigation's verdict and findings, and count investigations. Manage the
+    organization context Bits Security Analyst reads in every investigation.
     """
 
     def __init__(self, api_client=None):
@@ -155,6 +160,22 @@ class BitsSecurityAnalystApi:
                 },
             },
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._get_security_agent_global_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentGlobalKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/global_knowledge",
+                "operation_id": "get_security_agent_global_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
             api_client=api_client,
         )
 
@@ -322,6 +343,26 @@ class BitsSecurityAnalystApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._update_security_agent_global_knowledge_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentGlobalKnowledgeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/global_knowledge",
+                "operation_id": "update_security_agent_global_knowledge",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentGlobalKnowledgeUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -502,6 +543,20 @@ class BitsSecurityAnalystApi:
 
         return self._create_security_agent_investigation_endpoint.call_with_http_info(**kwargs)
 
+    def get_security_agent_global_knowledge(
+        self,
+    ) -> SecurityAgentGlobalKnowledgeResponse:
+        """Get the global knowledge.
+
+        Get the organization's global knowledge, shown as General Org Context in Datadog: one free-text document that
+        Bits Security Analyst reads in every investigation. An organization that never saved one gets ``version`` ``0`` and
+        empty ``content``.
+
+        :rtype: SecurityAgentGlobalKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._get_security_agent_global_knowledge_endpoint.call_with_http_info(**kwargs)
+
     def get_security_agent_investigation(
         self,
         investigation_id: str,
@@ -681,6 +736,26 @@ class BitsSecurityAnalystApi:
         kwargs["domain"] = domain
 
         return self._remove_security_agent_outreach_policy_domain_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_global_knowledge(
+        self,
+        body: SecurityAgentGlobalKnowledgeUpdateRequest,
+    ) -> SecurityAgentGlobalKnowledgeResponse:
+        """Update the global knowledge.
+
+        Replace the whole global knowledge document, shown as General Org Context in Datadog. To change part of it, get
+        it first and send the full new text. An empty ``content`` clears the document. Saving content equal to the current
+        content writes nothing and returns the current version. Returns ``409`` when the content matches any other org
+        context entry in the organization, including entries awaiting review in Datadog.
+
+        :param body: The new global knowledge.
+        :type body: SecurityAgentGlobalKnowledgeUpdateRequest
+        :rtype: SecurityAgentGlobalKnowledgeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._update_security_agent_global_knowledge_endpoint.call_with_http_info(**kwargs)
 
     def update_security_agent_outreach_mode(
         self,
