@@ -77609,18 +77609,6 @@ components:
         meta:
           $ref: "#/components/schemas/HourlyUsageMetadata"
       type: object
-    HourlyUsageType:
-      description: Usage type that is being measured.
-      enum:
-        - app_sec_host_count
-        - observability_pipelines_bytes_processed
-        - lambda_traced_invocations_count
-      example: observability_pipelines_bytes_processed
-      type: string
-      x-enum-varnames:
-        - APP_SEC_HOST_COUNT
-        - OBSERVABILITY_PIPELINES_BYTES_PROCESSSED
-        - LAMBDA_TRACED_INVOCATIONS_COUNT
     ID:
       description: The ID of a notification rule.
       example: aaa-bbb-ccc
@@ -169269,38 +169257,6 @@ components:
       required:
         - name
       type: object
-    UsageApplicationSecurityMonitoringResponse:
-      description: Application Security Monitoring usage response.
-      properties:
-        data:
-          description: Response containing Application Security Monitoring usage.
-          items:
-            $ref: "#/components/schemas/UsageDataObject"
-          type: array
-      type: object
-    UsageAttributesObject:
-      description: Usage attributes data.
-      properties:
-        org_name:
-          description: The organization name.
-          type: string
-        product_family:
-          description: The product for which usage is being reported.
-          type: string
-        public_id:
-          description: The organization public ID.
-          type: string
-        region:
-          description: The region of the Datadog instance that the organization belongs to.
-          type: string
-        timeseries:
-          description: List of usage data reported for each requested hour.
-          items:
-            $ref: "#/components/schemas/UsageTimeSeriesObject"
-          type: array
-        usage_type:
-          $ref: "#/components/schemas/HourlyUsageType"
-      type: object
     UsageAttributionTypesAttributes:
       description: List of usage attribution types.
       properties:
@@ -169337,35 +169293,6 @@ components:
       type: string
       x-enum-varnames:
         - USAGE_ATTRIBUTION_TYPES
-    UsageDataObject:
-      description: Usage data.
-      properties:
-        attributes:
-          $ref: "#/components/schemas/UsageAttributesObject"
-        id:
-          description: Unique ID of the response.
-          type: string
-        type:
-          $ref: "#/components/schemas/UsageTimeSeriesType"
-      type: object
-    UsageLambdaTracedInvocationsResponse:
-      description: Lambda Traced Invocations usage response.
-      properties:
-        data:
-          description: Response containing Lambda Traced Invocations usage.
-          items:
-            $ref: "#/components/schemas/UsageDataObject"
-          type: array
-      type: object
-    UsageObservabilityPipelinesResponse:
-      description: Observability Pipelines usage response.
-      properties:
-        data:
-          description: Response containing Observability Pipelines usage.
-          items:
-            $ref: "#/components/schemas/UsageDataObject"
-          type: array
-      type: object
     UsageQuotaBulkResultAttributes:
       description: Attributes of a usage quota bulk write result. On success, quota fields are present as applicable, and pending fields are present only when a change is scheduled. On failure, only `error` is present and the other fields are omitted.
       properties:
@@ -169712,19 +169639,6 @@ components:
       type: string
       x-enum-varnames:
         - USAGE_SUMMARY_AVAILABLE_FIELDS
-    UsageTimeSeriesObject:
-      description: Usage timeseries data.
-      properties:
-        timestamp:
-          description: Datetime in ISO-8601 format, UTC. The hour for the usage.
-          format: date-time
-          type: string
-        value:
-          description: Contains the number measured for the given usage_type during the hour.
-          format: int64
-          nullable: true
-          type: integer
-      type: object
     UsageTimeSeriesType:
       default: usage_timeseries
       description: Type of usage data.
@@ -297773,71 +297687,6 @@ paths:
       x-unstable: |-
         **Note**: This endpoint is in preview and is subject to change.
         If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
-  /api/v2/usage/application_security:
-    get:
-      deprecated: true
-      description: |-
-        Get hourly usage for application security .
-        **Note:** This endpoint has been deprecated. Hourly usage data for all products is now available in the [Get hourly usage by product family API](https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family)
-      operationId: GetUsageApplicationSecurityMonitoring
-      parameters:
-        - description: "Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage beginning at this hour."
-          in: query
-          name: start_hr
-          required: true
-          schema:
-            format: date-time
-            type: string
-        - description: |-
-            Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage ending
-            **before** this hour.
-          in: query
-          name: end_hr
-          required: false
-          schema:
-            format: date-time
-            type: string
-      responses:
-        "200":
-          content:
-            application/json;datetime-format=rfc3339:
-              examples:
-                default:
-                  value:
-                    data: []
-              schema:
-                $ref: "#/components/schemas/UsageApplicationSecurityMonitoringResponse"
-          description: OK
-        "400":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Bad Request
-        "403":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Forbidden - User is not authorized
-        "429":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Too many requests
-      security:
-        - apiKeyAuth: []
-          appKeyAuth: []
-        - AuthZ:
-            - usage_read
-      summary: Get hourly usage for application security
-      tags:
-        - Usage Metering
-      "x-permission":
-        operator: OR
-        permissions:
-          - usage_read
   /api/v2/usage/billing_dimension_mapping:
     get:
       description: |-
@@ -298277,71 +298126,6 @@ paths:
         operator: OR
         permissions:
           - usage_read
-  /api/v2/usage/lambda_traced_invocations:
-    get:
-      deprecated: true
-      description: |-
-        Get hourly usage for Lambda traced invocations.
-        **Note:** This endpoint has been deprecated.. Hourly usage data for all products is now available in the [Get hourly usage by product family API](https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family)
-      operationId: GetUsageLambdaTracedInvocations
-      parameters:
-        - description: "Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage beginning at this hour."
-          in: query
-          name: start_hr
-          required: true
-          schema:
-            format: date-time
-            type: string
-        - description: |-
-            Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage ending
-            **before** this hour.
-          in: query
-          name: end_hr
-          required: false
-          schema:
-            format: date-time
-            type: string
-      responses:
-        "200":
-          content:
-            application/json;datetime-format=rfc3339:
-              examples:
-                default:
-                  value:
-                    data: []
-              schema:
-                $ref: "#/components/schemas/UsageLambdaTracedInvocationsResponse"
-          description: OK
-        "400":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Bad Request
-        "403":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Forbidden - User is not authorized
-        "429":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Too many requests
-      security:
-        - apiKeyAuth: []
-          appKeyAuth: []
-        - AuthZ:
-            - usage_read
-      summary: Get hourly usage for Lambda traced invocations
-      tags:
-        - Usage Metering
-      "x-permission":
-        operator: OR
-        permissions:
-          - usage_read
   /api/v2/usage/monthly_resources:
     get:
       description: |-
@@ -298494,71 +298278,6 @@ paths:
         - AuthZ:
             - usage_read
       summary: Get monthly usage by resource
-      tags:
-        - Usage Metering
-      "x-permission":
-        operator: OR
-        permissions:
-          - usage_read
-  /api/v2/usage/observability_pipelines:
-    get:
-      deprecated: true
-      description: |-
-        Get hourly usage for observability pipelines.
-        **Note:** This endpoint has been deprecated. Hourly usage data for all products is now available in the [Get hourly usage by product family API](https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family)
-      operationId: GetUsageObservabilityPipelines
-      parameters:
-        - description: "Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage beginning at this hour."
-          in: query
-          name: start_hr
-          required: true
-          schema:
-            format: date-time
-            type: string
-        - description: |-
-            Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage ending
-            **before** this hour.
-          in: query
-          name: end_hr
-          required: false
-          schema:
-            format: date-time
-            type: string
-      responses:
-        "200":
-          content:
-            application/json;datetime-format=rfc3339:
-              examples:
-                default:
-                  value:
-                    data: []
-              schema:
-                $ref: "#/components/schemas/UsageObservabilityPipelinesResponse"
-          description: OK
-        "400":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Bad Request
-        "403":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/APIErrorResponse"
-          description: Forbidden - User is not authorized
-        "429":
-          content:
-            application/json;datetime-format=rfc3339:
-              schema:
-                $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Too many requests
-      security:
-        - apiKeyAuth: []
-          appKeyAuth: []
-        - AuthZ:
-            - usage_read
-      summary: Get hourly usage for observability pipelines
       tags:
         - Usage Metering
       "x-permission":
