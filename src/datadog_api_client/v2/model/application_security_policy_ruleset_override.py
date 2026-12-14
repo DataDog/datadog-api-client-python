@@ -32,7 +32,7 @@ class ApplicationSecurityPolicyRulesetOverride(ModelNormal):
         :param blocking: When blocking is enabled, the ruleset will block the traffic it matches.
         :type blocking: bool
 
-        :param enabled: When false, this ruleset will not match any traffic.
+        :param enabled: When false, this ruleset will not match any traffic. Responses always return ``true``.
         :type enabled: bool
 
         :param id: The identifier of the ruleset to override.

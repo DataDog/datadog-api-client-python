@@ -3550,6 +3550,20 @@
       "version": "v2"
     },
     {
+      "feature": "Application Security",
+      "feature_file": "../../v2/features/application_security.feature",
+      "file": "v2/application-security/create-a-waf-custom-rule-returns-not-found-response.json",
+      "scenario": "Create a WAF custom rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Application Security",
+      "feature_file": "../../v2/features/application_security.feature",
+      "file": "v2/application-security/update-a-waf-custom-rule-returns-not-found-response.json",
+      "scenario": "Update a WAF Custom Rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Audit",
       "feature_file": "../../v2/features/audit.feature",
       "file": "v2/audit/get-a-list-of-audit-logs-events-returns-ok-response.json",

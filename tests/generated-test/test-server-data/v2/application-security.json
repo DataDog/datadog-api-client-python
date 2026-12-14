@@ -84,6 +84,80 @@
     },
     {
       "feature": "Application Security",
+      "frozen_at": "2026-12-11T16:32:44.190Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "blocking": false,
+                    "conditions": [
+                      {
+                        "operator": "match_regex",
+                        "parameters": {
+                          "inputs": [
+                            {
+                              "address": "server.request.query",
+                              "key_path": [
+                                "id"
+                              ]
+                            }
+                          ],
+                          "regex": "badactor"
+                        }
+                      }
+                    ],
+                    "enabled": false,
+                    "name": "test",
+                    "path_glob": "/test",
+                    "policies": [
+                      {
+                        "blocking": false,
+                        "enabled": true,
+                        "policy_id": "unknown-waf-policy"
+                      }
+                    ],
+                    "scope": [
+                      {
+                        "env": "test",
+                        "service": "test"
+                      }
+                    ],
+                    "tags": {
+                      "category": "attack_attempt",
+                      "type": "test"
+                    }
+                  },
+                  "type": "custom_rule"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/remote_config/products/asm/waf/custom_rules",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Not Found\",\"code\":\"404\"}]}\n"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Create a WAF custom rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Application Security",
       "frozen_at": "2025-02-25T19:11:25.882Z",
       "interactions": [
         {
@@ -796,6 +870,80 @@
         }
       ],
       "scenario": "Update a WAF Custom Rule returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Application Security",
+      "frozen_at": "2026-12-11T16:32:44.888Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "blocking": false,
+                    "conditions": [
+                      {
+                        "operator": "match_regex",
+                        "parameters": {
+                          "inputs": [
+                            {
+                              "address": "server.request.query",
+                              "key_path": [
+                                "id"
+                              ]
+                            }
+                          ],
+                          "regex": "badactor"
+                        }
+                      }
+                    ],
+                    "enabled": false,
+                    "name": "test",
+                    "path_glob": "/test",
+                    "policies": [
+                      {
+                        "blocking": false,
+                        "enabled": true,
+                        "policy_id": "unknown-waf-policy"
+                      }
+                    ],
+                    "scope": [
+                      {
+                        "env": "test",
+                        "service": "test"
+                      }
+                    ],
+                    "tags": {
+                      "category": "attack_attempt",
+                      "type": "test"
+                    }
+                  },
+                  "type": "custom_rule"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "PUT",
+            "path": "/api/v2/remote_config/products/asm/waf/custom_rules/unknown-waf-custom-rule",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"title\":\"Not Found\",\"code\":\"404\"}]}\n"
+            },
+            "headers": {
+              "content-type": "application/json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Update a WAF Custom Rule returns \"Not Found\" response",
       "version": "v2"
     },
     {
