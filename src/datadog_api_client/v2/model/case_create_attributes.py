@@ -14,6 +14,7 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.case_object_attributes import CaseObjectAttributes
     from datadog_api_client.v2.model.custom_attribute_value import CustomAttributeValue
     from datadog_api_client.v2.model.case_insight import CaseInsight
     from datadog_api_client.v2.model.case_priority import CasePriority
@@ -28,11 +29,13 @@ class CaseCreateAttributes(ModelNormal):
 
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.case_object_attributes import CaseObjectAttributes
         from datadog_api_client.v2.model.custom_attribute_value import CustomAttributeValue
         from datadog_api_client.v2.model.case_insight import CaseInsight
         from datadog_api_client.v2.model.case_priority import CasePriority
 
         return {
+            "attributes": (CaseObjectAttributes,),
             "custom_attributes": ({str: (CustomAttributeValue,)},),
             "description": (str,),
             "insights": ([CaseInsight],),
@@ -43,6 +46,7 @@ class CaseCreateAttributes(ModelNormal):
         }
 
     attribute_map = {
+        "attributes": "attributes",
         "custom_attributes": "custom_attributes",
         "description": "description",
         "insights": "insights",
@@ -56,6 +60,7 @@ class CaseCreateAttributes(ModelNormal):
         self_,
         title: str,
         type_id: str,
+        attributes: Union[CaseObjectAttributes, UnsetType] = unset,
         custom_attributes: Union[Dict[str, CustomAttributeValue], UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
         insights: Union[List[CaseInsight], UnsetType] = unset,
@@ -65,6 +70,9 @@ class CaseCreateAttributes(ModelNormal):
     ):
         """
         Work item creation attributes
+
+        :param attributes: Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
+        :type attributes: CaseObjectAttributes, optional
 
         :param custom_attributes: Work item custom attributes
         :type custom_attributes: {str: (CustomAttributeValue,)}, optional
@@ -84,9 +92,11 @@ class CaseCreateAttributes(ModelNormal):
         :param title: Title
         :type title: str
 
-        :param type_id: Work item type UUID
+        :param type_id: Work item type UUID. Use the project's ``default_work_type_id`` (from the project endpoints) when there is no preference.
         :type type_id: str
         """
+        if attributes is not unset:
+            kwargs["attributes"] = attributes
         if custom_attributes is not unset:
             kwargs["custom_attributes"] = custom_attributes
         if description is not unset:

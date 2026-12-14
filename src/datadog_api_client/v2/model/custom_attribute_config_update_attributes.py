@@ -61,7 +61,7 @@ class CustomAttributeConfigUpdateAttributes(ModelNormal):
         :param map_from: An external field identifier to auto-populate this attribute from (used for integrations with external systems).
         :type map_from: str, optional
 
-        :param type: The data type of the custom attribute, which determines the allowed values and UI input control.
+        :param type: The data type of the custom attribute, which determines the allowed values and UI input control. ``USER`` attributes accept a single user UUID ( ``is_multi: false`` ).
         :type type: CustomAttributeType, optional
 
         :param type_data: Type-specific configuration for the custom attribute. For SELECT-type attributes, this contains the list of allowed options.
