@@ -648,12 +648,6 @@
       "type": "safe"
     }
   },
-  "GetDailyCustomReports": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetDashboard": {
     "tag": "Dashboards",
     "undo": {
@@ -714,18 +708,6 @@
       "type": "safe"
     }
   },
-  "GetIncidentManagement": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetIngestedSpans": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetLogsIndex": {
     "tag": "Logs Indexes",
     "undo": {
@@ -764,12 +746,6 @@
   },
   "GetMonitor": {
     "tag": "Monitors",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetMonthlyCustomReports": {
-    "tag": "Usage Metering",
     "undo": {
       "type": "safe"
     }
@@ -852,18 +828,6 @@
       "type": "safe"
     }
   },
-  "GetSpecifiedDailyCustomReports": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetSpecifiedMonthlyCustomReports": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetSyntheticsCIBatch": {
     "tag": "Synthetics",
     "undo": {
@@ -882,79 +846,7 @@
       "type": "safe"
     }
   },
-  "GetUsageAnalyzedLogs": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageAuditLogs": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetUsageBillableSummary": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageCIApp": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageCWS": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageCloudSecurityPostureManagement": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageDBM": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageFargate": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageHosts": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageIndexedSpans": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageInternetOfThings": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageLambda": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageLogs": {
     "tag": "Usage Metering",
     "undo": {
       "type": "safe"
@@ -966,85 +858,7 @@
       "type": "safe"
     }
   },
-  "GetUsageLogsByRetention": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageNetworkFlows": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageNetworkHosts": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageOnlineArchive": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageProfiling": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageRumSessions": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageRumUnits": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageSDS": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageSNMP": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetUsageSummary": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageSynthetics": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageSyntheticsAPI": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageSyntheticsBrowser": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageTimeseries": {
     "tag": "Usage Metering",
     "undo": {
       "type": "safe"

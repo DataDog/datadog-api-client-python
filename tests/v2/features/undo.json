@@ -7880,31 +7880,13 @@
       "type": "safe"
     }
   },
-  "GetUsageApplicationSecurityMonitoring": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetUsageAttributionTypes": {
     "tag": "Usage Metering",
     "undo": {
       "type": "safe"
     }
   },
-  "GetUsageLambdaTracedInvocations": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetUsageMonthlyResources": {
-    "tag": "Usage Metering",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetUsageObservabilityPipelines": {
     "tag": "Usage Metering",
     "undo": {
       "type": "safe"
