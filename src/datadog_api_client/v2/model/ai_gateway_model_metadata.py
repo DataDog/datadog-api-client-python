@@ -29,6 +29,7 @@ class AiGatewayModelMetadata(ModelNormal):
     validations = {
         "last_updated": {},
         "release_date": {},
+        "retirement_date": {},
     }
 
     @cached_property
@@ -58,6 +59,7 @@ class AiGatewayModelMetadata(ModelNormal):
             "reasoning": (AiGatewayModelReasoning,),
             "reference_pricing": ([AiGatewayModelReferencePrice],),
             "release_date": (str,),
+            "retirement_date": (str,),
             "source": (AiGatewayModelMetadataSource,),
             "status": (AiGatewayModelMetadataStatus,),
         }
@@ -77,6 +79,7 @@ class AiGatewayModelMetadata(ModelNormal):
         "reasoning": "reasoning",
         "reference_pricing": "reference_pricing",
         "release_date": "release_date",
+        "retirement_date": "retirement_date",
         "source": "source",
         "status": "status",
     }
@@ -99,6 +102,7 @@ class AiGatewayModelMetadata(ModelNormal):
         reasoning: Union[AiGatewayModelReasoning, UnsetType] = unset,
         reference_pricing: Union[List[AiGatewayModelReferencePrice], UnsetType] = unset,
         release_date: Union[str, UnsetType] = unset,
+        retirement_date: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -146,6 +150,9 @@ class AiGatewayModelMetadata(ModelNormal):
         :param release_date: Model release date.
         :type release_date: str, optional
 
+        :param retirement_date: Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+        :type retirement_date: str, optional
+
         :param source: Provenance for model metadata enrichment.
         :type source: AiGatewayModelMetadataSource
 
@@ -174,6 +181,8 @@ class AiGatewayModelMetadata(ModelNormal):
             kwargs["reference_pricing"] = reference_pricing
         if release_date is not unset:
             kwargs["release_date"] = release_date
+        if retirement_date is not unset:
+            kwargs["retirement_date"] = retirement_date
         super().__init__(kwargs)
 
         self_.capabilities = capabilities
