@@ -102,6 +102,7 @@ from datadog_api_client.v2.api.observability_pipelines_api import ObservabilityP
 from datadog_api_client.v2.api.okta_integration_api import OktaIntegrationApi
 from datadog_api_client.v2.api.on_call_api import OnCallApi
 from datadog_api_client.v2.api.on_call_paging_api import OnCallPagingApi
+from datadog_api_client.v2.api.open_ai_audit_logs_integration_api import OpenAIAuditLogsIntegrationApi
 from datadog_api_client.v2.api.open_ai_codex_integration_api import OpenAICodexIntegrationApi
 from datadog_api_client.v2.api.opsgenie_integration_api import OpsgenieIntegrationApi
 from datadog_api_client.v2.api.orchestration_api import OrchestrationApi
@@ -274,6 +275,7 @@ __all__ = [
     "OktaIntegrationApi",
     "OnCallApi",
     "OnCallPagingApi",
+    "OpenAIAuditLogsIntegrationApi",
     "OpenAICodexIntegrationApi",
     "OpsgenieIntegrationApi",
     "OrchestrationApi",

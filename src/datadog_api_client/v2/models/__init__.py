@@ -9827,6 +9827,69 @@ from datadog_api_client.v2.model.open_aiapi_key_api_token import OpenAIAPIKeyApi
 from datadog_api_client.v2.model.open_aiapi_key_type import OpenAIAPIKeyType
 from datadog_api_client.v2.model.open_aiapi_key_update import OpenAIAPIKeyUpdate
 from datadog_api_client.v2.model.open_aiapi_key_update_api_token import OpenAIAPIKeyUpdateApiToken
+from datadog_api_client.v2.model.open_ai_audit_logs_audit_logs_integration_dataflow_request import (
+    OpenAIAuditLogsAuditLogsIntegrationDataflowRequest,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_audit_logs_integration_dataflow_response import (
+    OpenAIAuditLogsAuditLogsIntegrationDataflowResponse,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_authentication_request import (
+    OpenAIAuditLogsIntegrationAccountAuthenticationRequest,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_authentication_response import (
+    OpenAIAuditLogsIntegrationAccountAuthenticationResponse,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_authentication_update import (
+    OpenAIAuditLogsIntegrationAccountAuthenticationUpdate,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_bearer_token_auth_request import (
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_bearer_token_auth_response import (
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_bearer_token_auth_type import (
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthType,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_bearer_token_auth_update import (
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_create_attributes import (
+    OpenAIAuditLogsIntegrationAccountCreateAttributes,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_create_data import (
+    OpenAIAuditLogsIntegrationAccountCreateData,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_create_request import (
+    OpenAIAuditLogsIntegrationAccountCreateRequest,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_response import (
+    OpenAIAuditLogsIntegrationAccountResponse,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_response_attributes import (
+    OpenAIAuditLogsIntegrationAccountResponseAttributes,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_response_data import (
+    OpenAIAuditLogsIntegrationAccountResponseData,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_update_attributes import (
+    OpenAIAuditLogsIntegrationAccountUpdateAttributes,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_update_data import (
+    OpenAIAuditLogsIntegrationAccountUpdateData,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_account_update_request import (
+    OpenAIAuditLogsIntegrationAccountUpdateRequest,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_accounts_response import (
+    OpenAIAuditLogsIntegrationAccountsResponse,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_dataflows_request import (
+    OpenAIAuditLogsIntegrationDataflowsRequest,
+)
+from datadog_api_client.v2.model.open_ai_audit_logs_integration_dataflows_response import (
+    OpenAIAuditLogsIntegrationDataflowsResponse,
+)
 from datadog_api_client.v2.model.open_ai_codex_dora_integration_dataflow_request import (
     OpenAICodexDoraIntegrationDataflowRequest,
 )
@@ -21914,6 +21977,27 @@ __all__ = [
     "OpenAIAPIKeyType",
     "OpenAIAPIKeyUpdate",
     "OpenAIAPIKeyUpdateApiToken",
+    "OpenAIAuditLogsAuditLogsIntegrationDataflowRequest",
+    "OpenAIAuditLogsAuditLogsIntegrationDataflowResponse",
+    "OpenAIAuditLogsIntegrationAccountAuthenticationRequest",
+    "OpenAIAuditLogsIntegrationAccountAuthenticationResponse",
+    "OpenAIAuditLogsIntegrationAccountAuthenticationUpdate",
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest",
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse",
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthType",
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate",
+    "OpenAIAuditLogsIntegrationAccountCreateAttributes",
+    "OpenAIAuditLogsIntegrationAccountCreateData",
+    "OpenAIAuditLogsIntegrationAccountCreateRequest",
+    "OpenAIAuditLogsIntegrationAccountResponse",
+    "OpenAIAuditLogsIntegrationAccountResponseAttributes",
+    "OpenAIAuditLogsIntegrationAccountResponseData",
+    "OpenAIAuditLogsIntegrationAccountUpdateAttributes",
+    "OpenAIAuditLogsIntegrationAccountUpdateData",
+    "OpenAIAuditLogsIntegrationAccountUpdateRequest",
+    "OpenAIAuditLogsIntegrationAccountsResponse",
+    "OpenAIAuditLogsIntegrationDataflowsRequest",
+    "OpenAIAuditLogsIntegrationDataflowsResponse",
     "OpenAICodexDoraIntegrationDataflowRequest",
     "OpenAICodexDoraIntegrationDataflowResponse",
     "OpenAICodexIntegrationAccountAuthenticationRequest",
