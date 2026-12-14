@@ -26,7 +26,7 @@ class IntegrationServiceNowAutoCreation(ModelNormal):
 
     def __init__(self_, enabled: Union[bool, UnsetType] = unset, **kwargs):
         """
-        Auto-creation settings for ServiceNow incidents from work items.
+        Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with ``ROUTE_TO_INTEGRATION`` instead.
 
         :param enabled: Whether automatic ServiceNow incident creation is enabled.
         :type enabled: bool, optional

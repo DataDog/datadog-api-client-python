@@ -3,29 +3,45 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
     unset,
     UnsetType,
+    UUID,
 )
+
+
+if TYPE_CHECKING:
+    from datadog_api_client.v2.model.automation_rule_action_integration_type import AutomationRuleActionIntegrationType
 
 
 class AutomationRuleActionData(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.automation_rule_action_integration_type import (
+            AutomationRuleActionIntegrationType,
+        )
+
         return {
             "agent_type": (str,),
             "assigned_agent_id": (str,),
             "handle": (str,),
+            "integration_type": (AutomationRuleActionIntegrationType,),
+            "template_id": (UUID,),
         }
 
     attribute_map = {
         "agent_type": "agent_type",
         "assigned_agent_id": "assigned_agent_id",
         "handle": "handle",
+        "integration_type": "integration_type",
+        "template_id": "template_id",
+    }
+    read_only_vars = {
+        "integration_type",
     }
 
     def __init__(
@@ -33,6 +49,8 @@ class AutomationRuleActionData(ModelNormal):
         agent_type: Union[str, UnsetType] = unset,
         assigned_agent_id: Union[str, UnsetType] = unset,
         handle: Union[str, UnsetType] = unset,
+        integration_type: Union[AutomationRuleActionIntegrationType, UnsetType] = unset,
+        template_id: Union[UUID, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -46,6 +64,12 @@ class AutomationRuleActionData(ModelNormal):
 
         :param handle: The handle of the Datadog workflow to execute. Required when the action type is ``EXECUTE_WORKFLOW``.
         :type handle: str, optional
+
+        :param integration_type: Target third-party integration type for a ``ROUTE_TO_INTEGRATION`` action. Derived server-side from the referenced integration template.
+        :type integration_type: AutomationRuleActionIntegrationType, optional
+
+        :param template_id: Identifier of the integration template to route matching work items to. Required when the action type is ``ROUTE_TO_INTEGRATION``.
+        :type template_id: UUID, optional
         """
         if agent_type is not unset:
             kwargs["agent_type"] = agent_type
@@ -53,4 +77,8 @@ class AutomationRuleActionData(ModelNormal):
             kwargs["assigned_agent_id"] = assigned_agent_id
         if handle is not unset:
             kwargs["handle"] = handle
+        if integration_type is not unset:
+            kwargs["integration_type"] = integration_type
+        if template_id is not unset:
+            kwargs["template_id"] = template_id
         super().__init__(kwargs)

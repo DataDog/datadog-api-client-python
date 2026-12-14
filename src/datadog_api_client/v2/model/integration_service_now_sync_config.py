@@ -43,7 +43,7 @@ class IntegrationServiceNowSyncConfig(ModelNormal):
         **kwargs,
     ):
         """
-        Synchronization configuration for ServiceNow integration.
+        Deprecated: Synchronization configuration for ServiceNow integration. Use ``template_id`` and integration templates instead.
 
         :param enabled: Whether ServiceNow synchronization is enabled.
         :type enabled: bool, optional

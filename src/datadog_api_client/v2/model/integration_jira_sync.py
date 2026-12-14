@@ -39,7 +39,7 @@ class IntegrationJiraSync(ModelNormal):
         **kwargs,
     ):
         """
-        Synchronization configuration for Jira integration.
+        Deprecated: Synchronization configuration for Jira integration. Use ``template_id`` and integration templates instead.
 
         :param enabled: Whether Jira field synchronization is enabled.
         :type enabled: bool, optional

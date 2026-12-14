@@ -82,7 +82,7 @@ class ProjectSettings(ModelNormal):
         :param integration_incident: Incident integration settings.
         :type integration_incident: IntegrationIncident, optional
 
-        :param integration_jira: Jira integration settings.
+        :param integration_jira: Jira integration settings. Use ``template_id`` and ``inbound_creation`` ; legacy sync fields are deprecated.
         :type integration_jira: IntegrationJira, optional
 
         :param integration_monitor: Monitor integration settings.
@@ -91,7 +91,7 @@ class ProjectSettings(ModelNormal):
         :param integration_on_call: On-Call integration settings.
         :type integration_on_call: IntegrationOnCall, optional
 
-        :param integration_service_now: ServiceNow integration settings.
+        :param integration_service_now: ServiceNow integration settings. Use ``template_id`` ; legacy sync fields are deprecated.
         :type integration_service_now: IntegrationServiceNow, optional
 
         :param notification: Project notification settings.

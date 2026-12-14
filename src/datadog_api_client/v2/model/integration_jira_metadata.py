@@ -36,7 +36,7 @@ class IntegrationJiraMetadata(ModelNormal):
         **kwargs,
     ):
         """
-        Metadata for connecting a Work Management project to a Jira project.
+        Deprecated: Metadata for connecting a Work Management project to a Jira project. Use ``template_id`` and integration templates instead.
 
         :param account_id: The Jira account identifier.
         :type account_id: str, optional

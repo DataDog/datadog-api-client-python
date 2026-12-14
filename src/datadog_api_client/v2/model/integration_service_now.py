@@ -30,6 +30,7 @@ class IntegrationServiceNow(ModelNormal):
             "enabled": (bool,),
             "instance_name": (str,),
             "sync_config": (IntegrationServiceNowSyncConfig,),
+            "template_id": (str,),
         }
 
     attribute_map = {
@@ -38,6 +39,7 @@ class IntegrationServiceNow(ModelNormal):
         "enabled": "enabled",
         "instance_name": "instance_name",
         "sync_config": "sync_config",
+        "template_id": "template_id",
     }
 
     def __init__(
@@ -47,25 +49,29 @@ class IntegrationServiceNow(ModelNormal):
         enabled: Union[bool, UnsetType] = unset,
         instance_name: Union[str, UnsetType] = unset,
         sync_config: Union[IntegrationServiceNowSyncConfig, UnsetType] = unset,
+        template_id: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
-        ServiceNow integration settings.
+        ServiceNow integration settings. Use ``template_id`` ; legacy sync fields are deprecated.
 
-        :param assignment_group: Assignment group.
+        :param assignment_group: Deprecated: Assignment group. Use ``template_id`` and integration templates instead. **Deprecated**.
         :type assignment_group: str, optional
 
-        :param auto_creation: Auto-creation settings for ServiceNow incidents from work items.
+        :param auto_creation: Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with ``ROUTE_TO_INTEGRATION`` instead. **Deprecated**.
         :type auto_creation: IntegrationServiceNowAutoCreation, optional
 
-        :param enabled: Whether ServiceNow integration is enabled.
+        :param enabled: Deprecated: Whether ServiceNow integration is enabled. Use ``template_id`` and integration templates instead. **Deprecated**.
         :type enabled: bool, optional
 
-        :param instance_name: ServiceNow instance name.
+        :param instance_name: Deprecated: ServiceNow instance name. Use ``template_id`` and integration templates instead. **Deprecated**.
         :type instance_name: str, optional
 
-        :param sync_config: Synchronization configuration for ServiceNow integration.
+        :param sync_config: Deprecated: Synchronization configuration for ServiceNow integration. Use ``template_id`` and integration templates instead. **Deprecated**.
         :type sync_config: IntegrationServiceNowSyncConfig, optional
+
+        :param template_id: Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+        :type template_id: str, optional
         """
         if assignment_group is not unset:
             kwargs["assignment_group"] = assignment_group
@@ -77,4 +83,6 @@ class IntegrationServiceNow(ModelNormal):
             kwargs["instance_name"] = instance_name
         if sync_config is not unset:
             kwargs["sync_config"] = sync_config
+        if template_id is not unset:
+            kwargs["template_id"] = template_id
         super().__init__(kwargs)

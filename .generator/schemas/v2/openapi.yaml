@@ -10991,6 +10991,11 @@ components:
           description: Model release date.
           pattern: '^\d{4}-\d{2}(-\d{2})?$'
           type: string
+        retirement_date:
+          description: Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+          example: "2027-03-31"
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          type: string
         source:
           $ref: "#/components/schemas/AiGatewayModelMetadataSource"
         status:
@@ -20750,17 +20755,40 @@ components:
           description: The handle of the Datadog workflow to execute. Required when the action type is `EXECUTE_WORKFLOW`.
           example: "workflow-handle-123"
           type: string
+        integration_type:
+          $ref: "#/components/schemas/AutomationRuleActionIntegrationType"
+        template_id:
+          description: Identifier of the integration template to route matching work items to. Required when the action type is `ROUTE_TO_INTEGRATION`.
+          format: uuid
+          type: string
       type: object
+    AutomationRuleActionIntegrationType:
+      description: >-
+        Target third-party integration type for a `ROUTE_TO_INTEGRATION` action. Derived server-side from the referenced integration template.
+      enum:
+        - JIRA
+        - SERVICENOW
+        - LINEAR
+      example: JIRA
+      readOnly: true
+      type: string
+      x-enum-varnames:
+        - JIRA
+        - SERVICENOW
+        - LINEAR
     AutomationRuleActionType:
-      description: The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item.
+      description: >-
+        The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item; `ROUTE_TO_INTEGRATION` routes the work item to a third-party ticket using an integration template.
       enum:
         - EXECUTE_WORKFLOW
         - ASSIGN_AGENT
+        - ROUTE_TO_INTEGRATION
       example: EXECUTE_WORKFLOW
       type: string
       x-enum-varnames:
         - EXECUTE_WORKFLOW
         - ASSIGN_AGENT
+        - ROUTE_TO_INTEGRATION
     AutomationRuleActorType:
       description: Whether the actor is a user or the Datadog system.
       enum:
@@ -20790,6 +20818,9 @@ components:
         name:
           description: A human-readable name for the automation rule, used to identify the rule in the UI and API responses.
           example: "Auto-assign workflow"
+          type: string
+        query:
+          description: Optional Datadog search query that filters which work items trigger the rule.
           type: string
         state:
           $ref: "#/components/schemas/CaseAutomationRuleState"
@@ -20821,6 +20852,9 @@ components:
         name:
           description: Name of the automation rule.
           example: "Auto-assign workflow"
+          type: string
+        query:
+          description: Optional Datadog search query that filters which work items trigger the rule.
           type: string
         state:
           $ref: "#/components/schemas/CaseAutomationRuleState"
@@ -20934,7 +20968,8 @@ components:
           type: string
       type: object
     AutomationRuleTriggerType:
-      description: The work item event that activates the automation rule.
+      description: >-
+        The work item event that activates the automation rule. `CASE_UPDATED` is supported with `ROUTE_TO_INTEGRATION` rules.
       enum:
         - CASE_CREATED
         - STATUS_TRANSITIONED
@@ -20942,6 +20977,8 @@ components:
         - EVENT_CORRELATION_SIGNAL_CORRELATED
         - CASE_REVIEW_APPROVED
         - COMMENT_ADDED
+        - CASE_MOVED_TO_PROJECT
+        - CASE_UPDATED
       example: CASE_CREATED
       type: string
       x-enum-varnames:
@@ -20951,6 +20988,8 @@ components:
         - EVENT_CORRELATION_SIGNAL_CORRELATED
         - CASE_REVIEW_APPROVED
         - COMMENT_ADDED
+        - CASE_MOVED_TO_PROJECT
+        - CASE_UPDATED
     AutomationRuleUpdate:
       description: Data object for updating an automation rule.
       properties:
@@ -83544,27 +83583,46 @@ components:
           type: object
       type: object
     IntegrationJira:
-      description: Jira integration settings.
+      description: Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
       properties:
         auto_creation:
           $ref: "#/components/schemas/IntegrationJiraAutoCreation"
         enabled:
-          description: Whether Jira integration is enabled.
+          deprecated: true
+          description: "Deprecated: Whether Jira integration is enabled. Use `template_id` and integration templates instead."
           type: boolean
+        inbound_creation:
+          $ref: "#/components/schemas/IntegrationJiraInboundCreation"
         metadata:
           $ref: "#/components/schemas/IntegrationJiraMetadata"
         sync:
           $ref: "#/components/schemas/IntegrationJiraSync"
+        template_id:
+          description: >-
+            Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+          type: string
       type: object
     IntegrationJiraAutoCreation:
-      description: Auto-creation settings for Jira issues from work items.
+      deprecated: true
+      description: "Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead."
       properties:
         enabled:
           description: Whether automatic Jira issue creation is enabled.
           type: boolean
       type: object
+    IntegrationJiraInboundCreation:
+      description: Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+      properties:
+        enabled:
+          description: Whether inbound Jira issue creation is enabled for this project.
+          type: boolean
+        work_type_id:
+          description: Work item type identifier assigned to work items created from Jira issues.
+          type: string
+      type: object
     IntegrationJiraMetadata:
-      description: Metadata for connecting a Work Management project to a Jira project.
+      deprecated: true
+      description: "Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead."
       properties:
         account_id:
           description: The Jira account identifier.
@@ -83577,7 +83635,8 @@ components:
           type: string
       type: object
     IntegrationJiraSync:
-      description: Synchronization configuration for Jira integration.
+      deprecated: true
+      description: "Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead."
       properties:
         enabled:
           description: Whether Jira field synchronization is enabled.
@@ -83695,31 +83754,40 @@ components:
           type: string
       type: object
     IntegrationServiceNow:
-      description: ServiceNow integration settings.
+      description: ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
       properties:
         assignment_group:
-          description: Assignment group.
+          deprecated: true
+          description: "Deprecated: Assignment group. Use `template_id` and integration templates instead."
           type: string
         auto_creation:
           $ref: "#/components/schemas/IntegrationServiceNowAutoCreation"
         enabled:
-          description: Whether ServiceNow integration is enabled.
+          deprecated: true
+          description: "Deprecated: Whether ServiceNow integration is enabled. Use `template_id` and integration templates instead."
           type: boolean
         instance_name:
-          description: ServiceNow instance name.
+          deprecated: true
+          description: "Deprecated: ServiceNow instance name. Use `template_id` and integration templates instead."
           type: string
         sync_config:
           $ref: "#/components/schemas/IntegrationServiceNowSyncConfig"
+        template_id:
+          description: >-
+            Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+          type: string
       type: object
     IntegrationServiceNowAutoCreation:
-      description: Auto-creation settings for ServiceNow incidents from work items.
+      deprecated: true
+      description: "Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead."
       properties:
         enabled:
           description: Whether automatic ServiceNow incident creation is enabled.
           type: boolean
       type: object
     IntegrationServiceNowSyncConfig:
-      description: Synchronization configuration for ServiceNow integration.
+      deprecated: true
+      description: "Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead."
       properties:
         enabled:
           description: Whether ServiceNow synchronization is enabled.
@@ -262384,7 +262452,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Not Found
+          description: |-
+            Not Found
+
+            No retention quota configuration exists for this scope. The scope ID is not checked, so an unknown application ID also returns this response.
         "429":
           $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Get a RUM retention quota configuration

@@ -1318,6 +1318,7 @@ from datadog_api_client.v2.model.auto_transition_assigned_cases import AutoTrans
 from datadog_api_client.v2.model.automation_rule import AutomationRule
 from datadog_api_client.v2.model.automation_rule_action import AutomationRuleAction
 from datadog_api_client.v2.model.automation_rule_action_data import AutomationRuleActionData
+from datadog_api_client.v2.model.automation_rule_action_integration_type import AutomationRuleActionIntegrationType
 from datadog_api_client.v2.model.automation_rule_action_type import AutomationRuleActionType
 from datadog_api_client.v2.model.automation_rule_actor_type import AutomationRuleActorType
 from datadog_api_client.v2.model.automation_rule_attributes import AutomationRuleAttributes
@@ -6712,6 +6713,7 @@ from datadog_api_client.v2.model.integration_incident_field_mappings_items impor
 from datadog_api_client.v2.model.integration_incident_severity_config import IntegrationIncidentSeverityConfig
 from datadog_api_client.v2.model.integration_jira import IntegrationJira
 from datadog_api_client.v2.model.integration_jira_auto_creation import IntegrationJiraAutoCreation
+from datadog_api_client.v2.model.integration_jira_inbound_creation import IntegrationJiraInboundCreation
 from datadog_api_client.v2.model.integration_jira_metadata import IntegrationJiraMetadata
 from datadog_api_client.v2.model.integration_jira_sync import IntegrationJiraSync
 from datadog_api_client.v2.model.integration_jira_sync_due_date import IntegrationJiraSyncDueDate
@@ -16460,6 +16462,7 @@ __all__ = [
     "AutomationRule",
     "AutomationRuleAction",
     "AutomationRuleActionData",
+    "AutomationRuleActionIntegrationType",
     "AutomationRuleActionType",
     "AutomationRuleActorType",
     "AutomationRuleAttributes",
@@ -20072,6 +20075,7 @@ __all__ = [
     "IntegrationIncidentSeverityConfig",
     "IntegrationJira",
     "IntegrationJiraAutoCreation",
+    "IntegrationJiraInboundCreation",
     "IntegrationJiraMetadata",
     "IntegrationJiraSync",
     "IntegrationJiraSyncDueDate",
