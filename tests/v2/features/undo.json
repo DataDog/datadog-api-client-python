@@ -2417,6 +2417,19 @@
       "type": "unsafe"
     }
   },
+  "CreateOpenAIAuditLogsIntegrationAccount": {
+    "tag": "OpenAI Audit Logs Integration",
+    "undo": {
+      "operationId": "DeleteOpenAIAuditLogsIntegrationAccount",
+      "parameters": [
+        {
+          "name": "account_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateOpenAICodexIntegrationAccount": {
     "tag": "OpenAI Codex Integration",
     "undo": {
@@ -4677,6 +4690,12 @@
   },
   "DeleteOnCallSchedule": {
     "tag": "On-Call",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteOpenAIAuditLogsIntegrationAccount": {
+    "tag": "OpenAI Audit Logs Integration",
     "undo": {
       "type": "idempotent"
     }
@@ -6982,6 +7001,12 @@
   },
   "GetOnDemandConcurrencyCap": {
     "tag": "Synthetics",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOpenAIAuditLogsIntegrationAccount": {
+    "tag": "OpenAI Audit Logs Integration",
     "undo": {
       "type": "safe"
     }
@@ -9433,6 +9458,12 @@
   },
   "ListOnCallTeams": {
     "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOpenAIAuditLogsIntegrationAccounts": {
+    "tag": "OpenAI Audit Logs Integration",
     "undo": {
       "type": "safe"
     }
@@ -12252,6 +12283,12 @@
   },
   "UpdateOnCallSchedule": {
     "tag": "On-Call",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateOpenAIAuditLogsIntegrationAccount": {
+    "tag": "OpenAI Audit Logs Integration",
     "undo": {
       "type": "idempotent"
     }
