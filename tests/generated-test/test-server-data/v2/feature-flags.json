@@ -125,6 +125,147 @@
     },
     {
       "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:57.464Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/cfda2394-258d-4623-b43b-6fe625445294/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        },
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/cfda2394-258d-4623-b43b-6fe625445294/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter is idempotent",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:58.012Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/not-a-uuid/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid Input\",\"detail\":\"invalid saved filter ID format: invalid input\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:57.464Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/cfda2394-258d-4623-b43b-6fe625445294/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": ""
+            },
+            "headers": {},
+            "reason": "No Content",
+            "status": 204
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "frozen_at": "2026-11-30T17:50:58.088Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "POST",
+            "path": "/api/v2/feature-flags/saved-filters/f01c4bee-f1a2-43ce-a597-2fc0f8604866/archive",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"saved filter not found: record not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Archive a saved filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
       "frozen_at": "2026-08-31T18:34:18.733Z",
       "interactions": [
         {

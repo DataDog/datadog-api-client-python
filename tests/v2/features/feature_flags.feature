@@ -135,6 +135,37 @@ Feature: Feature Flags
     When the request is sent
     Then the response status is 200 OK
 
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Archive a saved filter is idempotent
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "cfda2394-258d-4623-b43b-6fe625445294"
+    When the request is sent
+    And the request is sent
+    Then the response status is 204 No Content
+
+  @replay-only @skip-go @skip-java @skip-python @skip-rust @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Archive a saved filter returns "Bad Request" response
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "not-a-uuid"
+    When the request is sent
+    Then the response status is 400 Bad Request
+    And the response "errors[0].status" is equal to "400"
+
+  @replay-only @team:ddoghq/feature-flags
+  Scenario: Archive a saved filter returns "No Content" response
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "cfda2394-258d-4623-b43b-6fe625445294"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @replay-only @team:ddoghq/feature-flags @validate-error-response
+  Scenario: Archive a saved filter returns "Not Found" response
+    Given new "ArchiveSavedFilter" request
+    And request contains "saved_filter_id" parameter with value "f01c4bee-f1a2-43ce-a597-2fc0f8604866"
+    When the request is sent
+    Then the response status is 404 Not Found
+    And the response "errors[0].status" is equal to "404"
+
   @skip @team:ddoghq/feature-flags
   Scenario: Create a feature flag returns "Bad Request" response
     Given new "CreateFeatureFlag" request
@@ -1654,6 +1685,27 @@ Feature: Feature Flags
     And body with value {"data": [{"attributes": {"experiment_id": "550e8400-e29b-41d4-a716-446655440030", "exposure_schedule": {"absolute_start_time": "2025-06-13T12:00:00Z", "control_variant_id": "550e8400-e29b-41d4-a716-446655440012", "control_variant_key": "control", "id": "550e8400-e29b-41d4-a716-446655440010", "rollout_options": {"autostart": false, "selection_interval_ms": 3600000, "strategy": "UNIFORM_INTERVALS"}, "rollout_steps": [{"exposure_ratio": 0.5, "grouped_step_index": 1, "id": "550e8400-e29b-41d4-a716-446655440040", "interval_ms": 3600000, "is_pause_record": false}]}, "guardrail_metrics": [{"metric_id": "metric-error-rate", "trigger_action": "PAUSE"}], "id": "550e8400-e29b-41d4-a716-446655440020", "key": "prod-rollout", "name": "Production Rollout", "targeting_rules": [{"conditions": [{"attribute": "user_tier", "operator": "ONE_OF", "saved_filter_id": "550e8400-e29b-41d4-a716-446655440090", "value": ["premium", "enterprise"]}]}], "type": "FEATURE_GATE", "variant_weights": [{"value": 50, "variant_id": "550e8400-e29b-41d4-a716-446655440001", "variant_key": "control"}]}, "type": "allocations"}]}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/feature-flags
+  Scenario: Create a saved filter returns "Bad Request" response
+    Given new "CreateSavedFilter" request
+    And body with value {"data": {"type": "saved-filters", "attributes": {"name": "Early access users", "description": "Users selected by email address or organization ID.", "creation_type": "RULES", "targeting_rules": [{"conditions": [{"operator": "ONE_OF", "attribute": "user_id", "value": ["test-user-1", "test-user-2"]}]}], "migration_metadata": {"provider": "launchdarkly", "segment_key": "early-access-users"}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/feature-flags
+  Scenario: Create a saved filter returns "Conflict" response
+    Given new "CreateSavedFilter" request
+    And body with value {"data": {"type": "saved-filters", "attributes": {"name": "Early access users", "description": "Users selected by email address or organization ID.", "creation_type": "RULES", "targeting_rules": [{"conditions": [{"operator": "ONE_OF", "attribute": "user_id", "value": ["test-user-1", "test-user-2"]}]}], "migration_metadata": {"provider": "launchdarkly", "segment_key": "early-access-users"}}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/feature-flags
+  Scenario: Create a saved filter returns "Created" response
+    Given new "CreateSavedFilter" request
+    And body with value {"data": {"type": "saved-filters", "attributes": {"name": "Early access users", "description": "Users selected by email address or organization ID.", "creation_type": "RULES", "targeting_rules": [{"conditions": [{"operator": "ONE_OF", "attribute": "user_id", "value": ["test-user-1", "test-user-2"]}]}], "migration_metadata": {"provider": "launchdarkly", "segment_key": "early-access-users"}}}}
+    When the request is sent
+    Then the response status is 201 Created
 
   @generated @skip @team:ddoghq/feature-flags
   Scenario: List saved filters returns "Bad Request" response

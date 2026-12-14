@@ -6590,6 +6590,34 @@
     {
       "feature": "Feature Flags",
       "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-is-idempotent.json",
+      "scenario": "Archive a saved filter is idempotent",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-returns-bad-request-response.json",
+      "scenario": "Archive a saved filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-returns-no-content-response.json",
+      "scenario": "Archive a saved filter returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/archive-a-saved-filter-returns-not-found-response.json",
+      "scenario": "Archive a saved filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
       "file": "v2/feature-flags/create-a-feature-flag-returns-created-response.json",
       "scenario": "Create a feature flag returns \"Created\" response",
       "version": "v2"
