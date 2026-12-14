@@ -19,6 +19,10 @@ from datadog_api_client.v2.model.list_investigations_response_data import ListIn
 from datadog_api_client.v2.model.trigger_investigation_response import TriggerInvestigationResponse
 from datadog_api_client.v2.model.trigger_investigation_request import TriggerInvestigationRequest
 from datadog_api_client.v2.model.get_investigation_response import GetInvestigationResponse
+from datadog_api_client.v2.model.resume_investigation_response import ResumeInvestigationResponse
+from datadog_api_client.v2.model.resume_investigation_request import ResumeInvestigationRequest
+from datadog_api_client.v2.model.steer_investigation_response import SteerInvestigationResponse
+from datadog_api_client.v2.model.steer_investigation_request import SteerInvestigationRequest
 
 
 class BitsAIApi:
@@ -86,6 +90,58 @@ class BitsAIApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._resume_investigation_endpoint = _Endpoint(
+            settings={
+                "response_type": (ResumeInvestigationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/bits-ai/investigations/{id}/resume",
+                "operation_id": "resume_investigation",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ResumeInvestigationRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._steer_investigation_endpoint = _Endpoint(
+            settings={
+                "response_type": (SteerInvestigationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/bits-ai/investigations/{id}/steer",
+                "operation_id": "steer_investigation",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SteerInvestigationRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -199,6 +255,75 @@ class BitsAIApi:
             "kwargs": kwargs,
         }
         return endpoint.call_with_http_info_paginated(pagination)
+
+    def resume_investigation(
+        self,
+        id: str,
+        body: ResumeInvestigationRequest,
+    ) -> ResumeInvestigationResponse:
+        """Resume a Bits AI investigation.
+
+        Resume a finished Bits AI investigation with a follow-up message. The investigation runs again as a
+        new attempt under the same investigation ID, starting from the conversation of its previous attempt,
+        and its status changes to ``in progress``. A resumed attempt uses AI credits like any other investigation run.
+
+        The request is rejected when:
+
+        * The investigation has not finished (its status is ``pending`` or ``in progress`` ): ``400`` with the error
+          code ``FAILED_PRECONDITION``. To guide a running investigation, steer it instead.
+        * The investigation has no stored conversation to resume from: ``400`` with the error code ``FAILED_PRECONDITION``.
+        * Another resume of the investigation is already in flight: ``409`` with the error code ``ALREADY_EXISTS``.
+        * AI credit products are disabled for the organization: ``403`` with the error code ``AI_CREDITS_DISABLED``.
+        * The organization does not have enough AI credits: ``429`` with the error code ``AI_CREDITS_EXHAUSTED``.
+
+        Resuming must be enabled for the organization.
+
+        This endpoint requires the ``bits_investigations_write`` permission.
+
+        :param id: The ID of the investigation.
+        :type id: str
+        :param body: Resume investigation request body.
+        :type body: ResumeInvestigationRequest
+        :rtype: ResumeInvestigationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["body"] = body
+
+        return self._resume_investigation_endpoint.call_with_http_info(**kwargs)
+
+    def steer_investigation(
+        self,
+        id: str,
+        body: SteerInvestigationRequest,
+    ) -> SteerInvestigationResponse:
+        """Steer a Bits AI investigation.
+
+        Send a steering message to a Bits AI investigation that is still running. The investigation
+        takes the message into account as it continues.
+
+        The request is rejected when:
+
+        * The investigation has already finished: ``400`` with the error code ``FAILED_PRECONDITION``.
+          To follow up on a finished investigation, resume it instead.
+
+        Steering must be enabled for the organization.
+
+        This endpoint requires the ``bits_investigations_write`` permission.
+
+        :param id: The ID of the investigation.
+        :type id: str
+        :param body: Steer investigation request body.
+        :type body: SteerInvestigationRequest
+        :rtype: SteerInvestigationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["body"] = body
+
+        return self._steer_investigation_endpoint.call_with_http_info(**kwargs)
 
     def trigger_investigation(
         self,

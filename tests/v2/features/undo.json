@@ -10845,6 +10845,12 @@
       "type": "idempotent"
     }
   },
+  "ResumeInvestigation": {
+    "tag": "Bits AI",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "RevertApp": {
     "tag": "App Builder",
     "undo": {
@@ -11113,6 +11119,12 @@
     "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
+    }
+  },
+  "SteerInvestigation": {
+    "tag": "Bits AI",
+    "undo": {
+      "type": "unsafe"
     }
   },
   "StopBandit": {
