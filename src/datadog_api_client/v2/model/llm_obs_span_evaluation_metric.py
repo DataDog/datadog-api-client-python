@@ -33,6 +33,7 @@ class LLMObsSpanEvaluationMetric(ModelNormal):
             "eval_metric_type": (str,),
             "eval_scope": (str,),
             "eval_version": (str,),
+            "higher_is_better": (bool,),
             "llm_output": (str,),
             "metadata": (
                 {
@@ -74,6 +75,7 @@ class LLMObsSpanEvaluationMetric(ModelNormal):
         "eval_metric_type": "eval_metric_type",
         "eval_scope": "eval_scope",
         "eval_version": "eval_version",
+        "higher_is_better": "higher_is_better",
         "llm_output": "llm_output",
         "metadata": "metadata",
         "reasoning": "reasoning",
@@ -90,6 +92,7 @@ class LLMObsSpanEvaluationMetric(ModelNormal):
         eval_metric_type: Union[str, UnsetType] = unset,
         eval_scope: Union[str, UnsetType] = unset,
         eval_version: Union[str, UnsetType] = unset,
+        higher_is_better: Union[bool, UnsetType] = unset,
         llm_output: Union[str, UnsetType] = unset,
         metadata: Union[Dict[str, Any], UnsetType] = unset,
         reasoning: Union[str, UnsetType] = unset,
@@ -118,6 +121,9 @@ class LLMObsSpanEvaluationMetric(ModelNormal):
 
         :param eval_version: Version of the custom evaluator configuration that produced this result.
         :type eval_version: str, optional
+
+        :param higher_is_better: Whether a higher numeric score is better. Absent when the metric has no score direction.
+        :type higher_is_better: bool, optional
 
         :param llm_output: Raw output from the LLM call used to determine the evaluation result.
         :type llm_output: str, optional
@@ -149,6 +155,8 @@ class LLMObsSpanEvaluationMetric(ModelNormal):
             kwargs["eval_scope"] = eval_scope
         if eval_version is not unset:
             kwargs["eval_version"] = eval_version
+        if higher_is_better is not unset:
+            kwargs["higher_is_better"] = higher_is_better
         if llm_output is not unset:
             kwargs["llm_output"] = llm_output
         if metadata is not unset:
