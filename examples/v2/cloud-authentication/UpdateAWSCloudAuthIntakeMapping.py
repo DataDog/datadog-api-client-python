@@ -16,14 +16,15 @@ from datadog_api_client.v2.model.aws_cloud_auth_intake_mapping_update_request im
 
 body = AWSCloudAuthIntakeMappingUpdateRequest(
     data=AWSCloudAuthIntakeMappingUpdateData(
+        id="c5c758c6-18c2-4484-ae3f-46b84128404a",
+        type=AWSCloudAuthIntakeMappingType.AWS_CLOUD_AUTH_INTAKE_MAPPING,
         attributes=AWSCloudAuthIntakeMappingUpdateAttributes(
             arn_pattern="arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*",
             capabilities=[
                 "par_enrollment",
+                "remote_config",
             ],
         ),
-        id="c5c758c6-18c2-4484-ae3f-46b84128404a",
-        type=AWSCloudAuthIntakeMappingType.AWS_CLOUD_AUTH_INTAKE_MAPPING,
     ),
 )
 
