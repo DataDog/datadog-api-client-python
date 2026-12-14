@@ -47,7 +47,7 @@ class CustomAttributeValue(ModelNormal):
         :param is_multi: If true, value must be an array
         :type is_multi: bool
 
-        :param type: The data type of the custom attribute, which determines the allowed values and UI input control.
+        :param type: The data type of the custom attribute, which determines the allowed values and UI input control. ``USER`` attributes accept a single user UUID ( ``is_multi: false`` ).
         :type type: CustomAttributeType
 
         :param value: The value of a custom attribute. The accepted format depends on the attribute's type and whether it accepts multiple values.
