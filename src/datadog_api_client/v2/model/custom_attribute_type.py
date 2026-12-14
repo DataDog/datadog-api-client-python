@@ -14,9 +14,9 @@ from typing import ClassVar
 
 class CustomAttributeType(ModelSimple):
     """
-    The data type of the custom attribute, which determines the allowed values and UI input control.
+    The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
 
-    :param value: Must be one of ["URL", "TEXT", "NUMBER", "SELECT"].
+    :param value: Must be one of ["URL", "TEXT", "NUMBER", "SELECT", "USER"].
     :type value: str
     """
 
@@ -25,11 +25,13 @@ class CustomAttributeType(ModelSimple):
         "TEXT",
         "NUMBER",
         "SELECT",
+        "USER",
     }
     URL: ClassVar["CustomAttributeType"]
     TEXT: ClassVar["CustomAttributeType"]
     NUMBER: ClassVar["CustomAttributeType"]
     SELECT: ClassVar["CustomAttributeType"]
+    USER: ClassVar["CustomAttributeType"]
 
     @cached_property
     def openapi_types(_):
@@ -42,3 +44,4 @@ CustomAttributeType.URL = CustomAttributeType("URL")
 CustomAttributeType.TEXT = CustomAttributeType("TEXT")
 CustomAttributeType.NUMBER = CustomAttributeType("NUMBER")
 CustomAttributeType.SELECT = CustomAttributeType("SELECT")
+CustomAttributeType.USER = CustomAttributeType("USER")

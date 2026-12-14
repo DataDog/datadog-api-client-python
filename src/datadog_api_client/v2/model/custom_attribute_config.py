@@ -48,7 +48,7 @@ class CustomAttributeConfig(ModelNormal):
         **kwargs,
     ):
         """
-        A custom attribute configuration that defines an organization-specific metadata field on work items. Custom attributes are scoped to a work item type and can hold text, URLs, numbers, or predefined select options.
+        A custom attribute configuration that defines an organization-specific metadata field on work items. Custom attributes are scoped to a work item type and can hold text, URLs, numbers, predefined select options, or a user UUID.
 
         :param attributes: Attributes of a custom attribute configuration, defining an organization-specific metadata field that can be added to work items of a given type.
         :type attributes: CustomAttributeConfigResourceAttributes, optional

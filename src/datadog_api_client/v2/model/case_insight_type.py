@@ -14,9 +14,9 @@ from typing import ClassVar
 
 class CaseInsightType(ModelSimple):
     """
-    The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident).
+    The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
 
-    :param value: Must be one of ["SECURITY_SIGNAL", "MONITOR", "EVENT_CORRELATION", "ERROR_TRACKING", "CLOUD_COST_RECOMMENDATION", "INCIDENT", "SENSITIVE_DATA_SCANNER_ISSUE", "EVENT", "WATCHDOG_STORY", "WIDGET", "SECURITY_FINDING", "INSIGHT_SCORECARD_CAMPAIGN", "RESOURCE_POLICY", "APM_RECOMMENDATION", "SCM_URL", "PROFILING_DOWNSIZING_EXPERIMENT", "EXTERNAL_URL"].
+    :param value: Must be one of ["SECURITY_SIGNAL", "MONITOR", "EVENT_CORRELATION", "ERROR_TRACKING", "CLOUD_COST_RECOMMENDATION", "INCIDENT", "SENSITIVE_DATA_SCANNER_ISSUE", "EVENT", "WATCHDOG_STORY", "WIDGET", "SECURITY_FINDING", "INSIGHT_SCORECARD_CAMPAIGN", "RESOURCE_POLICY", "APM_RECOMMENDATION", "SCM_URL", "PROFILING_DOWNSIZING_EXPERIMENT", "EXTERNAL_URL", "GOVERNANCE", "DD_DEFAULT", "REMEDIATION_GROUP", "RUM_RECOMMENDATION"].
     :type value: str
     """
 
@@ -38,6 +38,10 @@ class CaseInsightType(ModelSimple):
         "SCM_URL",
         "PROFILING_DOWNSIZING_EXPERIMENT",
         "EXTERNAL_URL",
+        "GOVERNANCE",
+        "DD_DEFAULT",
+        "REMEDIATION_GROUP",
+        "RUM_RECOMMENDATION",
     }
     SECURITY_SIGNAL: ClassVar["CaseInsightType"]
     MONITOR: ClassVar["CaseInsightType"]
@@ -56,6 +60,10 @@ class CaseInsightType(ModelSimple):
     SCM_URL: ClassVar["CaseInsightType"]
     PROFILING_DOWNSIZING_EXPERIMENT: ClassVar["CaseInsightType"]
     EXTERNAL_URL: ClassVar["CaseInsightType"]
+    GOVERNANCE: ClassVar["CaseInsightType"]
+    DD_DEFAULT: ClassVar["CaseInsightType"]
+    REMEDIATION_GROUP: ClassVar["CaseInsightType"]
+    RUM_RECOMMENDATION: ClassVar["CaseInsightType"]
 
     @cached_property
     def openapi_types(_):
@@ -81,3 +89,7 @@ CaseInsightType.APM_RECOMMENDATION = CaseInsightType("APM_RECOMMENDATION")
 CaseInsightType.SCM_URL = CaseInsightType("SCM_URL")
 CaseInsightType.PROFILING_DOWNSIZING_EXPERIMENT = CaseInsightType("PROFILING_DOWNSIZING_EXPERIMENT")
 CaseInsightType.EXTERNAL_URL = CaseInsightType("EXTERNAL_URL")
+CaseInsightType.GOVERNANCE = CaseInsightType("GOVERNANCE")
+CaseInsightType.DD_DEFAULT = CaseInsightType("DD_DEFAULT")
+CaseInsightType.REMEDIATION_GROUP = CaseInsightType("REMEDIATION_GROUP")
+CaseInsightType.RUM_RECOMMENDATION = CaseInsightType("RUM_RECOMMENDATION")

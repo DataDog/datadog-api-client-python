@@ -68,7 +68,7 @@ class CustomAttributeConfigResourceAttributes(ModelNormal):
         :param key: The programmatic key used to reference this custom attribute in search queries and API calls.
         :type key: str
 
-        :param type: The data type of the custom attribute, which determines the allowed values and UI input control.
+        :param type: The data type of the custom attribute, which determines the allowed values and UI input control. ``USER`` attributes accept a single user UUID ( ``is_multi: false`` ).
         :type type: CustomAttributeType
         """
         if description is not unset:
