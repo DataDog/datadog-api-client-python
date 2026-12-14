@@ -27,7 +27,7 @@ class ApplicationSecurityPolicyScope(ModelNormal):
         """
         The scope of the WAF policy.
 
-        :param env: The environment scope for the WAF policy.
+        :param env: The environment scope for the WAF policy. Responses return ``none`` for a scope entry without an environment.
         :type env: str
 
         :param service: The service scope for the WAF policy.

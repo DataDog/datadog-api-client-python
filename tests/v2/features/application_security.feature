@@ -332,3 +332,18 @@ Feature: Application Security
     And body with value {"data": {"attributes": {"description": "Exclude false positives on a path", "enabled": true, "event_query": "test:1"}, "type": "exclusion_filter"}}
     When the request is sent
     Then the response status is 400 Bad Request
+
+  @team:ddoghq/k9-cws-backend
+  Scenario: Create a WAF custom rule returns "Not Found" response
+    Given new "CreateApplicationSecurityWafCustomRule" request
+    And body with value {"data": {"type": "custom_rule", "attributes": {"blocking": false, "conditions": [{"operator": "match_regex", "parameters": {"inputs": [{"address": "server.request.query", "key_path": ["id"]}], "regex": "badactor"}}], "enabled": false, "name": "test", "path_glob": "/test", "policies": [{"policy_id": "unknown-waf-policy", "enabled": true, "blocking": false}], "scope": [{"env": "test", "service": "test"}], "tags": {"category": "attack_attempt", "type": "test"}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/k9-cws-backend
+  Scenario: Update a WAF Custom Rule returns "Not Found" response
+    Given new "UpdateApplicationSecurityWafCustomRule" request
+    And request contains "custom_rule_id" parameter with value "unknown-waf-custom-rule"
+    And body with value {"data": {"type": "custom_rule", "attributes": {"blocking": false, "conditions": [{"operator": "match_regex", "parameters": {"inputs": [{"address": "server.request.query", "key_path": ["id"]}], "regex": "badactor"}}], "enabled": false, "name": "test", "path_glob": "/test", "policies": [{"policy_id": "unknown-waf-policy", "enabled": true, "blocking": false}], "scope": [{"env": "test", "service": "test"}], "tags": {"category": "attack_attempt", "type": "test"}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
