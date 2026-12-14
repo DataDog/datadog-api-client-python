@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.user_target import UserTarget
     from datadog_api_client.v2.model.schedule_target import ScheduleTarget
     from datadog_api_client.v2.model.configured_schedule_target import ConfiguredScheduleTarget
+    from datadog_api_client.v2.model.agent_target import AgentTarget
 
 
 class EscalationTargets(ModelNormal):
@@ -37,7 +38,10 @@ class EscalationTargets(ModelNormal):
     def __init__(
         self_,
         data: Union[
-            List[Union[EscalationTarget, TeamTarget, UserTarget, ScheduleTarget, ConfiguredScheduleTarget]], UnsetType
+            List[
+                Union[EscalationTarget, TeamTarget, UserTarget, ScheduleTarget, ConfiguredScheduleTarget, AgentTarget]
+            ],
+            UnsetType,
         ] = unset,
         **kwargs,
     ):

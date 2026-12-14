@@ -43,6 +43,7 @@ class EscalationPolicyIncluded(ModelComposed):
         from datadog_api_client.v2.model.schedule_data import ScheduleData
         from datadog_api_client.v2.model.configured_schedule import ConfiguredSchedule
         from datadog_api_client.v2.model.team_reference import TeamReference
+        from datadog_api_client.v2.model.escalation_policy_agent import EscalationPolicyAgent
 
         return {
             "oneOf": [
@@ -51,5 +52,6 @@ class EscalationPolicyIncluded(ModelComposed):
                 ScheduleData,
                 ConfiguredSchedule,
                 TeamReference,
+                EscalationPolicyAgent,
             ],
         }
