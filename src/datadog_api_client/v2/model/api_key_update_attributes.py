@@ -19,12 +19,14 @@ class APIKeyUpdateAttributes(ModelNormal):
         return {
             "category": (str,),
             "name": (str,),
+            "private_action_runner_enroll_enabled": (bool,),
             "remote_config_read_enabled": (bool,),
         }
 
     attribute_map = {
         "category": "category",
         "name": "name",
+        "private_action_runner_enroll_enabled": "private_action_runner_enroll_enabled",
         "remote_config_read_enabled": "remote_config_read_enabled",
     }
 
@@ -32,6 +34,7 @@ class APIKeyUpdateAttributes(ModelNormal):
         self_,
         name: str,
         category: Union[str, UnsetType] = unset,
+        private_action_runner_enroll_enabled: Union[bool, UnsetType] = unset,
         remote_config_read_enabled: Union[bool, UnsetType] = unset,
         **kwargs,
     ):
@@ -44,11 +47,16 @@ class APIKeyUpdateAttributes(ModelNormal):
         :param name: Name of the API key.
         :type name: str
 
+        :param private_action_runner_enroll_enabled: Whether the API key can enroll a Private Action Runner.
+        :type private_action_runner_enroll_enabled: bool, optional
+
         :param remote_config_read_enabled: The APIKeyUpdateAttributes remote_config_read_enabled.
         :type remote_config_read_enabled: bool, optional
         """
         if category is not unset:
             kwargs["category"] = category
+        if private_action_runner_enroll_enabled is not unset:
+            kwargs["private_action_runner_enroll_enabled"] = private_action_runner_enroll_enabled
         if remote_config_read_enabled is not unset:
             kwargs["remote_config_read_enabled"] = remote_config_read_enabled
         super().__init__(kwargs)

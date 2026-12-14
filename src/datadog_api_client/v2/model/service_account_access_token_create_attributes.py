@@ -9,6 +9,7 @@ from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
     datetime,
+    none_type,
     unset,
     UnsetType,
 )
@@ -18,7 +19,7 @@ class ServiceAccountAccessTokenCreateAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
-            "expires_at": (datetime,),
+            "expires_at": (datetime, none_type),
             "name": (str,),
             "scopes": ([str],),
         }
@@ -29,12 +30,14 @@ class ServiceAccountAccessTokenCreateAttributes(ModelNormal):
         "scopes": "scopes",
     }
 
-    def __init__(self_, name: str, scopes: List[str], expires_at: Union[datetime, UnsetType] = unset, **kwargs):
+    def __init__(
+        self_, name: str, scopes: List[str], expires_at: Union[datetime, none_type, UnsetType] = unset, **kwargs
+    ):
         """
         Attributes used to create a service account access token.
 
         :param expires_at: Expiration date of the access token. Optional for service account tokens.
-        :type expires_at: datetime, optional
+        :type expires_at: datetime, none_type, optional
 
         :param name: Name of the access token.
         :type name: str
