@@ -10991,6 +10991,11 @@ components:
           description: Model release date.
           pattern: '^\d{4}-\d{2}(-\d{2})?$'
           type: string
+        retirement_date:
+          description: Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+          example: "2027-03-31"
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          type: string
         source:
           $ref: "#/components/schemas/AiGatewayModelMetadataSource"
         status:
@@ -254968,7 +254973,7 @@ paths:
         to keep rendering large traces in the UI practical.
         A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
         no trace with this ID is available, such as when the trace is outside the retention period.
-        This endpoint is rate limited to `60` requests per minute per organization.
+        This endpoint is rate limited to `200` requests per minute per organization.
       operationId: GetPrunedTraceByID
       parameters:
         - $ref: "#/components/parameters/TraceIDPathParameter"
@@ -262384,7 +262389,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Not Found
+          description: |-
+            Not Found
+
+            No retention quota configuration exists for this scope. The scope ID is not checked, so an unknown application ID also returns this response.
         "429":
           $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Get a RUM retention quota configuration
@@ -296432,7 +296440,7 @@ paths:
         Traces are returned from live storage when available and fall back to longer-term storage.
         A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
         no trace with this ID is available, such as when the trace is outside the retention period.
-        This endpoint is rate limited to `60` requests per minute per organization.
+        This endpoint is rate limited to `200` requests per minute per organization.
         For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
       operationId: GetTraceByID
       parameters:
