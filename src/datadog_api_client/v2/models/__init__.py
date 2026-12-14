@@ -302,6 +302,9 @@ from datadog_api_client.v2.model.agent_health_issues_response_page import AgentH
 from datadog_api_client.v2.model.agent_health_remediation import AgentHealthRemediation
 from datadog_api_client.v2.model.agent_health_remediation_script import AgentHealthRemediationScript
 from datadog_api_client.v2.model.agent_health_remediation_step import AgentHealthRemediationStep
+from datadog_api_client.v2.model.agent_target import AgentTarget
+from datadog_api_client.v2.model.agent_target_attributes import AgentTargetAttributes
+from datadog_api_client.v2.model.agent_target_type import AgentTargetType
 from datadog_api_client.v2.model.agent_trigger import AgentTrigger
 from datadog_api_client.v2.model.agent_trigger_wrapper import AgentTriggerWrapper
 from datadog_api_client.v2.model.aggregated_long_tasks_by_invoker_type import AggregatedLongTasksByInvokerType
@@ -4173,6 +4176,7 @@ from datadog_api_client.v2.model.escalation_policies import EscalationPolicies
 from datadog_api_client.v2.model.escalation_policies_response_meta import EscalationPoliciesResponseMeta
 from datadog_api_client.v2.model.escalation_policies_response_meta_page import EscalationPoliciesResponseMetaPage
 from datadog_api_client.v2.model.escalation_policy import EscalationPolicy
+from datadog_api_client.v2.model.escalation_policy_agent import EscalationPolicyAgent
 from datadog_api_client.v2.model.escalation_policy_create_request import EscalationPolicyCreateRequest
 from datadog_api_client.v2.model.escalation_policy_create_request_data import EscalationPolicyCreateRequestData
 from datadog_api_client.v2.model.escalation_policy_create_request_data_attributes import (
@@ -15763,6 +15767,9 @@ __all__ = [
     "AgentHealthRemediation",
     "AgentHealthRemediationScript",
     "AgentHealthRemediationStep",
+    "AgentTarget",
+    "AgentTargetAttributes",
+    "AgentTargetType",
     "AgentTrigger",
     "AgentTriggerWrapper",
     "AggregatedLongTasksByInvokerType",
@@ -18384,6 +18391,7 @@ __all__ = [
     "EscalationPoliciesResponseMeta",
     "EscalationPoliciesResponseMetaPage",
     "EscalationPolicy",
+    "EscalationPolicyAgent",
     "EscalationPolicyCreateRequest",
     "EscalationPolicyCreateRequestData",
     "EscalationPolicyCreateRequestDataAttributes",

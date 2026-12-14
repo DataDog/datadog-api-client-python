@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class EscalationTarget(ModelComposed):
     def __init__(self, **kwargs):
         """
-        Represents an escalation target, which can be a team, user, schedule, or configured schedule target.
+        Represents an escalation target, which can be a team, user, schedule, configured schedule target, or agent target. Agent targets are in preview and are subject to change. Contact `Datadog Support <https://docs.datadoghq.com/help/>`_ for access.
 
         :param id: Specifies the unique identifier of the team resource.
         :type id: str
@@ -36,6 +36,7 @@ class EscalationTarget(ModelComposed):
         from datadog_api_client.v2.model.user_target import UserTarget
         from datadog_api_client.v2.model.schedule_target import ScheduleTarget
         from datadog_api_client.v2.model.configured_schedule_target import ConfiguredScheduleTarget
+        from datadog_api_client.v2.model.agent_target import AgentTarget
 
         return {
             "oneOf": [
@@ -43,5 +44,6 @@ class EscalationTarget(ModelComposed):
                 UserTarget,
                 ScheduleTarget,
                 ConfiguredScheduleTarget,
+                AgentTarget,
             ],
         }
