@@ -12659,6 +12659,27 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-remediation-group-returns-bad-request-response.json",
+      "scenario": "Get a remediation group returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-remediation-group-returns-not-found-response.json",
+      "scenario": "Get a remediation group returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-remediation-group-returns-ok-response.json",
+      "scenario": "Get a remediation group returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/get-a-rule-proposal-returns-ok-response.json",
       "scenario": "Get a rule proposal returns \"OK\" response",
       "version": "v2"

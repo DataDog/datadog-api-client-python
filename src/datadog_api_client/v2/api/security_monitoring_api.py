@@ -101,6 +101,7 @@ from datadog_api_client.v2.model.remediation_group_finding_type import Remediati
 from datadog_api_client.v2.model.remediation_group_status import RemediationGroupStatus
 from datadog_api_client.v2.model.remediation_group_include import RemediationGroupInclude
 from datadog_api_client.v2.model.remediation_group_data import RemediationGroupData
+from datadog_api_client.v2.model.get_remediation_group_response import GetRemediationGroupResponse
 from datadog_api_client.v2.model.list_assets_sbo_ms_response import ListAssetsSBOMsResponse
 from datadog_api_client.v2.model.asset_type import AssetType
 from datadog_api_client.v2.model.sbom_component_license_type import SBOMComponentLicenseType
@@ -2385,6 +2386,29 @@ class SecurityMonitoringApi:
                     "openapi_types": (str,),
                     "attribute": "track",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_remediation_group_endpoint = _Endpoint(
+            settings={
+                "response_type": (GetRemediationGroupResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/remediation_groups/{remediation_group_id}",
+                "operation_id": "get_remediation_group",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "remediation_group_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "remediation_group_id",
+                    "location": "path",
                 },
             },
             headers_map={
@@ -7630,6 +7654,36 @@ class SecurityMonitoringApi:
         kwargs["track"] = track
 
         return self._get_matching_signals_endpoint.call_with_http_info(**kwargs)
+
+    def get_remediation_group(
+        self,
+        remediation_group_id: str,
+    ) -> GetRemediationGroupResponse:
+        """Get a remediation group.
+
+        Get a remediation group of your organization. A remediation group gathers the security findings that one
+        change fixes, such as updating a package in a repository or upgrading an image.
+
+        The group has the same attributes as in a search, with these differences:
+
+        * The group's case is always added to ``included``.
+        * Its owner lists list up to 100 owners instead of 5.
+        * When the group has no open findings left, its counts and its kind object cover its auto-closed findings.
+        * When the group has no findings left, open or auto-closed, but has a case, it is returned with zero counts.
+          Its kind object has zero counts and no ``target_version``.
+        * When the group has neither findings nor a case, the request returns 404.
+
+        This endpoint requires the ``cases_read`` permission and one of the permissions listed below.
+
+        :param remediation_group_id: ID of the remediation group, the ``id`` that the search remediation groups endpoint returns in ``data[].id``.
+            Treat it as an opaque string.
+        :type remediation_group_id: str
+        :rtype: GetRemediationGroupResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["remediation_group_id"] = remediation_group_id
+
+        return self._get_remediation_group_endpoint.call_with_http_info(**kwargs)
 
     def get_resource_evaluation_filters(
         self,
