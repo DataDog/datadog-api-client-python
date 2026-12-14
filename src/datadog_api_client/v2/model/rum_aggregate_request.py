@@ -22,6 +22,12 @@ if TYPE_CHECKING:
 
 
 class RUMAggregateRequest(ModelNormal):
+    validations = {
+        "group_by": {
+            "max_items": 10,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.rum_compute import RUMCompute
