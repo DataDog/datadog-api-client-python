@@ -26,6 +26,7 @@ class ProjectAttributes(ModelNormal):
 
         return {
             "columns_config": (ProjectColumnsConfig,),
+            "default_work_type_id": (str,),
             "enabled_custom_case_types": ([str],),
             "key": (str,),
             "name": (str,),
@@ -35,6 +36,7 @@ class ProjectAttributes(ModelNormal):
 
     attribute_map = {
         "columns_config": "columns_config",
+        "default_work_type_id": "default_work_type_id",
         "enabled_custom_case_types": "enabled_custom_case_types",
         "key": "key",
         "name": "name",
@@ -45,6 +47,7 @@ class ProjectAttributes(ModelNormal):
     def __init__(
         self_,
         columns_config: Union[ProjectColumnsConfig, UnsetType] = unset,
+        default_work_type_id: Union[str, UnsetType] = unset,
         enabled_custom_case_types: Union[List[str], UnsetType] = unset,
         key: Union[str, UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
@@ -57,6 +60,9 @@ class ProjectAttributes(ModelNormal):
 
         :param columns_config: Project columns configuration.
         :type columns_config: ProjectColumnsConfig, optional
+
+        :param default_work_type_id: The project's default work item type ID. Pass it as ``type_id`` when creating a work item in this project. Defaults to the Standard work item type ID ( ``00000000-0000-0000-0000-000000000001`` ) when no custom default is set.
+        :type default_work_type_id: str, optional
 
         :param enabled_custom_case_types: List of enabled custom work item type IDs.
         :type enabled_custom_case_types: [str], optional
@@ -75,6 +81,8 @@ class ProjectAttributes(ModelNormal):
         """
         if columns_config is not unset:
             kwargs["columns_config"] = columns_config
+        if default_work_type_id is not unset:
+            kwargs["default_work_type_id"] = default_work_type_id
         if enabled_custom_case_types is not unset:
             kwargs["enabled_custom_case_types"] = enabled_custom_case_types
         if key is not unset:
