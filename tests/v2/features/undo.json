@@ -6308,6 +6308,12 @@
       "type": "safe"
     }
   },
+  "GetEntityRiskContributors": {
+    "tag": "Entity Risk Scores",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetEntityRiskScore": {
     "tag": "Entity Risk Scores",
     "undo": {

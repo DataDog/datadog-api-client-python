@@ -4103,6 +4103,20 @@ from datadog_api_client.v2.model.entity_response_included_schema_attributes impo
 )
 from datadog_api_client.v2.model.entity_response_included_schema_type import EntityResponseIncludedSchemaType
 from datadog_api_client.v2.model.entity_response_meta import EntityResponseMeta
+from datadog_api_client.v2.model.entity_risk_contributor import EntityRiskContributor
+from datadog_api_client.v2.model.entity_risk_contributor_custom import EntityRiskContributorCustom
+from datadog_api_client.v2.model.entity_risk_contributor_stats_element_type import EntityRiskContributorStatsElementType
+from datadog_api_client.v2.model.entity_risk_contributor_type import EntityRiskContributorType
+from datadog_api_client.v2.model.entity_risk_contributor_type_stats import EntityRiskContributorTypeStats
+from datadog_api_client.v2.model.entity_risk_contributors_attributes import EntityRiskContributorsAttributes
+from datadog_api_client.v2.model.entity_risk_contributors_custom import EntityRiskContributorsCustom
+from datadog_api_client.v2.model.entity_risk_contributors_data import EntityRiskContributorsData
+from datadog_api_client.v2.model.entity_risk_contributors_response import EntityRiskContributorsResponse
+from datadog_api_client.v2.model.entity_risk_contributors_sort import EntityRiskContributorsSort
+from datadog_api_client.v2.model.entity_risk_contributors_type import EntityRiskContributorsType
+from datadog_api_client.v2.model.entity_risk_score_contribution import EntityRiskScoreContribution
+from datadog_api_client.v2.model.entity_risk_score_contribution_type import EntityRiskScoreContributionType
+from datadog_api_client.v2.model.entity_risk_score_modifier import EntityRiskScoreModifier
 from datadog_api_client.v2.model.entity_to_incidents import EntityToIncidents
 from datadog_api_client.v2.model.entity_to_oncalls import EntityToOncalls
 from datadog_api_client.v2.model.entity_to_raw_schema import EntityToRawSchema
@@ -18322,6 +18336,20 @@ __all__ = [
     "EntityResponseIncludedSchemaAttributes",
     "EntityResponseIncludedSchemaType",
     "EntityResponseMeta",
+    "EntityRiskContributor",
+    "EntityRiskContributorCustom",
+    "EntityRiskContributorStatsElementType",
+    "EntityRiskContributorType",
+    "EntityRiskContributorTypeStats",
+    "EntityRiskContributorsAttributes",
+    "EntityRiskContributorsCustom",
+    "EntityRiskContributorsData",
+    "EntityRiskContributorsResponse",
+    "EntityRiskContributorsSort",
+    "EntityRiskContributorsType",
+    "EntityRiskScoreContribution",
+    "EntityRiskScoreContributionType",
+    "EntityRiskScoreModifier",
     "EntityToIncidents",
     "EntityToOncalls",
     "EntityToRawSchema",
