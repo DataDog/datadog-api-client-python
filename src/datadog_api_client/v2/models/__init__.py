@@ -6140,7 +6140,6 @@ from datadog_api_client.v2.model.hourly_usage_measurement import HourlyUsageMeas
 from datadog_api_client.v2.model.hourly_usage_metadata import HourlyUsageMetadata
 from datadog_api_client.v2.model.hourly_usage_pagination import HourlyUsagePagination
 from datadog_api_client.v2.model.hourly_usage_response import HourlyUsageResponse
-from datadog_api_client.v2.model.hourly_usage_type import HourlyUsageType
 from datadog_api_client.v2.model.il2_cpp_sourcemap_attributes import IL2CPPSourcemapAttributes
 from datadog_api_client.v2.model.il2_cpp_sourcemap_data import IL2CPPSourcemapData
 from datadog_api_client.v2.model.il2_cpp_sourcemap_map_kind import IL2CPPSourcemapMapKind
@@ -15289,17 +15288,10 @@ from datadog_api_client.v2.model.upsert_o_auth_scopes_restriction_type import Up
 from datadog_api_client.v2.model.urgency import Urgency
 from datadog_api_client.v2.model.url_param import UrlParam
 from datadog_api_client.v2.model.url_param_update import UrlParamUpdate
-from datadog_api_client.v2.model.usage_application_security_monitoring_response import (
-    UsageApplicationSecurityMonitoringResponse,
-)
-from datadog_api_client.v2.model.usage_attributes_object import UsageAttributesObject
 from datadog_api_client.v2.model.usage_attribution_types_attributes import UsageAttributionTypesAttributes
 from datadog_api_client.v2.model.usage_attribution_types_body import UsageAttributionTypesBody
 from datadog_api_client.v2.model.usage_attribution_types_response import UsageAttributionTypesResponse
 from datadog_api_client.v2.model.usage_attribution_types_type import UsageAttributionTypesType
-from datadog_api_client.v2.model.usage_data_object import UsageDataObject
-from datadog_api_client.v2.model.usage_lambda_traced_invocations_response import UsageLambdaTracedInvocationsResponse
-from datadog_api_client.v2.model.usage_observability_pipelines_response import UsageObservabilityPipelinesResponse
 from datadog_api_client.v2.model.usage_quota_bulk_result_attributes import UsageQuotaBulkResultAttributes
 from datadog_api_client.v2.model.usage_quota_bulk_result_data import UsageQuotaBulkResultData
 from datadog_api_client.v2.model.usage_quota_create_attributes import UsageQuotaCreateAttributes
@@ -15322,7 +15314,6 @@ from datadog_api_client.v2.model.usage_summary_available_fields_attributes impor
 from datadog_api_client.v2.model.usage_summary_available_fields_body import UsageSummaryAvailableFieldsBody
 from datadog_api_client.v2.model.usage_summary_available_fields_response import UsageSummaryAvailableFieldsResponse
 from datadog_api_client.v2.model.usage_summary_available_fields_type import UsageSummaryAvailableFieldsType
-from datadog_api_client.v2.model.usage_time_series_object import UsageTimeSeriesObject
 from datadog_api_client.v2.model.usage_time_series_type import UsageTimeSeriesType
 from datadog_api_client.v2.model.user import User
 from datadog_api_client.v2.model.user_attributes import UserAttributes
@@ -19764,7 +19755,6 @@ __all__ = [
     "HourlyUsageMetadata",
     "HourlyUsagePagination",
     "HourlyUsageResponse",
-    "HourlyUsageType",
     "IL2CPPSourcemapAttributes",
     "IL2CPPSourcemapData",
     "IL2CPPSourcemapMapKind",
@@ -25519,15 +25509,10 @@ __all__ = [
     "Urgency",
     "UrlParam",
     "UrlParamUpdate",
-    "UsageApplicationSecurityMonitoringResponse",
-    "UsageAttributesObject",
     "UsageAttributionTypesAttributes",
     "UsageAttributionTypesBody",
     "UsageAttributionTypesResponse",
     "UsageAttributionTypesType",
-    "UsageDataObject",
-    "UsageLambdaTracedInvocationsResponse",
-    "UsageObservabilityPipelinesResponse",
     "UsageQuotaBulkResultAttributes",
     "UsageQuotaBulkResultData",
     "UsageQuotaCreateAttributes",
@@ -25550,7 +25535,6 @@ __all__ = [
     "UsageSummaryAvailableFieldsBody",
     "UsageSummaryAvailableFieldsResponse",
     "UsageSummaryAvailableFieldsType",
-    "UsageTimeSeriesObject",
     "UsageTimeSeriesType",
     "User",
     "UserAttributes",

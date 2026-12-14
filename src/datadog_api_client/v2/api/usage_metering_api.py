@@ -25,17 +25,12 @@ from datadog_api_client.v2.model.temporary_grant_request_status import Temporary
 from datadog_api_client.v2.model.temporary_grant_request_data import TemporaryGrantRequestData
 from datadog_api_client.v2.model.temporary_grant_request_response import TemporaryGrantRequestResponse
 from datadog_api_client.v2.model.temporary_grant_request_decision_request import TemporaryGrantRequestDecisionRequest
-from datadog_api_client.v2.model.usage_application_security_monitoring_response import (
-    UsageApplicationSecurityMonitoringResponse,
-)
 from datadog_api_client.v2.model.billing_dimensions_mapping_response import BillingDimensionsMappingResponse
 from datadog_api_client.v2.model.cost_by_org_response import CostByOrgResponse
 from datadog_api_client.v2.model.cost_aggregation_type import CostAggregationType
 from datadog_api_client.v2.model.hourly_usage_response import HourlyUsageResponse
-from datadog_api_client.v2.model.usage_lambda_traced_invocations_response import UsageLambdaTracedInvocationsResponse
 from datadog_api_client.v2.model.monthly_resources_response import MonthlyResourcesResponse
 from datadog_api_client.v2.model.monthly_resources_view import MonthlyResourcesView
-from datadog_api_client.v2.model.usage_observability_pipelines_response import UsageObservabilityPipelinesResponse
 from datadog_api_client.v2.model.projected_cost_response import ProjectedCostResponse
 from datadog_api_client.v2.model.usage_quotas_list_response import UsageQuotasListResponse
 from datadog_api_client.v2.model.usage_quota_response_data import UsageQuotaResponseData
@@ -632,34 +627,6 @@ class UsageMeteringApi:
             api_client=api_client,
         )
 
-        self._get_usage_application_security_monitoring_endpoint = _Endpoint(
-            settings={
-                "response_type": (UsageApplicationSecurityMonitoringResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/usage/application_security",
-                "operation_id": "get_usage_application_security_monitoring",
-                "http_method": "GET",
-                "version": "v2",
-            },
-            params_map={
-                "start_hr": {
-                    "required": True,
-                    "openapi_types": (datetime,),
-                    "attribute": "start_hr",
-                    "location": "query",
-                },
-                "end_hr": {
-                    "openapi_types": (datetime,),
-                    "attribute": "end_hr",
-                    "location": "query",
-                },
-            },
-            headers_map={
-                "accept": ["application/json;datetime-format=rfc3339"],
-            },
-            api_client=api_client,
-        )
-
         self._get_usage_attribution_types_endpoint = _Endpoint(
             settings={
                 "response_type": (UsageAttributionTypesResponse,),
@@ -670,34 +637,6 @@ class UsageMeteringApi:
                 "version": "v2",
             },
             params_map={},
-            headers_map={
-                "accept": ["application/json;datetime-format=rfc3339"],
-            },
-            api_client=api_client,
-        )
-
-        self._get_usage_lambda_traced_invocations_endpoint = _Endpoint(
-            settings={
-                "response_type": (UsageLambdaTracedInvocationsResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/usage/lambda_traced_invocations",
-                "operation_id": "get_usage_lambda_traced_invocations",
-                "http_method": "GET",
-                "version": "v2",
-            },
-            params_map={
-                "start_hr": {
-                    "required": True,
-                    "openapi_types": (datetime,),
-                    "attribute": "start_hr",
-                    "location": "query",
-                },
-                "end_hr": {
-                    "openapi_types": (datetime,),
-                    "attribute": "end_hr",
-                    "location": "query",
-                },
-            },
             headers_map={
                 "accept": ["application/json;datetime-format=rfc3339"],
             },
@@ -750,34 +689,6 @@ class UsageMeteringApi:
                 "page_next_record_id": {
                     "openapi_types": (str,),
                     "attribute": "page[next_record_id]",
-                    "location": "query",
-                },
-            },
-            headers_map={
-                "accept": ["application/json;datetime-format=rfc3339"],
-            },
-            api_client=api_client,
-        )
-
-        self._get_usage_observability_pipelines_endpoint = _Endpoint(
-            settings={
-                "response_type": (UsageObservabilityPipelinesResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/usage/observability_pipelines",
-                "operation_id": "get_usage_observability_pipelines",
-                "http_method": "GET",
-                "version": "v2",
-            },
-            params_map={
-                "start_hr": {
-                    "required": True,
-                    "openapi_types": (datetime,),
-                    "attribute": "start_hr",
-                    "location": "query",
-                },
-                "end_hr": {
-                    "openapi_types": (datetime,),
-                    "attribute": "end_hr",
                     "location": "query",
                 },
             },
@@ -1599,33 +1510,6 @@ class UsageMeteringApi:
 
         return self._get_temporary_grant_request_endpoint.call_with_http_info(**kwargs)
 
-    def get_usage_application_security_monitoring(
-        self,
-        start_hr: datetime,
-        *,
-        end_hr: Union[datetime, UnsetType] = unset,
-    ) -> UsageApplicationSecurityMonitoringResponse:
-        """Get hourly usage for application security. **Deprecated**.
-
-        Get hourly usage for application security .
-        **Note:** This endpoint has been deprecated. Hourly usage data for all products is now available in the `Get hourly usage by product family API <https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family>`_
-
-        :param start_hr: Datetime in ISO-8601 format, UTC, precise to hour: ``[YYYY-MM-DDThh]`` for usage beginning at this hour.
-        :type start_hr: datetime
-        :param end_hr: Datetime in ISO-8601 format, UTC, precise to hour: ``[YYYY-MM-DDThh]`` for usage ending
-            **before** this hour.
-        :type end_hr: datetime, optional
-        :rtype: UsageApplicationSecurityMonitoringResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        kwargs["start_hr"] = start_hr
-
-        if end_hr is not unset:
-            kwargs["end_hr"] = end_hr
-
-        warnings.warn("get_usage_application_security_monitoring is deprecated", DeprecationWarning, stacklevel=2)
-        return self._get_usage_application_security_monitoring_endpoint.call_with_http_info(**kwargs)
-
     def get_usage_attribution_types(
         self,
     ) -> UsageAttributionTypesResponse:
@@ -1637,33 +1521,6 @@ class UsageMeteringApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_usage_attribution_types_endpoint.call_with_http_info(**kwargs)
-
-    def get_usage_lambda_traced_invocations(
-        self,
-        start_hr: datetime,
-        *,
-        end_hr: Union[datetime, UnsetType] = unset,
-    ) -> UsageLambdaTracedInvocationsResponse:
-        """Get hourly usage for Lambda traced invocations. **Deprecated**.
-
-        Get hourly usage for Lambda traced invocations.
-        **Note:** This endpoint has been deprecated.. Hourly usage data for all products is now available in the `Get hourly usage by product family API <https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family>`_
-
-        :param start_hr: Datetime in ISO-8601 format, UTC, precise to hour: ``[YYYY-MM-DDThh]`` for usage beginning at this hour.
-        :type start_hr: datetime
-        :param end_hr: Datetime in ISO-8601 format, UTC, precise to hour: ``[YYYY-MM-DDThh]`` for usage ending
-            **before** this hour.
-        :type end_hr: datetime, optional
-        :rtype: UsageLambdaTracedInvocationsResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        kwargs["start_hr"] = start_hr
-
-        if end_hr is not unset:
-            kwargs["end_hr"] = end_hr
-
-        warnings.warn("get_usage_lambda_traced_invocations is deprecated", DeprecationWarning, stacklevel=2)
-        return self._get_usage_lambda_traced_invocations_endpoint.call_with_http_info(**kwargs)
 
     def get_usage_monthly_resources(
         self,
@@ -1741,33 +1598,6 @@ class UsageMeteringApi:
             kwargs["page_next_record_id"] = page_next_record_id
 
         return self._get_usage_monthly_resources_endpoint.call_with_http_info(**kwargs)
-
-    def get_usage_observability_pipelines(
-        self,
-        start_hr: datetime,
-        *,
-        end_hr: Union[datetime, UnsetType] = unset,
-    ) -> UsageObservabilityPipelinesResponse:
-        """Get hourly usage for observability pipelines. **Deprecated**.
-
-        Get hourly usage for observability pipelines.
-        **Note:** This endpoint has been deprecated. Hourly usage data for all products is now available in the `Get hourly usage by product family API <https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family>`_
-
-        :param start_hr: Datetime in ISO-8601 format, UTC, precise to hour: ``[YYYY-MM-DDThh]`` for usage beginning at this hour.
-        :type start_hr: datetime
-        :param end_hr: Datetime in ISO-8601 format, UTC, precise to hour: ``[YYYY-MM-DDThh]`` for usage ending
-            **before** this hour.
-        :type end_hr: datetime, optional
-        :rtype: UsageObservabilityPipelinesResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        kwargs["start_hr"] = start_hr
-
-        if end_hr is not unset:
-            kwargs["end_hr"] = end_hr
-
-        warnings.warn("get_usage_observability_pipelines is deprecated", DeprecationWarning, stacklevel=2)
-        return self._get_usage_observability_pipelines_endpoint.call_with_http_info(**kwargs)
 
     def get_usage_summary_available_fields(
         self,
