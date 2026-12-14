@@ -30,7 +30,6 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
         return {
             "actions": ([CloudWorkloadSecurityAgentRuleAction],),
             "agent_version": (str,),
-            "blocking": ([str],),
             "description": (str,),
             "disabled": ([str],),
             "enabled": (bool,),
@@ -46,7 +45,6 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
     attribute_map = {
         "actions": "actions",
         "agent_version": "agent_version",
-        "blocking": "blocking",
         "description": "description",
         "disabled": "disabled",
         "enabled": "enabled",
@@ -65,7 +63,6 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
         name: str,
         actions: Union[List[CloudWorkloadSecurityAgentRuleAction], none_type, UnsetType] = unset,
         agent_version: Union[str, UnsetType] = unset,
-        blocking: Union[List[str], UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
         disabled: Union[List[str], UnsetType] = unset,
         enabled: Union[bool, UnsetType] = unset,
@@ -84,9 +81,6 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
 
         :param agent_version: Constrain the rule to specific versions of the Datadog Agent.
         :type agent_version: str, optional
-
-        :param blocking: The blocking policies that the rule belongs to.
-        :type blocking: [str], optional
 
         :param description: The description of the Agent rule.
         :type description: str, optional
@@ -122,8 +116,6 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
             kwargs["actions"] = actions
         if agent_version is not unset:
             kwargs["agent_version"] = agent_version
-        if blocking is not unset:
-            kwargs["blocking"] = blocking
         if description is not unset:
             kwargs["description"] = description
         if disabled is not unset:

@@ -43,7 +43,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
             "actions": ([CloudWorkloadSecurityAgentRuleAction],),
             "agent_constraint": (str,),
             "agent_version": (str,),
-            "blocking": ([str],),
             "category": (str,),
             "creation_author_uu_id": (str,),
             "creation_date": (int,),
@@ -71,7 +70,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         "actions": "actions",
         "agent_constraint": "agentConstraint",
         "agent_version": "agent_version",
-        "blocking": "blocking",
         "category": "category",
         "creation_author_uu_id": "creationAuthorUuId",
         "creation_date": "creationDate",
@@ -100,7 +98,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         actions: Union[List[CloudWorkloadSecurityAgentRuleAction], none_type, UnsetType] = unset,
         agent_constraint: Union[str, UnsetType] = unset,
         agent_version: Union[str, UnsetType] = unset,
-        blocking: Union[List[str], UnsetType] = unset,
         category: Union[str, UnsetType] = unset,
         creation_author_uu_id: Union[str, UnsetType] = unset,
         creation_date: Union[int, UnsetType] = unset,
@@ -135,9 +132,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
 
         :param agent_version: The version constraint of the Datadog Agent the rule applies to
         :type agent_version: str, optional
-
-        :param blocking: The blocking policies that the rule belongs to
-        :type blocking: [str], optional
 
         :param category: The category of the Agent rule
         :type category: str, optional
@@ -208,8 +202,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
             kwargs["agent_constraint"] = agent_constraint
         if agent_version is not unset:
             kwargs["agent_version"] = agent_version
-        if blocking is not unset:
-            kwargs["blocking"] = blocking
         if category is not unset:
             kwargs["category"] = category
         if creation_author_uu_id is not unset:
