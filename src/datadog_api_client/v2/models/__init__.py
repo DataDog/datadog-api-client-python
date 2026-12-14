@@ -5593,6 +5593,7 @@ from datadog_api_client.v2.model.get_multiple_rulesets_response_data_attributes_
     GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems,
 )
 from datadog_api_client.v2.model.get_multiple_rulesets_response_data_type import GetMultipleRulesetsResponseDataType
+from datadog_api_client.v2.model.get_remediation_group_response import GetRemediationGroupResponse
 from datadog_api_client.v2.model.get_resource_evaluation_filters_response import GetResourceEvaluationFiltersResponse
 from datadog_api_client.v2.model.get_resource_evaluation_filters_response_data import (
     GetResourceEvaluationFiltersResponseData,
@@ -19270,6 +19271,7 @@ __all__ = [
     "GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems",
     "GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems",
     "GetMultipleRulesetsResponseDataType",
+    "GetRemediationGroupResponse",
     "GetResourceEvaluationFiltersResponse",
     "GetResourceEvaluationFiltersResponseData",
     "GetRuleVersionHistoryData",

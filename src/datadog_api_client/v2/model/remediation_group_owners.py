@@ -35,14 +35,14 @@ class RemediationGroupOwners(ModelNormal):
         Who should fix the group: the code owners of the group's findings, from their ``@git.codeowners`` attribute,
         and their Datadog teams, from their ``team`` tag. A group with no owners has empty ``items`` and a ``total`` of 0.
 
-        :param codeowners: Owners of the group's open findings. ``items`` lists at most 5 owners, the owners of the most findings first,
-            then by name. ``total`` counts every distinct owner, so the list is cut when ``total`` is larger than the number
-            of items.
+        :param codeowners: Owners of the group's open findings. ``items`` lists at most 5 owners in a search and at most 100 when you get
+            one group, the owners of the most findings first, then by name. ``total`` counts every distinct owner, so the
+            list is cut when ``total`` is larger than the number of items.
         :type codeowners: RemediationGroupOwnerList
 
-        :param teams: Owners of the group's open findings. ``items`` lists at most 5 owners, the owners of the most findings first,
-            then by name. ``total`` counts every distinct owner, so the list is cut when ``total`` is larger than the number
-            of items.
+        :param teams: Owners of the group's open findings. ``items`` lists at most 5 owners in a search and at most 100 when you get
+            one group, the owners of the most findings first, then by name. ``total`` counts every distinct owner, so the
+            list is cut when ``total`` is larger than the number of items.
         :type teams: RemediationGroupOwnerList
         """
         super().__init__(kwargs)

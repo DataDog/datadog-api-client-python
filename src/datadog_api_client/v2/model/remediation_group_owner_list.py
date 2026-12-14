@@ -26,11 +26,11 @@ class RemediationGroupOwnerList(ModelNormal):
 
     def __init__(self_, items: List[str], total: int, **kwargs):
         """
-        Owners of the group's open findings. ``items`` lists at most 5 owners, the owners of the most findings first,
-        then by name. ``total`` counts every distinct owner, so the list is cut when ``total`` is larger than the number
-        of items.
+        Owners of the group's open findings. ``items`` lists at most 5 owners in a search and at most 100 when you get
+        one group, the owners of the most findings first, then by name. ``total`` counts every distinct owner, so the
+        list is cut when ``total`` is larger than the number of items.
 
-        :param items: Owners of the most findings in the group, at most 5.
+        :param items: Owners of the most findings in the group, at most 5 in a search and 100 in a get.
         :type items: [str]
 
         :param total: Number of distinct owners across the group's findings.

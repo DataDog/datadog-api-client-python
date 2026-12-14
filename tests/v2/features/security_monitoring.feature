@@ -2272,6 +2272,32 @@ Feature: Security Monitoring
     Then the response status is 200 OK
     And the response has 3 items
 
+  @replay-only @team:ddoghq/k9-automation
+  Scenario: Get a remediation group returns "Bad Request" response
+    Given operation "GetRemediationGroup" enabled
+    And new "GetRemediationGroup" request
+    And request contains "remediation_group_id" parameter with value "not-a-remediation-group"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @replay-only @team:ddoghq/k9-automation
+  Scenario: Get a remediation group returns "Not Found" response
+    Given operation "GetRemediationGroup" enabled
+    And new "GetRemediationGroup" request
+    And request contains "remediation_group_id" parameter with value "sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibGVmdC1wYWQiLCJyZXBvc2l0b3J5X2lkIjoiZ2l0aHViLmNvbS9hY21lL21pc3NpbmcifQ"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @replay-only @team:ddoghq/k9-automation
+  Scenario: Get a remediation group returns "OK" response
+    Given operation "GetRemediationGroup" enabled
+    And new "GetRemediationGroup" request
+    And request contains "remediation_group_id" parameter with value "sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibG9kYXNoIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "remediation_groups"
+    And the response "included[0].type" is equal to "cases"
+
   @generated @skip @team:ddoghq/cloud-siem
   Scenario: Get a rule proposal returns "Bad Request" response
     Given operation "GetSecurityMonitoringRuleProposal" enabled

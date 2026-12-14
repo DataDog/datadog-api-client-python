@@ -7532,6 +7532,99 @@
     },
     {
       "feature": "Security Monitoring",
+      "frozen_at": "2026-12-10T13:21:19.376Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/security/remediation_groups/not-a-remediation-group",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"invalid remediation key format\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Get a remediation group returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "frozen_at": "2026-12-10T13:21:19.494Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/security/remediation_groups/sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibGVmdC1wYWQiLCJyZXBvc2l0b3J5X2lkIjoiZ2l0aHViLmNvbS9hY21lL21pc3NpbmcifQ",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"remediation group not found\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Not Found",
+            "status": 404
+          }
+        }
+      ],
+      "scenario": "Get a remediation group returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "frozen_at": "2026-12-10T13:21:21.757Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "empty",
+              "value": null
+            },
+            "content_type": "",
+            "method": "GET",
+            "path": "/api/v2/security/remediation_groups/sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibG9kYXNoIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibG9kYXNoIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ\",\"type\":\"remediation_groups\",\"attributes\":{\"grouping_definition_id\":\"sca.package_update\",\"title\":\"Update lodash to 4.17.21 in github.com/acme/api\",\"status\":\"in_progress\",\"assignee_id\":\"6a1f0c3e-8b2d-4e5f-9a7c-1d2e3f4a5b6c\",\"findings\":{\"total\":12,\"by_severity\":{\"critical\":2,\"high\":5,\"medium\":4,\"low\":1,\"info\":0,\"none\":0,\"unknown\":0},\"query\":\"@package.dependency_type:direct @remediation.is_available:true @advisory.type:component_with_known_vulnerability -@git.is_default_branch:false @status:open @git.repository_id:* @remediation.recommended.name:* @package.declaration.block.filename:* @finding_type:(library_vulnerability) @git.repository_id:\\\"github.com/acme/api\\\" @vulnerability.stack.ecosystem:\\\"npm\\\" @remediation.recommended.name:\\\"lodash\\\"\"},\"owners\":{\"codeowners\":{\"items\":[\"@acme/payments\",\"@acme/platform\"],\"total\":2},\"teams\":{\"items\":[\"payments\"],\"total\":1}},\"package_update\":{\"repository_id\":\"github.com/acme/api\",\"ecosystem\":\"npm\",\"package_name\":\"lodash\",\"target_version\":\"4.17.21\",\"advisory_count\":3,\"exploitable_cve_count\":1,\"file_count\":2}},\"relationships\":{\"case\":{\"data\":{\"id\":\"c1234567-89ab-cdef-0123-456789abcdef\",\"type\":\"cases\"}}}},\"included\":[{\"id\":\"c1234567-89ab-cdef-0123-456789abcdef\",\"type\":\"cases\",\"attributes\":{\"key\":\"SECREM-123\",\"title\":\"Update lodash to 4.17.21 in github.com/acme/api\",\"type\":\"SECURITY_REMEDIATION\",\"priority\":\"P2\",\"status\":\"IN_PROGRESS\",\"status_group\":\"SG_IN_PROGRESS\",\"status_name\":\"In Progress\",\"creation_source\":\"CS_SECURITY_REMEDIATION\",\"insights\":[{\"type\":\"REMEDIATION_GROUP\",\"ref\":\"/security/issues?si-tab=remediation&remediation=sca.package_update%3AeyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibG9kYXNoIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ\",\"resource_id\":\"sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibG9kYXNoIiwicmVwb3NpdG9yeV9pZCI6ImdpdGh1Yi5jb20vYWNtZS9hcGkifQ\"}],\"created_at\":\"2026-11-02T09:00:00.000Z\",\"modified_at\":\"2026-11-16T14:30:00.000Z\"}}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "OK",
+            "status": 200
+          }
+        }
+      ],
+      "scenario": "Get a remediation group returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
       "frozen_at": "2026-10-28T09:56:29.502Z",
       "interactions": [
         {

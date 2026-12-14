@@ -7183,6 +7183,12 @@
       "type": "safe"
     }
   },
+  "GetRemediationGroup": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetReportSchedule": {
     "tag": "Report Schedules",
     "undo": {

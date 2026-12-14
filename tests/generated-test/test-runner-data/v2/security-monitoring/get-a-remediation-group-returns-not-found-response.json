@@ -1,0 +1,35 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 404,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Get a remediation group returns \"Not Found\" response",
+  "operation_id": "GetRemediationGroup",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "remediation_group_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "sca.package_update:eyJlY29zeXN0ZW0iOiJucG0iLCJyZWNvbW1lbmRlZF9uYW1lIjoibGVmdC1wYWQiLCJyZXBvc2l0b3J5X2lkIjoiZ2l0aHViLmNvbS9hY21lL21pc3NpbmcifQ"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/remediation_groups/{remediation_group_id}"
+  },
+  "scenario": "Get a remediation group returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
