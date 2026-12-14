@@ -10991,6 +10991,11 @@ components:
           description: Model release date.
           pattern: '^\d{4}-\d{2}(-\d{2})?$'
           type: string
+        retirement_date:
+          description: Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+          example: "2027-03-31"
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          type: string
         source:
           $ref: "#/components/schemas/AiGatewayModelMetadataSource"
         status:
@@ -208210,6 +208215,60 @@ paths:
         operator: AND
         permissions:
           - feature_flag_config_write
+  /api/v2/feature-flags/saved-filters/{saved_filter_id}/archive:
+    post:
+      description: |-
+        Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+        Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+
+        Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+        Saved filters that are deleted or belong to another organization return a not found error.
+        No request body is required. A successful request returns no response body.
+      operationId: ArchiveSavedFilter
+      parameters:
+        - description: The ID of the saved filter to archive.
+          example: "550e8400-e29b-41d4-a716-446655440090"
+          in: path
+          name: saved_filter_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/APIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - feature_flag_config_write
+      summary: Archive a saved filter
+      tags:
+        - Feature Flags
+      x-permission:
+        operator: AND
+        permissions:
+          - feature_flag_config_write
   /api/v2/feature-flags/suggestions/{suggestion_id}:
     delete:
       description: |-
@@ -262384,7 +262443,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/JSONAPIErrorResponse"
-          description: Not Found
+          description: |-
+            Not Found
+
+            No retention quota configuration exists for this scope. The scope ID is not checked, so an unknown application ID also returns this response.
         "429":
           $ref: "#/components/responses/TooManyRequestsResponse"
       summary: Get a RUM retention quota configuration

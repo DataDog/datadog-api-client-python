@@ -133,6 +133,29 @@ class FeatureFlagsApi:
             api_client=api_client,
         )
 
+        self._archive_saved_filter_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive",
+                "operation_id": "archive_saved_filter",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "saved_filter_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "saved_filter_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._create_allocations_for_feature_flag_in_environment_endpoint = _Endpoint(
             settings={
                 "response_type": (AllocationResponse,),
@@ -1284,6 +1307,28 @@ class FeatureFlagsApi:
         kwargs["feature_flag_id"] = feature_flag_id
 
         return self._archive_feature_flag_endpoint.call_with_http_info(**kwargs)
+
+    def archive_saved_filter(
+        self,
+        saved_filter_id: UUID,
+    ) -> None:
+        """Archive a saved filter.
+
+        Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+        Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+
+        Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+        Saved filters that are deleted or belong to another organization return a not found error.
+        No request body is required. A successful request returns no response body.
+
+        :param saved_filter_id: The ID of the saved filter to archive.
+        :type saved_filter_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["saved_filter_id"] = saved_filter_id
+
+        return self._archive_saved_filter_endpoint.call_with_http_info(**kwargs)
 
     def create_allocations_for_feature_flag_in_environment(
         self,
