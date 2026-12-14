@@ -25,7 +25,7 @@ Feature: Cloud Authentication
   Scenario: Create a Custom OIDC intake mapping returns "Bad Request" response
     Given operation "CreateOIDCCloudAuthIntakeMapping" enabled
     And new "CreateOIDCCloudAuthIntakeMapping" request
-    And body with value {"data": {"attributes": {"capabilities": ["par_enrollment"], "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
+    And body with value {"data": {"type": "custom_oidc_intake_mapping", "attributes": {"provider_id": "00000000-0000-0000-0000-000000000002", "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "capabilities": ["par_enrollment", "remote_config"]}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -33,7 +33,7 @@ Feature: Cloud Authentication
   Scenario: Create a Custom OIDC intake mapping returns "Conflict" response
     Given operation "CreateOIDCCloudAuthIntakeMapping" enabled
     And new "CreateOIDCCloudAuthIntakeMapping" request
-    And body with value {"data": {"attributes": {"capabilities": ["par_enrollment"], "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "provider_id": "00000000-0000-0000-0000-000000000002"}, "type": "custom_oidc_intake_mapping"}}
+    And body with value {"data": {"type": "custom_oidc_intake_mapping", "attributes": {"provider_id": "00000000-0000-0000-0000-000000000002", "claim_matchers": [{"claim": "sub", "mode": "exact", "values": ["system:serviceaccount:controllers:example-controller"]}], "identity_pattern": "system:serviceaccount:agents:example-agent", "capabilities": ["par_enrollment", "remote_config"]}}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -779,7 +779,7 @@ Feature: Cloud Authentication
     Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
     And new "UpdateAWSCloudAuthIntakeMapping" request
     And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
+    And body with value {"data": {"id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping", "attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment", "remote_config"]}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -788,7 +788,7 @@ Feature: Cloud Authentication
     Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
     And new "UpdateAWSCloudAuthIntakeMapping" request
     And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
+    And body with value {"data": {"id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping", "attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment", "remote_config"]}}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -797,7 +797,7 @@ Feature: Cloud Authentication
     Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
     And new "UpdateAWSCloudAuthIntakeMapping" request
     And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
+    And body with value {"data": {"id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping", "attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment", "remote_config"]}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -806,6 +806,6 @@ Feature: Cloud Authentication
     Given operation "UpdateAWSCloudAuthIntakeMapping" enabled
     And new "UpdateAWSCloudAuthIntakeMapping" request
     And request contains "intake_mapping_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment"]}, "id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping"}}
+    And body with value {"data": {"id": "c5c758c6-18c2-4484-ae3f-46b84128404a", "type": "aws_cloud_auth_intake_mapping", "attributes": {"arn_pattern": "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*", "capabilities": ["par_enrollment", "remote_config"]}}}
     When the request is sent
     Then the response status is 200 OK
