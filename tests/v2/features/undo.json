@@ -2378,6 +2378,19 @@
       "type": "unsafe"
     }
   },
+  "CreateOnCallConfigurationPolicy": {
+    "tag": "On-Call",
+    "undo": {
+      "operationId": "DeleteOnCallConfigurationPolicy",
+      "parameters": [
+        {
+          "name": "policy_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateOnCallEscalationPolicy": {
     "tag": "On-Call",
     "undo": {
@@ -4682,6 +4695,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteOnCallConfigurationPolicy": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteOnCallEscalationPolicy": {
     "tag": "On-Call",
     "undo": {
@@ -6965,6 +6984,12 @@
   },
   "GetOktaAccount": {
     "tag": "Okta Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOnCallConfigurationPolicy": {
+    "tag": "On-Call",
     "undo": {
       "type": "safe"
     }
@@ -9438,6 +9463,18 @@
       "type": "safe"
     }
   },
+  "ListOnCallConfigurationPolicies": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOnCallConfigurationPolicyViolations": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListOnCallEscalationPolicies": {
     "tag": "On-Call",
     "undo": {
@@ -9457,6 +9494,18 @@
     }
   },
   "ListOnCallTeams": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOnCallUserConfigurationPolicies": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOnCallUserConfigurationPolicyViolations": {
     "tag": "On-Call",
     "undo": {
       "type": "safe"
@@ -12275,6 +12324,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateOnCallConfigurationPolicy": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateOnCallEscalationPolicy": {
     "tag": "On-Call",
     "undo": {
@@ -13092,6 +13147,12 @@
     "tag": "Monitors",
     "undo": {
       "type": "idempotent"
+    }
+  },
+  "ValidateOnCallConfigurationPolicies": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
     }
   },
   "ValidatePipeline": {
