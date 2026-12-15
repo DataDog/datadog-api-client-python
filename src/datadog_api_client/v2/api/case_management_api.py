@@ -118,6 +118,22 @@ class CaseManagementApi:
                 "version": "v2",
             },
             params_map={
+                "_from": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "from",
+                    "location": "query",
+                },
+                "to": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "to",
+                    "location": "query",
+                },
                 "body": {
                     "required": True,
                     "openapi_types": (CaseAggregateRequest,),
@@ -1804,6 +1820,9 @@ class CaseManagementApi:
     def aggregate_cases(
         self,
         body: CaseAggregateRequest,
+        *,
+        _from: Union[int, UnsetType] = unset,
+        to: Union[int, UnsetType] = unset,
     ) -> CaseAggregateResponse:
         """Aggregate cases.
 
@@ -1811,9 +1830,19 @@ class CaseManagementApi:
 
         :param body: Work item aggregate request payload.
         :type body: CaseAggregateRequest
+        :param _from: Start of the aggregation time range in Unix milliseconds. Both ``from`` and ``to`` must be positive integers with ``to`` at least 1 second ( ``1000`` milliseconds) after ``from``. Omitting either parameter returns a ``400`` error.
+        :type _from: int, optional
+        :param to: End of the aggregation time range in Unix milliseconds. Both ``from`` and ``to`` must be positive integers with ``to`` at least 1 second ( ``1000`` milliseconds) after ``from``. Omitting either parameter returns a ``400`` error.
+        :type to: int, optional
         :rtype: CaseAggregateResponse
         """
         kwargs: Dict[str, Any] = {}
+        if _from is not unset:
+            kwargs["_from"] = _from
+
+        if to is not unset:
+            kwargs["to"] = to
+
         kwargs["body"] = body
 
         return self._aggregate_cases_endpoint.call_with_http_info(**kwargs)

@@ -20,7 +20,7 @@ body = CaseAggregateRequest(
                 ],
                 limit=14,
             ),
-            query_filter="service:case-api",
+            query_filter="status:OPEN",
         ),
         type=CaseAggregateResourceType.AGGREGATE,
     ),
@@ -30,6 +30,6 @@ configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
 with ApiClient(configuration) as api_client:
     api_instance = CaseManagementApi(api_client)
-    response = api_instance.aggregate_cases(body=body)
+    response = api_instance.aggregate_cases(_from=1636625471000, to=1636629071000, body=body)
 
     print(response)
