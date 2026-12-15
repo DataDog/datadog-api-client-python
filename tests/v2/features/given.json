@@ -2322,6 +2322,18 @@
     "tag": "Case Management"
   },
   {
+    "key": "global_knowledge",
+    "operationId": "UpdateSecurityAgentGlobalKnowledge",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"global_knowledge\",\n    \"attributes\": {\n      \"content\": \"Our security team is on call around the clock. {{ unique }}\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"global_knowledge\" in the system",
+    "tag": "Bits Security Analyst"
+  },
+  {
     "key": "current_user",
     "operationId": "GetCurrentUser",
     "step": "there is a valid \"current_user\" in the system",
