@@ -1,0 +1,35 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 404,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/Get an event pipeline returns \"Not Found\" response",
+  "operation_id": "GetEventPipeline",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "pipeline_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "AAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/events/config/pipelines/{pipeline_id}"
+  },
+  "scenario": "Get an event pipeline returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

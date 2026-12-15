@@ -1,0 +1,65 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 200,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/Update an event pipeline returns \"OK\" response",
+  "operation_id": "UpdateEventPipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "EventPipelineUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "filter": {
+              "query": "source:datadog-api-client-test"
+            },
+            "is_enabled": false,
+            "name": "{{ unique }}-updated",
+            "processors": [
+              {
+                "is_enabled": true,
+                "name": "Remap status",
+                "sources": [
+                  "state"
+                ],
+                "type": "status-remapper"
+              }
+            ]
+          },
+          "id": "{{ event_pipeline.data.id }}",
+          "type": "event_pipeline"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "pipeline_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "event_pipeline.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/events/config/pipelines/{pipeline_id}"
+  },
+  "scenario": "Update an event pipeline returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -1463,6 +1463,19 @@
       "type": "safe"
     }
   },
+  "CreateEventPipeline": {
+    "tag": "Event Pipelines",
+    "undo": {
+      "operationId": "DeleteEventPipeline",
+      "parameters": [
+        {
+          "name": "pipeline_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateExclusionFilter": {
     "tag": "RUM Retention Filters",
     "undo": {
@@ -4311,6 +4324,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteEventPipeline": {
+    "tag": "Event Pipelines",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteExclusionFilter": {
     "tag": "RUM Retention Filters",
     "undo": {
@@ -6404,6 +6423,18 @@
   },
   "GetEvent": {
     "tag": "Events",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetEventPipeline": {
+    "tag": "Event Pipelines",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetEventPipelineOrder": {
+    "tag": "Event Pipelines",
     "undo": {
       "type": "safe"
     }
@@ -8819,6 +8850,12 @@
   },
   "ListErrorTrackingSkipReasons": {
     "tag": "Error Tracking",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListEventPipelines": {
+    "tag": "Event Pipelines",
     "undo": {
       "type": "safe"
     }
@@ -11895,6 +11932,18 @@
   },
   "UpdateEntityIntegrationConfig": {
     "tag": "Entity Integration Configs",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateEventPipeline": {
+    "tag": "Event Pipelines",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateEventPipelineOrder": {
+    "tag": "Event Pipelines",
     "undo": {
       "type": "idempotent"
     }

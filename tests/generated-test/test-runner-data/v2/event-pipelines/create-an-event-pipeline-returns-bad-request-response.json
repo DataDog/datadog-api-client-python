@@ -1,0 +1,38 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 400,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/Create an event pipeline returns \"Bad Request\" response",
+  "operation_id": "CreateEventPipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "EventPipelineCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "filter": {
+              "query": "source:datadog-api-client-test"
+            },
+            "is_enabled": false,
+            "name": "{{ unique }}",
+            "unknown_attribute": true
+          },
+          "type": "event_pipeline"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/events/config/pipelines"
+  },
+  "scenario": "Create an event pipeline returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
