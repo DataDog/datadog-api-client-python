@@ -34,6 +34,9 @@ from datadog_api_client.v2.model.api_error_response import APIErrorResponse
 from datadog_api_client.v2.model.api_key_create_attributes import APIKeyCreateAttributes
 from datadog_api_client.v2.model.api_key_create_data import APIKeyCreateData
 from datadog_api_client.v2.model.api_key_create_request import APIKeyCreateRequest
+from datadog_api_client.v2.model.api_key_included_host import APIKeyIncludedHost
+from datadog_api_client.v2.model.api_key_included_host_attributes import APIKeyIncludedHostAttributes
+from datadog_api_client.v2.model.api_key_included_host_type import APIKeyIncludedHostType
 from datadog_api_client.v2.model.api_key_relationships import APIKeyRelationships
 from datadog_api_client.v2.model.api_key_response import APIKeyResponse
 from datadog_api_client.v2.model.api_key_response_included_item import APIKeyResponseIncludedItem
@@ -15901,6 +15904,9 @@ __all__ = [
     "APIKeyCreateAttributes",
     "APIKeyCreateData",
     "APIKeyCreateRequest",
+    "APIKeyIncludedHost",
+    "APIKeyIncludedHostAttributes",
+    "APIKeyIncludedHostType",
     "APIKeyRelationships",
     "APIKeyResponse",
     "APIKeyResponseIncludedItem",

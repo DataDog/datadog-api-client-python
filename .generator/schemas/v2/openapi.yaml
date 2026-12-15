@@ -4098,6 +4098,43 @@ components:
       required:
         - data
       type: object
+    APIKeyIncludedHost:
+      description: Host associated with an API key.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/APIKeyIncludedHostAttributes"
+        id:
+          description: ID of the host.
+          example: "i-1234567890abcdef0"
+          type: string
+        type:
+          $ref: "#/components/schemas/APIKeyIncludedHostType"
+      required:
+        - attributes
+        - id
+        - type
+      type: object
+    APIKeyIncludedHostAttributes:
+      description: Attributes of a host associated with an API key.
+      properties:
+        hostname:
+          description: Name of the host.
+          example: "i-1234567890abcdef0"
+          type: string
+        ip_address:
+          description: IP address of the host.
+          example: "192.0.2.10"
+          type: string
+      type: object
+    APIKeyIncludedHostType:
+      default: hosts
+      description: Hosts resource type.
+      enum:
+        - hosts
+      example: hosts
+      type: string
+      x-enum-varnames:
+        - HOSTS
     APIKeyRelationships:
       description: Resources related to the API key.
       properties:
@@ -4122,6 +4159,7 @@ components:
       oneOf:
         - $ref: "#/components/schemas/User"
         - $ref: "#/components/schemas/LeakedKey"
+        - $ref: "#/components/schemas/APIKeyIncludedHost"
     APIKeyUpdateAttributes:
       description: Attributes used to update an API Key.
       properties:

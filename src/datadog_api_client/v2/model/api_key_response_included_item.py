@@ -40,10 +40,12 @@ class APIKeyResponseIncludedItem(ModelComposed):
         # loading
         from datadog_api_client.v2.model.user import User
         from datadog_api_client.v2.model.leaked_key import LeakedKey
+        from datadog_api_client.v2.model.api_key_included_host import APIKeyIncludedHost
 
         return {
             "oneOf": [
                 User,
                 LeakedKey,
+                APIKeyIncludedHost,
             ],
         }
