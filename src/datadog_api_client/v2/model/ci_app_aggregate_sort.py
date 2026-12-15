@@ -60,7 +60,7 @@ class CIAppAggregateSort(ModelNormal):
         :param order: The order to use, ascending or descending.
         :type order: CIAppSortOrder, optional
 
-        :param type: The type of sorting algorithm.
+        :param type: The type of sorting algorithm. ``alphabetical`` sorts buckets by the facet value, while ``measure`` sorts them by a computed aggregation. A sort that sets ``aggregation`` or ``metric`` must use ``measure``.
         :type type: CIAppAggregateSortType, optional
         """
         if aggregation is not unset:
