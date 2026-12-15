@@ -9880,6 +9880,13 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-http-server-source-headers-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with HTTP server source headers returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-http-server-source-valid-tokens-returns-ok-response.json",
       "scenario": "Validate an observability pipeline with HTTP server source valid_tokens returns \"OK\" response",
       "version": "v2"
@@ -9910,6 +9917,13 @@
       "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-ocsf-mapper-library-mapping-returns-ok-response.json",
       "scenario": "Validate an observability pipeline with OCSF mapper library mapping returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-opentelemetry-source-http-headers-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with OpenTelemetry source HTTP headers returns \"OK\" response",
       "version": "v2"
     },
     {

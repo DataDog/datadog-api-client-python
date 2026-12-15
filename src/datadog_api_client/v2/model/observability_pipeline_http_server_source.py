@@ -29,6 +29,9 @@ if TYPE_CHECKING:
 
 class ObservabilityPipelineHttpServerSource(ModelNormal):
     validations = {
+        "headers": {
+            "max_items": 10,
+        },
         "valid_tokens": {
             "max_items": 1000,
             "min_items": 1,
@@ -56,6 +59,7 @@ class ObservabilityPipelineHttpServerSource(ModelNormal):
             "auth_strategy": (ObservabilityPipelineHttpServerSourceAuthStrategy,),
             "custom_key": (str,),
             "decoding": (ObservabilityPipelineDecoding,),
+            "headers": ([str],),
             "id": (str,),
             "password_key": (str,),
             "tls": (ObservabilityPipelineMtlsServerTls,),
@@ -69,6 +73,7 @@ class ObservabilityPipelineHttpServerSource(ModelNormal):
         "auth_strategy": "auth_strategy",
         "custom_key": "custom_key",
         "decoding": "decoding",
+        "headers": "headers",
         "id": "id",
         "password_key": "password_key",
         "tls": "tls",
@@ -85,6 +90,7 @@ class ObservabilityPipelineHttpServerSource(ModelNormal):
         type: ObservabilityPipelineHttpServerSourceType,
         address_key: Union[str, UnsetType] = unset,
         custom_key: Union[str, UnsetType] = unset,
+        headers: Union[List[str], UnsetType] = unset,
         password_key: Union[str, UnsetType] = unset,
         tls: Union[ObservabilityPipelineMtlsServerTls, UnsetType] = unset,
         username_key: Union[str, UnsetType] = unset,
@@ -107,6 +113,15 @@ class ObservabilityPipelineHttpServerSource(ModelNormal):
 
         :param decoding: The decoding format used to interpret incoming logs.
         :type decoding: ObservabilityPipelineDecoding
+
+        :param headers: Exact HTTP request header names whose values are copied onto each log event, as top-level fields
+            named after the header. Names are matched case-insensitively. A field that already exists on the
+            event is kept, and a header missing from the request sets its field to ``null``.
+
+            Header values become event data: they are sent to downstream destinations and appear in Live
+            Capture samples. Credential headers, such as ``Authorization`` and the source's own token headers,
+            are rejected.
+        :type headers: [str], optional
 
         :param id: Unique ID for the HTTP server source.
         :type id: str
@@ -132,6 +147,8 @@ class ObservabilityPipelineHttpServerSource(ModelNormal):
             kwargs["address_key"] = address_key
         if custom_key is not unset:
             kwargs["custom_key"] = custom_key
+        if headers is not unset:
+            kwargs["headers"] = headers
         if password_key is not unset:
             kwargs["password_key"] = password_key
         if tls is not unset:
