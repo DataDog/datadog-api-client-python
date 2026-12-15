@@ -8,6 +8,7 @@ from typing import List, Union, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    datetime,
     unset,
     UnsetType,
 )
@@ -34,6 +35,7 @@ class AiGatewayModelGroupCreateAttributes(ModelNormal):
         return {
             "allow_fast_mode": (bool,),
             "bindings": ([AiGatewayModelGroupBinding],),
+            "expires_at": (datetime,),
             "max_reasoning_level": (AiGatewayMaxReasoningLevel,),
             "model_ids": ([int],),
             "name": (str,),
@@ -44,6 +46,7 @@ class AiGatewayModelGroupCreateAttributes(ModelNormal):
     attribute_map = {
         "allow_fast_mode": "allow_fast_mode",
         "bindings": "bindings",
+        "expires_at": "expires_at",
         "max_reasoning_level": "max_reasoning_level",
         "model_ids": "model_ids",
         "name": "name",
@@ -56,6 +59,7 @@ class AiGatewayModelGroupCreateAttributes(ModelNormal):
         name: str,
         allow_fast_mode: Union[bool, UnsetType] = unset,
         bindings: Union[List[AiGatewayModelGroupBinding], UnsetType] = unset,
+        expires_at: Union[datetime, UnsetType] = unset,
         max_reasoning_level: Union[AiGatewayMaxReasoningLevel, UnsetType] = unset,
         model_ids: Union[List[int], UnsetType] = unset,
         provider_ids: Union[List[int], UnsetType] = unset,
@@ -70,6 +74,10 @@ class AiGatewayModelGroupCreateAttributes(ModelNormal):
 
         :param bindings: Optional initial model-group access bindings.
         :type bindings: [AiGatewayModelGroupBinding], optional
+
+        :param expires_at: Optional time when the model group stops granting access, for a time-limited trial. Must be in the
+            future. Stored in UTC at whole-second precision. Omit for a model group that never expires.
+        :type expires_at: datetime, optional
 
         :param max_reasoning_level: Maximum reasoning level permitted by a model group.
         :type max_reasoning_level: AiGatewayMaxReasoningLevel, optional
@@ -90,6 +98,8 @@ class AiGatewayModelGroupCreateAttributes(ModelNormal):
             kwargs["allow_fast_mode"] = allow_fast_mode
         if bindings is not unset:
             kwargs["bindings"] = bindings
+        if expires_at is not unset:
+            kwargs["expires_at"] = expires_at
         if max_reasoning_level is not unset:
             kwargs["max_reasoning_level"] = max_reasoning_level
         if model_ids is not unset:

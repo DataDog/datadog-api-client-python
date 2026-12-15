@@ -41,6 +41,8 @@ class AiGatewayModelGroupAttributes(ModelNormal):
         return {
             "allow_fast_mode": (bool,),
             "created_at": (datetime,),
+            "expired": (bool,),
+            "expires_at": (datetime, none_type),
             "max_reasoning_level": (AiGatewayNullableMaxReasoningLevel,),
             "model_ids": ([int],),
             "models": ([AiGatewayModelGroupModel],),
@@ -58,6 +60,8 @@ class AiGatewayModelGroupAttributes(ModelNormal):
     attribute_map = {
         "allow_fast_mode": "allow_fast_mode",
         "created_at": "created_at",
+        "expired": "expired",
+        "expires_at": "expires_at",
         "max_reasoning_level": "max_reasoning_level",
         "model_ids": "model_ids",
         "models": "models",
@@ -72,6 +76,7 @@ class AiGatewayModelGroupAttributes(ModelNormal):
         "updated_at": "updated_at",
     }
     read_only_vars = {
+        "expired",
         "models_restricted",
         "providers_restricted",
         "routing_rules_restricted",
@@ -89,6 +94,8 @@ class AiGatewayModelGroupAttributes(ModelNormal):
         providers: List[AiGatewayModelGroupProvider],
         routing_rules: List[AiGatewayModelGroupRoutingRule],
         updated_at: datetime,
+        expired: Union[bool, UnsetType] = unset,
+        expires_at: Union[datetime, none_type, UnsetType] = unset,
         models_restricted: Union[bool, UnsetType] = unset,
         providers_restricted: Union[bool, UnsetType] = unset,
         revision: Union[int, UnsetType] = unset,
@@ -103,6 +110,14 @@ class AiGatewayModelGroupAttributes(ModelNormal):
 
         :param created_at: Time when the resource was created.
         :type created_at: datetime
+
+        :param expired: Whether ``expires_at`` has passed. An expired model group grants no access until its expiry is moved or
+            removed; its members fall back to their other model groups or the default model group.
+        :type expired: bool, optional
+
+        :param expires_at: Time when the model group stops granting access, for a time-limited trial. Null means the model group never
+            expires. Always null for the default model group.
+        :type expires_at: datetime, none_type, optional
 
         :param max_reasoning_level: Maximum reasoning level permitted by a model group.
         :type max_reasoning_level: AiGatewayNullableMaxReasoningLevel, none_type
@@ -142,6 +157,10 @@ class AiGatewayModelGroupAttributes(ModelNormal):
         :param updated_at: Time when the resource was last updated.
         :type updated_at: datetime
         """
+        if expired is not unset:
+            kwargs["expired"] = expired
+        if expires_at is not unset:
+            kwargs["expires_at"] = expires_at
         if models_restricted is not unset:
             kwargs["models_restricted"] = models_restricted
         if providers_restricted is not unset:

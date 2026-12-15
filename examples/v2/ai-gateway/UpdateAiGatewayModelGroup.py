@@ -15,6 +15,7 @@ body = AiGatewayModelGroupUpdateRequest(
     data=AiGatewayModelGroupUpdateData(
         attributes=AiGatewayModelGroupUpdateAttributes(
             allow_fast_mode=True,
+            expires_at=None,
             max_reasoning_level=AiGatewayNullableMaxReasoningLevel.HIGH,
             model_ids=[
                 101,

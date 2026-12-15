@@ -1138,7 +1138,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayModelGroup" enabled
     And new "UpdateAiGatewayModelGroup" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"allow_fast_mode": true, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
+    And body with value {"data": {"attributes": {"allow_fast_mode": true, "expires_at": null, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1147,7 +1147,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayModelGroup" enabled
     And new "UpdateAiGatewayModelGroup" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"allow_fast_mode": true, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
+    And body with value {"data": {"attributes": {"allow_fast_mode": true, "expires_at": null, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -1156,7 +1156,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayModelGroup" enabled
     And new "UpdateAiGatewayModelGroup" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"allow_fast_mode": true, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
+    And body with value {"data": {"attributes": {"allow_fast_mode": true, "expires_at": null, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1165,7 +1165,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayModelGroup" enabled
     And new "UpdateAiGatewayModelGroup" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"allow_fast_mode": true, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
+    And body with value {"data": {"attributes": {"allow_fast_mode": true, "expires_at": null, "max_reasoning_level": "high", "model_ids": [101], "name": "Coding models", "provider_ids": [], "routing_rule_slugs": ["coding-route"]}, "id": "7", "type": "model-groups"}}
     When the request is sent
     Then the response status is 200 OK
 
