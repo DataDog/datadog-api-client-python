@@ -1,0 +1,35 @@
+{
+  "api": "ApplicationSecurity",
+  "expected_status": 400,
+  "feature": "Application Security",
+  "id": "v2/Application Security/Delete a WAF Policy returns \"Bad Request\" response",
+  "operation_id": "DeleteApplicationSecurityWafPolicy",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "policy_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "recommended-blocking"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/remote_config/products/asm/waf/policies/{policy_id}"
+  },
+  "scenario": "Delete a WAF Policy returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

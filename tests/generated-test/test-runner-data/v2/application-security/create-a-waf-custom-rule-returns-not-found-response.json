@@ -1,0 +1,69 @@
+{
+  "api": "ApplicationSecurity",
+  "expected_status": 404,
+  "feature": "Application Security",
+  "id": "v2/Application Security/Create a WAF custom rule returns \"Not Found\" response",
+  "operation_id": "CreateApplicationSecurityWafCustomRule",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ApplicationSecurityWafCustomRuleCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "blocking": false,
+            "conditions": [
+              {
+                "operator": "match_regex",
+                "parameters": {
+                  "inputs": [
+                    {
+                      "address": "server.request.query",
+                      "key_path": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "regex": "badactor"
+                }
+              }
+            ],
+            "enabled": false,
+            "name": "test",
+            "path_glob": "/test",
+            "policies": [
+              {
+                "blocking": false,
+                "enabled": true,
+                "policy_id": "unknown-waf-policy"
+              }
+            ],
+            "scope": [
+              {
+                "env": "test",
+                "service": "test"
+              }
+            ],
+            "tags": {
+              "category": "attack_attempt",
+              "type": "test"
+            }
+          },
+          "type": "custom_rule"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/remote_config/products/asm/waf/custom_rules"
+  },
+  "scenario": "Create a WAF custom rule returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

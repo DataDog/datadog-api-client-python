@@ -1,0 +1,51 @@
+{
+  "api": "Orchestration",
+  "expected_status": 200,
+  "feature": "Orchestration",
+  "id": "v2/Orchestration/Get periodic cluster autoscaling recommendations decodes a populated response filtered by cluster ID",
+  "operation_id": "GetClusterAutoscalingPeriodicRecommendations",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "cluster_name",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "sdk-test-cluster"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[cluster_id]",
+        "required": false,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "6f1e3b63-10cc-4ca6-9d64-cf73f65ed54f"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/kubernetes/autoscaling/clusters/{cluster_name}/recommendations/periodic"
+  },
+  "scenario": "Get periodic cluster autoscaling recommendations decodes a populated response filtered by cluster ID",
+  "schema_version": 1,
+  "version": "v2"
+}

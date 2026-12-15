@@ -1,0 +1,38 @@
+{
+  "api": "RUM",
+  "expected_status": 400,
+  "feature": "RUM",
+  "id": "v2/RUM/Aggregate RUM events returns \"Bad Request\" response",
+  "operation_id": "AggregateRUMEvents",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "RUMAggregateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "compute": [
+          {
+            "aggregation": "count",
+            "type": "total"
+          }
+        ],
+        "filter": {
+          "from": "invalid_date",
+          "query": "@type:view",
+          "to": "now"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/rum/analytics/aggregate"
+  },
+  "scenario": "Aggregate RUM events returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

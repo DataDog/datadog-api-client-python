@@ -1,0 +1,18 @@
+{
+  "api": "KeyManagement",
+  "expected_status": 200,
+  "feature": "Key Management",
+  "id": "v2/Key Management/Validate API key returns \"OK\" response",
+  "operation_id": "Validate",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/validate"
+  },
+  "scenario": "Validate API key returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

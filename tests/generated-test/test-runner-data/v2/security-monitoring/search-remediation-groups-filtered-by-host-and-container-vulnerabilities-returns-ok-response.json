@@ -1,0 +1,42 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Search remediation groups filtered by host and container vulnerabilities returns \"OK\" response",
+  "operation_id": "SearchRemediationGroups",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[finding_type]",
+        "required": false,
+        "schema": {
+          "format": null,
+          "items": {
+            "format": null,
+            "ref": "RemediationGroupFindingType",
+            "type": "string"
+          },
+          "ref": null,
+          "type": "array"
+        },
+        "source": {
+          "type": "literal",
+          "value": [
+            "host_and_container_vulnerability"
+          ]
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/remediation_groups"
+  },
+  "scenario": "Search remediation groups filtered by host and container vulnerabilities returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

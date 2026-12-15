@@ -81,6 +81,20 @@ Each request sends `datadog-api-client-python/<package>/<package version>` follo
 
 Each distribution is versioned on its own, with its version in `src/<import root>/version.py`. Every package requires the core version it was generated with, up to the core's next major version; install the core with the packages you use.
 
+## Running the BDD scenarios
+
+[`tests/`](tests) runs the BDD scenarios of `tests/v1/features` and `tests/v2/features` against the split packages. Generation writes the features, the `tests/generated-test` data and `package-mapping.json`. The other runner files are kept by hand, as copies of `master`'s, and `tests/conftest.py` resolves each step's API class from `package-mapping.json`.
+
+The scenarios replay recordings through the generated test server, which needs `python3`; there are no cassettes on this branch. Install the test requirements and every package, then run pytest:
+
+```sh
+pip install -r tests/requirements.txt
+pip install $(for package in packages/*; do printf -- '-e %s ' "$package"; done)
+DD_USE_GENERATED_TESTS=true python -m pytest tests
+```
+
+Pass `-k`, such as `-k monitor`, to run only some scenarios.
+
 ## Contributing
 
 The code on this branch is generated: don't edit it by hand. Changes to the APIs come from Datadog's OpenAPI specifications, and generated pull requests are opened against this branch by internal tooling. Changes to the branch's tooling (pre-commit hooks, CI and the scripts under `scripts/`) are welcome as pull requests.

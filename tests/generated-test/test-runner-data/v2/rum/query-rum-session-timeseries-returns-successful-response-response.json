@@ -1,0 +1,99 @@
+{
+  "api": "RUM",
+  "expected_status": 200,
+  "feature": "RUM",
+  "id": "v2/RUM/Query RUM session timeseries returns \"Successful response\" response",
+  "operation_id": "QueryRUMTimeseries",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "session_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "application_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "timeseries_name",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": "RUMTimeseriesName",
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "cpu"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "from",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": 1785924000000
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "to",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": 1785924001000
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/rum/query/timeseries"
+  },
+  "scenario": "Query RUM session timeseries returns \"Successful response\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
