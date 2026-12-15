@@ -32,7 +32,8 @@ class IssueTeamOwnersRelationship(ModelNormal):
         """
         Relationship between the issue and teams.
 
-        :param data: Array of teams that are owners of the issue.
+        :param data: Array of teams that own the issue. The team that owns the issue's ``service`` is not listed; look it up in the
+            Software Catalog.
         :type data: [IssueTeamReference]
         """
         super().__init__(kwargs)

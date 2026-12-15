@@ -2307,5 +2307,21 @@
     "operationId": "GetCurrentUser",
     "step": "there is a valid \"current_user\" in the system",
     "tag": "Users"
+  },
+  {
+    "key": "issue_team_owner",
+    "operationId": "AddErrorTrackingIssueTeamOwner",
+    "parameters": [
+      {
+        "name": "issue_id",
+        "source": "issue.id"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"id\": \"{{ dd_team.data.id }}\", \"type\": \"team\"}}"
+      }
+    ],
+    "step": "there is a valid \"issue_team_owner\" in the system",
+    "tag": "Error Tracking"
   }
 ]

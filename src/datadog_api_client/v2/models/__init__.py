@@ -6724,6 +6724,8 @@ from datadog_api_client.v2.model.io_c_triage_write_response import IoCTriageWrit
 from datadog_api_client.v2.model.io_c_triage_write_response_attributes import IoCTriageWriteResponseAttributes
 from datadog_api_client.v2.model.io_c_triage_write_response_data import IoCTriageWriteResponseData
 from datadog_api_client.v2.model.issue import Issue
+from datadog_api_client.v2.model.issue_add_team_owner_request import IssueAddTeamOwnerRequest
+from datadog_api_client.v2.model.issue_add_team_owner_request_data import IssueAddTeamOwnerRequestData
 from datadog_api_client.v2.model.issue_assignee_relationship import IssueAssigneeRelationship
 from datadog_api_client.v2.model.issue_attributes import IssueAttributes
 from datadog_api_client.v2.model.issue_bits_investigation_reference import IssueBitsInvestigationReference
@@ -6867,7 +6869,9 @@ from datadog_api_client.v2.model.issue_state_change_watch_condition_kind import 
 from datadog_api_client.v2.model.issue_team import IssueTeam
 from datadog_api_client.v2.model.issue_team_attributes import IssueTeamAttributes
 from datadog_api_client.v2.model.issue_team_owners_relationship import IssueTeamOwnersRelationship
+from datadog_api_client.v2.model.issue_team_ownership_reason import IssueTeamOwnershipReason
 from datadog_api_client.v2.model.issue_team_reference import IssueTeamReference
+from datadog_api_client.v2.model.issue_team_reference_meta import IssueTeamReferenceMeta
 from datadog_api_client.v2.model.issue_team_type import IssueTeamType
 from datadog_api_client.v2.model.issue_type import IssueType
 from datadog_api_client.v2.model.issue_update_assignee_request import IssueUpdateAssigneeRequest
@@ -20272,6 +20276,8 @@ __all__ = [
     "IoCTriageWriteResponseAttributes",
     "IoCTriageWriteResponseData",
     "Issue",
+    "IssueAddTeamOwnerRequest",
+    "IssueAddTeamOwnerRequestData",
     "IssueAssigneeRelationship",
     "IssueAttributes",
     "IssueBitsInvestigationReference",
@@ -20379,7 +20385,9 @@ __all__ = [
     "IssueTeam",
     "IssueTeamAttributes",
     "IssueTeamOwnersRelationship",
+    "IssueTeamOwnershipReason",
     "IssueTeamReference",
+    "IssueTeamReferenceMeta",
     "IssueTeamType",
     "IssueType",
     "IssueUpdateAssigneeRequest",

@@ -2850,6 +2850,14 @@ components:
       required: true
       schema:
         type: string
+    TeamIDPathParameter:
+      description: ID of the team to remove from the issue's owners.
+      example: "221b0179-6447-4d03-91c3-3ca98bf60e8a"
+      in: path
+      name: team_id
+      required: true
+      schema:
+        type: string
     TeamsOwnershipFilterApplicationIdParameter:
       description: Filter mappings by RUM application ID. Each value must be a valid UUID.
       in: query
@@ -84048,6 +84056,27 @@ components:
         - type
         - attributes
       type: object
+    IssueAddTeamOwnerRequest:
+      description: Request body that names the team to add as an owner of an issue.
+      properties:
+        data:
+          $ref: "#/components/schemas/IssueAddTeamOwnerRequestData"
+      required:
+        - data
+      type: object
+    IssueAddTeamOwnerRequestData:
+      description: Resource identifier of the team to add.
+      properties:
+        id:
+          description: ID of the team, as returned by the Teams API.
+          example: "221b0179-6447-4d03-91c3-3ca98bf60e8a"
+          type: string
+        type:
+          $ref: "#/components/schemas/IssueTeamType"
+      required:
+        - id
+        - type
+      type: object
     IssueAssigneeRelationship:
       description: Relationship between the issue and assignee.
       properties:
@@ -85942,13 +85971,29 @@ components:
       description: Relationship between the issue and teams.
       properties:
         data:
-          description: Array of teams that are owners of the issue.
+          description: |-
+            Array of teams that own the issue. The team that owns the issue's `service` is not listed; look it up in the
+            Software Catalog.
           items:
             $ref: "#/components/schemas/IssueTeamReference"
           type: array
       required:
         - data
       type: object
+    IssueTeamOwnershipReason:
+      description: |-
+        Why the team owns the issue: `manual` when a user added it, `codeowners` from the repository's CODEOWNERS file,
+        or `attribute` from the `team` attribute of the issue's errors.
+      enum:
+        - manual
+        - codeowners
+        - attribute
+      example: "codeowners"
+      type: string
+      x-enum-varnames:
+        - MANUAL
+        - CODEOWNERS
+        - ATTRIBUTE
     IssueTeamReference:
       description: A team that owns the issue.
       properties:
@@ -85956,11 +86001,21 @@ components:
           description: Team identifier.
           example: "221b0179-6447-4d03-91c3-3ca98bf60e8a"
           type: string
+        meta:
+          $ref: "#/components/schemas/IssueTeamReferenceMeta"
         type:
           $ref: "#/components/schemas/IssueTeamType"
       required:
         - id
         - type
+      type: object
+    IssueTeamReferenceMeta:
+      description: Details of the team's ownership of the issue.
+      properties:
+        reason:
+          $ref: "#/components/schemas/IssueTeamOwnershipReason"
+      required:
+        - reason
       type: object
     IssueTeamType:
       description: Type of the object.
@@ -199169,6 +199224,148 @@ paths:
       summary: Update the state of an issue
       tags:
         - Error Tracking
+  /api/v2/error-tracking/issues/{issue_id}/team_owners:
+    post:
+      description: |-
+        Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the
+        issue keeps its current reason. The response includes the issue's team owners.
+      operationId: AddErrorTrackingIssueTeamOwner
+      parameters:
+        - $ref: "#/components/parameters/IssueIDPathParameter"
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    id: 221b0179-6447-4d03-91c3-3ca98bf60e8a
+                    type: team
+            schema:
+              $ref: "#/components/schemas/IssueAddTeamOwnerRequest"
+        description: Team to add as an owner of the issue.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        error_message: "object of type 'NoneType' has no len()"
+                        error_type: builtins.TypeError
+                        service: checkout
+                        state: OPEN
+                      id: c1726a66-1f64-11ee-b338-da7ad0900002
+                      relationships:
+                        team_owners:
+                          data:
+                            - id: 7f3e2a10-9c4b-4d8e-b1a2-5c6d7e8f9a0b
+                              meta:
+                                reason: codeowners
+                              type: team
+                            - id: 221b0179-6447-4d03-91c3-3ca98bf60e8a
+                              meta:
+                                reason: manual
+                              type: team
+                      type: issue
+                    included:
+                      - attributes:
+                          handle: payments
+                          name: Payments
+                          summary: Owns checkout and billing.
+                        id: 7f3e2a10-9c4b-4d8e-b1a2-5c6d7e8f9a0b
+                        type: team
+                      - attributes:
+                          handle: web-platform
+                          name: Web Platform
+                          summary: Frontend infrastructure.
+                        id: 221b0179-6447-4d03-91c3-3ca98bf60e8a
+                        type: team
+              schema:
+                $ref: "#/components/schemas/IssueResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "401":
+          $ref: "#/components/responses/UnauthorizedResponse"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - error_tracking_read
+            - error_tracking_write
+      summary: Add a team owner to an issue
+      tags:
+        - Error Tracking
+      x-codegen-request-body-name: body
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+  /api/v2/error-tracking/issues/{issue_id}/team_owners/{team_id}:
+    delete:
+      description: |-
+        Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic
+        ownership does not add the team back. Removing a team that does not own the issue succeeds.
+      operationId: RemoveErrorTrackingIssueTeamOwner
+      parameters:
+        - $ref: "#/components/parameters/IssueIDPathParameter"
+        - $ref: "#/components/parameters/TeamIDPathParameter"
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "401":
+          $ref: "#/components/responses/UnauthorizedResponse"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - error_tracking_read
+            - error_tracking_write
+      summary: Remove a team owner from an issue
+      tags:
+        - Error Tracking
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
   /api/v2/eudm/devices:
     get:
       operationId: GetEUDMDevices
