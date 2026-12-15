@@ -1790,52 +1790,6 @@ from datadog_api_client.v2.model.change_event_custom_attributes_impacted_resourc
     ChangeEventCustomAttributesImpactedResourcesItemsType,
 )
 from datadog_api_client.v2.model.change_event_trigger_wrapper import ChangeEventTriggerWrapper
-from datadog_api_client.v2.model.change_request_branch_create_attributes import ChangeRequestBranchCreateAttributes
-from datadog_api_client.v2.model.change_request_branch_create_data import ChangeRequestBranchCreateData
-from datadog_api_client.v2.model.change_request_branch_create_request import ChangeRequestBranchCreateRequest
-from datadog_api_client.v2.model.change_request_branch_resource_type import ChangeRequestBranchResourceType
-from datadog_api_client.v2.model.change_request_change_type import ChangeRequestChangeType
-from datadog_api_client.v2.model.change_request_create_attributes import ChangeRequestCreateAttributes
-from datadog_api_client.v2.model.change_request_create_data import ChangeRequestCreateData
-from datadog_api_client.v2.model.change_request_create_request import ChangeRequestCreateRequest
-from datadog_api_client.v2.model.change_request_decision_create_attributes import ChangeRequestDecisionCreateAttributes
-from datadog_api_client.v2.model.change_request_decision_create_item import ChangeRequestDecisionCreateItem
-from datadog_api_client.v2.model.change_request_decision_create_relationships import (
-    ChangeRequestDecisionCreateRelationships,
-)
-from datadog_api_client.v2.model.change_request_decision_relationship_data import ChangeRequestDecisionRelationshipData
-from datadog_api_client.v2.model.change_request_decision_relationships import ChangeRequestDecisionRelationships
-from datadog_api_client.v2.model.change_request_decision_resource_type import ChangeRequestDecisionResourceType
-from datadog_api_client.v2.model.change_request_decision_response_attributes import (
-    ChangeRequestDecisionResponseAttributes,
-)
-from datadog_api_client.v2.model.change_request_decision_status_type import ChangeRequestDecisionStatusType
-from datadog_api_client.v2.model.change_request_decision_update_data import ChangeRequestDecisionUpdateData
-from datadog_api_client.v2.model.change_request_decision_update_data_attributes import (
-    ChangeRequestDecisionUpdateDataAttributes,
-)
-from datadog_api_client.v2.model.change_request_decision_update_data_relationships import (
-    ChangeRequestDecisionUpdateDataRelationships,
-)
-from datadog_api_client.v2.model.change_request_decision_update_request import ChangeRequestDecisionUpdateRequest
-from datadog_api_client.v2.model.change_request_decisions_relationship import ChangeRequestDecisionsRelationship
-from datadog_api_client.v2.model.change_request_included_decision import ChangeRequestIncludedDecision
-from datadog_api_client.v2.model.change_request_included_item import ChangeRequestIncludedItem
-from datadog_api_client.v2.model.change_request_included_user import ChangeRequestIncludedUser
-from datadog_api_client.v2.model.change_request_included_user_attributes import ChangeRequestIncludedUserAttributes
-from datadog_api_client.v2.model.change_request_object_attributes import ChangeRequestObjectAttributes
-from datadog_api_client.v2.model.change_request_relationships import ChangeRequestRelationships
-from datadog_api_client.v2.model.change_request_resource_type import ChangeRequestResourceType
-from datadog_api_client.v2.model.change_request_response import ChangeRequestResponse
-from datadog_api_client.v2.model.change_request_response_attributes import ChangeRequestResponseAttributes
-from datadog_api_client.v2.model.change_request_response_data import ChangeRequestResponseData
-from datadog_api_client.v2.model.change_request_risk_level import ChangeRequestRiskLevel
-from datadog_api_client.v2.model.change_request_update_attributes import ChangeRequestUpdateAttributes
-from datadog_api_client.v2.model.change_request_update_data import ChangeRequestUpdateData
-from datadog_api_client.v2.model.change_request_update_relationships import ChangeRequestUpdateRelationships
-from datadog_api_client.v2.model.change_request_update_request import ChangeRequestUpdateRequest
-from datadog_api_client.v2.model.change_request_user_relationship import ChangeRequestUserRelationship
-from datadog_api_client.v2.model.change_request_user_relationship_data import ChangeRequestUserRelationshipData
 from datadog_api_client.v2.model.chargeback_breakdown import ChargebackBreakdown
 from datadog_api_client.v2.model.chat_gpt_enterprise_agent_console_integration_dataflow_request import (
     ChatGPTEnterpriseAgentConsoleIntegrationDataflowRequest,
@@ -9991,6 +9945,84 @@ from datadog_api_client.v2.model.open_ai_credentials_update import OpenAICredent
 from datadog_api_client.v2.model.open_ai_integration import OpenAIIntegration
 from datadog_api_client.v2.model.open_ai_integration_type import OpenAIIntegrationType
 from datadog_api_client.v2.model.open_ai_integration_update import OpenAIIntegrationUpdate
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_authentication_request import (
+    OpenAIModelInferenceIntegrationAccountAuthenticationRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_authentication_response import (
+    OpenAIModelInferenceIntegrationAccountAuthenticationResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_authentication_update import (
+    OpenAIModelInferenceIntegrationAccountAuthenticationUpdate,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_bearer_token_auth_request import (
+    OpenAIModelInferenceIntegrationAccountBearerTokenAuthRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_bearer_token_auth_response import (
+    OpenAIModelInferenceIntegrationAccountBearerTokenAuthResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_bearer_token_auth_type import (
+    OpenAIModelInferenceIntegrationAccountBearerTokenAuthType,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_bearer_token_auth_update import (
+    OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_create_attributes import (
+    OpenAIModelInferenceIntegrationAccountCreateAttributes,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_create_data import (
+    OpenAIModelInferenceIntegrationAccountCreateData,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_create_request import (
+    OpenAIModelInferenceIntegrationAccountCreateRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_response import (
+    OpenAIModelInferenceIntegrationAccountResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_response_attributes import (
+    OpenAIModelInferenceIntegrationAccountResponseAttributes,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_response_data import (
+    OpenAIModelInferenceIntegrationAccountResponseData,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_settings_request import (
+    OpenAIModelInferenceIntegrationAccountSettingsRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_settings_response import (
+    OpenAIModelInferenceIntegrationAccountSettingsResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_settings_update import (
+    OpenAIModelInferenceIntegrationAccountSettingsUpdate,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_update_attributes import (
+    OpenAIModelInferenceIntegrationAccountUpdateAttributes,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_update_data import (
+    OpenAIModelInferenceIntegrationAccountUpdateData,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_account_update_request import (
+    OpenAIModelInferenceIntegrationAccountUpdateRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_accounts_response import (
+    OpenAIModelInferenceIntegrationAccountsResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_dataflows_request import (
+    OpenAIModelInferenceIntegrationDataflowsRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_integration_dataflows_response import (
+    OpenAIModelInferenceIntegrationDataflowsResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_llm_completions_integration_dataflow_request import (
+    OpenAIModelInferenceLLMCompletionsIntegrationDataflowRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_llm_completions_integration_dataflow_response import (
+    OpenAIModelInferenceLLMCompletionsIntegrationDataflowResponse,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_project_cloud_cost_data_integration_dataflow_request import (
+    OpenAIModelInferenceProjectCloudCostDataIntegrationDataflowRequest,
+)
+from datadog_api_client.v2.model.open_ai_model_inference_project_cloud_cost_data_integration_dataflow_response import (
+    OpenAIModelInferenceProjectCloudCostDataIntegrationDataflowResponse,
+)
 from datadog_api_client.v2.model.open_ai_usage_and_costs_cloud_cost_data_integration_dataflow_request import (
     OpenAIUsageAndCostsCloudCostDataIntegrationDataflowRequest,
 )
@@ -17019,44 +17051,6 @@ __all__ = [
     "ChangeEventCustomAttributesImpactedResourcesItems",
     "ChangeEventCustomAttributesImpactedResourcesItemsType",
     "ChangeEventTriggerWrapper",
-    "ChangeRequestBranchCreateAttributes",
-    "ChangeRequestBranchCreateData",
-    "ChangeRequestBranchCreateRequest",
-    "ChangeRequestBranchResourceType",
-    "ChangeRequestChangeType",
-    "ChangeRequestCreateAttributes",
-    "ChangeRequestCreateData",
-    "ChangeRequestCreateRequest",
-    "ChangeRequestDecisionCreateAttributes",
-    "ChangeRequestDecisionCreateItem",
-    "ChangeRequestDecisionCreateRelationships",
-    "ChangeRequestDecisionRelationshipData",
-    "ChangeRequestDecisionRelationships",
-    "ChangeRequestDecisionResourceType",
-    "ChangeRequestDecisionResponseAttributes",
-    "ChangeRequestDecisionStatusType",
-    "ChangeRequestDecisionUpdateData",
-    "ChangeRequestDecisionUpdateDataAttributes",
-    "ChangeRequestDecisionUpdateDataRelationships",
-    "ChangeRequestDecisionUpdateRequest",
-    "ChangeRequestDecisionsRelationship",
-    "ChangeRequestIncludedDecision",
-    "ChangeRequestIncludedItem",
-    "ChangeRequestIncludedUser",
-    "ChangeRequestIncludedUserAttributes",
-    "ChangeRequestObjectAttributes",
-    "ChangeRequestRelationships",
-    "ChangeRequestResourceType",
-    "ChangeRequestResponse",
-    "ChangeRequestResponseAttributes",
-    "ChangeRequestResponseData",
-    "ChangeRequestRiskLevel",
-    "ChangeRequestUpdateAttributes",
-    "ChangeRequestUpdateData",
-    "ChangeRequestUpdateRelationships",
-    "ChangeRequestUpdateRequest",
-    "ChangeRequestUserRelationship",
-    "ChangeRequestUserRelationshipData",
     "ChargebackBreakdown",
     "ChatGPTEnterpriseAgentConsoleIntegrationDataflowRequest",
     "ChatGPTEnterpriseAgentConsoleIntegrationDataflowResponse",
@@ -22138,6 +22132,32 @@ __all__ = [
     "OpenAIIntegration",
     "OpenAIIntegrationType",
     "OpenAIIntegrationUpdate",
+    "OpenAIModelInferenceIntegrationAccountAuthenticationRequest",
+    "OpenAIModelInferenceIntegrationAccountAuthenticationResponse",
+    "OpenAIModelInferenceIntegrationAccountAuthenticationUpdate",
+    "OpenAIModelInferenceIntegrationAccountBearerTokenAuthRequest",
+    "OpenAIModelInferenceIntegrationAccountBearerTokenAuthResponse",
+    "OpenAIModelInferenceIntegrationAccountBearerTokenAuthType",
+    "OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate",
+    "OpenAIModelInferenceIntegrationAccountCreateAttributes",
+    "OpenAIModelInferenceIntegrationAccountCreateData",
+    "OpenAIModelInferenceIntegrationAccountCreateRequest",
+    "OpenAIModelInferenceIntegrationAccountResponse",
+    "OpenAIModelInferenceIntegrationAccountResponseAttributes",
+    "OpenAIModelInferenceIntegrationAccountResponseData",
+    "OpenAIModelInferenceIntegrationAccountSettingsRequest",
+    "OpenAIModelInferenceIntegrationAccountSettingsResponse",
+    "OpenAIModelInferenceIntegrationAccountSettingsUpdate",
+    "OpenAIModelInferenceIntegrationAccountUpdateAttributes",
+    "OpenAIModelInferenceIntegrationAccountUpdateData",
+    "OpenAIModelInferenceIntegrationAccountUpdateRequest",
+    "OpenAIModelInferenceIntegrationAccountsResponse",
+    "OpenAIModelInferenceIntegrationDataflowsRequest",
+    "OpenAIModelInferenceIntegrationDataflowsResponse",
+    "OpenAIModelInferenceLLMCompletionsIntegrationDataflowRequest",
+    "OpenAIModelInferenceLLMCompletionsIntegrationDataflowResponse",
+    "OpenAIModelInferenceProjectCloudCostDataIntegrationDataflowRequest",
+    "OpenAIModelInferenceProjectCloudCostDataIntegrationDataflowResponse",
     "OpenAIUsageAndCostsCloudCostDataIntegrationDataflowRequest",
     "OpenAIUsageAndCostsCloudCostDataIntegrationDataflowResponse",
     "OpenAIUsageAndCostsIntegrationAccountAuthenticationRequest",
