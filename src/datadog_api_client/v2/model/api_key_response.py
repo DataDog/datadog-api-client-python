@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.api_key_response_included_item import APIKeyResponseIncludedItem
     from datadog_api_client.v2.model.user import User
     from datadog_api_client.v2.model.leaked_key import LeakedKey
+    from datadog_api_client.v2.model.api_key_included_host import APIKeyIncludedHost
 
 
 class APIKeyResponse(ModelNormal):
@@ -39,7 +40,9 @@ class APIKeyResponse(ModelNormal):
     def __init__(
         self_,
         data: Union[FullAPIKey, UnsetType] = unset,
-        included: Union[List[Union[APIKeyResponseIncludedItem, User, LeakedKey]], UnsetType] = unset,
+        included: Union[
+            List[Union[APIKeyResponseIncludedItem, User, LeakedKey, APIKeyIncludedHost]], UnsetType
+        ] = unset,
         **kwargs,
     ):
         """
