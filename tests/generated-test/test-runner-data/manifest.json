@@ -3776,6 +3776,20 @@
     {
       "feature": "Case Management",
       "feature_file": "../../v2/features/case_management.feature",
+      "file": "v2/case-management/aggregate-cases-returns-bad-request-response.json",
+      "scenario": "Aggregate cases returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
+      "feature_file": "../../v2/features/case_management.feature",
+      "file": "v2/case-management/aggregate-cases-returns-ok-response.json",
+      "scenario": "Aggregate cases returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
+      "feature_file": "../../v2/features/case_management.feature",
       "file": "v2/case-management/archive-case-returns-bad-request-response.json",
       "scenario": "Archive case returns \"Bad Request\" response",
       "version": "v2"

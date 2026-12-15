@@ -34,10 +34,10 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @team:ddoghq/case-management
   Scenario: Aggregate cases returns "Bad Request" response
     Given new "AggregateCases" request
-    And body with value {"data": {"attributes": {"group_by": {"groups": ["status"], "limit": 14}, "query_filter": "service:case-api"}, "type": "aggregate"}}
+    And body with value {"data": {"attributes": {"group_by": {"groups": ["status"], "limit": 14}, "query_filter": "status:OPEN"}, "type": "aggregate"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -48,12 +48,17 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @team:ddoghq/case-management
   Scenario: Aggregate cases returns "OK" response
     Given new "AggregateCases" request
-    And body with value {"data": {"attributes": {"group_by": {"groups": ["status"], "limit": 14}, "query_filter": "service:case-api"}, "type": "aggregate"}}
+    And request contains "from" parameter with value {{ timestamp("now - 1h") }}000
+    And request contains "to" parameter with value {{ timestamp("now") }}000
+    And body with value {"data": {"attributes": {"group_by": {"groups": ["status"], "limit": 14}, "query_filter": "status:OPEN"}, "type": "aggregate"}}
     When the request is sent
     Then the response status is 200 OK
+    And the response "data.type" is equal to "aggregation"
+    And the response "data.attributes" has field "total"
+    And the response "data.attributes" has field "groups"
 
   @team:ddoghq/case-management
   Scenario: Archive case returns "Bad Request" response

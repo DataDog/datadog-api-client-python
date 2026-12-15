@@ -1,0 +1,76 @@
+{
+  "api": "CaseManagement",
+  "expected_status": 200,
+  "feature": "Case Management",
+  "id": "v2/Case Management/Aggregate cases returns \"OK\" response",
+  "operation_id": "AggregateCases",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CaseAggregateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "group_by": {
+              "groups": [
+                "status"
+              ],
+              "limit": 14
+            },
+            "query_filter": "status:OPEN"
+          },
+          "type": "aggregate"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "from",
+        "required": false,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": {
+            "$openapi_transformer_template": "{{ timestamp(\"now - 1h\") }}000"
+          }
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "to",
+        "required": false,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": {
+            "$openapi_transformer_template": "{{ timestamp(\"now\") }}000"
+          }
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/cases/aggregate"
+  },
+  "scenario": "Aggregate cases returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
