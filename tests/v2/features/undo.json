@@ -7223,6 +7223,12 @@
       "type": "safe"
     }
   },
+  "GetRUMGeoIPProcessing": {
+    "tag": "RUM",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetRUMMetric": {
     "tag": "RUM Metrics",
     "undo": {
@@ -12480,6 +12486,12 @@
   },
   "UpdateRUMConfig": {
     "tag": "RUM Config",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateRUMGeoIPProcessing": {
+    "tag": "RUM",
     "undo": {
       "type": "idempotent"
     }
