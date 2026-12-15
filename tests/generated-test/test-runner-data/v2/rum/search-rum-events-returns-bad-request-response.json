@@ -1,0 +1,36 @@
+{
+  "api": "RUM",
+  "expected_status": 400,
+  "feature": "RUM",
+  "id": "v2/RUM/Search RUM events returns \"Bad Request\" response",
+  "operation_id": "SearchRUMEvents",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "RUMSearchEventsRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "filter": {
+          "from": "invalid_date",
+          "query": "@type:session",
+          "to": "now"
+        },
+        "page": {
+          "limit": 25
+        },
+        "sort": "timestamp"
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/rum/events/search"
+  },
+  "scenario": "Search RUM events returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -1,0 +1,66 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Search remediation groups filtered by status and assignee returns \"OK\" response",
+  "operation_id": "SearchRemediationGroups",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[status]",
+        "required": false,
+        "schema": {
+          "format": null,
+          "items": {
+            "format": null,
+            "ref": "RemediationGroupStatus",
+            "type": "string"
+          },
+          "ref": null,
+          "type": "array"
+        },
+        "source": {
+          "type": "literal",
+          "value": [
+            "triage",
+            "open"
+          ]
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[assignee_id]",
+        "required": false,
+        "schema": {
+          "format": null,
+          "items": {
+            "format": null,
+            "ref": null,
+            "type": "string"
+          },
+          "ref": null,
+          "type": "array"
+        },
+        "source": {
+          "type": "literal",
+          "value": [
+            "unassigned"
+          ]
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/remediation_groups"
+  },
+  "scenario": "Search remediation groups filtered by status and assignee returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

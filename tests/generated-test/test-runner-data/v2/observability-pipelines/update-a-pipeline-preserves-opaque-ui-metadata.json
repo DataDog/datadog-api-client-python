@@ -1,0 +1,87 @@
+{
+  "api": "ObservabilityPipelines",
+  "expected_status": 200,
+  "feature": "Observability Pipelines",
+  "id": "v2/Observability Pipelines/Update a pipeline preserves opaque UI metadata",
+  "operation_id": "UpdatePipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ObservabilityPipeline",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "config": {
+              "destinations": [
+                {
+                  "id": "destination-1",
+                  "inputs": [
+                    "group-1"
+                  ],
+                  "type": "datadog_logs"
+                }
+              ],
+              "processor_groups": [
+                {
+                  "enabled": true,
+                  "id": "group-1",
+                  "include": "*",
+                  "inputs": [
+                    "source-1"
+                  ],
+                  "processors": [
+                    {
+                      "enabled": true,
+                      "id": "filter-1",
+                      "include": "*",
+                      "type": "filter"
+                    }
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "id": "source-1",
+                  "type": "datadog_agent"
+                }
+              ],
+              "ui_metadata": "{{ pipeline_with_ui_metadata.data.attributes.config.ui_metadata }}"
+            },
+            "name": "Updated UI metadata {{ unique }}"
+          },
+          "id": "{{ pipeline_with_ui_metadata.data.id }}",
+          "type": "pipelines"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "pipeline_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "pipeline_with_ui_metadata.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/obs-pipelines/pipelines/{pipeline_id}"
+  },
+  "scenario": "Update a pipeline preserves opaque UI metadata",
+  "schema_version": 1,
+  "version": "v2"
+}

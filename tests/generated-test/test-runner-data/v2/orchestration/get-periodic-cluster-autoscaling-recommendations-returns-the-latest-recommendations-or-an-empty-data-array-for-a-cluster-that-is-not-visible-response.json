@@ -1,0 +1,35 @@
+{
+  "api": "Orchestration",
+  "expected_status": 200,
+  "feature": "Orchestration",
+  "id": "v2/Orchestration/Get periodic cluster autoscaling recommendations returns \"The latest recommendations, or an empty data array for a cluster that is not visible.\" response",
+  "operation_id": "GetClusterAutoscalingPeriodicRecommendations",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "cluster_name",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "cascl-sdk-missing-{{ unique_lower_alnum }}"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/kubernetes/autoscaling/clusters/{cluster_name}/recommendations/periodic"
+  },
+  "scenario": "Get periodic cluster autoscaling recommendations returns \"The latest recommendations, or an empty data array for a cluster that is not visible.\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

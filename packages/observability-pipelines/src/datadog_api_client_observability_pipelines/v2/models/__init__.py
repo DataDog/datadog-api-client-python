@@ -1,0 +1,1695 @@
+from datadog_api_client_observability_pipelines.v2.model.api_error_response import APIErrorResponse
+from datadog_api_client_observability_pipelines.v2.model.azure_storage_destination import AzureStorageDestination
+from datadog_api_client_observability_pipelines.v2.model.azure_storage_destination_type import (
+    AzureStorageDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.jsonapi_error_item import JSONAPIErrorItem
+from datadog_api_client_observability_pipelines.v2.model.jsonapi_error_item_source import JSONAPIErrorItemSource
+from datadog_api_client_observability_pipelines.v2.model.jsonapi_error_response import JSONAPIErrorResponse
+from datadog_api_client_observability_pipelines.v2.model.list_pipelines_response import ListPipelinesResponse
+from datadog_api_client_observability_pipelines.v2.model.list_pipelines_response_meta import ListPipelinesResponseMeta
+from datadog_api_client_observability_pipelines.v2.model.microsoft_sentinel_destination import (
+    MicrosoftSentinelDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.microsoft_sentinel_destination_type import (
+    MicrosoftSentinelDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline import ObservabilityPipeline
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_env_vars_processor import (
+    ObservabilityPipelineAddEnvVarsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_env_vars_processor_type import (
+    ObservabilityPipelineAddEnvVarsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_env_vars_processor_variable import (
+    ObservabilityPipelineAddEnvVarsProcessorVariable,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_fields_processor import (
+    ObservabilityPipelineAddFieldsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_fields_processor_type import (
+    ObservabilityPipelineAddFieldsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_hostname_processor import (
+    ObservabilityPipelineAddHostnameProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_hostname_processor_type import (
+    ObservabilityPipelineAddHostnameProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_metric_tags_processor import (
+    ObservabilityPipelineAddMetricTagsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_add_metric_tags_processor_type import (
+    ObservabilityPipelineAddMetricTagsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_aggregate_processor import (
+    ObservabilityPipelineAggregateProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_aggregate_processor_aggregation_timing import (
+    ObservabilityPipelineAggregateProcessorAggregationTiming,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_aggregate_processor_aggregation_timing_type import (
+    ObservabilityPipelineAggregateProcessorAggregationTimingType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_aggregate_processor_mode import (
+    ObservabilityPipelineAggregateProcessorMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_aggregate_processor_type import (
+    ObservabilityPipelineAggregateProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_data_firehose_source import (
+    ObservabilityPipelineAmazonDataFirehoseSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_data_firehose_source_type import (
+    ObservabilityPipelineAmazonDataFirehoseSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_open_search_destination import (
+    ObservabilityPipelineAmazonOpenSearchDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_open_search_destination_auth import (
+    ObservabilityPipelineAmazonOpenSearchDestinationAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_open_search_destination_auth_strategy import (
+    ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_open_search_destination_type import (
+    ObservabilityPipelineAmazonOpenSearchDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination import (
+    ObservabilityPipelineAmazonS3Destination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_compression import (
+    ObservabilityPipelineAmazonS3DestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_compression_gzip import (
+    ObservabilityPipelineAmazonS3DestinationCompressionGzip,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_compression_gzip_type import (
+    ObservabilityPipelineAmazonS3DestinationCompressionGzipType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_compression_zstd import (
+    ObservabilityPipelineAmazonS3DestinationCompressionZstd,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_compression_zstd_type import (
+    ObservabilityPipelineAmazonS3DestinationCompressionZstdType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_server_side_encryption import (
+    ObservabilityPipelineAmazonS3DestinationServerSideEncryption,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_storage_class import (
+    ObservabilityPipelineAmazonS3DestinationStorageClass,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_destination_type import (
+    ObservabilityPipelineAmazonS3DestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_batch_settings import (
+    ObservabilityPipelineAmazonS3GenericBatchSettings,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression import (
+    ObservabilityPipelineAmazonS3GenericCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression_gzip import (
+    ObservabilityPipelineAmazonS3GenericCompressionGzip,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression_gzip_type import (
+    ObservabilityPipelineAmazonS3GenericCompressionGzipType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression_snappy import (
+    ObservabilityPipelineAmazonS3GenericCompressionSnappy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression_snappy_type import (
+    ObservabilityPipelineAmazonS3GenericCompressionSnappyType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression_zstd import (
+    ObservabilityPipelineAmazonS3GenericCompressionZstd,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_compression_zstd_type import (
+    ObservabilityPipelineAmazonS3GenericCompressionZstdType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_destination import (
+    ObservabilityPipelineAmazonS3GenericDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_destination_type import (
+    ObservabilityPipelineAmazonS3GenericDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_encoding import (
+    ObservabilityPipelineAmazonS3GenericEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_encoding_json import (
+    ObservabilityPipelineAmazonS3GenericEncodingJson,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_encoding_json_type import (
+    ObservabilityPipelineAmazonS3GenericEncodingJsonType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_encoding_parquet import (
+    ObservabilityPipelineAmazonS3GenericEncodingParquet,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_generic_encoding_parquet_type import (
+    ObservabilityPipelineAmazonS3GenericEncodingParquetType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_source import (
+    ObservabilityPipelineAmazonS3Source,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_source_compression import (
+    ObservabilityPipelineAmazonS3SourceCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_s3_source_type import (
+    ObservabilityPipelineAmazonS3SourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_security_lake_destination import (
+    ObservabilityPipelineAmazonSecurityLakeDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_amazon_security_lake_destination_type import (
+    ObservabilityPipelineAmazonSecurityLakeDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_anomaly_detection import (
+    ObservabilityPipelineAnomalyDetection,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_aws_auth import (
+    ObservabilityPipelineAwsAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination import (
+    ObservabilityPipelineAzureDataExplorerDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_azure_cli import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthAzureCli,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_azure_cli_kind import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthAzureCliKind,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_client_certificate import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthClientCertificate,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_client_certificate_kind import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthClientCertificateKind,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_client_secret import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecret,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_client_secret_kind import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecretKind,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_managed_identity import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthManagedIdentity,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_managed_identity_kind import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthManagedIdentityKind,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_workload_identity import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthWorkloadIdentity,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_auth_workload_identity_kind import (
+    ObservabilityPipelineAzureDataExplorerDestinationAuthWorkloadIdentityKind,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_batch import (
+    ObservabilityPipelineAzureDataExplorerDestinationBatch,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_ingestion_mode import (
+    ObservabilityPipelineAzureDataExplorerDestinationIngestionMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_managed_identity_id_type import (
+    ObservabilityPipelineAzureDataExplorerDestinationManagedIdentityIdType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_destination_type import (
+    ObservabilityPipelineAzureDataExplorerDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_managed_identity_client_assertion import (
+    ObservabilityPipelineAzureDataExplorerManagedIdentityClientAssertion,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_data_explorer_managed_identity_client_assertion_kind import (
+    ObservabilityPipelineAzureDataExplorerManagedIdentityClientAssertionKind,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_storage_destination_compression import (
+    ObservabilityPipelineAzureStorageDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_storage_destination_compression_gzip import (
+    ObservabilityPipelineAzureStorageDestinationCompressionGzip,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_storage_destination_compression_gzip_type import (
+    ObservabilityPipelineAzureStorageDestinationCompressionGzipType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_storage_destination_compression_zstd import (
+    ObservabilityPipelineAzureStorageDestinationCompressionZstd,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_azure_storage_destination_compression_zstd_type import (
+    ObservabilityPipelineAzureStorageDestinationCompressionZstdType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_buffer_options import (
+    ObservabilityPipelineBufferOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_buffer_options_disk_type import (
+    ObservabilityPipelineBufferOptionsDiskType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_buffer_options_memory_type import (
+    ObservabilityPipelineBufferOptionsMemoryType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_buffer_options_when_full import (
+    ObservabilityPipelineBufferOptionsWhenFull,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination import (
+    ObservabilityPipelineClickhouseDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_auth import (
+    ObservabilityPipelineClickhouseDestinationAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_auth_strategy import (
+    ObservabilityPipelineClickhouseDestinationAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_batch import (
+    ObservabilityPipelineClickhouseDestinationBatch,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_batch_encoding import (
+    ObservabilityPipelineClickhouseDestinationBatchEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_batch_encoding_codec import (
+    ObservabilityPipelineClickhouseDestinationBatchEncodingCodec,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_compression import (
+    ObservabilityPipelineClickhouseDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_compression_algorithm import (
+    ObservabilityPipelineClickhouseDestinationCompressionAlgorithm,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_compression_object import (
+    ObservabilityPipelineClickhouseDestinationCompressionObject,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_format import (
+    ObservabilityPipelineClickhouseDestinationFormat,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_clickhouse_destination_type import (
+    ObservabilityPipelineClickhouseDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_client_tls import (
+    ObservabilityPipelineClientTls,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_cloud_prem_destination import (
+    ObservabilityPipelineCloudPremDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_cloud_prem_destination_type import (
+    ObservabilityPipelineCloudPremDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_config import (
+    ObservabilityPipelineConfig,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_config_destination_item import (
+    ObservabilityPipelineConfigDestinationItem,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_config_pipeline_type import (
+    ObservabilityPipelineConfigPipelineType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_config_processor_group import (
+    ObservabilityPipelineConfigProcessorGroup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_config_processor_item import (
+    ObservabilityPipelineConfigProcessorItem,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_config_source_item import (
+    ObservabilityPipelineConfigSourceItem,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_fdr_source import (
+    ObservabilityPipelineCrowdStrikeFdrSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_fdr_source_type import (
+    ObservabilityPipelineCrowdStrikeFdrSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_next_gen_siem_destination import (
+    ObservabilityPipelineCrowdStrikeNextGenSiemDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_next_gen_siem_destination_compression import (
+    ObservabilityPipelineCrowdStrikeNextGenSiemDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_next_gen_siem_destination_compression_algorithm import (
+    ObservabilityPipelineCrowdStrikeNextGenSiemDestinationCompressionAlgorithm,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_next_gen_siem_destination_encoding import (
+    ObservabilityPipelineCrowdStrikeNextGenSiemDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_crowd_strike_next_gen_siem_destination_type import (
+    ObservabilityPipelineCrowdStrikeNextGenSiemDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_custom_processor import (
+    ObservabilityPipelineCustomProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_custom_processor_remap import (
+    ObservabilityPipelineCustomProcessorRemap,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_custom_processor_type import (
+    ObservabilityPipelineCustomProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_data import ObservabilityPipelineData
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_data_attributes import (
+    ObservabilityPipelineDataAttributes,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_databricks_zerobus_destination import (
+    ObservabilityPipelineDatabricksZerobusDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_databricks_zerobus_destination_auth import (
+    ObservabilityPipelineDatabricksZerobusDestinationAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_databricks_zerobus_destination_type import (
+    ObservabilityPipelineDatabricksZerobusDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_agent_source import (
+    ObservabilityPipelineDatadogAgentSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_agent_source_type import (
+    ObservabilityPipelineDatadogAgentSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_logs_destination import (
+    ObservabilityPipelineDatadogLogsDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_logs_destination_route import (
+    ObservabilityPipelineDatadogLogsDestinationRoute,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_logs_destination_type import (
+    ObservabilityPipelineDatadogLogsDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_metrics_destination import (
+    ObservabilityPipelineDatadogMetricsDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_metrics_destination_type import (
+    ObservabilityPipelineDatadogMetricsDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_tags_processor import (
+    ObservabilityPipelineDatadogTagsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_tags_processor_action import (
+    ObservabilityPipelineDatadogTagsProcessorAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_tags_processor_mode import (
+    ObservabilityPipelineDatadogTagsProcessorMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_tags_processor_type import (
+    ObservabilityPipelineDatadogTagsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_traces_destination import (
+    ObservabilityPipelineDatadogTracesDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_datadog_traces_destination_type import (
+    ObservabilityPipelineDatadogTracesDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_decoding import (
+    ObservabilityPipelineDecoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_dedupe_processor import (
+    ObservabilityPipelineDedupeProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_dedupe_processor_cache import (
+    ObservabilityPipelineDedupeProcessorCache,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_dedupe_processor_mode import (
+    ObservabilityPipelineDedupeProcessorMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_dedupe_processor_type import (
+    ObservabilityPipelineDedupeProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_disk_buffer_options import (
+    ObservabilityPipelineDiskBufferOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination import (
+    ObservabilityPipelineElasticsearchDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination_api_version import (
+    ObservabilityPipelineElasticsearchDestinationApiVersion,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination_auth import (
+    ObservabilityPipelineElasticsearchDestinationAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination_compression import (
+    ObservabilityPipelineElasticsearchDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination_compression_algorithm import (
+    ObservabilityPipelineElasticsearchDestinationCompressionAlgorithm,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination_data_stream import (
+    ObservabilityPipelineElasticsearchDestinationDataStream,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_elasticsearch_destination_type import (
+    ObservabilityPipelineElasticsearchDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_field_event_lookup import (
+    ObservabilityPipelineEnrichmentTableFieldEventLookup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_field_secret_lookup import (
+    ObservabilityPipelineEnrichmentTableFieldSecretLookup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_field_vrl_lookup import (
+    ObservabilityPipelineEnrichmentTableFieldVrlLookup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file import (
+    ObservabilityPipelineEnrichmentTableFile,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_encoding import (
+    ObservabilityPipelineEnrichmentTableFileEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_encoding_type import (
+    ObservabilityPipelineEnrichmentTableFileEncodingType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_key_item_field import (
+    ObservabilityPipelineEnrichmentTableFileKeyItemField,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_key_items import (
+    ObservabilityPipelineEnrichmentTableFileKeyItems,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_key_items_comparison import (
+    ObservabilityPipelineEnrichmentTableFileKeyItemsComparison,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_schema_items import (
+    ObservabilityPipelineEnrichmentTableFileSchemaItems,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_file_schema_items_type import (
+    ObservabilityPipelineEnrichmentTableFileSchemaItemsType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_geo_ip import (
+    ObservabilityPipelineEnrichmentTableGeoIp,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_processor import (
+    ObservabilityPipelineEnrichmentTableProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_processor_type import (
+    ObservabilityPipelineEnrichmentTableProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_enrichment_table_reference_table import (
+    ObservabilityPipelineEnrichmentTableReferenceTable,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_field_value import (
+    ObservabilityPipelineFieldValue,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_filter_processor import (
+    ObservabilityPipelineFilterProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_filter_processor_type import (
+    ObservabilityPipelineFilterProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_fluent_bit_source import (
+    ObservabilityPipelineFluentBitSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_fluent_bit_source_type import (
+    ObservabilityPipelineFluentBitSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_fluentd_source import (
+    ObservabilityPipelineFluentdSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_fluentd_source_type import (
+    ObservabilityPipelineFluentdSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_gcp_auth import (
+    ObservabilityPipelineGcpAuth,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generate_metrics_processor import (
+    ObservabilityPipelineGenerateMetricsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generate_metrics_processor_type import (
+    ObservabilityPipelineGenerateMetricsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generate_metrics_v2_processor import (
+    ObservabilityPipelineGenerateMetricsV2Processor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generate_metrics_v2_processor_type import (
+    ObservabilityPipelineGenerateMetricsV2ProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generated_metric import (
+    ObservabilityPipelineGeneratedMetric,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generated_metric_increment_by_field import (
+    ObservabilityPipelineGeneratedMetricIncrementByField,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generated_metric_increment_by_field_strategy import (
+    ObservabilityPipelineGeneratedMetricIncrementByFieldStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generated_metric_increment_by_one import (
+    ObservabilityPipelineGeneratedMetricIncrementByOne,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generated_metric_increment_by_one_strategy import (
+    ObservabilityPipelineGeneratedMetricIncrementByOneStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_generated_metric_metric_type import (
+    ObservabilityPipelineGeneratedMetricMetricType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_chronicle_destination import (
+    ObservabilityPipelineGoogleChronicleDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_chronicle_destination_encoding import (
+    ObservabilityPipelineGoogleChronicleDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_chronicle_destination_type import (
+    ObservabilityPipelineGoogleChronicleDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination import (
+    ObservabilityPipelineGoogleCloudStorageDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_acl import (
+    ObservabilityPipelineGoogleCloudStorageDestinationAcl,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_compression import (
+    ObservabilityPipelineGoogleCloudStorageDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_compression_gzip import (
+    ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_compression_gzip_type import (
+    ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzipType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_compression_zstd import (
+    ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstd,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_compression_zstd_type import (
+    ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstdType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_storage_class import (
+    ObservabilityPipelineGoogleCloudStorageDestinationStorageClass,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_cloud_storage_destination_type import (
+    ObservabilityPipelineGoogleCloudStorageDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_pub_sub_destination import (
+    ObservabilityPipelineGooglePubSubDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_pub_sub_destination_encoding import (
+    ObservabilityPipelineGooglePubSubDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_pub_sub_destination_type import (
+    ObservabilityPipelineGooglePubSubDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_pub_sub_source import (
+    ObservabilityPipelineGooglePubSubSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_google_pub_sub_source_type import (
+    ObservabilityPipelineGooglePubSubSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_destination import (
+    ObservabilityPipelineHttpClientDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_destination_auth_strategy import (
+    ObservabilityPipelineHttpClientDestinationAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_destination_compression import (
+    ObservabilityPipelineHttpClientDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_destination_compression_algorithm import (
+    ObservabilityPipelineHttpClientDestinationCompressionAlgorithm,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_destination_encoding import (
+    ObservabilityPipelineHttpClientDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_destination_type import (
+    ObservabilityPipelineHttpClientDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_source import (
+    ObservabilityPipelineHttpClientSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_source_auth_strategy import (
+    ObservabilityPipelineHttpClientSourceAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_client_source_type import (
+    ObservabilityPipelineHttpClientSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source import (
+    ObservabilityPipelineHttpServerSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source_auth_strategy import (
+    ObservabilityPipelineHttpServerSourceAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source_type import (
+    ObservabilityPipelineHttpServerSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source_valid_token import (
+    ObservabilityPipelineHttpServerSourceValidToken,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source_valid_token_path_to_token import (
+    ObservabilityPipelineHttpServerSourceValidTokenPathToToken,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source_valid_token_path_to_token_header import (
+    ObservabilityPipelineHttpServerSourceValidTokenPathToTokenHeader,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_http_server_source_valid_token_path_to_token_location import (
+    ObservabilityPipelineHttpServerSourceValidTokenPathToTokenLocation,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_destination import (
+    ObservabilityPipelineKafkaDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_destination_compression import (
+    ObservabilityPipelineKafkaDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_destination_encoding import (
+    ObservabilityPipelineKafkaDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_destination_type import (
+    ObservabilityPipelineKafkaDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_librdkafka_option import (
+    ObservabilityPipelineKafkaLibrdkafkaOption,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_sasl import (
+    ObservabilityPipelineKafkaSasl,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_sasl_mechanism import (
+    ObservabilityPipelineKafkaSaslMechanism,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_source import (
+    ObservabilityPipelineKafkaSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_kafka_source_type import (
+    ObservabilityPipelineKafkaSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_logstash_source import (
+    ObservabilityPipelineLogstashSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_logstash_source_type import (
+    ObservabilityPipelineLogstashSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_memory_buffer_options import (
+    ObservabilityPipelineMemoryBufferOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_memory_buffer_size_options import (
+    ObservabilityPipelineMemoryBufferSizeOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metadata_entry import (
+    ObservabilityPipelineMetadataEntry,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_file import (
+    ObservabilityPipelineMetricEnrichmentTableFile,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_file_key import (
+    ObservabilityPipelineMetricEnrichmentTableFileKey,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_file_processor import (
+    ObservabilityPipelineMetricEnrichmentTableFileProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_lookup_source import (
+    ObservabilityPipelineMetricEnrichmentTableLookupSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_metric_name_lookup import (
+    ObservabilityPipelineMetricEnrichmentTableMetricNameLookup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_metric_name_lookup_type import (
+    ObservabilityPipelineMetricEnrichmentTableMetricNameLookupType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_processor import (
+    ObservabilityPipelineMetricEnrichmentTableProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_reference_key import (
+    ObservabilityPipelineMetricEnrichmentTableReferenceKey,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_reference_table import (
+    ObservabilityPipelineMetricEnrichmentTableReferenceTable,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_reference_table_processor import (
+    ObservabilityPipelineMetricEnrichmentTableReferenceTableProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_tag_lookup import (
+    ObservabilityPipelineMetricEnrichmentTableTagLookup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_enrichment_table_tag_lookup_type import (
+    ObservabilityPipelineMetricEnrichmentTableTagLookupType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_tags_processor import (
+    ObservabilityPipelineMetricTagsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_tags_processor_rule import (
+    ObservabilityPipelineMetricTagsProcessorRule,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_tags_processor_rule_action import (
+    ObservabilityPipelineMetricTagsProcessorRuleAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_tags_processor_rule_mode import (
+    ObservabilityPipelineMetricTagsProcessorRuleMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_tags_processor_type import (
+    ObservabilityPipelineMetricTagsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_metric_value import (
+    ObservabilityPipelineMetricValue,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_mtls_server_tls import (
+    ObservabilityPipelineMtlsServerTls,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_new_relic_destination import (
+    ObservabilityPipelineNewRelicDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_new_relic_destination_region import (
+    ObservabilityPipelineNewRelicDestinationRegion,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_new_relic_destination_type import (
+    ObservabilityPipelineNewRelicDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapper_processor import (
+    ObservabilityPipelineOcsfMapperProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapper_processor_mapping import (
+    ObservabilityPipelineOcsfMapperProcessorMapping,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapper_processor_mapping_mapping import (
+    ObservabilityPipelineOcsfMapperProcessorMappingMapping,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapper_processor_type import (
+    ObservabilityPipelineOcsfMapperProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapping_custom import (
+    ObservabilityPipelineOcsfMappingCustom,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapping_custom_field_mapping import (
+    ObservabilityPipelineOcsfMappingCustomFieldMapping,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapping_custom_lookup import (
+    ObservabilityPipelineOcsfMappingCustomLookup,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapping_custom_lookup_table_entry import (
+    ObservabilityPipelineOcsfMappingCustomLookupTableEntry,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapping_custom_metadata import (
+    ObservabilityPipelineOcsfMappingCustomMetadata,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_ocsf_mapping_library import (
+    ObservabilityPipelineOcsfMappingLibrary,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_open_search_destination import (
+    ObservabilityPipelineOpenSearchDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_open_search_destination_data_stream import (
+    ObservabilityPipelineOpenSearchDestinationDataStream,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_open_search_destination_type import (
+    ObservabilityPipelineOpenSearchDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_opentelemetry_destination import (
+    ObservabilityPipelineOpentelemetryDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_opentelemetry_destination_type import (
+    ObservabilityPipelineOpentelemetryDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_opentelemetry_source import (
+    ObservabilityPipelineOpentelemetrySource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_opentelemetry_source_type import (
+    ObservabilityPipelineOpentelemetrySourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor import (
+    ObservabilityPipelineParseGrokProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor_include_rule import (
+    ObservabilityPipelineParseGrokProcessorIncludeRule,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor_rule import (
+    ObservabilityPipelineParseGrokProcessorRule,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor_rule_item import (
+    ObservabilityPipelineParseGrokProcessorRuleItem,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor_rule_match_rule import (
+    ObservabilityPipelineParseGrokProcessorRuleMatchRule,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor_rule_support_rule import (
+    ObservabilityPipelineParseGrokProcessorRuleSupportRule,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_grok_processor_type import (
+    ObservabilityPipelineParseGrokProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_json_processor import (
+    ObservabilityPipelineParseJSONProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_json_processor_type import (
+    ObservabilityPipelineParseJSONProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_xml_processor import (
+    ObservabilityPipelineParseXMLProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_parse_xml_processor_type import (
+    ObservabilityPipelineParseXMLProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_destination import (
+    ObservabilityPipelinePrometheusRemoteWriteDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_destination_auth_strategy import (
+    ObservabilityPipelinePrometheusRemoteWriteDestinationAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_destination_type import (
+    ObservabilityPipelinePrometheusRemoteWriteDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_source import (
+    ObservabilityPipelinePrometheusRemoteWriteSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_source_auth_strategy import (
+    ObservabilityPipelinePrometheusRemoteWriteSourceAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_source_type import (
+    ObservabilityPipelinePrometheusRemoteWriteSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_prometheus_remote_write_source_valid_token import (
+    ObservabilityPipelinePrometheusRemoteWriteSourceValidToken,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_quota_processor import (
+    ObservabilityPipelineQuotaProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_quota_processor_limit import (
+    ObservabilityPipelineQuotaProcessorLimit,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_quota_processor_limit_enforce_type import (
+    ObservabilityPipelineQuotaProcessorLimitEnforceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_quota_processor_overflow_action import (
+    ObservabilityPipelineQuotaProcessorOverflowAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_quota_processor_override import (
+    ObservabilityPipelineQuotaProcessorOverride,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_quota_processor_type import (
+    ObservabilityPipelineQuotaProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_reduce_processor import (
+    ObservabilityPipelineReduceProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_reduce_processor_merge_strategy import (
+    ObservabilityPipelineReduceProcessorMergeStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_reduce_processor_merge_strategy_strategy import (
+    ObservabilityPipelineReduceProcessorMergeStrategyStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_reduce_processor_type import (
+    ObservabilityPipelineReduceProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_remove_fields_processor import (
+    ObservabilityPipelineRemoveFieldsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_remove_fields_processor_type import (
+    ObservabilityPipelineRemoveFieldsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rename_fields_processor import (
+    ObservabilityPipelineRenameFieldsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rename_fields_processor_field import (
+    ObservabilityPipelineRenameFieldsProcessorField,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rename_fields_processor_type import (
+    ObservabilityPipelineRenameFieldsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rename_metric_tags_processor import (
+    ObservabilityPipelineRenameMetricTagsProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rename_metric_tags_processor_tag import (
+    ObservabilityPipelineRenameMetricTagsProcessorTag,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rename_metric_tags_processor_type import (
+    ObservabilityPipelineRenameMetricTagsProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rsyslog_destination import (
+    ObservabilityPipelineRsyslogDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rsyslog_destination_type import (
+    ObservabilityPipelineRsyslogDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rsyslog_source import (
+    ObservabilityPipelineRsyslogSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_rsyslog_source_type import (
+    ObservabilityPipelineRsyslogSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sample_processor import (
+    ObservabilityPipelineSampleProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sample_processor_type import (
+    ObservabilityPipelineSampleProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor import (
+    ObservabilityPipelineSensitiveDataScannerProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action import (
+    ObservabilityPipelineSensitiveDataScannerProcessorAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_hash import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionHash,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_hash_action import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionHashAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_partial_redact import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedact,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_partial_redact_action import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedactAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_partial_redact_options import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedactOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_partial_redact_options_direction import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedactOptionsDirection,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_redact import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionRedact,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_redact_action import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionRedactAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_action_redact_options import (
+    ObservabilityPipelineSensitiveDataScannerProcessorActionRedactOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_custom_pattern import (
+    ObservabilityPipelineSensitiveDataScannerProcessorCustomPattern,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_custom_pattern_options import (
+    ObservabilityPipelineSensitiveDataScannerProcessorCustomPatternOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_custom_pattern_type import (
+    ObservabilityPipelineSensitiveDataScannerProcessorCustomPatternType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_keyword_options import (
+    ObservabilityPipelineSensitiveDataScannerProcessorKeywordOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_library_pattern import (
+    ObservabilityPipelineSensitiveDataScannerProcessorLibraryPattern,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_library_pattern_options import (
+    ObservabilityPipelineSensitiveDataScannerProcessorLibraryPatternOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_library_pattern_type import (
+    ObservabilityPipelineSensitiveDataScannerProcessorLibraryPatternType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_pattern import (
+    ObservabilityPipelineSensitiveDataScannerProcessorPattern,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_rule import (
+    ObservabilityPipelineSensitiveDataScannerProcessorRule,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScope,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_all import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeAll,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_all_target import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeAllTarget,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_exclude import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeExclude,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_exclude_target import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeExcludeTarget,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_include import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeInclude,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_include_target import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeIncludeTarget,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_scope_options import (
+    ObservabilityPipelineSensitiveDataScannerProcessorScopeOptions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sensitive_data_scanner_processor_type import (
+    ObservabilityPipelineSensitiveDataScannerProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sentinel_one_destination import (
+    ObservabilityPipelineSentinelOneDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sentinel_one_destination_region import (
+    ObservabilityPipelineSentinelOneDestinationRegion,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sentinel_one_destination_type import (
+    ObservabilityPipelineSentinelOneDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination import (
+    ObservabilityPipelineSocketDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_encoding import (
+    ObservabilityPipelineSocketDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing import (
+    ObservabilityPipelineSocketDestinationFraming,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing_bytes import (
+    ObservabilityPipelineSocketDestinationFramingBytes,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing_bytes_method import (
+    ObservabilityPipelineSocketDestinationFramingBytesMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing_character_delimited import (
+    ObservabilityPipelineSocketDestinationFramingCharacterDelimited,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing_character_delimited_method import (
+    ObservabilityPipelineSocketDestinationFramingCharacterDelimitedMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing_newline_delimited import (
+    ObservabilityPipelineSocketDestinationFramingNewlineDelimited,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_framing_newline_delimited_method import (
+    ObservabilityPipelineSocketDestinationFramingNewlineDelimitedMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_mode import (
+    ObservabilityPipelineSocketDestinationMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_destination_type import (
+    ObservabilityPipelineSocketDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source import (
+    ObservabilityPipelineSocketSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing import (
+    ObservabilityPipelineSocketSourceFraming,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_bytes import (
+    ObservabilityPipelineSocketSourceFramingBytes,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_bytes_method import (
+    ObservabilityPipelineSocketSourceFramingBytesMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_character_delimited import (
+    ObservabilityPipelineSocketSourceFramingCharacterDelimited,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_character_delimited_method import (
+    ObservabilityPipelineSocketSourceFramingCharacterDelimitedMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_chunked_gelf import (
+    ObservabilityPipelineSocketSourceFramingChunkedGelf,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_chunked_gelf_method import (
+    ObservabilityPipelineSocketSourceFramingChunkedGelfMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_newline_delimited import (
+    ObservabilityPipelineSocketSourceFramingNewlineDelimited,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_newline_delimited_method import (
+    ObservabilityPipelineSocketSourceFramingNewlineDelimitedMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_octet_counting import (
+    ObservabilityPipelineSocketSourceFramingOctetCounting,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_framing_octet_counting_method import (
+    ObservabilityPipelineSocketSourceFramingOctetCountingMethod,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_mode import (
+    ObservabilityPipelineSocketSourceMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_socket_source_type import (
+    ObservabilityPipelineSocketSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_source_valid_token_field_to_add import (
+    ObservabilityPipelineSourceValidTokenFieldToAdd,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spec import ObservabilityPipelineSpec
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spec_data import (
+    ObservabilityPipelineSpecData,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor import (
+    ObservabilityPipelineSpikeProtectionProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_action_when_missing_partitions import (
+    ObservabilityPipelineSpikeProtectionProcessorActionWhenMissingPartitions,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_minimal_threshold import (
+    ObservabilityPipelineSpikeProtectionProcessorMinimalThreshold,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_minimal_threshold_always_keep import (
+    ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdAlwaysKeep,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_minimal_threshold_always_keep_type import (
+    ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdAlwaysKeepType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_minimal_threshold_bytes import (
+    ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdBytes,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_minimal_threshold_bytes_type import (
+    ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdBytesType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_spike_action import (
+    ObservabilityPipelineSpikeProtectionProcessorSpikeAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_threshold_override import (
+    ObservabilityPipelineSpikeProtectionProcessorThresholdOverride,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_spike_protection_processor_type import (
+    ObservabilityPipelineSpikeProtectionProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_split_array_processor import (
+    ObservabilityPipelineSplitArrayProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_split_array_processor_array_config import (
+    ObservabilityPipelineSplitArrayProcessorArrayConfig,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_split_array_processor_type import (
+    ObservabilityPipelineSplitArrayProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_destination import (
+    ObservabilityPipelineSplunkHecDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_destination_encoding import (
+    ObservabilityPipelineSplunkHecDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_destination_endpoint_target import (
+    ObservabilityPipelineSplunkHecDestinationEndpointTarget,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_destination_token_strategy import (
+    ObservabilityPipelineSplunkHecDestinationTokenStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_destination_type import (
+    ObservabilityPipelineSplunkHecDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_metrics_destination import (
+    ObservabilityPipelineSplunkHecMetricsDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_metrics_destination_compression import (
+    ObservabilityPipelineSplunkHecMetricsDestinationCompression,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_metrics_destination_type import (
+    ObservabilityPipelineSplunkHecMetricsDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_source import (
+    ObservabilityPipelineSplunkHecSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_source_type import (
+    ObservabilityPipelineSplunkHecSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_hec_source_valid_token import (
+    ObservabilityPipelineSplunkHecSourceValidToken,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_tcp_source import (
+    ObservabilityPipelineSplunkTcpSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_splunk_tcp_source_type import (
+    ObservabilityPipelineSplunkTcpSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sumo_logic_destination import (
+    ObservabilityPipelineSumoLogicDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sumo_logic_destination_encoding import (
+    ObservabilityPipelineSumoLogicDestinationEncoding,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sumo_logic_destination_header_custom_fields_item import (
+    ObservabilityPipelineSumoLogicDestinationHeaderCustomFieldsItem,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sumo_logic_destination_type import (
+    ObservabilityPipelineSumoLogicDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sumo_logic_source import (
+    ObservabilityPipelineSumoLogicSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_sumo_logic_source_type import (
+    ObservabilityPipelineSumoLogicSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_syslog_ng_destination import (
+    ObservabilityPipelineSyslogNgDestination,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_syslog_ng_destination_type import (
+    ObservabilityPipelineSyslogNgDestinationType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_syslog_ng_source import (
+    ObservabilityPipelineSyslogNgSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_syslog_ng_source_type import (
+    ObservabilityPipelineSyslogNgSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_syslog_source_mode import (
+    ObservabilityPipelineSyslogSourceMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor import (
+    ObservabilityPipelineTagCardinalityLimitProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_action import (
+    ObservabilityPipelineTagCardinalityLimitProcessorAction,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_override_type import (
+    ObservabilityPipelineTagCardinalityLimitProcessorOverrideType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_per_metric_limit import (
+    ObservabilityPipelineTagCardinalityLimitProcessorPerMetricLimit,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_per_tag_limit import (
+    ObservabilityPipelineTagCardinalityLimitProcessorPerTagLimit,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_tracking_mode import (
+    ObservabilityPipelineTagCardinalityLimitProcessorTrackingMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_tracking_mode_mode import (
+    ObservabilityPipelineTagCardinalityLimitProcessorTrackingModeMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tag_cardinality_limit_processor_type import (
+    ObservabilityPipelineTagCardinalityLimitProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_throttle_processor import (
+    ObservabilityPipelineThrottleProcessor,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_throttle_processor_type import (
+    ObservabilityPipelineThrottleProcessorType,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_tls import ObservabilityPipelineTls
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source import (
+    ObservabilityPipelineWebsocketSource,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_auth_strategy import (
+    ObservabilityPipelineWebsocketSourceAuthStrategy,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_tls import (
+    ObservabilityPipelineWebsocketSourceTls,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_tls_enabled import (
+    ObservabilityPipelineWebsocketSourceTlsEnabled,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_tls_enabled_mode import (
+    ObservabilityPipelineWebsocketSourceTlsEnabledMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_tls_with_client_cert import (
+    ObservabilityPipelineWebsocketSourceTlsWithClientCert,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_tls_with_client_cert_mode import (
+    ObservabilityPipelineWebsocketSourceTlsWithClientCertMode,
+)
+from datadog_api_client_observability_pipelines.v2.model.observability_pipeline_websocket_source_type import (
+    ObservabilityPipelineWebsocketSourceType,
+)
+from datadog_api_client_observability_pipelines.v2.model.validation_error import ValidationError
+from datadog_api_client_observability_pipelines.v2.model.validation_error_meta import ValidationErrorMeta
+from datadog_api_client_observability_pipelines.v2.model.validation_response import ValidationResponse
+
+__all__ = [
+    "APIErrorResponse",
+    "AzureStorageDestination",
+    "AzureStorageDestinationType",
+    "JSONAPIErrorItem",
+    "JSONAPIErrorItemSource",
+    "JSONAPIErrorResponse",
+    "ListPipelinesResponse",
+    "ListPipelinesResponseMeta",
+    "MicrosoftSentinelDestination",
+    "MicrosoftSentinelDestinationType",
+    "ObservabilityPipeline",
+    "ObservabilityPipelineAddEnvVarsProcessor",
+    "ObservabilityPipelineAddEnvVarsProcessorType",
+    "ObservabilityPipelineAddEnvVarsProcessorVariable",
+    "ObservabilityPipelineAddFieldsProcessor",
+    "ObservabilityPipelineAddFieldsProcessorType",
+    "ObservabilityPipelineAddHostnameProcessor",
+    "ObservabilityPipelineAddHostnameProcessorType",
+    "ObservabilityPipelineAddMetricTagsProcessor",
+    "ObservabilityPipelineAddMetricTagsProcessorType",
+    "ObservabilityPipelineAggregateProcessor",
+    "ObservabilityPipelineAggregateProcessorAggregationTiming",
+    "ObservabilityPipelineAggregateProcessorAggregationTimingType",
+    "ObservabilityPipelineAggregateProcessorMode",
+    "ObservabilityPipelineAggregateProcessorType",
+    "ObservabilityPipelineAmazonDataFirehoseSource",
+    "ObservabilityPipelineAmazonDataFirehoseSourceType",
+    "ObservabilityPipelineAmazonOpenSearchDestination",
+    "ObservabilityPipelineAmazonOpenSearchDestinationAuth",
+    "ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy",
+    "ObservabilityPipelineAmazonOpenSearchDestinationType",
+    "ObservabilityPipelineAmazonS3Destination",
+    "ObservabilityPipelineAmazonS3DestinationCompression",
+    "ObservabilityPipelineAmazonS3DestinationCompressionGzip",
+    "ObservabilityPipelineAmazonS3DestinationCompressionGzipType",
+    "ObservabilityPipelineAmazonS3DestinationCompressionZstd",
+    "ObservabilityPipelineAmazonS3DestinationCompressionZstdType",
+    "ObservabilityPipelineAmazonS3DestinationServerSideEncryption",
+    "ObservabilityPipelineAmazonS3DestinationStorageClass",
+    "ObservabilityPipelineAmazonS3DestinationType",
+    "ObservabilityPipelineAmazonS3GenericBatchSettings",
+    "ObservabilityPipelineAmazonS3GenericCompression",
+    "ObservabilityPipelineAmazonS3GenericCompressionGzip",
+    "ObservabilityPipelineAmazonS3GenericCompressionGzipType",
+    "ObservabilityPipelineAmazonS3GenericCompressionSnappy",
+    "ObservabilityPipelineAmazonS3GenericCompressionSnappyType",
+    "ObservabilityPipelineAmazonS3GenericCompressionZstd",
+    "ObservabilityPipelineAmazonS3GenericCompressionZstdType",
+    "ObservabilityPipelineAmazonS3GenericDestination",
+    "ObservabilityPipelineAmazonS3GenericDestinationType",
+    "ObservabilityPipelineAmazonS3GenericEncoding",
+    "ObservabilityPipelineAmazonS3GenericEncodingJson",
+    "ObservabilityPipelineAmazonS3GenericEncodingJsonType",
+    "ObservabilityPipelineAmazonS3GenericEncodingParquet",
+    "ObservabilityPipelineAmazonS3GenericEncodingParquetType",
+    "ObservabilityPipelineAmazonS3Source",
+    "ObservabilityPipelineAmazonS3SourceCompression",
+    "ObservabilityPipelineAmazonS3SourceType",
+    "ObservabilityPipelineAmazonSecurityLakeDestination",
+    "ObservabilityPipelineAmazonSecurityLakeDestinationType",
+    "ObservabilityPipelineAnomalyDetection",
+    "ObservabilityPipelineAwsAuth",
+    "ObservabilityPipelineAzureDataExplorerDestination",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuth",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthAzureCli",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthAzureCliKind",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthClientCertificate",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthClientCertificateKind",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecret",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecretKind",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthManagedIdentity",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthManagedIdentityKind",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthWorkloadIdentity",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthWorkloadIdentityKind",
+    "ObservabilityPipelineAzureDataExplorerDestinationBatch",
+    "ObservabilityPipelineAzureDataExplorerDestinationIngestionMode",
+    "ObservabilityPipelineAzureDataExplorerDestinationManagedIdentityIdType",
+    "ObservabilityPipelineAzureDataExplorerDestinationType",
+    "ObservabilityPipelineAzureDataExplorerManagedIdentityClientAssertion",
+    "ObservabilityPipelineAzureDataExplorerManagedIdentityClientAssertionKind",
+    "ObservabilityPipelineAzureStorageDestinationCompression",
+    "ObservabilityPipelineAzureStorageDestinationCompressionGzip",
+    "ObservabilityPipelineAzureStorageDestinationCompressionGzipType",
+    "ObservabilityPipelineAzureStorageDestinationCompressionZstd",
+    "ObservabilityPipelineAzureStorageDestinationCompressionZstdType",
+    "ObservabilityPipelineBufferOptions",
+    "ObservabilityPipelineBufferOptionsDiskType",
+    "ObservabilityPipelineBufferOptionsMemoryType",
+    "ObservabilityPipelineBufferOptionsWhenFull",
+    "ObservabilityPipelineClickhouseDestination",
+    "ObservabilityPipelineClickhouseDestinationAuth",
+    "ObservabilityPipelineClickhouseDestinationAuthStrategy",
+    "ObservabilityPipelineClickhouseDestinationBatch",
+    "ObservabilityPipelineClickhouseDestinationBatchEncoding",
+    "ObservabilityPipelineClickhouseDestinationBatchEncodingCodec",
+    "ObservabilityPipelineClickhouseDestinationCompression",
+    "ObservabilityPipelineClickhouseDestinationCompressionAlgorithm",
+    "ObservabilityPipelineClickhouseDestinationCompressionObject",
+    "ObservabilityPipelineClickhouseDestinationFormat",
+    "ObservabilityPipelineClickhouseDestinationType",
+    "ObservabilityPipelineClientTls",
+    "ObservabilityPipelineCloudPremDestination",
+    "ObservabilityPipelineCloudPremDestinationType",
+    "ObservabilityPipelineConfig",
+    "ObservabilityPipelineConfigDestinationItem",
+    "ObservabilityPipelineConfigPipelineType",
+    "ObservabilityPipelineConfigProcessorGroup",
+    "ObservabilityPipelineConfigProcessorItem",
+    "ObservabilityPipelineConfigSourceItem",
+    "ObservabilityPipelineCrowdStrikeFdrSource",
+    "ObservabilityPipelineCrowdStrikeFdrSourceType",
+    "ObservabilityPipelineCrowdStrikeNextGenSiemDestination",
+    "ObservabilityPipelineCrowdStrikeNextGenSiemDestinationCompression",
+    "ObservabilityPipelineCrowdStrikeNextGenSiemDestinationCompressionAlgorithm",
+    "ObservabilityPipelineCrowdStrikeNextGenSiemDestinationEncoding",
+    "ObservabilityPipelineCrowdStrikeNextGenSiemDestinationType",
+    "ObservabilityPipelineCustomProcessor",
+    "ObservabilityPipelineCustomProcessorRemap",
+    "ObservabilityPipelineCustomProcessorType",
+    "ObservabilityPipelineData",
+    "ObservabilityPipelineDataAttributes",
+    "ObservabilityPipelineDatabricksZerobusDestination",
+    "ObservabilityPipelineDatabricksZerobusDestinationAuth",
+    "ObservabilityPipelineDatabricksZerobusDestinationType",
+    "ObservabilityPipelineDatadogAgentSource",
+    "ObservabilityPipelineDatadogAgentSourceType",
+    "ObservabilityPipelineDatadogLogsDestination",
+    "ObservabilityPipelineDatadogLogsDestinationRoute",
+    "ObservabilityPipelineDatadogLogsDestinationType",
+    "ObservabilityPipelineDatadogMetricsDestination",
+    "ObservabilityPipelineDatadogMetricsDestinationType",
+    "ObservabilityPipelineDatadogTagsProcessor",
+    "ObservabilityPipelineDatadogTagsProcessorAction",
+    "ObservabilityPipelineDatadogTagsProcessorMode",
+    "ObservabilityPipelineDatadogTagsProcessorType",
+    "ObservabilityPipelineDatadogTracesDestination",
+    "ObservabilityPipelineDatadogTracesDestinationType",
+    "ObservabilityPipelineDecoding",
+    "ObservabilityPipelineDedupeProcessor",
+    "ObservabilityPipelineDedupeProcessorCache",
+    "ObservabilityPipelineDedupeProcessorMode",
+    "ObservabilityPipelineDedupeProcessorType",
+    "ObservabilityPipelineDiskBufferOptions",
+    "ObservabilityPipelineElasticsearchDestination",
+    "ObservabilityPipelineElasticsearchDestinationApiVersion",
+    "ObservabilityPipelineElasticsearchDestinationAuth",
+    "ObservabilityPipelineElasticsearchDestinationCompression",
+    "ObservabilityPipelineElasticsearchDestinationCompressionAlgorithm",
+    "ObservabilityPipelineElasticsearchDestinationDataStream",
+    "ObservabilityPipelineElasticsearchDestinationType",
+    "ObservabilityPipelineEnrichmentTableFieldEventLookup",
+    "ObservabilityPipelineEnrichmentTableFieldSecretLookup",
+    "ObservabilityPipelineEnrichmentTableFieldVrlLookup",
+    "ObservabilityPipelineEnrichmentTableFile",
+    "ObservabilityPipelineEnrichmentTableFileEncoding",
+    "ObservabilityPipelineEnrichmentTableFileEncodingType",
+    "ObservabilityPipelineEnrichmentTableFileKeyItemField",
+    "ObservabilityPipelineEnrichmentTableFileKeyItems",
+    "ObservabilityPipelineEnrichmentTableFileKeyItemsComparison",
+    "ObservabilityPipelineEnrichmentTableFileSchemaItems",
+    "ObservabilityPipelineEnrichmentTableFileSchemaItemsType",
+    "ObservabilityPipelineEnrichmentTableGeoIp",
+    "ObservabilityPipelineEnrichmentTableProcessor",
+    "ObservabilityPipelineEnrichmentTableProcessorType",
+    "ObservabilityPipelineEnrichmentTableReferenceTable",
+    "ObservabilityPipelineFieldValue",
+    "ObservabilityPipelineFilterProcessor",
+    "ObservabilityPipelineFilterProcessorType",
+    "ObservabilityPipelineFluentBitSource",
+    "ObservabilityPipelineFluentBitSourceType",
+    "ObservabilityPipelineFluentdSource",
+    "ObservabilityPipelineFluentdSourceType",
+    "ObservabilityPipelineGcpAuth",
+    "ObservabilityPipelineGenerateMetricsProcessor",
+    "ObservabilityPipelineGenerateMetricsProcessorType",
+    "ObservabilityPipelineGenerateMetricsV2Processor",
+    "ObservabilityPipelineGenerateMetricsV2ProcessorType",
+    "ObservabilityPipelineGeneratedMetric",
+    "ObservabilityPipelineGeneratedMetricIncrementByField",
+    "ObservabilityPipelineGeneratedMetricIncrementByFieldStrategy",
+    "ObservabilityPipelineGeneratedMetricIncrementByOne",
+    "ObservabilityPipelineGeneratedMetricIncrementByOneStrategy",
+    "ObservabilityPipelineGeneratedMetricMetricType",
+    "ObservabilityPipelineGoogleChronicleDestination",
+    "ObservabilityPipelineGoogleChronicleDestinationEncoding",
+    "ObservabilityPipelineGoogleChronicleDestinationType",
+    "ObservabilityPipelineGoogleCloudStorageDestination",
+    "ObservabilityPipelineGoogleCloudStorageDestinationAcl",
+    "ObservabilityPipelineGoogleCloudStorageDestinationCompression",
+    "ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip",
+    "ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzipType",
+    "ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstd",
+    "ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstdType",
+    "ObservabilityPipelineGoogleCloudStorageDestinationStorageClass",
+    "ObservabilityPipelineGoogleCloudStorageDestinationType",
+    "ObservabilityPipelineGooglePubSubDestination",
+    "ObservabilityPipelineGooglePubSubDestinationEncoding",
+    "ObservabilityPipelineGooglePubSubDestinationType",
+    "ObservabilityPipelineGooglePubSubSource",
+    "ObservabilityPipelineGooglePubSubSourceType",
+    "ObservabilityPipelineHttpClientDestination",
+    "ObservabilityPipelineHttpClientDestinationAuthStrategy",
+    "ObservabilityPipelineHttpClientDestinationCompression",
+    "ObservabilityPipelineHttpClientDestinationCompressionAlgorithm",
+    "ObservabilityPipelineHttpClientDestinationEncoding",
+    "ObservabilityPipelineHttpClientDestinationType",
+    "ObservabilityPipelineHttpClientSource",
+    "ObservabilityPipelineHttpClientSourceAuthStrategy",
+    "ObservabilityPipelineHttpClientSourceType",
+    "ObservabilityPipelineHttpServerSource",
+    "ObservabilityPipelineHttpServerSourceAuthStrategy",
+    "ObservabilityPipelineHttpServerSourceType",
+    "ObservabilityPipelineHttpServerSourceValidToken",
+    "ObservabilityPipelineHttpServerSourceValidTokenPathToToken",
+    "ObservabilityPipelineHttpServerSourceValidTokenPathToTokenHeader",
+    "ObservabilityPipelineHttpServerSourceValidTokenPathToTokenLocation",
+    "ObservabilityPipelineKafkaDestination",
+    "ObservabilityPipelineKafkaDestinationCompression",
+    "ObservabilityPipelineKafkaDestinationEncoding",
+    "ObservabilityPipelineKafkaDestinationType",
+    "ObservabilityPipelineKafkaLibrdkafkaOption",
+    "ObservabilityPipelineKafkaSasl",
+    "ObservabilityPipelineKafkaSaslMechanism",
+    "ObservabilityPipelineKafkaSource",
+    "ObservabilityPipelineKafkaSourceType",
+    "ObservabilityPipelineLogstashSource",
+    "ObservabilityPipelineLogstashSourceType",
+    "ObservabilityPipelineMemoryBufferOptions",
+    "ObservabilityPipelineMemoryBufferSizeOptions",
+    "ObservabilityPipelineMetadataEntry",
+    "ObservabilityPipelineMetricEnrichmentTableFile",
+    "ObservabilityPipelineMetricEnrichmentTableFileKey",
+    "ObservabilityPipelineMetricEnrichmentTableFileProcessor",
+    "ObservabilityPipelineMetricEnrichmentTableLookupSource",
+    "ObservabilityPipelineMetricEnrichmentTableMetricNameLookup",
+    "ObservabilityPipelineMetricEnrichmentTableMetricNameLookupType",
+    "ObservabilityPipelineMetricEnrichmentTableProcessor",
+    "ObservabilityPipelineMetricEnrichmentTableReferenceKey",
+    "ObservabilityPipelineMetricEnrichmentTableReferenceTable",
+    "ObservabilityPipelineMetricEnrichmentTableReferenceTableProcessor",
+    "ObservabilityPipelineMetricEnrichmentTableTagLookup",
+    "ObservabilityPipelineMetricEnrichmentTableTagLookupType",
+    "ObservabilityPipelineMetricTagsProcessor",
+    "ObservabilityPipelineMetricTagsProcessorRule",
+    "ObservabilityPipelineMetricTagsProcessorRuleAction",
+    "ObservabilityPipelineMetricTagsProcessorRuleMode",
+    "ObservabilityPipelineMetricTagsProcessorType",
+    "ObservabilityPipelineMetricValue",
+    "ObservabilityPipelineMtlsServerTls",
+    "ObservabilityPipelineNewRelicDestination",
+    "ObservabilityPipelineNewRelicDestinationRegion",
+    "ObservabilityPipelineNewRelicDestinationType",
+    "ObservabilityPipelineOcsfMapperProcessor",
+    "ObservabilityPipelineOcsfMapperProcessorMapping",
+    "ObservabilityPipelineOcsfMapperProcessorMappingMapping",
+    "ObservabilityPipelineOcsfMapperProcessorType",
+    "ObservabilityPipelineOcsfMappingCustom",
+    "ObservabilityPipelineOcsfMappingCustomFieldMapping",
+    "ObservabilityPipelineOcsfMappingCustomLookup",
+    "ObservabilityPipelineOcsfMappingCustomLookupTableEntry",
+    "ObservabilityPipelineOcsfMappingCustomMetadata",
+    "ObservabilityPipelineOcsfMappingLibrary",
+    "ObservabilityPipelineOpenSearchDestination",
+    "ObservabilityPipelineOpenSearchDestinationDataStream",
+    "ObservabilityPipelineOpenSearchDestinationType",
+    "ObservabilityPipelineOpentelemetryDestination",
+    "ObservabilityPipelineOpentelemetryDestinationType",
+    "ObservabilityPipelineOpentelemetrySource",
+    "ObservabilityPipelineOpentelemetrySourceType",
+    "ObservabilityPipelineParseGrokProcessor",
+    "ObservabilityPipelineParseGrokProcessorIncludeRule",
+    "ObservabilityPipelineParseGrokProcessorRule",
+    "ObservabilityPipelineParseGrokProcessorRuleItem",
+    "ObservabilityPipelineParseGrokProcessorRuleMatchRule",
+    "ObservabilityPipelineParseGrokProcessorRuleSupportRule",
+    "ObservabilityPipelineParseGrokProcessorType",
+    "ObservabilityPipelineParseJSONProcessor",
+    "ObservabilityPipelineParseJSONProcessorType",
+    "ObservabilityPipelineParseXMLProcessor",
+    "ObservabilityPipelineParseXMLProcessorType",
+    "ObservabilityPipelinePrometheusRemoteWriteDestination",
+    "ObservabilityPipelinePrometheusRemoteWriteDestinationAuthStrategy",
+    "ObservabilityPipelinePrometheusRemoteWriteDestinationType",
+    "ObservabilityPipelinePrometheusRemoteWriteSource",
+    "ObservabilityPipelinePrometheusRemoteWriteSourceAuthStrategy",
+    "ObservabilityPipelinePrometheusRemoteWriteSourceType",
+    "ObservabilityPipelinePrometheusRemoteWriteSourceValidToken",
+    "ObservabilityPipelineQuotaProcessor",
+    "ObservabilityPipelineQuotaProcessorLimit",
+    "ObservabilityPipelineQuotaProcessorLimitEnforceType",
+    "ObservabilityPipelineQuotaProcessorOverflowAction",
+    "ObservabilityPipelineQuotaProcessorOverride",
+    "ObservabilityPipelineQuotaProcessorType",
+    "ObservabilityPipelineReduceProcessor",
+    "ObservabilityPipelineReduceProcessorMergeStrategy",
+    "ObservabilityPipelineReduceProcessorMergeStrategyStrategy",
+    "ObservabilityPipelineReduceProcessorType",
+    "ObservabilityPipelineRemoveFieldsProcessor",
+    "ObservabilityPipelineRemoveFieldsProcessorType",
+    "ObservabilityPipelineRenameFieldsProcessor",
+    "ObservabilityPipelineRenameFieldsProcessorField",
+    "ObservabilityPipelineRenameFieldsProcessorType",
+    "ObservabilityPipelineRenameMetricTagsProcessor",
+    "ObservabilityPipelineRenameMetricTagsProcessorTag",
+    "ObservabilityPipelineRenameMetricTagsProcessorType",
+    "ObservabilityPipelineRsyslogDestination",
+    "ObservabilityPipelineRsyslogDestinationType",
+    "ObservabilityPipelineRsyslogSource",
+    "ObservabilityPipelineRsyslogSourceType",
+    "ObservabilityPipelineSampleProcessor",
+    "ObservabilityPipelineSampleProcessorType",
+    "ObservabilityPipelineSensitiveDataScannerProcessor",
+    "ObservabilityPipelineSensitiveDataScannerProcessorAction",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionHash",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionHashAction",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedact",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedactAction",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedactOptions",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionPartialRedactOptionsDirection",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionRedact",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionRedactAction",
+    "ObservabilityPipelineSensitiveDataScannerProcessorActionRedactOptions",
+    "ObservabilityPipelineSensitiveDataScannerProcessorCustomPattern",
+    "ObservabilityPipelineSensitiveDataScannerProcessorCustomPatternOptions",
+    "ObservabilityPipelineSensitiveDataScannerProcessorCustomPatternType",
+    "ObservabilityPipelineSensitiveDataScannerProcessorKeywordOptions",
+    "ObservabilityPipelineSensitiveDataScannerProcessorLibraryPattern",
+    "ObservabilityPipelineSensitiveDataScannerProcessorLibraryPatternOptions",
+    "ObservabilityPipelineSensitiveDataScannerProcessorLibraryPatternType",
+    "ObservabilityPipelineSensitiveDataScannerProcessorPattern",
+    "ObservabilityPipelineSensitiveDataScannerProcessorRule",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScope",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeAll",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeAllTarget",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeExclude",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeExcludeTarget",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeInclude",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeIncludeTarget",
+    "ObservabilityPipelineSensitiveDataScannerProcessorScopeOptions",
+    "ObservabilityPipelineSensitiveDataScannerProcessorType",
+    "ObservabilityPipelineSentinelOneDestination",
+    "ObservabilityPipelineSentinelOneDestinationRegion",
+    "ObservabilityPipelineSentinelOneDestinationType",
+    "ObservabilityPipelineSocketDestination",
+    "ObservabilityPipelineSocketDestinationEncoding",
+    "ObservabilityPipelineSocketDestinationFraming",
+    "ObservabilityPipelineSocketDestinationFramingBytes",
+    "ObservabilityPipelineSocketDestinationFramingBytesMethod",
+    "ObservabilityPipelineSocketDestinationFramingCharacterDelimited",
+    "ObservabilityPipelineSocketDestinationFramingCharacterDelimitedMethod",
+    "ObservabilityPipelineSocketDestinationFramingNewlineDelimited",
+    "ObservabilityPipelineSocketDestinationFramingNewlineDelimitedMethod",
+    "ObservabilityPipelineSocketDestinationMode",
+    "ObservabilityPipelineSocketDestinationType",
+    "ObservabilityPipelineSocketSource",
+    "ObservabilityPipelineSocketSourceFraming",
+    "ObservabilityPipelineSocketSourceFramingBytes",
+    "ObservabilityPipelineSocketSourceFramingBytesMethod",
+    "ObservabilityPipelineSocketSourceFramingCharacterDelimited",
+    "ObservabilityPipelineSocketSourceFramingCharacterDelimitedMethod",
+    "ObservabilityPipelineSocketSourceFramingChunkedGelf",
+    "ObservabilityPipelineSocketSourceFramingChunkedGelfMethod",
+    "ObservabilityPipelineSocketSourceFramingNewlineDelimited",
+    "ObservabilityPipelineSocketSourceFramingNewlineDelimitedMethod",
+    "ObservabilityPipelineSocketSourceFramingOctetCounting",
+    "ObservabilityPipelineSocketSourceFramingOctetCountingMethod",
+    "ObservabilityPipelineSocketSourceMode",
+    "ObservabilityPipelineSocketSourceType",
+    "ObservabilityPipelineSourceValidTokenFieldToAdd",
+    "ObservabilityPipelineSpec",
+    "ObservabilityPipelineSpecData",
+    "ObservabilityPipelineSpikeProtectionProcessor",
+    "ObservabilityPipelineSpikeProtectionProcessorActionWhenMissingPartitions",
+    "ObservabilityPipelineSpikeProtectionProcessorMinimalThreshold",
+    "ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdAlwaysKeep",
+    "ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdAlwaysKeepType",
+    "ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdBytes",
+    "ObservabilityPipelineSpikeProtectionProcessorMinimalThresholdBytesType",
+    "ObservabilityPipelineSpikeProtectionProcessorSpikeAction",
+    "ObservabilityPipelineSpikeProtectionProcessorThresholdOverride",
+    "ObservabilityPipelineSpikeProtectionProcessorType",
+    "ObservabilityPipelineSplitArrayProcessor",
+    "ObservabilityPipelineSplitArrayProcessorArrayConfig",
+    "ObservabilityPipelineSplitArrayProcessorType",
+    "ObservabilityPipelineSplunkHecDestination",
+    "ObservabilityPipelineSplunkHecDestinationEncoding",
+    "ObservabilityPipelineSplunkHecDestinationEndpointTarget",
+    "ObservabilityPipelineSplunkHecDestinationTokenStrategy",
+    "ObservabilityPipelineSplunkHecDestinationType",
+    "ObservabilityPipelineSplunkHecMetricsDestination",
+    "ObservabilityPipelineSplunkHecMetricsDestinationCompression",
+    "ObservabilityPipelineSplunkHecMetricsDestinationType",
+    "ObservabilityPipelineSplunkHecSource",
+    "ObservabilityPipelineSplunkHecSourceType",
+    "ObservabilityPipelineSplunkHecSourceValidToken",
+    "ObservabilityPipelineSplunkTcpSource",
+    "ObservabilityPipelineSplunkTcpSourceType",
+    "ObservabilityPipelineSumoLogicDestination",
+    "ObservabilityPipelineSumoLogicDestinationEncoding",
+    "ObservabilityPipelineSumoLogicDestinationHeaderCustomFieldsItem",
+    "ObservabilityPipelineSumoLogicDestinationType",
+    "ObservabilityPipelineSumoLogicSource",
+    "ObservabilityPipelineSumoLogicSourceType",
+    "ObservabilityPipelineSyslogNgDestination",
+    "ObservabilityPipelineSyslogNgDestinationType",
+    "ObservabilityPipelineSyslogNgSource",
+    "ObservabilityPipelineSyslogNgSourceType",
+    "ObservabilityPipelineSyslogSourceMode",
+    "ObservabilityPipelineTagCardinalityLimitProcessor",
+    "ObservabilityPipelineTagCardinalityLimitProcessorAction",
+    "ObservabilityPipelineTagCardinalityLimitProcessorOverrideType",
+    "ObservabilityPipelineTagCardinalityLimitProcessorPerMetricLimit",
+    "ObservabilityPipelineTagCardinalityLimitProcessorPerTagLimit",
+    "ObservabilityPipelineTagCardinalityLimitProcessorTrackingMode",
+    "ObservabilityPipelineTagCardinalityLimitProcessorTrackingModeMode",
+    "ObservabilityPipelineTagCardinalityLimitProcessorType",
+    "ObservabilityPipelineThrottleProcessor",
+    "ObservabilityPipelineThrottleProcessorType",
+    "ObservabilityPipelineTls",
+    "ObservabilityPipelineWebsocketSource",
+    "ObservabilityPipelineWebsocketSourceAuthStrategy",
+    "ObservabilityPipelineWebsocketSourceTls",
+    "ObservabilityPipelineWebsocketSourceTlsEnabled",
+    "ObservabilityPipelineWebsocketSourceTlsEnabledMode",
+    "ObservabilityPipelineWebsocketSourceTlsWithClientCert",
+    "ObservabilityPipelineWebsocketSourceTlsWithClientCertMode",
+    "ObservabilityPipelineWebsocketSourceType",
+    "ValidationError",
+    "ValidationErrorMeta",
+    "ValidationResponse",
+]
