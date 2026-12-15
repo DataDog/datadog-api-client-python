@@ -8042,6 +8042,50 @@ from datadog_api_client.v2.model.metric_suggested_tags_and_aggregations_response
     MetricSuggestedTagsAndAggregationsResponse,
 )
 from datadog_api_client.v2.model.metric_suggested_tags_attributes import MetricSuggestedTagsAttributes
+from datadog_api_client.v2.model.metric_tag_aggregation_estimate import MetricTagAggregationEstimate
+from datadog_api_client.v2.model.metric_tag_aggregation_estimate_attributes import (
+    MetricTagAggregationEstimateAttributes,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_estimate_list_response import (
+    MetricTagAggregationEstimateListResponse,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_estimate_status import MetricTagAggregationEstimateStatus
+from datadog_api_client.v2.model.metric_tag_aggregation_estimate_type import MetricTagAggregationEstimateType
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_create_attributes import (
+    MetricTagAggregationRuleCreateAttributes,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_create_data import MetricTagAggregationRuleCreateData
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_create_request import MetricTagAggregationRuleCreateRequest
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_deployment_failure import (
+    MetricTagAggregationRuleDeploymentFailure,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_deployment_status import (
+    MetricTagAggregationRuleDeploymentStatus,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_list_response import MetricTagAggregationRuleListResponse
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_meta import MetricTagAggregationRuleMeta
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_metric import MetricTagAggregationRuleMetric
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_metric_attributes import (
+    MetricTagAggregationRuleMetricAttributes,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_metric_type import MetricTagAggregationRuleMetricType
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_mutation_meta import MetricTagAggregationRuleMutationMeta
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_mutation_response import (
+    MetricTagAggregationRuleMutationResponse,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_page_links import MetricTagAggregationRulePageLinks
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_pagination import MetricTagAggregationRulePagination
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_response import MetricTagAggregationRuleResponse
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_summary import MetricTagAggregationRuleSummary
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_summary_attributes import (
+    MetricTagAggregationRuleSummaryAttributes,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_type import MetricTagAggregationRuleType
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_update_attributes import (
+    MetricTagAggregationRuleUpdateAttributes,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_update_data import MetricTagAggregationRuleUpdateData
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_update_request import MetricTagAggregationRuleUpdateRequest
 from datadog_api_client.v2.model.metric_tag_cardinalities_meta import MetricTagCardinalitiesMeta
 from datadog_api_client.v2.model.metric_tag_cardinalities_response import MetricTagCardinalitiesResponse
 from datadog_api_client.v2.model.metric_tag_cardinality import MetricTagCardinality
@@ -21331,6 +21375,32 @@ __all__ = [
     "MetricSuggestedTagsAndAggregations",
     "MetricSuggestedTagsAndAggregationsResponse",
     "MetricSuggestedTagsAttributes",
+    "MetricTagAggregationEstimate",
+    "MetricTagAggregationEstimateAttributes",
+    "MetricTagAggregationEstimateListResponse",
+    "MetricTagAggregationEstimateStatus",
+    "MetricTagAggregationEstimateType",
+    "MetricTagAggregationRuleCreateAttributes",
+    "MetricTagAggregationRuleCreateData",
+    "MetricTagAggregationRuleCreateRequest",
+    "MetricTagAggregationRuleDeploymentFailure",
+    "MetricTagAggregationRuleDeploymentStatus",
+    "MetricTagAggregationRuleListResponse",
+    "MetricTagAggregationRuleMeta",
+    "MetricTagAggregationRuleMetric",
+    "MetricTagAggregationRuleMetricAttributes",
+    "MetricTagAggregationRuleMetricType",
+    "MetricTagAggregationRuleMutationMeta",
+    "MetricTagAggregationRuleMutationResponse",
+    "MetricTagAggregationRulePageLinks",
+    "MetricTagAggregationRulePagination",
+    "MetricTagAggregationRuleResponse",
+    "MetricTagAggregationRuleSummary",
+    "MetricTagAggregationRuleSummaryAttributes",
+    "MetricTagAggregationRuleType",
+    "MetricTagAggregationRuleUpdateAttributes",
+    "MetricTagAggregationRuleUpdateData",
+    "MetricTagAggregationRuleUpdateRequest",
     "MetricTagCardinalitiesMeta",
     "MetricTagCardinalitiesResponse",
     "MetricTagCardinality",
