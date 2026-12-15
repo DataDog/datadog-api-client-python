@@ -298815,9 +298815,6 @@ paths:
         operator: OR
         permissions:
           - teams_read
-      x-unstable: |-
-        **Note**: This endpoint is in Preview and is subject to change.
-        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
   /api/v2/team/{team_id}/memberships:
     get:
       description: Get a paginated list of members for a team
