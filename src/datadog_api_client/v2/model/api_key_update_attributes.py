@@ -32,8 +32,8 @@ class APIKeyUpdateAttributes(ModelNormal):
 
     def __init__(
         self_,
-        name: str,
         category: Union[str, UnsetType] = unset,
+        name: Union[str, UnsetType] = unset,
         private_action_runner_enroll_enabled: Union[bool, UnsetType] = unset,
         remote_config_read_enabled: Union[bool, UnsetType] = unset,
         **kwargs,
@@ -45,7 +45,7 @@ class APIKeyUpdateAttributes(ModelNormal):
         :type category: str, optional
 
         :param name: Name of the API key.
-        :type name: str
+        :type name: str, optional
 
         :param private_action_runner_enroll_enabled: Whether the API key can enroll a Private Action Runner.
         :type private_action_runner_enroll_enabled: bool, optional
@@ -55,10 +55,10 @@ class APIKeyUpdateAttributes(ModelNormal):
         """
         if category is not unset:
             kwargs["category"] = category
+        if name is not unset:
+            kwargs["name"] = name
         if private_action_runner_enroll_enabled is not unset:
             kwargs["private_action_runner_enroll_enabled"] = private_action_runner_enroll_enabled
         if remote_config_read_enabled is not unset:
             kwargs["remote_config_read_enabled"] = remote_config_read_enabled
         super().__init__(kwargs)
-
-        self_.name = name

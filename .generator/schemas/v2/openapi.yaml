@@ -4176,8 +4176,6 @@ components:
         remote_config_read_enabled:
           description: The APIKeyUpdateAttributes remote_config_read_enabled.
           type: boolean
-      required:
-        - name
       type: object
     APIKeyUpdateData:
       description: Object used to update an API key.
