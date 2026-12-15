@@ -256,3 +256,69 @@ Feature: Error Tracking
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.state" is equal to "RESOLVED"
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Add a team owner to an issue returns "Bad Request" response
+    Given operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "AddErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And body with value {"data": {"id": "67d80aa3-36ff-44b9-a694-c501a7591737", "type": "team"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Add a team owner to an issue returns "Not Found" response
+    Given operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "AddErrorTrackingIssueTeamOwner" request
+    And there is a valid "dd_team" in the system
+    And request contains "issue_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
+    And body with value {"data": {"id": "{{ dd_team.data.id }}", "type": "team"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Add a team owner to an issue returns "OK" response
+    Given operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "AddErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And there is a valid "dd_team" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And body with value {"data": {"id": "{{ dd_team.data.id }}", "type": "team"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "{{ issue.id }}"
+    And the response "data.relationships.team_owners.data" has item with field "id" with value "{{ dd_team.data.id }}"
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Remove a team owner from an issue returns "Bad Request" response
+    Given operation "RemoveErrorTrackingIssueTeamOwner" enabled
+    And new "RemoveErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And request contains "team_id" parameter with value "invalid-id"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Remove a team owner from an issue returns "No Content" response
+    Given operation "RemoveErrorTrackingIssueTeamOwner" enabled
+    And operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "RemoveErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And there is a valid "dd_team" in the system
+    And there is a valid "issue_team_owner" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And request contains "team_id" parameter from "dd_team.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Remove a team owner from an issue returns "Not Found" response
+    Given operation "RemoveErrorTrackingIssueTeamOwner" enabled
+    And new "RemoveErrorTrackingIssueTeamOwner" request
+    And there is a valid "dd_team" in the system
+    And request contains "issue_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
+    And request contains "team_id" parameter from "dd_team.data.id"
+    When the request is sent
+    Then the response status is 404 Not Found

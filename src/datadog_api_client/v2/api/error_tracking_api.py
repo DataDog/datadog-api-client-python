@@ -24,6 +24,7 @@ from datadog_api_client.v2.model.issue_update_assignee_request import IssueUpdat
 from datadog_api_client.v2.model.issue_impact_response import IssueImpactResponse
 from datadog_api_client.v2.model.issue_snooze_request import IssueSnoozeRequest
 from datadog_api_client.v2.model.issue_update_state_request import IssueUpdateStateRequest
+from datadog_api_client.v2.model.issue_add_team_owner_request import IssueAddTeamOwnerRequest
 
 
 class ErrorTrackingApi:
@@ -35,6 +36,32 @@ class ErrorTrackingApi:
         if api_client is None:
             api_client = ApiClient(Configuration())
         self.api_client = api_client
+
+        self._add_error_tracking_issue_team_owner_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/team_owners",
+                "operation_id": "add_error_tracking_issue_team_owner",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IssueAddTeamOwnerRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
 
         self._delete_issue_assignee_endpoint = _Endpoint(
             settings={
@@ -198,6 +225,35 @@ class ErrorTrackingApi:
             api_client=api_client,
         )
 
+        self._remove_error_tracking_issue_team_owner_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/team_owners/{team_id}",
+                "operation_id": "remove_error_tracking_issue_team_owner",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "team_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "team_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._search_issues_endpoint = _Endpoint(
             settings={
                 "response_type": (IssuesSearchResponse,),
@@ -301,6 +357,29 @@ class ErrorTrackingApi:
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
+
+    def add_error_tracking_issue_team_owner(
+        self,
+        issue_id: str,
+        body: IssueAddTeamOwnerRequest,
+    ) -> IssueResponse:
+        """Add a team owner to an issue.
+
+        Add a team as an owner of an issue by ``issue_id`` , with the ``manual`` reason. Adding a team that already owns the
+        issue keeps its current reason. The response includes the issue's team owners.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param body: Team to add as an owner of the issue.
+        :type body: IssueAddTeamOwnerRequest
+        :rtype: IssueResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["body"] = body
+
+        return self._add_error_tracking_issue_team_owner_endpoint.call_with_http_info(**kwargs)
 
     def delete_issue_assignee(
         self,
@@ -450,6 +529,29 @@ class ErrorTrackingApi:
             kwargs["filter_source"] = filter_source
 
         return self._list_error_tracking_skip_reasons_endpoint.call_with_http_info(**kwargs)
+
+    def remove_error_tracking_issue_team_owner(
+        self,
+        issue_id: str,
+        team_id: str,
+    ) -> None:
+        """Remove a team owner from an issue.
+
+        Remove a team from the owners of an issue by ``issue_id`` and ``team_id`` , whatever its ownership reason. Automatic
+        ownership does not add the team back. Removing a team that does not own the issue succeeds.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param team_id: ID of the team to remove from the issue's owners.
+        :type team_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["team_id"] = team_id
+
+        return self._remove_error_tracking_issue_team_owner_endpoint.call_with_http_info(**kwargs)
 
     def search_issues(
         self,

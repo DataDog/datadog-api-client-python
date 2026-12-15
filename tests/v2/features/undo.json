@@ -30,6 +30,25 @@
       "type": "safe"
     }
   },
+  "AddErrorTrackingIssueTeamOwner": {
+    "tag": "Error Tracking",
+    "undo": {
+      "operationId": "RemoveErrorTrackingIssueTeamOwner",
+      "parameters": [
+        {
+          "name": "issue_id",
+          "origin": "path",
+          "source": "issue_id"
+        },
+        {
+          "name": "team_id",
+          "origin": "request",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "AddMemberTeam": {
     "tag": "Teams",
     "undo": {
@@ -10754,6 +10773,12 @@
   },
   "RemoveCaseInsights": {
     "tag": "Case Management",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "RemoveErrorTrackingIssueTeamOwner": {
+    "tag": "Error Tracking",
     "undo": {
       "type": "idempotent"
     }
