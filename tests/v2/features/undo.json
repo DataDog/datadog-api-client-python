@@ -905,6 +905,19 @@
       "type": "unsafe"
     }
   },
+  "CreateAzureOpenAIIntegrationAccount": {
+    "tag": "Azure OpenAI Integration",
+    "undo": {
+      "operationId": "DeleteAzureOpenAIIntegrationAccount",
+      "parameters": [
+        {
+          "name": "account_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateAzureScanOptions": {
     "tag": "Agentless Scanning",
     "undo": {
@@ -4030,6 +4043,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteAzureOpenAIIntegrationAccount": {
+    "tag": "Azure OpenAI Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteAzureScanOptions": {
     "tag": "Agentless Scanning",
     "undo": {
@@ -5871,6 +5890,12 @@
   },
   "GetAwsScanOptions": {
     "tag": "Agentless Scanning",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetAzureOpenAIIntegrationAccount": {
+    "tag": "Azure OpenAI Integration",
     "undo": {
       "type": "safe"
     }
@@ -8418,6 +8443,12 @@
   },
   "ListAwsScanOptions": {
     "tag": "Agentless Scanning",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListAzureOpenAIIntegrationAccounts": {
+    "tag": "Azure OpenAI Integration",
     "undo": {
       "type": "safe"
     }
@@ -11649,6 +11680,12 @@
   },
   "UpdateAwsScanOptions": {
     "tag": "Agentless Scanning",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAzureOpenAIIntegrationAccount": {
+    "tag": "Azure OpenAI Integration",
     "undo": {
       "type": "idempotent"
     }

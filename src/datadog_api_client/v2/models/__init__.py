@@ -1384,6 +1384,64 @@ from datadog_api_client.v2.model.azure_credentials_update import AzureCredential
 from datadog_api_client.v2.model.azure_integration import AzureIntegration
 from datadog_api_client.v2.model.azure_integration_type import AzureIntegrationType
 from datadog_api_client.v2.model.azure_integration_update import AzureIntegrationUpdate
+from datadog_api_client.v2.model.azure_open_ai_integration_account_authentication_request import (
+    AzureOpenAIIntegrationAccountAuthenticationRequest,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_authentication_response import (
+    AzureOpenAIIntegrationAccountAuthenticationResponse,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_authentication_update import (
+    AzureOpenAIIntegrationAccountAuthenticationUpdate,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_bearer_token_auth_request import (
+    AzureOpenAIIntegrationAccountBearerTokenAuthRequest,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_bearer_token_auth_response import (
+    AzureOpenAIIntegrationAccountBearerTokenAuthResponse,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_bearer_token_auth_type import (
+    AzureOpenAIIntegrationAccountBearerTokenAuthType,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_bearer_token_auth_update import (
+    AzureOpenAIIntegrationAccountBearerTokenAuthUpdate,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_create_attributes import (
+    AzureOpenAIIntegrationAccountCreateAttributes,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_create_data import (
+    AzureOpenAIIntegrationAccountCreateData,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_create_request import (
+    AzureOpenAIIntegrationAccountCreateRequest,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_response import AzureOpenAIIntegrationAccountResponse
+from datadog_api_client.v2.model.azure_open_ai_integration_account_response_attributes import (
+    AzureOpenAIIntegrationAccountResponseAttributes,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_response_data import (
+    AzureOpenAIIntegrationAccountResponseData,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_settings_request import (
+    AzureOpenAIIntegrationAccountSettingsRequest,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_settings_response import (
+    AzureOpenAIIntegrationAccountSettingsResponse,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_settings_update import (
+    AzureOpenAIIntegrationAccountSettingsUpdate,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_update_attributes import (
+    AzureOpenAIIntegrationAccountUpdateAttributes,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_update_data import (
+    AzureOpenAIIntegrationAccountUpdateData,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_account_update_request import (
+    AzureOpenAIIntegrationAccountUpdateRequest,
+)
+from datadog_api_client.v2.model.azure_open_ai_integration_accounts_response import (
+    AzureOpenAIIntegrationAccountsResponse,
+)
 from datadog_api_client.v2.model.azure_scan_options import AzureScanOptions
 from datadog_api_client.v2.model.azure_scan_options_array import AzureScanOptionsArray
 from datadog_api_client.v2.model.azure_scan_options_data import AzureScanOptionsData
@@ -16770,6 +16828,26 @@ __all__ = [
     "AzureIntegration",
     "AzureIntegrationType",
     "AzureIntegrationUpdate",
+    "AzureOpenAIIntegrationAccountAuthenticationRequest",
+    "AzureOpenAIIntegrationAccountAuthenticationResponse",
+    "AzureOpenAIIntegrationAccountAuthenticationUpdate",
+    "AzureOpenAIIntegrationAccountBearerTokenAuthRequest",
+    "AzureOpenAIIntegrationAccountBearerTokenAuthResponse",
+    "AzureOpenAIIntegrationAccountBearerTokenAuthType",
+    "AzureOpenAIIntegrationAccountBearerTokenAuthUpdate",
+    "AzureOpenAIIntegrationAccountCreateAttributes",
+    "AzureOpenAIIntegrationAccountCreateData",
+    "AzureOpenAIIntegrationAccountCreateRequest",
+    "AzureOpenAIIntegrationAccountResponse",
+    "AzureOpenAIIntegrationAccountResponseAttributes",
+    "AzureOpenAIIntegrationAccountResponseData",
+    "AzureOpenAIIntegrationAccountSettingsRequest",
+    "AzureOpenAIIntegrationAccountSettingsResponse",
+    "AzureOpenAIIntegrationAccountSettingsUpdate",
+    "AzureOpenAIIntegrationAccountUpdateAttributes",
+    "AzureOpenAIIntegrationAccountUpdateData",
+    "AzureOpenAIIntegrationAccountUpdateRequest",
+    "AzureOpenAIIntegrationAccountsResponse",
     "AzureScanOptions",
     "AzureScanOptionsArray",
     "AzureScanOptionsData",

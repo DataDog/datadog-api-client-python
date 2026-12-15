@@ -17,6 +17,7 @@ from datadog_api_client.v2.api.app_builder_api import AppBuilderApi
 from datadog_api_client.v2.api.application_security_api import ApplicationSecurityApi
 from datadog_api_client.v2.api.audit_api import AuditApi
 from datadog_api_client.v2.api.authn_mappings_api import AuthNMappingsApi
+from datadog_api_client.v2.api.azure_open_ai_integration_api import AzureOpenAIIntegrationApi
 from datadog_api_client.v2.api.bits_ai_api import BitsAIApi
 from datadog_api_client.v2.api.bits_security_analyst_api import BitsSecurityAnalystApi
 from datadog_api_client.v2.api.ci_visibility_git_hub_accounts_api import CIVisibilityGitHubAccountsApi
@@ -192,6 +193,7 @@ __all__ = [
     "ApplicationSecurityApi",
     "AuditApi",
     "AuthNMappingsApi",
+    "AzureOpenAIIntegrationApi",
     "BitsAIApi",
     "BitsSecurityAnalystApi",
     "CIVisibilityGitHubAccountsApi",
