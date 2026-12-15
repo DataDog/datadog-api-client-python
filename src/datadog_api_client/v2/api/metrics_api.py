@@ -32,6 +32,16 @@ from datadog_api_client.v2.model.tag_indexing_rule_exemptions_response import Ta
 from datadog_api_client.v2.model.tag_indexing_rule_exemption_sort import TagIndexingRuleExemptionSort
 from datadog_api_client.v2.model.tag_indexing_rule_exemption_data import TagIndexingRuleExemptionData
 from datadog_api_client.v2.model.metric_metadata_list_response import MetricMetadataListResponse
+from datadog_api_client.v2.model.metric_tag_aggregation_estimate_list_response import (
+    MetricTagAggregationEstimateListResponse,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_list_response import MetricTagAggregationRuleListResponse
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_mutation_response import (
+    MetricTagAggregationRuleMutationResponse,
+)
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_create_request import MetricTagAggregationRuleCreateRequest
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_response import MetricTagAggregationRuleResponse
+from datadog_api_client.v2.model.metric_tag_aggregation_rule_update_request import MetricTagAggregationRuleUpdateRequest
 from datadog_api_client.v2.model.tag_indexing_rules_response import TagIndexingRulesResponse
 from datadog_api_client.v2.model.tag_indexing_rule_response import TagIndexingRuleResponse
 from datadog_api_client.v2.model.tag_indexing_rule_create_request import TagIndexingRuleCreateRequest
@@ -117,6 +127,26 @@ class MetricsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (HistoricalMetricsConfigurationCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_tag_aggregation_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricTagAggregationRuleMutationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/metrics/tag-aggregation-rules",
+                "operation_id": "create_tag_aggregation_rule",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (MetricTagAggregationRuleCreateRequest,),
                     "location": "body",
                 },
             },
@@ -233,6 +263,29 @@ class MetricsApi:
                     "required": True,
                     "openapi_types": (str,),
                     "attribute": "metric_name",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_tag_aggregation_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/metrics/tag-aggregation-rules/{id}",
+                "operation_id": "delete_tag_aggregation_rule",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
                     "location": "path",
                 },
             },
@@ -444,6 +497,54 @@ class MetricsApi:
             api_client=api_client,
         )
 
+        self._get_tag_aggregation_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricTagAggregationRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/metrics/tag-aggregation-rules/{id}",
+                "operation_id": "get_tag_aggregation_rule",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "page_offset": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[offset]",
+                    "location": "query",
+                },
+                "page_limit": {
+                    "validation": {
+                        "inclusive_maximum": 50000,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[limit]",
+                    "location": "query",
+                },
+                "filter_search": {
+                    "validation": {
+                        "max_length": 200,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "filter[search]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_tag_indexing_rule_endpoint = _Endpoint(
             settings={
                 "response_type": (TagIndexingRuleResponse,),
@@ -561,6 +662,45 @@ class MetricsApi:
                     "location": "query",
                 },
             },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_metric_tag_aggregation_estimates_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricTagAggregationEstimateListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/metrics/tag-aggregation-estimates",
+                "operation_id": "list_metric_tag_aggregation_estimates",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_metric_name": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "filter[metric_name]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_tag_aggregation_rules_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricTagAggregationRuleListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/metrics/tag-aggregation-rules",
+                "operation_id": "list_tag_aggregation_rules",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
             headers_map={
                 "accept": ["application/json"],
             },
@@ -1004,6 +1144,32 @@ class MetricsApi:
             api_client=api_client,
         )
 
+        self._update_tag_aggregation_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricTagAggregationRuleMutationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/metrics/tag-aggregation-rules/{id}",
+                "operation_id": "update_tag_aggregation_rule",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (MetricTagAggregationRuleUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_tag_configuration_endpoint = _Endpoint(
             settings={
                 "response_type": (MetricTagConfigurationResponse,),
@@ -1118,6 +1284,23 @@ class MetricsApi:
         kwargs["body"] = body
 
         return self._create_historical_metrics_configuration_endpoint.call_with_http_info(**kwargs)
+
+    def create_tag_aggregation_rule(
+        self,
+        body: MetricTagAggregationRuleCreateRequest,
+    ) -> MetricTagAggregationRuleMutationResponse:
+        """Create a tag aggregation rule.
+
+        Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.
+        Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.
+
+        :type body: MetricTagAggregationRuleCreateRequest
+        :rtype: MetricTagAggregationRuleMutationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_tag_aggregation_rule_endpoint.call_with_http_info(**kwargs)
 
     def create_tag_configuration(
         self,
@@ -1234,6 +1417,23 @@ class MetricsApi:
         kwargs["metric_name"] = metric_name
 
         return self._delete_historical_metrics_configuration_endpoint.call_with_http_info(**kwargs)
+
+    def delete_tag_aggregation_rule(
+        self,
+        id: str,
+    ) -> None:
+        """Delete a tag aggregation rule.
+
+        Delete one tag aggregation rule.
+
+        :param id: Tag aggregation rule ID.
+        :type id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._delete_tag_aggregation_rule_endpoint.call_with_http_info(**kwargs)
 
     def delete_tag_configuration(
         self,
@@ -1410,6 +1610,46 @@ class MetricsApi:
 
         return self._get_metric_tag_cardinality_details_endpoint.call_with_http_info(**kwargs)
 
+    def get_tag_aggregation_rule(
+        self,
+        id: str,
+        *,
+        page_offset: Union[int, UnsetType] = unset,
+        page_limit: Union[int, UnsetType] = unset,
+        filter_search: Union[str, UnsetType] = unset,
+    ) -> MetricTagAggregationRuleResponse:
+        """Get a tag aggregation rule.
+
+        Get one tag aggregation rule: a page of its metrics, with the rule in meta.
+
+        :param id: Tag aggregation rule ID.
+        :type id: str
+        :param page_offset: Offset of the first metric to return.
+        :type page_offset: int, optional
+        :param page_limit: Maximum number of metrics to return.
+        :type page_limit: int, optional
+        :param filter_search: Search on the metric name. Use ``*`` as a wildcard:
+
+            * ``foo*`` matches names that start with ``foo``.
+            * ``*foo`` matches names that end with ``foo``.
+            * ``foo`` or ``*foo*`` matches names that contain ``foo``.
+        :type filter_search: str, optional
+        :rtype: MetricTagAggregationRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        if page_offset is not unset:
+            kwargs["page_offset"] = page_offset
+
+        if page_limit is not unset:
+            kwargs["page_limit"] = page_limit
+
+        if filter_search is not unset:
+            kwargs["filter_search"] = filter_search
+
+        return self._get_tag_aggregation_rule_endpoint.call_with_http_info(**kwargs)
+
     def get_tag_indexing_rule(
         self,
         id: str,
@@ -1517,6 +1757,37 @@ class MetricsApi:
         kwargs["filter_metric_name"] = filter_metric_name
 
         return self._list_metric_metadata_endpoint.call_with_http_info(**kwargs)
+
+    def list_metric_tag_aggregation_estimates(
+        self,
+        filter_metric_name: str,
+    ) -> MetricTagAggregationEstimateListResponse:
+        """List metric tag aggregation estimates.
+
+        Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.
+        The Agent aggregates a metric down to its configured tags but always keeps ``host`` , so the estimate groups the metric by its configured tags and ``host``.
+        A metric that can't be estimated gets a non- ``ok`` status instead of failing the request.
+
+        :param filter_metric_name: Comma-separated list of metric names to estimate, at most 10 distinct names.
+        :type filter_metric_name: str
+        :rtype: MetricTagAggregationEstimateListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["filter_metric_name"] = filter_metric_name
+
+        return self._list_metric_tag_aggregation_estimates_endpoint.call_with_http_info(**kwargs)
+
+    def list_tag_aggregation_rules(
+        self,
+    ) -> MetricTagAggregationRuleListResponse:
+        """List tag aggregation rules.
+
+        List tag aggregation rule summaries, newest updated first, then by rule name.
+
+        :rtype: MetricTagAggregationRuleListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_tag_aggregation_rules_endpoint.call_with_http_info(**kwargs)
 
     def list_tag_configuration_by_name(
         self,
@@ -2245,6 +2516,29 @@ class MetricsApi:
         kwargs["body"] = body
 
         return self._update_derived_metric_endpoint.call_with_http_info(**kwargs)
+
+    def update_tag_aggregation_rule(
+        self,
+        id: str,
+        body: MetricTagAggregationRuleUpdateRequest,
+    ) -> MetricTagAggregationRuleMutationResponse:
+        """Update a tag aggregation rule.
+
+        Rename a tag aggregation rule, or add or remove its metrics.
+        Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped
+        and counted in the response, as on create.
+
+        :param id: Tag aggregation rule ID.
+        :type id: str
+        :type body: MetricTagAggregationRuleUpdateRequest
+        :rtype: MetricTagAggregationRuleMutationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["body"] = body
+
+        return self._update_tag_aggregation_rule_endpoint.call_with_http_info(**kwargs)
 
     def update_tag_configuration(
         self,
