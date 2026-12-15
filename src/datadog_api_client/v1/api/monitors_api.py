@@ -427,7 +427,6 @@ class MonitorsApi:
 
         To use a dynamic threshold on a metric monitor with a formula query, replace ``#`` with the ``threshold`` keyword
         (for example, ``... > threshold`` ) and provide the threshold as a query via ``critical_query`` on ``options.thresholds``.
-        This feature is in preview.
 
         If you are using the ``_change_`` or ``_pct_change_`` time aggregator, instead use ``change_aggr(time_aggr(time_window),
         timeshift):space_aggr:metric{tags} [by {key}] operator #`` with:

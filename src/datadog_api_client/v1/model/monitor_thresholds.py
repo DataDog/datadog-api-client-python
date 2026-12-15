@@ -57,13 +57,13 @@ class MonitorThresholds(ModelNormal):
         :param critical: The monitor ``CRITICAL`` threshold.
         :type critical: float, optional
 
-        :param critical_query: Query evaluated as a dynamic ``CRITICAL`` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+        :param critical_query: Query evaluated as a dynamic ``CRITICAL`` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
         :type critical_query: str, optional
 
         :param critical_recovery: The monitor ``CRITICAL`` recovery threshold.
         :type critical_recovery: float, none_type, optional
 
-        :param critical_recovery_query: Query evaluated as a dynamic ``CRITICAL`` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+        :param critical_recovery_query: Query evaluated as a dynamic ``CRITICAL`` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
         :type critical_recovery_query: str, optional
 
         :param ok: The monitor ``OK`` threshold.
