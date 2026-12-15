@@ -4063,12 +4063,6 @@
       "type": "idempotent"
     }
   },
-  "DeleteChangeRequestDecision": {
-    "tag": "Change Management",
-    "undo": {
-      "type": "idempotent"
-    }
-  },
   "DeleteChatGPTEnterpriseIntegrationAccount": {
     "tag": "ChatGPT Enterprise Integration",
     "undo": {
@@ -5934,12 +5928,6 @@
   },
   "GetCaseView": {
     "tag": "Case Management",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "GetChangeRequest": {
-    "tag": "Change Management",
     "undo": {
       "type": "safe"
     }
@@ -11640,18 +11628,6 @@
   },
   "UpdateCaseView": {
     "tag": "Case Management",
-    "undo": {
-      "type": "idempotent"
-    }
-  },
-  "UpdateChangeRequest": {
-    "tag": "Change Management",
-    "undo": {
-      "type": "idempotent"
-    }
-  },
-  "UpdateChangeRequestDecision": {
-    "tag": "Change Management",
     "undo": {
       "type": "idempotent"
     }
