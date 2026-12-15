@@ -36,7 +36,7 @@ class JiraIssueCreateData(ModelNormal):
         """
         Jira issue creation data
 
-        :param attributes: Jira issue creation attributes
+        :param attributes: Jira issue creation attributes. Either set ``template_id`` , or set ``jira_account_id`` , ``project_id`` , and ``issue_type_id``.
         :type attributes: JiraIssueCreateAttributes
 
         :param type: Jira issue resource type

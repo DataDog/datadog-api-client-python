@@ -12,11 +12,11 @@ from datadog_api_client.v2.model.service_now_ticket_resource_type import Service
 
 body = ServiceNowTicketCreateRequest(
     data=ServiceNowTicketCreateData(
-        attributes=ServiceNowTicketCreateAttributes(
-            assignment_group="IT Support",
-            instance_name="my-instance",
-        ),
         type=ServiceNowTicketResourceType.TICKETS,
+        attributes=ServiceNowTicketCreateAttributes(
+            instance_name="my-instance",
+            assignment_group="IT Support",
+        ),
     ),
 )
 

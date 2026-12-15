@@ -36,7 +36,7 @@ class ServiceNowTicketCreateData(ModelNormal):
         """
         ServiceNow ticket creation data
 
-        :param attributes: ServiceNow ticket creation attributes
+        :param attributes: ServiceNow ticket creation attributes. Either set ``template_id`` , or set ``instance_name``.
         :type attributes: ServiceNowTicketCreateAttributes
 
         :param type: ServiceNow ticket resource type
