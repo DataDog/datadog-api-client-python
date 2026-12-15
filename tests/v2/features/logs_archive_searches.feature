@@ -23,87 +23,77 @@ Feature: Logs Archive Searches
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Cancel an Archive Search returns "Bad Request" response
-    Given operation "CancelArchiveSearch" enabled
-    And new "CancelArchiveSearch" request
+    Given new "CancelArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Cancel an Archive Search returns "Not Found" response
-    Given operation "CancelArchiveSearch" enabled
-    And new "CancelArchiveSearch" request
+    Given new "CancelArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Cancel an Archive Search returns "OK" response
-    Given operation "CancelArchiveSearch" enabled
-    And new "CancelArchiveSearch" request
+    Given new "CancelArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Create an Archive Search returns "Bad Request" response
-    Given operation "CreateArchiveSearch" enabled
-    And new "CreateArchiveSearch" request
+    Given new "CreateArchiveSearch" request
     And body with value {"data": {"attributes": {"archive_id": "mhmyYmyLTOaFYKvhNadu1w", "description": "Investigating the checkout latency spike.", "from": "2026-01-01T00:00:00Z", "name": "checkout-latency-investigation", "query": "service:checkout status:error", "rehydration": {"max_rehydrated_events": 1000000, "retention_days": 15, "tier": "standard"}, "to": "2026-01-02T00:00:00Z"}, "type": "archive_search"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Create an Archive Search returns "Not Found" response
-    Given operation "CreateArchiveSearch" enabled
-    And new "CreateArchiveSearch" request
+    Given new "CreateArchiveSearch" request
     And body with value {"data": {"attributes": {"archive_id": "mhmyYmyLTOaFYKvhNadu1w", "description": "Investigating the checkout latency spike.", "from": "2026-01-01T00:00:00Z", "name": "checkout-latency-investigation", "query": "service:checkout status:error", "rehydration": {"max_rehydrated_events": 1000000, "retention_days": 15, "tier": "standard"}, "to": "2026-01-02T00:00:00Z"}, "type": "archive_search"}}
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Create an Archive Search returns "OK" response
-    Given operation "CreateArchiveSearch" enabled
-    And new "CreateArchiveSearch" request
+    Given new "CreateArchiveSearch" request
     And body with value {"data": {"attributes": {"archive_id": "mhmyYmyLTOaFYKvhNadu1w", "description": "Investigating the checkout latency spike.", "from": "2026-01-01T00:00:00Z", "name": "checkout-latency-investigation", "query": "service:checkout status:error", "rehydration": {"max_rehydrated_events": 1000000, "retention_days": 15, "tier": "standard"}, "to": "2026-01-02T00:00:00Z"}, "type": "archive_search"}}
     When the request is sent
     Then the response status is 200 OK
 
+
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Get an Archive Search returns "Bad Request" response
-    Given operation "GetArchiveSearch" enabled
-    And new "GetArchiveSearch" request
+    Given new "GetArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Get an Archive Search returns "Not Found" response
-    Given operation "GetArchiveSearch" enabled
-    And new "GetArchiveSearch" request
+    Given new "GetArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Get an Archive Search returns "OK" response
-    Given operation "GetArchiveSearch" enabled
-    And new "GetArchiveSearch" request
+    Given new "GetArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: List Archive Searches returns "OK" response
-    Given operation "ListArchiveSearches" enabled
-    And new "ListArchiveSearches" request
+    Given new "ListArchiveSearches" request
     When the request is sent
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Rehydrate an Archive Search returns "Bad Request" response
-    Given operation "RehydrateArchiveSearch" enabled
-    And new "RehydrateArchiveSearch" request
+    Given new "RehydrateArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"rehydration": {"retention_days": 15, "tier": "standard"}}, "type": "archive_search"}}
     When the request is sent
@@ -111,8 +101,7 @@ Feature: Logs Archive Searches
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Rehydrate an Archive Search returns "Not Found" response
-    Given operation "RehydrateArchiveSearch" enabled
-    And new "RehydrateArchiveSearch" request
+    Given new "RehydrateArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"rehydration": {"retention_days": 15, "tier": "standard"}}, "type": "archive_search"}}
     When the request is sent
@@ -120,8 +109,7 @@ Feature: Logs Archive Searches
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Rehydrate an Archive Search returns "OK" response
-    Given operation "RehydrateArchiveSearch" enabled
-    And new "RehydrateArchiveSearch" request
+    Given new "RehydrateArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"rehydration": {"retention_days": 15, "tier": "standard"}}, "type": "archive_search"}}
     When the request is sent
@@ -129,9 +117,15 @@ Feature: Logs Archive Searches
 
   @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
   Scenario: Rehydrate an Archive Search returns "Precondition Failed" response
-    Given operation "RehydrateArchiveSearch" enabled
-    And new "RehydrateArchiveSearch" request
+    Given new "RehydrateArchiveSearch" request
     And request contains "archive_search_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"rehydration": {"retention_days": 15, "tier": "standard"}}, "type": "archive_search"}}
+    When the request is sent
+    Then the response status is 412 Precondition Failed
+
+  @generated @skip @team:ddoghq/logs-backend @team:ddoghq/logs-federated-search @team:ddoghq/logs-routing
+  Scenario: Create an Archive Search returns "Precondition Failed" response
+    Given new "CreateArchiveSearch" request
+    And body with value {"data": {"attributes": {"archive_id": "mhmyYmyLTOaFYKvhNadu1w", "description": "Investigating the checkout latency spike.", "from": "2026-01-01T00:00:00Z", "name": "checkout-latency-investigation", "query": "service:checkout status:error", "rehydration": {"max_rehydrated_events": 1000000, "retention_days": 15, "tier": "standard"}, "to": "2026-01-02T00:00:00Z"}, "type": "archive_search"}}
     When the request is sent
     Then the response status is 412 Precondition Failed
