@@ -6486,7 +6486,28 @@ from datadog_api_client.v2.model.incident_page_target_type import IncidentPageTa
 from datadog_api_client.v2.model.incident_page_uuid_data_response import IncidentPageUUIDDataResponse
 from datadog_api_client.v2.model.incident_page_uuid_response import IncidentPageUUIDResponse
 from datadog_api_client.v2.model.incident_page_uuid_type import IncidentPageUUIDType
+from datadog_api_client.v2.model.incident_postmortem_create_attributes import IncidentPostmortemCreateAttributes
+from datadog_api_client.v2.model.incident_postmortem_create_data import IncidentPostmortemCreateData
+from datadog_api_client.v2.model.incident_postmortem_create_request import IncidentPostmortemCreateRequest
+from datadog_api_client.v2.model.incident_postmortem_included_item import IncidentPostmortemIncludedItem
+from datadog_api_client.v2.model.incident_postmortem_owner_responder_relationship import (
+    IncidentPostmortemOwnerResponderRelationship,
+)
+from datadog_api_client.v2.model.incident_postmortem_owner_responder_relationship_data import (
+    IncidentPostmortemOwnerResponderRelationshipData,
+)
+from datadog_api_client.v2.model.incident_postmortem_related_object import IncidentPostmortemRelatedObject
+from datadog_api_client.v2.model.incident_postmortem_response import IncidentPostmortemResponse
+from datadog_api_client.v2.model.incident_postmortem_response_attributes import IncidentPostmortemResponseAttributes
+from datadog_api_client.v2.model.incident_postmortem_response_data import IncidentPostmortemResponseData
+from datadog_api_client.v2.model.incident_postmortem_response_relationships import (
+    IncidentPostmortemResponseRelationships,
+)
+from datadog_api_client.v2.model.incident_postmortem_status import IncidentPostmortemStatus
 from datadog_api_client.v2.model.incident_postmortem_type import IncidentPostmortemType
+from datadog_api_client.v2.model.incident_postmortem_update_attributes import IncidentPostmortemUpdateAttributes
+from datadog_api_client.v2.model.incident_postmortem_update_data import IncidentPostmortemUpdateData
+from datadog_api_client.v2.model.incident_postmortem_update_request import IncidentPostmortemUpdateRequest
 from datadog_api_client.v2.model.incident_postmortem_updated_trigger import IncidentPostmortemUpdatedTrigger
 from datadog_api_client.v2.model.incident_postmortem_updated_trigger_wrapper import (
     IncidentPostmortemUpdatedTriggerWrapper,
@@ -20207,7 +20228,22 @@ __all__ = [
     "IncidentPageUUIDDataResponse",
     "IncidentPageUUIDResponse",
     "IncidentPageUUIDType",
+    "IncidentPostmortemCreateAttributes",
+    "IncidentPostmortemCreateData",
+    "IncidentPostmortemCreateRequest",
+    "IncidentPostmortemIncludedItem",
+    "IncidentPostmortemOwnerResponderRelationship",
+    "IncidentPostmortemOwnerResponderRelationshipData",
+    "IncidentPostmortemRelatedObject",
+    "IncidentPostmortemResponse",
+    "IncidentPostmortemResponseAttributes",
+    "IncidentPostmortemResponseData",
+    "IncidentPostmortemResponseRelationships",
+    "IncidentPostmortemStatus",
     "IncidentPostmortemType",
+    "IncidentPostmortemUpdateAttributes",
+    "IncidentPostmortemUpdateData",
+    "IncidentPostmortemUpdateRequest",
     "IncidentPostmortemUpdatedTrigger",
     "IncidentPostmortemUpdatedTriggerWrapper",
     "IncidentRelatedObject",

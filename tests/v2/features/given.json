@@ -2342,5 +2342,21 @@
     ],
     "step": "there is a valid \"issue_team_owner\" in the system",
     "tag": "Error Tracking"
+  },
+  {
+    "key": "incident_postmortem",
+    "operationId": "CreateIncidentPostmortem",
+    "parameters": [
+      {
+        "name": "incident_id",
+        "source": "incident.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"incident_postmortems\",\n    \"attributes\": {\n      \"title\": \"{{ unique }}\",\n      \"document_url\": \"https://docs.google.com/document/d/{{ unique_alnum }}\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"incident_postmortem\" in the system",
+    "tag": "Incidents"
   }
 ]

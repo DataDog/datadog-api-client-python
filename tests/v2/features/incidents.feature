@@ -1743,3 +1743,165 @@ Feature: Incidents
     And body with value {"data": {"attributes": {"confluence_postmortem_settings": {"account_id": "123456", "parent_id": "345678", "space_id": "789012"}, "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}, "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "name": "Standard Postmortem Template"}, "id": "00000000-0000-0000-0000-000000000000", "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}, "type": "postmortem_templates"}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get incident postmortem returns "Bad Request" response
+    Given operation "GetIncidentPostmortem" enabled
+    And new "GetIncidentPostmortem" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/incident-app
+  Scenario: Get incident postmortem returns "Not Found" response
+    Given operation "GetIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And new "GetIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/incident-app
+  Scenario: Get incident postmortem returns "OK" response
+    Given operation "GetIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And there is a valid "incident_postmortem" in the system
+    And new "GetIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    And request contains "include" parameter with value ["incident", "last_modified_by_user"]
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "incident_postmortems"
+    And the response "data.id" has the same value as "incident_postmortem.data.id"
+    And the response "data.attributes.status" is equal to "draft"
+    And the response "included" has item with field "id" with value "{{ incident.data.id }}"
+
+  @team:ddoghq/incident-app
+  Scenario: Create incident postmortem returns "Bad Request" response
+    Given operation "CreateIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And new "CreateIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    And body with value {"data": {"type": "incident_postmortems", "attributes": {"title": "{{ unique }}"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/incident-app
+  Scenario: Create incident postmortem returns "Conflict" response
+    Given operation "CreateIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And there is a valid "incident_postmortem" in the system
+    And new "CreateIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    And body with value {"data": {"type": "incident_postmortems", "attributes": {"title": "{{ unique }}", "document_url": "https://docs.google.com/document/d/{{ unique_alnum }}"}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @team:ddoghq/incident-app
+  Scenario: Create incident postmortem returns "Created" response
+    Given operation "CreateIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And new "CreateIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    And body with value {"data": {"type": "incident_postmortems", "attributes": {"title": "{{ unique }}", "document_url": "https://docs.google.com/document/d/{{ unique_alnum }}"}}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.type" is equal to "incident_postmortems"
+    And the response "data.attributes.title" has the same value as "unique"
+    And the response "data.attributes.status" is equal to "draft"
+    And the response "data.attributes.document_type" is equal to "google_docs"
+
+  @team:ddoghq/incident-app
+  Scenario: Create incident postmortem returns "Not Found" response
+    Given operation "CreateIncidentPostmortem" enabled
+    And new "CreateIncidentPostmortem" request
+    And request contains "incident_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And body with value {"data": {"type": "incident_postmortems", "attributes": {"title": "{{ unique }}", "document_url": "https://docs.google.com/document/d/{{ unique_alnum }}"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update incident postmortem returns "Bad Request" response
+    Given operation "UpdateIncidentPostmortem" enabled
+    And new "UpdateIncidentPostmortem" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_postmortems", "attributes": {"status": "draft"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/incident-app
+  Scenario: Update incident postmortem returns "Not Found" response
+    Given operation "UpdateIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And new "UpdateIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    And body with value {"data": {"type": "incident_postmortems", "attributes": {"status": "completed"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/incident-app
+  Scenario: Update incident postmortem returns "OK" response
+    Given operation "UpdateIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And there is a valid "incident_postmortem" in the system
+    And new "UpdateIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    And body with value {"data": {"id": "{{ incident_postmortem.data.id }}", "type": "incident_postmortems", "attributes": {"status": "completed"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.status" is equal to "completed"
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete incident postmortem returns "Bad Request" response
+    Given operation "DeleteIncidentPostmortem" enabled
+    And new "DeleteIncidentPostmortem" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/incident-app
+  Scenario: Delete incident postmortem returns "No Content" response
+    Given operation "DeleteIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And there is a valid "incident_postmortem" in the system
+    And new "DeleteIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @team:ddoghq/incident-app
+  Scenario: Delete incident postmortem returns "Not Found" response
+    Given operation "DeleteIncidentPostmortem" enabled
+    And there is a valid "incident" in the system
+    And new "DeleteIncidentPostmortem" request
+    And request contains "incident_id" parameter from "incident.data.id"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get incident postmortem by ID returns "Bad Request" response
+    Given operation "GetIncidentPostmortemByID" enabled
+    And new "GetIncidentPostmortemByID" request
+    And request contains "postmortem_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/incident-app
+  Scenario: Get incident postmortem by ID returns "Not Found" response
+    Given operation "GetIncidentPostmortemByID" enabled
+    And new "GetIncidentPostmortemByID" request
+    And request contains "postmortem_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/incident-app
+  Scenario: Get incident postmortem by ID returns "OK" response
+    Given operation "GetIncidentPostmortemByID" enabled
+    And there is a valid "incident" in the system
+    And there is a valid "incident_postmortem" in the system
+    And new "GetIncidentPostmortemByID" request
+    And request contains "postmortem_id" parameter from "incident_postmortem.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "incident_postmortem.data.id"
+    And the response "data.relationships.incident.data.id" has the same value as "incident.data.id"

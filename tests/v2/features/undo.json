@@ -1924,6 +1924,19 @@
       "type": "unsafe"
     }
   },
+  "CreateIncidentPostmortem": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "DeleteIncidentPostmortem",
+      "parameters": [
+        {
+          "name": "incident_id",
+          "source": "data.relationships.incident.data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateIncidentPostmortemTemplate": {
     "tag": "Incidents",
     "undo": {
@@ -4516,6 +4529,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteIncidentPostmortem": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteIncidentPostmortemTemplate": {
     "tag": "Incidents",
     "undo": {
@@ -6722,6 +6741,18 @@
     }
   },
   "GetIncidentNotificationTemplate": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetIncidentPostmortem": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetIncidentPostmortemByID": {
     "tag": "Incidents",
     "undo": {
       "type": "safe"
@@ -12148,6 +12179,12 @@
     }
   },
   "UpdateIncidentNotificationTemplate": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentPostmortem": {
     "tag": "Incidents",
     "undo": {
       "type": "idempotent"

@@ -1,0 +1,51 @@
+{
+  "api": "Incidents",
+  "expected_status": 409,
+  "feature": "Incidents",
+  "id": "v2/Incidents/Create incident postmortem returns \"Conflict\" response",
+  "operation_id": "CreateIncidentPostmortem",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "IncidentPostmortemCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "document_url": "https://docs.google.com/document/d/{{ unique_alnum }}",
+            "title": "{{ unique }}"
+          },
+          "type": "incident_postmortems"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "incident_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "incident.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/incidents/{incident_id}/postmortem"
+  },
+  "scenario": "Create incident postmortem returns \"Conflict\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

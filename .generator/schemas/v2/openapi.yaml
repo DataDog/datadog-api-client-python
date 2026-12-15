@@ -1250,6 +1250,24 @@ components:
       schema:
         format: uuid
         type: string
+    IncidentPostmortemIDPathParameter:
+      description: The ID of the incident postmortem.
+      in: path
+      name: postmortem_id
+      required: true
+      schema:
+        example: 00000000-0000-0000-0000-000000000001
+        type: string
+    IncidentPostmortemIncludeQueryParameter:
+      description: Comma-separated list of related resources to include in the response.
+      explode: false
+      in: query
+      name: include
+      required: false
+      schema:
+        items:
+          $ref: "#/components/schemas/IncidentPostmortemRelatedObject"
+        type: array
     IncidentResponderIDPathParameter:
       description: The UUID of the incident responder.
       in: path
@@ -81276,6 +81294,205 @@ components:
       type: string
       x-enum-varnames:
         - PAGE_UUID
+    IncidentPostmortemCreateAttributes:
+      description: |-
+        Attributes for creating an incident postmortem. Send `title` and `document_url` to link
+        an existing document, or `postmortem_template_id` to generate one from a template.
+      properties:
+        cells:
+          description: The postmortem cells, for templates stored in Datadog Notebooks.
+          items:
+            $ref: "#/components/schemas/PostmortemCell"
+          type: array
+        content:
+          description: |-
+            The postmortem content in Markdown, for templates stored in Confluence, Google Docs,
+            or Notion.
+          example: "# Overview\n\n# What happened"
+          type: string
+        document_url:
+          description: The URL of an existing postmortem document to link. Ignored when `postmortem_template_id` is set.
+          example: https://docs.google.com/document/d/abc123
+          type: string
+        postmortem_template_id:
+          description: The ID of the postmortem template to generate the document from.
+          example: 00000000-0000-0000-0000-000000000005
+          format: uuid
+          type: string
+        title:
+          description: |-
+            The title of the postmortem. Required with `document_url`. Ignored for Datadog
+            Notebooks templates, which name the notebook after the incident.
+          example: "Postmortem IR-123: Elevated API error rates"
+          type: string
+      type: object
+    IncidentPostmortemCreateData:
+      description: Incident postmortem data for a create request.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/IncidentPostmortemCreateAttributes"
+        type:
+          $ref: "#/components/schemas/IncidentPostmortemType"
+      required:
+        - type
+        - attributes
+      type: object
+    IncidentPostmortemCreateRequest:
+      description: Request to create an incident postmortem.
+      properties:
+        data:
+          $ref: "#/components/schemas/IncidentPostmortemCreateData"
+      required:
+        - data
+      type: object
+    IncidentPostmortemIncludedItem:
+      description: A resource related to an incident postmortem.
+      oneOf:
+        - $ref: "#/components/schemas/IncidentUserData"
+        - $ref: "#/components/schemas/IncidentResponderDataResponse"
+        - $ref: "#/components/schemas/IncidentResponseData"
+    IncidentPostmortemOwnerResponderRelationship:
+      description: Relationship to the incident responder who owns the postmortem.
+      properties:
+        data:
+          $ref: "#/components/schemas/IncidentPostmortemOwnerResponderRelationshipData"
+      required:
+        - data
+      type: object
+    IncidentPostmortemOwnerResponderRelationshipData:
+      description: The incident responder who owns the postmortem, or null when no owner is assigned.
+      nullable: true
+      properties:
+        id:
+          description: The ID of the incident responder.
+          example: 00000000-0000-0000-0000-000000000004
+          type: string
+        type:
+          $ref: "#/components/schemas/IncidentRespondersType"
+      required:
+        - id
+        - type
+      type: object
+    IncidentPostmortemRelatedObject:
+      description: A related resource that can be included with an incident postmortem.
+      enum:
+        - incident
+        - last_modified_by_user
+        - postmortem_owner_user
+        - postmortem_owner_responder
+      example: incident
+      type: string
+      x-enum-varnames:
+        - INCIDENT
+        - LAST_MODIFIED_BY_USER
+        - POSTMORTEM_OWNER_USER
+        - POSTMORTEM_OWNER_RESPONDER
+    IncidentPostmortemResponse:
+      description: Response with an incident postmortem.
+      properties:
+        data:
+          $ref: "#/components/schemas/IncidentPostmortemResponseData"
+        included:
+          description: Related resources requested with the `include` query parameter.
+          items:
+            $ref: "#/components/schemas/IncidentPostmortemIncludedItem"
+          readOnly: true
+          type: array
+      required:
+        - data
+      type: object
+    IncidentPostmortemResponseAttributes:
+      description: Attributes of an incident postmortem.
+      properties:
+        created:
+          description: Timestamp when the postmortem was created.
+          example: "2024-01-01T00:00:00Z"
+          format: date-time
+          type: string
+        document_id:
+          description: |-
+            The ID of the postmortem document in the platform that stores it. Empty when the
+            platform is not recognized.
+          example: "123"
+          type: string
+        document_type:
+          description: |-
+            The platform that stores the postmortem document: `datadog_notebooks`, `confluence`,
+            `google_docs`, or `notion`. Empty when the platform is not recognized.
+          example: datadog_notebooks
+          type: string
+        document_url:
+          description: The URL of the postmortem document.
+          example: https://app.datadoghq.com/notebook/123
+          type: string
+        modified:
+          description: Timestamp when the postmortem was last modified.
+          example: "2024-01-02T00:00:00Z"
+          format: date-time
+          type: string
+        status:
+          $ref: "#/components/schemas/IncidentPostmortemStatus"
+        title:
+          description: The title of the postmortem document.
+          example: "Postmortem IR-123: Elevated API error rates"
+          type: string
+      required:
+        - title
+        - status
+        - document_url
+        - document_id
+        - document_type
+        - created
+        - modified
+      type: object
+    IncidentPostmortemResponseData:
+      description: Incident postmortem data in a response.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/IncidentPostmortemResponseAttributes"
+        id:
+          description: The ID of the postmortem.
+          example: 00000000-0000-0000-0000-000000000001
+          type: string
+        relationships:
+          $ref: "#/components/schemas/IncidentPostmortemResponseRelationships"
+        type:
+          $ref: "#/components/schemas/IncidentPostmortemType"
+      required:
+        - id
+        - type
+        - attributes
+        - relationships
+      type: object
+    IncidentPostmortemResponseRelationships:
+      description: Relationships of an incident postmortem.
+      properties:
+        incident:
+          $ref: "#/components/schemas/RelationshipToIncident"
+        last_modified_by_user:
+          $ref: "#/components/schemas/RelationshipToUser"
+        postmortem_owner_responder:
+          $ref: "#/components/schemas/IncidentPostmortemOwnerResponderRelationship"
+        postmortem_owner_user:
+          $ref: "#/components/schemas/NullableRelationshipToUser"
+      required:
+        - incident
+        - last_modified_by_user
+        - postmortem_owner_user
+        - postmortem_owner_responder
+      type: object
+    IncidentPostmortemStatus:
+      description: The review status of the postmortem.
+      enum:
+        - draft
+        - in_review
+        - completed
+      example: draft
+      type: string
+      x-enum-varnames:
+        - DRAFT
+        - IN_REVIEW
+        - COMPLETED
     IncidentPostmortemType:
       default: incident_postmortems
       description: Incident postmortem resource type.
@@ -81285,6 +81502,35 @@ components:
       type: string
       x-enum-varnames:
         - INCIDENT_POSTMORTEMS
+    IncidentPostmortemUpdateAttributes:
+      description: Attributes for updating an incident postmortem.
+      properties:
+        status:
+          $ref: "#/components/schemas/IncidentPostmortemStatus"
+      type: object
+    IncidentPostmortemUpdateData:
+      description: Incident postmortem data for an update request.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/IncidentPostmortemUpdateAttributes"
+        id:
+          description: The ID of the postmortem. Optional; the postmortem is identified by the incident in the path.
+          example: 00000000-0000-0000-0000-000000000001
+          type: string
+        type:
+          $ref: "#/components/schemas/IncidentPostmortemType"
+      required:
+        - type
+        - attributes
+      type: object
+    IncidentPostmortemUpdateRequest:
+      description: Request to update an incident postmortem.
+      properties:
+        data:
+          $ref: "#/components/schemas/IncidentPostmortemUpdateData"
+      required:
+        - data
+      type: object
     IncidentPostmortemUpdatedTrigger:
       description: "Trigger a workflow when a postmortem is updated for an incident."
       properties:
@@ -221736,6 +221982,69 @@ paths:
       x-unstable: |-
         **Note**: This endpoint is in Preview.
         If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+  /api/v2/incidents/postmortems/{postmortem_id}:
+    get:
+      description: Get an incident postmortem by its own ID.
+      operationId: GetIncidentPostmortemByID
+      parameters:
+        - $ref: "#/components/parameters/IncidentPostmortemIDPathParameter"
+        - $ref: "#/components/parameters/IncidentPostmortemIncludeQueryParameter"
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created: "2024-01-01T00:00:00Z"
+                        document_id: "123"
+                        document_type: datadog_notebooks
+                        document_url: https://app.datadoghq.com/notebook/123
+                        modified: "2024-01-02T00:00:00Z"
+                        status: completed
+                        title: "Postmortem IR-123: Elevated API error rates"
+                      id: 00000000-0000-0000-0000-000000000001
+                      relationships:
+                        incident:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000002
+                            type: incidents
+                        last_modified_by_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                        postmortem_owner_responder:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000004
+                            type: incident_responders
+                        postmortem_owner_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                      type: incident_postmortems
+              schema:
+                $ref: "#/components/schemas/IncidentPostmortemResponse"
+          description: OK
+        "400":
+          $ref: "#/components/responses/BadRequestResponse"
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Get incident postmortem by ID
+      tags:
+        - Incidents
+      x-permission:
+        operator: OR
+        permissions:
+          - incident_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
   /api/v2/incidents/search:
     get:
       description: >-
@@ -222882,6 +223191,255 @@ paths:
         operator: OR
         permissions:
           - incident_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+  /api/v2/incidents/{incident_id}/postmortem:
+    delete:
+      description: |-
+        Delete the postmortem of an incident. The linked document is not deleted.
+      operationId: DeleteIncidentPostmortem
+      parameters:
+        - $ref: "#/components/parameters/IncidentIDPathParameter"
+      responses:
+        "204":
+          description: No Content
+        "400":
+          $ref: "#/components/responses/BadRequestResponse"
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Delete incident postmortem
+      tags:
+        - Incidents
+      x-permission:
+        operator: OR
+        permissions:
+          - incident_write
+          - incident_postmortems_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    get:
+      description: |-
+        Get the postmortem of an incident, including its review status
+        (`draft`, `in_review`, or `completed`) and the linked document.
+      operationId: GetIncidentPostmortem
+      parameters:
+        - $ref: "#/components/parameters/IncidentIDPathParameter"
+        - $ref: "#/components/parameters/IncidentPostmortemIncludeQueryParameter"
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created: "2024-01-01T00:00:00Z"
+                        document_id: "123"
+                        document_type: datadog_notebooks
+                        document_url: https://app.datadoghq.com/notebook/123
+                        modified: "2024-01-02T00:00:00Z"
+                        status: in_review
+                        title: "Postmortem IR-123: Elevated API error rates"
+                      id: 00000000-0000-0000-0000-000000000001
+                      relationships:
+                        incident:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000002
+                            type: incidents
+                        last_modified_by_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                        postmortem_owner_responder:
+                          data:
+                        postmortem_owner_user:
+                          data:
+                      type: incident_postmortems
+              schema:
+                $ref: "#/components/schemas/IncidentPostmortemResponse"
+          description: OK
+        "400":
+          $ref: "#/components/responses/BadRequestResponse"
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Get incident postmortem
+      tags:
+        - Incidents
+      x-permission:
+        operator: OR
+        permissions:
+          - incident_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    patch:
+      description: Update the review status of the postmortem of an incident.
+      operationId: UpdateIncidentPostmortem
+      parameters:
+        - $ref: "#/components/parameters/IncidentIDPathParameter"
+        - $ref: "#/components/parameters/IncidentPostmortemIncludeQueryParameter"
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      status: completed
+                    type: incident_postmortems
+            schema:
+              $ref: "#/components/schemas/IncidentPostmortemUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created: "2024-01-01T00:00:00Z"
+                        document_id: "123"
+                        document_type: datadog_notebooks
+                        document_url: https://app.datadoghq.com/notebook/123
+                        modified: "2024-01-03T00:00:00Z"
+                        status: completed
+                        title: "Postmortem IR-123: Elevated API error rates"
+                      id: 00000000-0000-0000-0000-000000000001
+                      relationships:
+                        incident:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000002
+                            type: incidents
+                        last_modified_by_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                        postmortem_owner_responder:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000004
+                            type: incident_responders
+                        postmortem_owner_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                      type: incident_postmortems
+              schema:
+                $ref: "#/components/schemas/IncidentPostmortemResponse"
+          description: OK
+        "400":
+          $ref: "#/components/responses/BadRequestResponse"
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Update incident postmortem
+      tags:
+        - Incidents
+      x-permission:
+        operator: OR
+        permissions:
+          - incident_write
+          - incident_postmortems_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    post:
+      description: |-
+        Create the postmortem of an incident. An incident has at most one postmortem.
+
+        To link an existing document, send `title` and `document_url`. To generate a document
+        from a postmortem template, send `postmortem_template_id`. For a template stored in
+        Confluence, Google Docs, or Notion, send the postmortem as Markdown in `content`. For a
+        template stored in Datadog Notebooks, send the postmortem as `cells`.
+      operationId: CreateIncidentPostmortem
+      parameters:
+        - $ref: "#/components/parameters/IncidentIDPathParameter"
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      document_url: https://docs.google.com/document/d/abc123
+                      title: "Postmortem IR-123: Elevated API error rates"
+                    type: incident_postmortems
+            schema:
+              $ref: "#/components/schemas/IncidentPostmortemCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created: "2024-01-01T00:00:00Z"
+                        document_id: abc123
+                        document_type: google_docs
+                        document_url: https://docs.google.com/document/d/abc123
+                        modified: "2024-01-01T00:00:00Z"
+                        status: draft
+                        title: "Postmortem IR-123: Elevated API error rates"
+                      id: 00000000-0000-0000-0000-000000000001
+                      relationships:
+                        incident:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000002
+                            type: incidents
+                        last_modified_by_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                        postmortem_owner_responder:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000004
+                            type: incident_responders
+                        postmortem_owner_user:
+                          data:
+                            id: 00000000-0000-0000-0000-000000000003
+                            type: users
+                      type: incident_postmortems
+              schema:
+                $ref: "#/components/schemas/IncidentPostmortemResponse"
+          description: Created
+        "400":
+          $ref: "#/components/responses/BadRequestResponse"
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundResponse"
+        "409":
+          $ref: "#/components/responses/ConflictResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Create incident postmortem
+      tags:
+        - Incidents
+      x-permission:
+        operator: OR
+        permissions:
+          - incident_write
+          - incident_postmortems_write
       x-unstable: |-
         **Note**: This endpoint is in preview and is subject to change.
         If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
