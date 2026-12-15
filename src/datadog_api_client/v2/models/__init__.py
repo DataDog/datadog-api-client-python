@@ -368,6 +368,8 @@ from datadog_api_client.v2.model.ai_gateway_budget_create_attributes import AiGa
 from datadog_api_client.v2.model.ai_gateway_budget_create_data import AiGatewayBudgetCreateData
 from datadog_api_client.v2.model.ai_gateway_budget_create_request import AiGatewayBudgetCreateRequest
 from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
+from datadog_api_client.v2.model.ai_gateway_budget_initial_binding import AiGatewayBudgetInitialBinding
+from datadog_api_client.v2.model.ai_gateway_budget_initial_relation import AiGatewayBudgetInitialRelation
 from datadog_api_client.v2.model.ai_gateway_budget_instance_attributes import AiGatewayBudgetInstanceAttributes
 from datadog_api_client.v2.model.ai_gateway_budget_instance_capacity_override_attributes import (
     AiGatewayBudgetInstanceCapacityOverrideAttributes,
@@ -16013,6 +16015,8 @@ __all__ = [
     "AiGatewayBudgetCreateData",
     "AiGatewayBudgetCreateRequest",
     "AiGatewayBudgetEnforcement",
+    "AiGatewayBudgetInitialBinding",
+    "AiGatewayBudgetInitialRelation",
     "AiGatewayBudgetInstanceAttributes",
     "AiGatewayBudgetInstanceCapacityOverrideAttributes",
     "AiGatewayBudgetInstanceCapacityOverrideData",

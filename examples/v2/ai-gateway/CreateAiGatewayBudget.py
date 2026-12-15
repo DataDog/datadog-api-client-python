@@ -9,17 +9,30 @@ from datadog_api_client.v2.model.ai_gateway_budget_create_attributes import AiGa
 from datadog_api_client.v2.model.ai_gateway_budget_create_data import AiGatewayBudgetCreateData
 from datadog_api_client.v2.model.ai_gateway_budget_create_request import AiGatewayBudgetCreateRequest
 from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
+from datadog_api_client.v2.model.ai_gateway_budget_initial_binding import AiGatewayBudgetInitialBinding
+from datadog_api_client.v2.model.ai_gateway_budget_initial_relation import AiGatewayBudgetInitialRelation
 from datadog_api_client.v2.model.ai_gateway_budget_selector_entry import AiGatewayBudgetSelectorEntry
 from datadog_api_client.v2.model.ai_gateway_budget_tags import AiGatewayBudgetTags
 from datadog_api_client.v2.model.ai_gateway_budget_type import AiGatewayBudgetType
 from datadog_api_client.v2.model.ai_gateway_budget_window_policy import AiGatewayBudgetWindowPolicy
 
+# there is a valid "current_user" in the system
+CURRENT_USER_DATA_ID = environ["CURRENT_USER_DATA_ID"]
+
 body = AiGatewayBudgetCreateRequest(
     data=AiGatewayBudgetCreateData(
         attributes=AiGatewayBudgetCreateAttributes(
+            bindings=[
+                AiGatewayBudgetInitialBinding(
+                    principals=[
+                        "user:string",
+                    ],
+                    relation=AiGatewayBudgetInitialRelation.EDITOR,
+                ),
+            ],
             capacity_microcents=100000000,
             enforcement=AiGatewayBudgetEnforcement.BLOCK,
-            name="Coding agents",
+            name="Example-AI-Gateway",
             selector=[
                 AiGatewayBudgetSelectorEntry(
                     dim="user_id",
