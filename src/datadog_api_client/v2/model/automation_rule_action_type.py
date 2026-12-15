@@ -14,18 +14,20 @@ from typing import ClassVar
 
 class AutomationRuleActionType(ModelSimple):
     """
-    The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item.
+    The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item; `ROUTE_TO_INTEGRATION` routes the work item to a third-party ticket using an integration template.
 
-    :param value: Must be one of ["EXECUTE_WORKFLOW", "ASSIGN_AGENT"].
+    :param value: Must be one of ["EXECUTE_WORKFLOW", "ASSIGN_AGENT", "ROUTE_TO_INTEGRATION"].
     :type value: str
     """
 
     allowed_values = {
         "EXECUTE_WORKFLOW",
         "ASSIGN_AGENT",
+        "ROUTE_TO_INTEGRATION",
     }
     EXECUTE_WORKFLOW: ClassVar["AutomationRuleActionType"]
     ASSIGN_AGENT: ClassVar["AutomationRuleActionType"]
+    ROUTE_TO_INTEGRATION: ClassVar["AutomationRuleActionType"]
 
     @cached_property
     def openapi_types(_):
@@ -36,3 +38,4 @@ class AutomationRuleActionType(ModelSimple):
 
 AutomationRuleActionType.EXECUTE_WORKFLOW = AutomationRuleActionType("EXECUTE_WORKFLOW")
 AutomationRuleActionType.ASSIGN_AGENT = AutomationRuleActionType("ASSIGN_AGENT")
+AutomationRuleActionType.ROUTE_TO_INTEGRATION = AutomationRuleActionType("ROUTE_TO_INTEGRATION")

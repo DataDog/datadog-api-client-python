@@ -410,3 +410,10 @@ Feature: RUM
     And the response "data.attributes.product_scales.product_analytics_retention_scale.state" is equal to "MAX"
     And the response "data.attributes.product_scales.rum_event_processing_scale" has field "last_modified_at"
     And the response "data.attributes.product_scales.product_analytics_retention_scale" has field "last_modified_at"
+
+  @skip @team:ddoghq/rum-backend
+  Scenario: Create a new RUM application returns "Conflict" response
+    Given new "CreateRUMApplication" request
+    And body with value {"data": {"attributes": {"apm_rum_flat_sampling_replay_enabled": true, "apm_rum_flat_sampling_replay_sample_rate": 1, "create_default_retention_filters": false, "error_tracking_exclusion_filter_enabled": false, "name": "my_new_rum_application", "product_analytics_replay_sample_rate": 100, "product_analytics_retention_state": "MAX", "rum_event_processing_state": "ALL", "tags": ["team:rum"], "type": "browser"}, "type": "rum_application_create"}}
+    When the request is sent
+    Then the response status is 409 Conflict

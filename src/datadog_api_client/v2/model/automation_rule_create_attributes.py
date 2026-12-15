@@ -29,6 +29,7 @@ class AutomationRuleCreateAttributes(ModelNormal):
         return {
             "action": (AutomationRuleAction,),
             "name": (str,),
+            "query": (str,),
             "state": (CaseAutomationRuleState,),
             "trigger": (AutomationRuleTrigger,),
         }
@@ -36,6 +37,7 @@ class AutomationRuleCreateAttributes(ModelNormal):
     attribute_map = {
         "action": "action",
         "name": "name",
+        "query": "query",
         "state": "state",
         "trigger": "trigger",
     }
@@ -45,6 +47,7 @@ class AutomationRuleCreateAttributes(ModelNormal):
         action: AutomationRuleAction,
         name: str,
         trigger: AutomationRuleTrigger,
+        query: Union[str, UnsetType] = unset,
         state: Union[CaseAutomationRuleState, UnsetType] = unset,
         **kwargs,
     ):
@@ -57,12 +60,17 @@ class AutomationRuleCreateAttributes(ModelNormal):
         :param name: Name of the automation rule.
         :type name: str
 
+        :param query: Optional Datadog search query that filters which work items trigger the rule.
+        :type query: str, optional
+
         :param state: Whether the automation rule is active. Enabled rules trigger on matching work item events; disabled rules are inactive but preserve their configuration.
         :type state: CaseAutomationRuleState, optional
 
         :param trigger: Defines when the rule activates. Combines a trigger type (the work item event to listen for) with optional trigger data (conditions that narrow when the trigger fires).
         :type trigger: AutomationRuleTrigger
         """
+        if query is not unset:
+            kwargs["query"] = query
         if state is not unset:
             kwargs["state"] = state
         super().__init__(kwargs)

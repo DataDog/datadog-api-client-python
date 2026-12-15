@@ -13,24 +13,31 @@ from datadog_api_client.model_utils import (
 )
 
 
-class IntegrationJiraAutoCreation(ModelNormal):
+class IntegrationJiraInboundCreation(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
             "enabled": (bool,),
+            "work_type_id": (str,),
         }
 
     attribute_map = {
         "enabled": "enabled",
+        "work_type_id": "work_type_id",
     }
 
-    def __init__(self_, enabled: Union[bool, UnsetType] = unset, **kwargs):
+    def __init__(self_, enabled: Union[bool, UnsetType] = unset, work_type_id: Union[str, UnsetType] = unset, **kwargs):
         """
-        Auto-creation settings for Jira issues from work items.
+        Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
 
-        :param enabled: Whether automatic Jira issue creation is enabled.
+        :param enabled: Whether inbound Jira issue creation is enabled for this project.
         :type enabled: bool, optional
+
+        :param work_type_id: Work item type identifier assigned to work items created from Jira issues.
+        :type work_type_id: str, optional
         """
         if enabled is not unset:
             kwargs["enabled"] = enabled
+        if work_type_id is not unset:
+            kwargs["work_type_id"] = work_type_id
         super().__init__(kwargs)

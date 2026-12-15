@@ -43,7 +43,7 @@ class AutomationRuleTrigger(ModelNormal):
         :param data: Additional configuration for the trigger, dependent on the trigger type. For ``STATUS_TRANSITIONED`` triggers, specify ``from_status_name`` and ``to_status_name``. For ``ATTRIBUTE_VALUE_CHANGED`` triggers, specify ``field`` and ``change_type``.
         :type data: AutomationRuleTriggerData, optional
 
-        :param type: The work item event that activates the automation rule.
+        :param type: The work item event that activates the automation rule. ``CASE_UPDATED`` is supported with ``ROUTE_TO_INTEGRATION`` rules.
         :type type: AutomationRuleTriggerType
         """
         if data is not unset:
