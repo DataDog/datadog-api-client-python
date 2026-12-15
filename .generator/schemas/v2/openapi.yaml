@@ -193202,9 +193202,6 @@ paths:
       summary: Get current user
       tags:
         - Users
-      "x-permission":
-        operator: OPEN
-        permissions: []
     patch:
       description: |-
         Edit the profile of the currently authenticated user. Updatable fields
