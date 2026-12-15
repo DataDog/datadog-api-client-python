@@ -125771,6 +125771,89 @@ components:
             $ref: "#/components/schemas/RUMExclusionFilterData"
           type: array
       type: object
+    RUMGeoIPProcessingAttributes:
+      description: The GeoIP processing configuration of a RUM application.
+      properties:
+        remove_geo:
+          $ref: "#/components/schemas/RUMGeoIPProcessingRemoveGeo"
+        remove_ip:
+          $ref: "#/components/schemas/RUMGeoIPProcessingRemoveIP"
+      required:
+        - remove_geo
+        - remove_ip
+      type: object
+    RUMGeoIPProcessingData:
+      description: The GeoIP processing configuration resource of a RUM application.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/RUMGeoIPProcessingAttributes"
+        id:
+          $ref: "#/components/schemas/RUMApplicationID"
+        type:
+          $ref: "#/components/schemas/RUMGeoIPProcessingType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    RUMGeoIPProcessingRemoveGeo:
+      description: If `true`, the geolocation attributes derived from the client IP are dropped from collected events.
+      example: false
+      type: boolean
+    RUMGeoIPProcessingRemoveIP:
+      description: If `true`, the client IP is dropped from collected events.
+      example: true
+      type: boolean
+    RUMGeoIPProcessingResponse:
+      description: The GeoIP processing configuration response body.
+      properties:
+        data:
+          $ref: "#/components/schemas/RUMGeoIPProcessingData"
+      required:
+        - data
+      type: object
+    RUMGeoIPProcessingType:
+      default: rum_geoip_processing
+      description: The resource type. The value must be `rum_geoip_processing`.
+      enum:
+        - rum_geoip_processing
+      example: rum_geoip_processing
+      type: string
+      x-enum-varnames:
+        - RUM_GEOIP_PROCESSING
+    RUMGeoIPProcessingUpdateAttributes:
+      description: The GeoIP processing attributes to change. Omitted attributes are left unchanged.
+      properties:
+        remove_geo:
+          $ref: "#/components/schemas/RUMGeoIPProcessingRemoveGeo"
+        remove_ip:
+          $ref: "#/components/schemas/RUMGeoIPProcessingRemoveIP"
+      type: object
+    RUMGeoIPProcessingUpdateData:
+      description: The GeoIP processing configuration to set on a RUM application.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/RUMGeoIPProcessingUpdateAttributes"
+        id:
+          description: The RUM application ID. Must match the `app_id` path parameter.
+          example: abcd1234-0000-0000-abcd-1234abcd5678
+          format: uuid
+          type: string
+        type:
+          $ref: "#/components/schemas/RUMGeoIPProcessingType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    RUMGeoIPProcessingUpdateRequest:
+      description: The GeoIP processing configuration update request body.
+      properties:
+        data:
+          $ref: "#/components/schemas/RUMGeoIPProcessingUpdateData"
+      required:
+        - data
+      type: object
     RUMGroupBy:
       description: A group-by rule.
       properties:
@@ -261096,6 +261179,120 @@ paths:
       tags: ["RUM"]
       x-codegen-request-body-name: body
       "x-permission":
+        operator: OR
+        permissions:
+          - rum_apps_write
+  /api/v2/rum/applications/{app_id}/geoip_processing:
+    get:
+      description: Get the GeoIP processing configuration of a RUM application, which controls whether the client IP and the geolocation attributes derived from it are removed from collected events.
+      operationId: GetRUMGeoIPProcessing
+      parameters:
+        - $ref: "#/components/parameters/RUMApplicationIDPathParameter"
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        remove_geo: false
+                        remove_ip: true
+                      id: abcd1234-0000-0000-abcd-1234abcd5678
+                      type: rum_geoip_processing
+              schema:
+                $ref: "#/components/schemas/RUMGeoIPProcessingResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Get GeoIP processing configuration
+      tags:
+        - RUM
+      x-permission:
+        operator: OR
+        permissions:
+          - rum_apps_read
+    patch:
+      description: |-
+        Update the GeoIP processing configuration of a RUM application.
+        This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.
+      operationId: UpdateRUMGeoIPProcessing
+      parameters:
+        - $ref: "#/components/parameters/RUMApplicationIDPathParameter"
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      remove_geo: false
+                      remove_ip: true
+                    id: abcd1234-0000-0000-abcd-1234abcd5678
+                    type: rum_geoip_processing
+            schema:
+              $ref: "#/components/schemas/RUMGeoIPProcessingUpdateRequest"
+        description: The new GeoIP processing configuration.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        remove_geo: false
+                        remove_ip: true
+                      id: abcd1234-0000-0000-abcd-1234abcd5678
+                      type: rum_geoip_processing
+              schema:
+                $ref: "#/components/schemas/RUMGeoIPProcessingResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          $ref: "#/components/responses/ForbiddenResponse"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Conflict
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Update GeoIP processing configuration
+      tags:
+        - RUM
+      x-codegen-request-body-name: body
+      x-permission:
         operator: OR
         permissions:
           - rum_apps_write

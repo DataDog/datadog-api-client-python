@@ -11090,6 +11090,13 @@ from datadog_api_client.v2.model.rum_exclusion_filter_update_attributes import R
 from datadog_api_client.v2.model.rum_exclusion_filter_update_data import RUMExclusionFilterUpdateData
 from datadog_api_client.v2.model.rum_exclusion_filter_update_request import RUMExclusionFilterUpdateRequest
 from datadog_api_client.v2.model.rum_exclusion_filters_response import RUMExclusionFiltersResponse
+from datadog_api_client.v2.model.rum_geo_ip_processing_attributes import RUMGeoIPProcessingAttributes
+from datadog_api_client.v2.model.rum_geo_ip_processing_data import RUMGeoIPProcessingData
+from datadog_api_client.v2.model.rum_geo_ip_processing_response import RUMGeoIPProcessingResponse
+from datadog_api_client.v2.model.rum_geo_ip_processing_type import RUMGeoIPProcessingType
+from datadog_api_client.v2.model.rum_geo_ip_processing_update_attributes import RUMGeoIPProcessingUpdateAttributes
+from datadog_api_client.v2.model.rum_geo_ip_processing_update_data import RUMGeoIPProcessingUpdateData
+from datadog_api_client.v2.model.rum_geo_ip_processing_update_request import RUMGeoIPProcessingUpdateRequest
 from datadog_api_client.v2.model.rum_group_by import RUMGroupBy
 from datadog_api_client.v2.model.rum_group_by_histogram import RUMGroupByHistogram
 from datadog_api_client.v2.model.rum_group_by_missing import RUMGroupByMissing
@@ -22851,6 +22858,13 @@ __all__ = [
     "RUMExclusionFilterUpdateData",
     "RUMExclusionFilterUpdateRequest",
     "RUMExclusionFiltersResponse",
+    "RUMGeoIPProcessingAttributes",
+    "RUMGeoIPProcessingData",
+    "RUMGeoIPProcessingResponse",
+    "RUMGeoIPProcessingType",
+    "RUMGeoIPProcessingUpdateAttributes",
+    "RUMGeoIPProcessingUpdateData",
+    "RUMGeoIPProcessingUpdateRequest",
     "RUMGroupBy",
     "RUMGroupByHistogram",
     "RUMGroupByMissing",

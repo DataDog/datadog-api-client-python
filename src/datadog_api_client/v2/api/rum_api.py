@@ -22,6 +22,8 @@ from datadog_api_client.v2.model.rum_event_processing_state import RUMEventProce
 from datadog_api_client.v2.model.rum_product_analytics_retention_state import RUMProductAnalyticsRetentionState
 from datadog_api_client.v2.model.rum_application_response import RUMApplicationResponse
 from datadog_api_client.v2.model.rum_application_create_request import RUMApplicationCreateRequest
+from datadog_api_client.v2.model.rum_geo_ip_processing_response import RUMGeoIPProcessingResponse
+from datadog_api_client.v2.model.rum_geo_ip_processing_update_request import RUMGeoIPProcessingUpdateRequest
 from datadog_api_client.v2.model.rum_application_update_request import RUMApplicationUpdateRequest
 from datadog_api_client.v2.model.rum_events_response import RUMEventsResponse
 from datadog_api_client.v2.model.rum_sort import RUMSort
@@ -370,6 +372,29 @@ class RUMApi:
                     "openapi_types": (RUMProductAnalyticsRetentionState,),
                     "attribute": "filter[product_analytics_retention_state]",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_rum_geo_ip_processing_endpoint = _Endpoint(
+            settings={
+                "response_type": (RUMGeoIPProcessingResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/rum/applications/{app_id}/geoip_processing",
+                "operation_id": "get_rum_geo_ip_processing",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "app_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "app_id",
+                    "location": "path",
                 },
             },
             headers_map={
@@ -871,6 +896,32 @@ class RUMApi:
             api_client=api_client,
         )
 
+        self._update_rum_geo_ip_processing_endpoint = _Endpoint(
+            settings={
+                "response_type": (RUMGeoIPProcessingResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/rum/applications/{app_id}/geoip_processing",
+                "operation_id": "update_rum_geo_ip_processing",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "app_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "app_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (RUMGeoIPProcessingUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
     def aggregate_rum_events(
         self,
         body: RUMAggregateRequest,
@@ -1193,6 +1244,23 @@ class RUMApi:
             kwargs["filter_product_analytics_retention_state"] = filter_product_analytics_retention_state
 
         return self._get_rum_applications_endpoint.call_with_http_info(**kwargs)
+
+    def get_rum_geo_ip_processing(
+        self,
+        app_id: UUID,
+    ) -> RUMGeoIPProcessingResponse:
+        """Get GeoIP processing configuration.
+
+        Get the GeoIP processing configuration of a RUM application, which controls whether the client IP and the geolocation attributes derived from it are removed from collected events.
+
+        :param app_id: RUM application ID.
+        :type app_id: UUID
+        :rtype: RUMGeoIPProcessingResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["app_id"] = app_id
+
+        return self._get_rum_geo_ip_processing_endpoint.call_with_http_info(**kwargs)
 
     def get_service_repository_info(
         self,
@@ -1919,3 +1987,26 @@ class RUMApi:
         kwargs["body"] = body
 
         return self._update_rum_application_endpoint.call_with_http_info(**kwargs)
+
+    def update_rum_geo_ip_processing(
+        self,
+        app_id: UUID,
+        body: RUMGeoIPProcessingUpdateRequest,
+    ) -> RUMGeoIPProcessingResponse:
+        """Update GeoIP processing configuration.
+
+        Update the GeoIP processing configuration of a RUM application.
+        This is a partial update: only the attributes present in the request are changed. ``data.type`` must be ``rum_geoip_processing`` and ``data.id`` must match the ``app_id`` path parameter, otherwise ``409`` is returned. ``409`` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error ``detail`` tells the two cases apart.
+
+        :param app_id: RUM application ID.
+        :type app_id: UUID
+        :param body: The new GeoIP processing configuration.
+        :type body: RUMGeoIPProcessingUpdateRequest
+        :rtype: RUMGeoIPProcessingResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["app_id"] = app_id
+
+        kwargs["body"] = body
+
+        return self._update_rum_geo_ip_processing_endpoint.call_with_http_info(**kwargs)
