@@ -1978,7 +1978,7 @@ class CaseManagementApi:
     ) -> None:
         """Create Jira issue for case.
 
-        Create a new Jira issue and link it to a work item
+        Create a new Jira issue and link it to a work item. Set ``template_id`` to create the issue from a Jira integration template instead of passing the Jira account, project, and issue type. A creation from a template returns ``409`` when the work item already syncs with another ticket, or when a ticket is still being created for it.
 
         :param case_id: Work item's UUID or key
         :type case_id: str
@@ -2039,7 +2039,7 @@ class CaseManagementApi:
     ) -> None:
         """Create ServiceNow ticket for case.
 
-        Create a new ServiceNow incident ticket and link it to a work item
+        Create a new ServiceNow incident ticket and link it to a work item. Set ``template_id`` to create the ticket from a ServiceNow integration template instead of passing the instance. A creation from a template returns ``409`` when the work item already syncs with another ticket, or when a ticket is still being created for it.
 
         :param case_id: Work item's UUID or key
         :type case_id: str

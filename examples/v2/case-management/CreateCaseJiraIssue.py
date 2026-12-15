@@ -12,13 +12,13 @@ from datadog_api_client.v2.model.jira_issue_resource_type import JiraIssueResour
 
 body = JiraIssueCreateRequest(
     data=JiraIssueCreateData(
+        type=JiraIssueResourceType.ISSUES,
         attributes=JiraIssueCreateAttributes(
-            fields=dict(),
-            issue_type_id="10001",
             jira_account_id="1234",
             project_id="5678",
+            issue_type_id="10001",
+            fields=dict(),
         ),
-        type=JiraIssueResourceType.ISSUES,
     ),
 )
 
