@@ -343,6 +343,14 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
+  @skip @team:ddoghq/case-management
+  Scenario: Create an automation rule with integration template routing returns "Created" response
+    Given new "CreateCaseAutomationRule" request
+    And request contains "project_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"action": {"data": {"template_id": "8c6a4d6e-3f2b-4c1a-9e7d-2b5f0a1c9d84"}, "type": "ROUTE_TO_INTEGRATION"}, "name": "Route critical work items to Jira", "query": "priority:P1", "state": "ENABLED", "trigger": {"data": {}, "type": "CASE_UPDATED"}}, "type": "rule"}}
+    When the request is sent
+    Then the response status is 201 Created
+
   @generated @skip @team:ddoghq/case-management
   Scenario: Delete a case link returns "Bad Request" response
     Given new "DeleteCaseLink" request
@@ -1153,6 +1161,14 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.default_work_type_id" is equal to "{{ case_type.id }}"
+
+  @skip @team:ddoghq/case-management
+  Scenario: Update a project with pinned Jira integration template returns "OK" response
+    Given new "UpdateProject" request
+    And request contains "project_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "project", "attributes": {"settings": {"integration_jira": {"template_id": "8c6a4d6e-3f2b-4c1a-9e7d-2b5f0a1c9d84", "inbound_creation": {"enabled": true, "work_type_id": "00000000-0000-0000-0000-000000000001"}}}}}}
+    When the request is sent
+    Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Update an automation rule returns "Bad Request" response

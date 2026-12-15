@@ -14,61 +14,41 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
-    from datadog_api_client.v2.model.integration_jira_auto_creation import IntegrationJiraAutoCreation
-    from datadog_api_client.v2.model.integration_jira_metadata import IntegrationJiraMetadata
-    from datadog_api_client.v2.model.integration_jira_sync import IntegrationJiraSync
+    from datadog_api_client.v2.model.integration_jira_inbound_creation import IntegrationJiraInboundCreation
 
 
 class IntegrationJira(ModelNormal):
     @cached_property
     def openapi_types(_):
-        from datadog_api_client.v2.model.integration_jira_auto_creation import IntegrationJiraAutoCreation
-        from datadog_api_client.v2.model.integration_jira_metadata import IntegrationJiraMetadata
-        from datadog_api_client.v2.model.integration_jira_sync import IntegrationJiraSync
+        from datadog_api_client.v2.model.integration_jira_inbound_creation import IntegrationJiraInboundCreation
 
         return {
-            "auto_creation": (IntegrationJiraAutoCreation,),
-            "enabled": (bool,),
-            "metadata": (IntegrationJiraMetadata,),
-            "sync": (IntegrationJiraSync,),
+            "inbound_creation": (IntegrationJiraInboundCreation,),
+            "template_id": (str,),
         }
 
     attribute_map = {
-        "auto_creation": "auto_creation",
-        "enabled": "enabled",
-        "metadata": "metadata",
-        "sync": "sync",
+        "inbound_creation": "inbound_creation",
+        "template_id": "template_id",
     }
 
     def __init__(
         self_,
-        auto_creation: Union[IntegrationJiraAutoCreation, UnsetType] = unset,
-        enabled: Union[bool, UnsetType] = unset,
-        metadata: Union[IntegrationJiraMetadata, UnsetType] = unset,
-        sync: Union[IntegrationJiraSync, UnsetType] = unset,
+        inbound_creation: Union[IntegrationJiraInboundCreation, UnsetType] = unset,
+        template_id: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
         Jira integration settings.
 
-        :param auto_creation: Auto-creation settings for Jira issues from work items.
-        :type auto_creation: IntegrationJiraAutoCreation, optional
+        :param inbound_creation: Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+        :type inbound_creation: IntegrationJiraInboundCreation, optional
 
-        :param enabled: Whether Jira integration is enabled.
-        :type enabled: bool, optional
-
-        :param metadata: Metadata for connecting a Work Management project to a Jira project.
-        :type metadata: IntegrationJiraMetadata, optional
-
-        :param sync: Synchronization configuration for Jira integration.
-        :type sync: IntegrationJiraSync, optional
+        :param template_id: Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+        :type template_id: str, optional
         """
-        if auto_creation is not unset:
-            kwargs["auto_creation"] = auto_creation
-        if enabled is not unset:
-            kwargs["enabled"] = enabled
-        if metadata is not unset:
-            kwargs["metadata"] = metadata
-        if sync is not unset:
-            kwargs["sync"] = sync
+        if inbound_creation is not unset:
+            kwargs["inbound_creation"] = inbound_creation
+        if template_id is not unset:
+            kwargs["template_id"] = template_id
         super().__init__(kwargs)

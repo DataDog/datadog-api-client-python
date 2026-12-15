@@ -1323,6 +1323,7 @@ from datadog_api_client.v2.model.auto_transition_assigned_cases import AutoTrans
 from datadog_api_client.v2.model.automation_rule import AutomationRule
 from datadog_api_client.v2.model.automation_rule_action import AutomationRuleAction
 from datadog_api_client.v2.model.automation_rule_action_data import AutomationRuleActionData
+from datadog_api_client.v2.model.automation_rule_action_integration_type import AutomationRuleActionIntegrationType
 from datadog_api_client.v2.model.automation_rule_action_type import AutomationRuleActionType
 from datadog_api_client.v2.model.automation_rule_actor_type import AutomationRuleActorType
 from datadog_api_client.v2.model.automation_rule_attributes import AutomationRuleAttributes
@@ -6687,14 +6688,7 @@ from datadog_api_client.v2.model.integration_incident import IntegrationIncident
 from datadog_api_client.v2.model.integration_incident_field_mappings_items import IntegrationIncidentFieldMappingsItems
 from datadog_api_client.v2.model.integration_incident_severity_config import IntegrationIncidentSeverityConfig
 from datadog_api_client.v2.model.integration_jira import IntegrationJira
-from datadog_api_client.v2.model.integration_jira_auto_creation import IntegrationJiraAutoCreation
-from datadog_api_client.v2.model.integration_jira_metadata import IntegrationJiraMetadata
-from datadog_api_client.v2.model.integration_jira_sync import IntegrationJiraSync
-from datadog_api_client.v2.model.integration_jira_sync_due_date import IntegrationJiraSyncDueDate
-from datadog_api_client.v2.model.integration_jira_sync_properties import IntegrationJiraSyncProperties
-from datadog_api_client.v2.model.integration_jira_sync_properties_custom_fields_additional_properties import (
-    IntegrationJiraSyncPropertiesCustomFieldsAdditionalProperties,
-)
+from datadog_api_client.v2.model.integration_jira_inbound_creation import IntegrationJiraInboundCreation
 from datadog_api_client.v2.model.integration_links import IntegrationLinks
 from datadog_api_client.v2.model.integration_monitor import IntegrationMonitor
 from datadog_api_client.v2.model.integration_on_call import IntegrationOnCall
@@ -6705,14 +6699,6 @@ from datadog_api_client.v2.model.integration_on_call_escalation_queries_items_ta
     IntegrationOnCallEscalationQueriesItemsTarget,
 )
 from datadog_api_client.v2.model.integration_service_now import IntegrationServiceNow
-from datadog_api_client.v2.model.integration_service_now_auto_creation import IntegrationServiceNowAutoCreation
-from datadog_api_client.v2.model.integration_service_now_sync_config import IntegrationServiceNowSyncConfig
-from datadog_api_client.v2.model.integration_service_now_sync_config139772721534496 import (
-    IntegrationServiceNowSyncConfig139772721534496,
-)
-from datadog_api_client.v2.model.integration_service_now_sync_config_priority import (
-    IntegrationServiceNowSyncConfigPriority,
-)
 from datadog_api_client.v2.model.integration_type import IntegrationType
 from datadog_api_client.v2.model.interface_attributes import InterfaceAttributes
 from datadog_api_client.v2.model.interface_attributes_status import InterfaceAttributesStatus
@@ -14128,8 +14114,6 @@ from datadog_api_client.v2.model.summarized_span import SummarizedSpan
 from datadog_api_client.v2.model.summarized_trace import SummarizedTrace
 from datadog_api_client.v2.model.suppression_version_history import SuppressionVersionHistory
 from datadog_api_client.v2.model.suppression_versions import SuppressionVersions
-from datadog_api_client.v2.model.sync_property import SyncProperty
-from datadog_api_client.v2.model.sync_property_with_mapping import SyncPropertyWithMapping
 from datadog_api_client.v2.model.synthetics_api_multistep_parent_test_attributes import (
     SyntheticsApiMultistepParentTestAttributes,
 )
@@ -16665,6 +16649,7 @@ __all__ = [
     "AutomationRule",
     "AutomationRuleAction",
     "AutomationRuleActionData",
+    "AutomationRuleActionIntegrationType",
     "AutomationRuleActionType",
     "AutomationRuleActorType",
     "AutomationRuleAttributes",
@@ -20255,22 +20240,13 @@ __all__ = [
     "IntegrationIncidentFieldMappingsItems",
     "IntegrationIncidentSeverityConfig",
     "IntegrationJira",
-    "IntegrationJiraAutoCreation",
-    "IntegrationJiraMetadata",
-    "IntegrationJiraSync",
-    "IntegrationJiraSyncDueDate",
-    "IntegrationJiraSyncProperties",
-    "IntegrationJiraSyncPropertiesCustomFieldsAdditionalProperties",
+    "IntegrationJiraInboundCreation",
     "IntegrationLinks",
     "IntegrationMonitor",
     "IntegrationOnCall",
     "IntegrationOnCallEscalationQueriesItems",
     "IntegrationOnCallEscalationQueriesItemsTarget",
     "IntegrationServiceNow",
-    "IntegrationServiceNowAutoCreation",
-    "IntegrationServiceNowSyncConfig",
-    "IntegrationServiceNowSyncConfig139772721534496",
-    "IntegrationServiceNowSyncConfigPriority",
     "IntegrationType",
     "InterfaceAttributes",
     "InterfaceAttributesStatus",
@@ -24822,8 +24798,6 @@ __all__ = [
     "SummarizedTrace",
     "SuppressionVersionHistory",
     "SuppressionVersions",
-    "SyncProperty",
-    "SyncPropertyWithMapping",
     "SyntheticsApiMultistepParentTestAttributes",
     "SyntheticsApiMultistepParentTestData",
     "SyntheticsApiMultistepParentTestType",

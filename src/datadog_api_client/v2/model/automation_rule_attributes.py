@@ -32,6 +32,7 @@ class AutomationRuleAttributes(ModelNormal):
             "created_at": (datetime,),
             "modified_at": (datetime,),
             "name": (str,),
+            "query": (str,),
             "state": (CaseAutomationRuleState,),
             "trigger": (AutomationRuleTrigger,),
         }
@@ -41,6 +42,7 @@ class AutomationRuleAttributes(ModelNormal):
         "created_at": "created_at",
         "modified_at": "modified_at",
         "name": "name",
+        "query": "query",
         "state": "state",
         "trigger": "trigger",
     }
@@ -57,6 +59,7 @@ class AutomationRuleAttributes(ModelNormal):
         state: CaseAutomationRuleState,
         trigger: AutomationRuleTrigger,
         modified_at: Union[datetime, UnsetType] = unset,
+        query: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -74,6 +77,9 @@ class AutomationRuleAttributes(ModelNormal):
         :param name: A human-readable name for the automation rule, used to identify the rule in the UI and API responses.
         :type name: str
 
+        :param query: Optional Datadog search query that filters which work items trigger the rule.
+        :type query: str, optional
+
         :param state: Whether the automation rule is active. Enabled rules trigger on matching work item events; disabled rules are inactive but preserve their configuration.
         :type state: CaseAutomationRuleState
 
@@ -82,6 +88,8 @@ class AutomationRuleAttributes(ModelNormal):
         """
         if modified_at is not unset:
             kwargs["modified_at"] = modified_at
+        if query is not unset:
+            kwargs["query"] = query
         super().__init__(kwargs)
 
         self_.action = action
