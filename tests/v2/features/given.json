@@ -2301,5 +2301,11 @@
     ],
     "step": "there is a valid \"project\" with a custom \"case_type\" in the system",
     "tag": "Case Management"
+  },
+  {
+    "key": "current_user",
+    "operationId": "GetCurrentUser",
+    "step": "there is a valid \"current_user\" in the system",
+    "tag": "Users"
   }
 ]

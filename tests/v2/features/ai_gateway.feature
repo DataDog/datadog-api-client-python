@@ -88,7 +88,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway budget returns "Bad Request" response
     Given operation "CreateAiGatewayBudget" enabled
     And new "CreateAiGatewayBudget" request
-    And body with value {"data": {"attributes": {"capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
+    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:00000000-0000-0000-0000-000000000001"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -96,15 +96,16 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway budget returns "Conflict" response
     Given operation "CreateAiGatewayBudget" enabled
     And new "CreateAiGatewayBudget" request
-    And body with value {"data": {"attributes": {"capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
+    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:00000000-0000-0000-0000-000000000001"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
     When the request is sent
     Then the response status is 409 Conflict
 
-  @generated @skip @team:ddoghq/frontier-prd-gateway
+  @skip @team:ddoghq/frontier-prd-gateway
   Scenario: Create an AI Gateway budget returns "Created" response
-    Given operation "CreateAiGatewayBudget" enabled
+    Given there is a valid "current_user" in the system
+    And operation "CreateAiGatewayBudget" enabled
     And new "CreateAiGatewayBudget" request
-    And body with value {"data": {"attributes": {"capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
+    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:{{ current_user.data.id }}"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "{{ unique }}", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
     When the request is sent
     Then the response status is 201 Created
 
