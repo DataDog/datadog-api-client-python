@@ -1,0 +1,201 @@
+{
+  "feature": "RUM Insights",
+  "recordings": [
+    {
+      "feature": "RUM Insights",
+      "frozen_at": "2026-11-26T14:41:15.331Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "application_id": "ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b",
+                    "criteria": {
+                      "max": 5,
+                      "metric": "largest_contentful_paint",
+                      "min": 2.5
+                    },
+                    "filter": "@session.type:user",
+                    "from": 1795704075,
+                    "sample_size": 20,
+                    "to": 1795704075,
+                    "view_name": "/account/login(/:type)"
+                  },
+                  "type": "aggregated_long_tasks"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/query/insight/aggregated_long_tasks",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"from timestamp must be less than to timestamp\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Query aggregated long tasks returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "frozen_at": "2026-11-26T14:41:15.560Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "application_id": "ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b",
+                    "criteria": {
+                      "max": 5,
+                      "metric": "largest_contentful_paint",
+                      "min": 2.5
+                    },
+                    "filter": "@session.type:user",
+                    "from": 1795700475,
+                    "sample_size": 20,
+                    "to": 1795704075,
+                    "view_name": "/account/login(/:type)"
+                  },
+                  "type": "aggregated_long_tasks"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/query/insight/aggregated_long_tasks",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"03f5a4b2-78ef-4cea-a38f-2f9a5cc8aa68\",\"type\":\"aggregated_long_tasks\",\"attributes\":{\"application_id\":\"ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b\",\"criteria\":{\"metric\":\"largest_contentful_paint\",\"min\":2.5,\"max\":5},\"from\":1795700475,\"long_tasks_by_invoker_type\":[],\"sampled_view_ids\":[],\"to\":1795704075,\"view_count\":0,\"view_name\":\"/account/login(/:type)\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        }
+      ],
+      "scenario": "Query aggregated long tasks returns \"Successful response\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "frozen_at": "2026-11-26T14:41:15.853Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "application_id": "ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b",
+                    "criteria": {
+                      "max": 5,
+                      "metric": "largest_contentful_paint",
+                      "min": 2.5
+                    },
+                    "filter": "@session.type:user",
+                    "from": 1795704075,
+                    "include_global_appearance": false,
+                    "sample_size": 20,
+                    "to": 1795704075,
+                    "view_name": "/account/login(/:type)"
+                  },
+                  "type": "aggregated_waterfall"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/query/insight/aggregated_waterfall",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"errors\":[{\"status\":\"400\",\"title\":\"Bad Request\",\"detail\":\"from timestamp must be less than to timestamp\"}]}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Bad Request",
+            "status": 400
+          }
+        }
+      ],
+      "scenario": "Query aggregated waterfall returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "frozen_at": "2026-11-26T14:41:16.106Z",
+      "interactions": [
+        {
+          "request": {
+            "body": {
+              "type": "json",
+              "value": {
+                "data": {
+                  "attributes": {
+                    "application_id": "ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b",
+                    "criteria": {
+                      "max": 5,
+                      "metric": "largest_contentful_paint",
+                      "min": 2.5
+                    },
+                    "filter": "@session.type:user",
+                    "from": 1795700476,
+                    "include_global_appearance": false,
+                    "sample_size": 20,
+                    "to": 1795704076,
+                    "view_name": "/account/login(/:type)"
+                  },
+                  "type": "aggregated_waterfall"
+                }
+              }
+            },
+            "content_type": "application/json",
+            "method": "POST",
+            "path": "/api/v2/rum/query/insight/aggregated_waterfall",
+            "query": []
+          },
+          "response": {
+            "body": {
+              "encoding": "text",
+              "value": "{\"data\":{\"id\":\"811c9dc5\",\"type\":\"aggregated_waterfall\",\"attributes\":{\"application_id\":\"ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b\",\"criteria\":{\"metric\":\"largest_contentful_paint\",\"min\":2.5,\"max\":5},\"from\":1795700476,\"resources\":[],\"sampled_view_ids\":[],\"to\":1795704076,\"total_cache_hit_rate_pct\":0,\"view_count\":0,\"view_name\":\"/account/login(/:type)\"}}}"
+            },
+            "headers": {
+              "content-type": "application/vnd.api+json"
+            },
+            "reason": "Created",
+            "status": 201
+          }
+        }
+      ],
+      "scenario": "Query aggregated waterfall returns \"Successful response\" response",
+      "version": "v2"
+    }
+  ],
+  "schema_version": 1,
+  "version": "v2"
+}
