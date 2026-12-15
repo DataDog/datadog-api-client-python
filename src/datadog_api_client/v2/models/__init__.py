@@ -9223,6 +9223,9 @@ from datadog_api_client.v2.model.observability_pipeline_opentelemetry_destinatio
 from datadog_api_client.v2.model.observability_pipeline_opentelemetry_source import (
     ObservabilityPipelineOpentelemetrySource,
 )
+from datadog_api_client.v2.model.observability_pipeline_opentelemetry_source_http import (
+    ObservabilityPipelineOpentelemetrySourceHttp,
+)
 from datadog_api_client.v2.model.observability_pipeline_opentelemetry_source_type import (
     ObservabilityPipelineOpentelemetrySourceType,
 )
@@ -21818,6 +21821,7 @@ __all__ = [
     "ObservabilityPipelineOpentelemetryDestination",
     "ObservabilityPipelineOpentelemetryDestinationType",
     "ObservabilityPipelineOpentelemetrySource",
+    "ObservabilityPipelineOpentelemetrySourceHttp",
     "ObservabilityPipelineOpentelemetrySourceType",
     "ObservabilityPipelineParseGrokProcessor",
     "ObservabilityPipelineParseGrokProcessorIncludeRule",

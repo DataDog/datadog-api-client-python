@@ -14,6 +14,9 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.observability_pipeline_opentelemetry_source_http import (
+        ObservabilityPipelineOpentelemetrySourceHttp,
+    )
     from datadog_api_client.v2.model.observability_pipeline_mtls_server_tls import ObservabilityPipelineMtlsServerTls
     from datadog_api_client.v2.model.observability_pipeline_opentelemetry_source_type import (
         ObservabilityPipelineOpentelemetrySourceType,
@@ -23,6 +26,9 @@ if TYPE_CHECKING:
 class ObservabilityPipelineOpentelemetrySource(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.observability_pipeline_opentelemetry_source_http import (
+            ObservabilityPipelineOpentelemetrySourceHttp,
+        )
         from datadog_api_client.v2.model.observability_pipeline_mtls_server_tls import (
             ObservabilityPipelineMtlsServerTls,
         )
@@ -32,6 +38,7 @@ class ObservabilityPipelineOpentelemetrySource(ModelNormal):
 
         return {
             "grpc_address_key": (str,),
+            "http": (ObservabilityPipelineOpentelemetrySourceHttp,),
             "http_address_key": (str,),
             "id": (str,),
             "tls": (ObservabilityPipelineMtlsServerTls,),
@@ -40,6 +47,7 @@ class ObservabilityPipelineOpentelemetrySource(ModelNormal):
 
     attribute_map = {
         "grpc_address_key": "grpc_address_key",
+        "http": "http",
         "http_address_key": "http_address_key",
         "id": "id",
         "tls": "tls",
@@ -51,6 +59,7 @@ class ObservabilityPipelineOpentelemetrySource(ModelNormal):
         id: str,
         type: ObservabilityPipelineOpentelemetrySourceType,
         grpc_address_key: Union[str, UnsetType] = unset,
+        http: Union[ObservabilityPipelineOpentelemetrySourceHttp, UnsetType] = unset,
         http_address_key: Union[str, UnsetType] = unset,
         tls: Union[ObservabilityPipelineMtlsServerTls, UnsetType] = unset,
         **kwargs,
@@ -62,6 +71,10 @@ class ObservabilityPipelineOpentelemetrySource(ModelNormal):
 
         :param grpc_address_key: Environment variable name containing the gRPC server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
         :type grpc_address_key: str, optional
+
+        :param http: Settings for the HTTP listener of the ``opentelemetry`` source. Only supported in logs pipelines;
+            does not apply to OTLP over gRPC. Requires Observability Pipelines Worker 2.27.0 or later.
+        :type http: ObservabilityPipelineOpentelemetrySourceHttp, optional
 
         :param http_address_key: Environment variable name containing the HTTP server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
         :type http_address_key: str, optional
@@ -77,6 +90,8 @@ class ObservabilityPipelineOpentelemetrySource(ModelNormal):
         """
         if grpc_address_key is not unset:
             kwargs["grpc_address_key"] = grpc_address_key
+        if http is not unset:
+            kwargs["http"] = http
         if http_address_key is not unset:
             kwargs["http_address_key"] = http_address_key
         if tls is not unset:
