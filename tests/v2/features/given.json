@@ -434,6 +434,25 @@
     "tag": "Error Tracking"
   },
   {
+    "key": "event_pipeline_order",
+    "operationId": "GetEventPipelineOrder",
+    "source": "data",
+    "step": "there is a valid \"event_pipeline_order\" in the system",
+    "tag": "Event Pipelines"
+  },
+  {
+    "key": "event_pipeline",
+    "operationId": "CreateEventPipeline",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"event_pipeline\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"is_enabled\": false,\n      \"filter\": {\n        \"query\": \"source:datadog-api-client-test\"\n      },\n      \"processors\": [\n        {\n          \"type\": \"status-remapper\",\n          \"name\": \"Remap status\",\n          \"is_enabled\": true,\n          \"sources\": [\"state\"]\n        }\n      ]\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"event_pipeline\" in the system",
+    "tag": "Event Pipelines"
+  },
+  {
     "key": "configured_experiment",
     "operationId": "CreateExperiment",
     "parameters": [

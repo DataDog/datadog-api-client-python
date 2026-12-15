@@ -1,0 +1,35 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 400,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/Update the event pipeline order returns \"Bad Request\" response",
+  "operation_id": "UpdateEventPipelineOrder",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "EventPipelineOrderUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "pipeline_ids": [
+              "not a valid pipeline ID!"
+            ]
+          },
+          "type": "event_pipeline_order"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/events/config/pipeline_order"
+  },
+  "scenario": "Update the event pipeline order returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

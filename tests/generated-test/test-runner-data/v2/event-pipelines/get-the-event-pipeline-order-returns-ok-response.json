@@ -1,0 +1,18 @@
+{
+  "api": "EventPipelines",
+  "expected_status": 200,
+  "feature": "Event Pipelines",
+  "id": "v2/Event Pipelines/Get the event pipeline order returns \"OK\" response",
+  "operation_id": "GetEventPipelineOrder",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/events/config/pipeline_order"
+  },
+  "scenario": "Get the event pipeline order returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
