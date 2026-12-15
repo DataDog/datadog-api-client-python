@@ -380,8 +380,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members deduplicates direct and inherited membership
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -408,8 +407,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members filters direct members
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -429,8 +427,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members filters names case insensitively
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -445,8 +442,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members includes inherited users with null root membership attributes
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -469,8 +465,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members paginates by number and size
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -494,8 +489,7 @@ Feature: Teams
 
   @skip-ruby @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members rejects unsupported includes
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And request contains "team_id" parameter from "dd_team.data.id"
     And request contains "include" parameter with value "descendants"
@@ -505,8 +499,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members returns "Bad Request" response
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And request contains "team_id" parameter from "dd_team.data.id"
     And request contains "sort" parameter with value "invalid"
@@ -516,8 +509,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members returns "Not Found" response
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And request contains "team_id" parameter with value "00000000-0000-4000-8000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
@@ -525,8 +517,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members returns "OK" response
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "user" in the system
     And there is a valid "team_membership" in the system
@@ -552,8 +543,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership @with-pagination
   Scenario: Get team hierarchy members returns "OK" response with pagination
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -570,8 +560,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members returns empty results
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
@@ -587,8 +576,7 @@ Feature: Teams
 
   @team:ddoghq/teams-and-ownership
   Scenario: Get team hierarchy members sorts inherited members before direct members
-    Given operation "ListTeamHierarchyMembers" enabled
-    And new "ListTeamHierarchyMembers" request
+    Given new "ListTeamHierarchyMembers" request
     And there is a valid "dd_team" in the system
     And there is a valid "dd_team_2" in the system
     And there is a valid "team_hierarchy_link" in the system
