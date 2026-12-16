@@ -16,25 +16,40 @@ from datadog_api_client.model_utils import (
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.routing_rule_action import RoutingRuleAction
     from datadog_api_client.v2.model.time_restrictions import TimeRestrictions
+    from datadog_api_client.v2.model.routing_rule_transformation import RoutingRuleTransformation
     from datadog_api_client.v2.model.urgency import Urgency
     from datadog_api_client.v2.model.send_slack_message_action import SendSlackMessageAction
     from datadog_api_client.v2.model.send_teams_message_action import SendTeamsMessageAction
     from datadog_api_client.v2.model.trigger_workflow_automation_action import TriggerWorkflowAutomationAction
     from datadog_api_client.v2.model.routing_rule_escalation_policy_action import RoutingRuleEscalationPolicyAction
     from datadog_api_client.v2.model.routing_rule_reroute_to_team_action import RoutingRuleRerouteToTeamAction
+    from datadog_api_client.v2.model.routing_rule_add_tags_transformation import RoutingRuleAddTagsTransformation
+    from datadog_api_client.v2.model.routing_rule_lowercase_transformation import RoutingRuleLowercaseTransformation
+    from datadog_api_client.v2.model.routing_rule_uppercase_transformation import RoutingRuleUppercaseTransformation
+    from datadog_api_client.v2.model.routing_rule_prepend_transformation import RoutingRulePrependTransformation
+    from datadog_api_client.v2.model.routing_rule_replace_transformation import RoutingRuleReplaceTransformation
+    from datadog_api_client.v2.model.routing_rule_append_transformation import RoutingRuleAppendTransformation
 
 
 class RoutingRuleAttributes(ModelNormal):
+    validations = {
+        "transformations": {
+            "max_items": 5,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.routing_rule_action import RoutingRuleAction
         from datadog_api_client.v2.model.time_restrictions import TimeRestrictions
+        from datadog_api_client.v2.model.routing_rule_transformation import RoutingRuleTransformation
         from datadog_api_client.v2.model.urgency import Urgency
 
         return {
             "actions": ([RoutingRuleAction],),
             "query": (str,),
             "time_restriction": (TimeRestrictions,),
+            "transformations": ([RoutingRuleTransformation],),
             "urgency": (Urgency,),
         }
 
@@ -42,6 +57,7 @@ class RoutingRuleAttributes(ModelNormal):
         "actions": "actions",
         "query": "query",
         "time_restriction": "time_restriction",
+        "transformations": "transformations",
         "urgency": "urgency",
     }
 
@@ -62,6 +78,20 @@ class RoutingRuleAttributes(ModelNormal):
         ] = unset,
         query: Union[str, UnsetType] = unset,
         time_restriction: Union[TimeRestrictions, UnsetType] = unset,
+        transformations: Union[
+            List[
+                Union[
+                    RoutingRuleTransformation,
+                    RoutingRuleAddTagsTransformation,
+                    RoutingRuleLowercaseTransformation,
+                    RoutingRuleUppercaseTransformation,
+                    RoutingRulePrependTransformation,
+                    RoutingRuleReplaceTransformation,
+                    RoutingRuleAppendTransformation,
+                ]
+            ],
+            UnsetType,
+        ] = unset,
         urgency: Union[Urgency, UnsetType] = unset,
         **kwargs,
     ):
@@ -77,6 +107,9 @@ class RoutingRuleAttributes(ModelNormal):
         :param time_restriction: Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level ``support_hours`` field.
         :type time_restriction: TimeRestrictions, optional
 
+        :param transformations: Transformations to apply when this routing rule matches. A rule can include up to five transformations.
+        :type transformations: [RoutingRuleTransformation], optional
+
         :param urgency: Specifies the level of urgency for a routing rule (low, high, or dynamic).
         :type urgency: Urgency, optional
         """
@@ -86,6 +119,8 @@ class RoutingRuleAttributes(ModelNormal):
             kwargs["query"] = query
         if time_restriction is not unset:
             kwargs["time_restriction"] = time_restriction
+        if transformations is not unset:
+            kwargs["transformations"] = transformations
         if urgency is not unset:
             kwargs["urgency"] = urgency
         super().__init__(kwargs)

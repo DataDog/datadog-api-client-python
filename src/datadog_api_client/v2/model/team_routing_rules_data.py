@@ -14,6 +14,7 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.team_routing_rules_data_attributes import TeamRoutingRulesDataAttributes
     from datadog_api_client.v2.model.team_routing_rules_data_relationships import TeamRoutingRulesDataRelationships
     from datadog_api_client.v2.model.team_routing_rules_data_type import TeamRoutingRulesDataType
 
@@ -21,16 +22,19 @@ if TYPE_CHECKING:
 class TeamRoutingRulesData(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.team_routing_rules_data_attributes import TeamRoutingRulesDataAttributes
         from datadog_api_client.v2.model.team_routing_rules_data_relationships import TeamRoutingRulesDataRelationships
         from datadog_api_client.v2.model.team_routing_rules_data_type import TeamRoutingRulesDataType
 
         return {
+            "attributes": (TeamRoutingRulesDataAttributes,),
             "id": (str,),
             "relationships": (TeamRoutingRulesDataRelationships,),
             "type": (TeamRoutingRulesDataType,),
         }
 
     attribute_map = {
+        "attributes": "attributes",
         "id": "id",
         "relationships": "relationships",
         "type": "type",
@@ -39,12 +43,16 @@ class TeamRoutingRulesData(ModelNormal):
     def __init__(
         self_,
         type: TeamRoutingRulesDataType,
+        attributes: Union[TeamRoutingRulesDataAttributes, UnsetType] = unset,
         id: Union[str, UnsetType] = unset,
         relationships: Union[TeamRoutingRulesDataRelationships, UnsetType] = unset,
         **kwargs,
     ):
         """
-        Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+        Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
+
+        :param attributes: Attributes for the team routing-rules entry-point rule.
+        :type attributes: TeamRoutingRulesDataAttributes, optional
 
         :param id: Specifies the unique identifier of this team routing rules record.
         :type id: str, optional
@@ -55,6 +63,8 @@ class TeamRoutingRulesData(ModelNormal):
         :param type: Team routing rules resource type.
         :type type: TeamRoutingRulesDataType
         """
+        if attributes is not unset:
+            kwargs["attributes"] = attributes
         if id is not unset:
             kwargs["id"] = id
         if relationships is not unset:

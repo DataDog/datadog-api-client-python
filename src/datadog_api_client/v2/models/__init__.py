@@ -11875,21 +11875,39 @@ from datadog_api_client.v2.model.rollout_options_request import RolloutOptionsRe
 from datadog_api_client.v2.model.rollout_strategy import RolloutStrategy
 from datadog_api_client.v2.model.routing_rule import RoutingRule
 from datadog_api_client.v2.model.routing_rule_action import RoutingRuleAction
+from datadog_api_client.v2.model.routing_rule_add_tags_transformation import RoutingRuleAddTagsTransformation
+from datadog_api_client.v2.model.routing_rule_add_tags_transformation_type import RoutingRuleAddTagsTransformationType
+from datadog_api_client.v2.model.routing_rule_append_transformation import RoutingRuleAppendTransformation
+from datadog_api_client.v2.model.routing_rule_append_transformation_type import RoutingRuleAppendTransformationType
 from datadog_api_client.v2.model.routing_rule_attributes import RoutingRuleAttributes
 from datadog_api_client.v2.model.routing_rule_escalation_policy_action import RoutingRuleEscalationPolicyAction
 from datadog_api_client.v2.model.routing_rule_escalation_policy_action_support_hours import (
     RoutingRuleEscalationPolicyActionSupportHours,
 )
 from datadog_api_client.v2.model.routing_rule_escalation_policy_action_type import RoutingRuleEscalationPolicyActionType
+from datadog_api_client.v2.model.routing_rule_lowercase_transformation import RoutingRuleLowercaseTransformation
+from datadog_api_client.v2.model.routing_rule_lowercase_transformation_type import (
+    RoutingRuleLowercaseTransformationType,
+)
+from datadog_api_client.v2.model.routing_rule_prepend_transformation import RoutingRulePrependTransformation
+from datadog_api_client.v2.model.routing_rule_prepend_transformation_type import RoutingRulePrependTransformationType
 from datadog_api_client.v2.model.routing_rule_relationships import RoutingRuleRelationships
 from datadog_api_client.v2.model.routing_rule_relationships_policy import RoutingRuleRelationshipsPolicy
 from datadog_api_client.v2.model.routing_rule_relationships_policy_data import RoutingRuleRelationshipsPolicyData
 from datadog_api_client.v2.model.routing_rule_relationships_policy_data_type import (
     RoutingRuleRelationshipsPolicyDataType,
 )
+from datadog_api_client.v2.model.routing_rule_replace_transformation import RoutingRuleReplaceTransformation
+from datadog_api_client.v2.model.routing_rule_replace_transformation_type import RoutingRuleReplaceTransformationType
 from datadog_api_client.v2.model.routing_rule_reroute_to_team_action import RoutingRuleRerouteToTeamAction
 from datadog_api_client.v2.model.routing_rule_reroute_to_team_action_type import RoutingRuleRerouteToTeamActionType
+from datadog_api_client.v2.model.routing_rule_transformation import RoutingRuleTransformation
+from datadog_api_client.v2.model.routing_rule_transformation_field import RoutingRuleTransformationField
 from datadog_api_client.v2.model.routing_rule_type import RoutingRuleType
+from datadog_api_client.v2.model.routing_rule_uppercase_transformation import RoutingRuleUppercaseTransformation
+from datadog_api_client.v2.model.routing_rule_uppercase_transformation_type import (
+    RoutingRuleUppercaseTransformationType,
+)
 from datadog_api_client.v2.model.rule_attributes import RuleAttributes
 from datadog_api_client.v2.model.rule_attributes_request import RuleAttributesRequest
 from datadog_api_client.v2.model.rule_based_view_attributes import RuleBasedViewAttributes
@@ -14779,6 +14797,7 @@ from datadog_api_client.v2.model.team_relationships_links import TeamRelationshi
 from datadog_api_client.v2.model.team_response import TeamResponse
 from datadog_api_client.v2.model.team_routing_rules import TeamRoutingRules
 from datadog_api_client.v2.model.team_routing_rules_data import TeamRoutingRulesData
+from datadog_api_client.v2.model.team_routing_rules_data_attributes import TeamRoutingRulesDataAttributes
 from datadog_api_client.v2.model.team_routing_rules_data_relationships import TeamRoutingRulesDataRelationships
 from datadog_api_client.v2.model.team_routing_rules_data_relationships_rules import (
     TeamRoutingRulesDataRelationshipsRules,
@@ -23696,17 +23715,31 @@ __all__ = [
     "RolloutStrategy",
     "RoutingRule",
     "RoutingRuleAction",
+    "RoutingRuleAddTagsTransformation",
+    "RoutingRuleAddTagsTransformationType",
+    "RoutingRuleAppendTransformation",
+    "RoutingRuleAppendTransformationType",
     "RoutingRuleAttributes",
     "RoutingRuleEscalationPolicyAction",
     "RoutingRuleEscalationPolicyActionSupportHours",
     "RoutingRuleEscalationPolicyActionType",
+    "RoutingRuleLowercaseTransformation",
+    "RoutingRuleLowercaseTransformationType",
+    "RoutingRulePrependTransformation",
+    "RoutingRulePrependTransformationType",
     "RoutingRuleRelationships",
     "RoutingRuleRelationshipsPolicy",
     "RoutingRuleRelationshipsPolicyData",
     "RoutingRuleRelationshipsPolicyDataType",
+    "RoutingRuleReplaceTransformation",
+    "RoutingRuleReplaceTransformationType",
     "RoutingRuleRerouteToTeamAction",
     "RoutingRuleRerouteToTeamActionType",
+    "RoutingRuleTransformation",
+    "RoutingRuleTransformationField",
     "RoutingRuleType",
+    "RoutingRuleUppercaseTransformation",
+    "RoutingRuleUppercaseTransformationType",
     "RuleAttributes",
     "RuleAttributesRequest",
     "RuleBasedViewAttributes",
@@ -25468,6 +25501,7 @@ __all__ = [
     "TeamResponse",
     "TeamRoutingRules",
     "TeamRoutingRulesData",
+    "TeamRoutingRulesDataAttributes",
     "TeamRoutingRulesDataRelationships",
     "TeamRoutingRulesDataRelationshipsRules",
     "TeamRoutingRulesDataRelationshipsRulesDataItems",
