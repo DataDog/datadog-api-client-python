@@ -103,6 +103,9 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.observability_pipeline_databricks_zerobus_destination import (
         ObservabilityPipelineDatabricksZerobusDestination,
     )
+    from datadog_api_client.v2.model.observability_pipeline_xsiam_destination import (
+        ObservabilityPipelineXsiamDestination,
+    )
     from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination import (
         ObservabilityPipelineDatadogMetricsDestination,
     )
@@ -238,6 +241,7 @@ class ObservabilityPipelineConfig(ModelNormal):
                 ObservabilityPipelineSumoLogicDestination,
                 ObservabilityPipelineSyslogNgDestination,
                 ObservabilityPipelineDatabricksZerobusDestination,
+                ObservabilityPipelineXsiamDestination,
                 ObservabilityPipelineDatadogMetricsDestination,
                 ObservabilityPipelinePrometheusRemoteWriteDestination,
                 ObservabilityPipelineSplunkHecMetricsDestination,

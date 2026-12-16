@@ -9853,6 +9853,19 @@ from datadog_api_client.v2.model.observability_pipeline_websocket_source_tls_wit
 from datadog_api_client.v2.model.observability_pipeline_websocket_source_type import (
     ObservabilityPipelineWebsocketSourceType,
 )
+from datadog_api_client.v2.model.observability_pipeline_xsiam_destination import ObservabilityPipelineXsiamDestination
+from datadog_api_client.v2.model.observability_pipeline_xsiam_destination_compression import (
+    ObservabilityPipelineXsiamDestinationCompression,
+)
+from datadog_api_client.v2.model.observability_pipeline_xsiam_destination_compression_algorithm import (
+    ObservabilityPipelineXsiamDestinationCompressionAlgorithm,
+)
+from datadog_api_client.v2.model.observability_pipeline_xsiam_destination_encoding import (
+    ObservabilityPipelineXsiamDestinationEncoding,
+)
+from datadog_api_client.v2.model.observability_pipeline_xsiam_destination_type import (
+    ObservabilityPipelineXsiamDestinationType,
+)
 from datadog_api_client.v2.model.okta_api_token import OktaAPIToken
 from datadog_api_client.v2.model.okta_api_token_api_token import OktaAPITokenApiToken
 from datadog_api_client.v2.model.okta_api_token_domain import OktaAPITokenDomain
@@ -22356,6 +22369,11 @@ __all__ = [
     "ObservabilityPipelineWebsocketSourceTlsWithClientCert",
     "ObservabilityPipelineWebsocketSourceTlsWithClientCertMode",
     "ObservabilityPipelineWebsocketSourceType",
+    "ObservabilityPipelineXsiamDestination",
+    "ObservabilityPipelineXsiamDestinationCompression",
+    "ObservabilityPipelineXsiamDestinationCompressionAlgorithm",
+    "ObservabilityPipelineXsiamDestinationEncoding",
+    "ObservabilityPipelineXsiamDestinationType",
     "OktaAPIToken",
     "OktaAPITokenApiToken",
     "OktaAPITokenDomain",
