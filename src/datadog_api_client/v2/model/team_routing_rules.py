@@ -44,7 +44,7 @@ class TeamRoutingRules(ModelNormal):
         """
         Represents a complete set of team routing rules, including data and optionally included related resources.
 
-        :param data: Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+        :param data: Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
         :type data: TeamRoutingRulesData, optional
 
         :param included: Provides related routing rules or other included resources.
