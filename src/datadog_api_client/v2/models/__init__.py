@@ -5383,6 +5383,28 @@ from datadog_api_client.v2.model.fleet_agent_versions_v2_response_meta import Fl
 from datadog_api_client.v2.model.fleet_agents_v2_page import FleetAgentsV2Page
 from datadog_api_client.v2.model.fleet_agents_v2_response import FleetAgentsV2Response
 from datadog_api_client.v2.model.fleet_agents_v2_response_meta import FleetAgentsV2ResponseMeta
+from datadog_api_client.v2.model.fleet_config_policies_v2_page import FleetConfigPoliciesV2Page
+from datadog_api_client.v2.model.fleet_config_policies_v2_response import FleetConfigPoliciesV2Response
+from datadog_api_client.v2.model.fleet_config_policies_v2_response_meta import FleetConfigPoliciesV2ResponseMeta
+from datadog_api_client.v2.model.fleet_config_policy_v2 import FleetConfigPolicyV2
+from datadog_api_client.v2.model.fleet_config_policy_v2_attributes import FleetConfigPolicyV2Attributes
+from datadog_api_client.v2.model.fleet_config_policy_v2_create_attributes import FleetConfigPolicyV2CreateAttributes
+from datadog_api_client.v2.model.fleet_config_policy_v2_create_data import FleetConfigPolicyV2CreateData
+from datadog_api_client.v2.model.fleet_config_policy_v2_create_request import FleetConfigPolicyV2CreateRequest
+from datadog_api_client.v2.model.fleet_config_policy_v2_host_status_counts import FleetConfigPolicyV2HostStatusCounts
+from datadog_api_client.v2.model.fleet_config_policy_v2_reconciliation_summary import (
+    FleetConfigPolicyV2ReconciliationSummary,
+)
+from datadog_api_client.v2.model.fleet_config_policy_v2_resource_type import FleetConfigPolicyV2ResourceType
+from datadog_api_client.v2.model.fleet_config_policy_v2_response import FleetConfigPolicyV2Response
+from datadog_api_client.v2.model.fleet_config_policy_v2_status import FleetConfigPolicyV2Status
+from datadog_api_client.v2.model.fleet_config_policy_v2_target_package import FleetConfigPolicyV2TargetPackage
+from datadog_api_client.v2.model.fleet_config_policy_v2_update_attributes import FleetConfigPolicyV2UpdateAttributes
+from datadog_api_client.v2.model.fleet_config_policy_v2_update_data import FleetConfigPolicyV2UpdateData
+from datadog_api_client.v2.model.fleet_config_policy_v2_update_request import FleetConfigPolicyV2UpdateRequest
+from datadog_api_client.v2.model.fleet_config_policy_v2_write import FleetConfigPolicyV2Write
+from datadog_api_client.v2.model.fleet_config_policy_v2_write_attributes import FleetConfigPolicyV2WriteAttributes
+from datadog_api_client.v2.model.fleet_config_policy_v2_write_response import FleetConfigPolicyV2WriteResponse
 from datadog_api_client.v2.model.fleet_configuration_file_v2 import FleetConfigurationFileV2
 from datadog_api_client.v2.model.fleet_configuration_layer import FleetConfigurationLayer
 from datadog_api_client.v2.model.fleet_deployment import FleetDeployment
@@ -19429,6 +19451,26 @@ __all__ = [
     "FleetAgentsV2Page",
     "FleetAgentsV2Response",
     "FleetAgentsV2ResponseMeta",
+    "FleetConfigPoliciesV2Page",
+    "FleetConfigPoliciesV2Response",
+    "FleetConfigPoliciesV2ResponseMeta",
+    "FleetConfigPolicyV2",
+    "FleetConfigPolicyV2Attributes",
+    "FleetConfigPolicyV2CreateAttributes",
+    "FleetConfigPolicyV2CreateData",
+    "FleetConfigPolicyV2CreateRequest",
+    "FleetConfigPolicyV2HostStatusCounts",
+    "FleetConfigPolicyV2ReconciliationSummary",
+    "FleetConfigPolicyV2ResourceType",
+    "FleetConfigPolicyV2Response",
+    "FleetConfigPolicyV2Status",
+    "FleetConfigPolicyV2TargetPackage",
+    "FleetConfigPolicyV2UpdateAttributes",
+    "FleetConfigPolicyV2UpdateData",
+    "FleetConfigPolicyV2UpdateRequest",
+    "FleetConfigPolicyV2Write",
+    "FleetConfigPolicyV2WriteAttributes",
+    "FleetConfigPolicyV2WriteResponse",
     "FleetConfigurationFileV2",
     "FleetConfigurationLayer",
     "FleetDeployment",

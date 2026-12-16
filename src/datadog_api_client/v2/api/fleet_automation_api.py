@@ -19,6 +19,11 @@ from datadog_api_client.v2.model.fleet_deployment_response import FleetDeploymen
 from datadog_api_client.v2.model.fleet_agent_versions_v2_response import FleetAgentVersionsV2Response
 from datadog_api_client.v2.model.fleet_agents_v2_response import FleetAgentsV2Response
 from datadog_api_client.v2.model.fleet_agent_detail_v2_response import FleetAgentDetailV2Response
+from datadog_api_client.v2.model.fleet_config_policies_v2_response import FleetConfigPoliciesV2Response
+from datadog_api_client.v2.model.fleet_config_policy_v2_write_response import FleetConfigPolicyV2WriteResponse
+from datadog_api_client.v2.model.fleet_config_policy_v2_create_request import FleetConfigPolicyV2CreateRequest
+from datadog_api_client.v2.model.fleet_config_policy_v2_response import FleetConfigPolicyV2Response
+from datadog_api_client.v2.model.fleet_config_policy_v2_update_request import FleetConfigPolicyV2UpdateRequest
 from datadog_api_client.v2.model.fleet_deployments_v2_response import FleetDeploymentsV2Response
 from datadog_api_client.v2.model.fleet_deployment_configure_v2_dry_run_response import (
     FleetDeploymentConfigureV2DryRunResponse,
@@ -82,6 +87,26 @@ class FleetAutomationApi:
             api_client=api_client,
         )
 
+        self._create_fleet_config_policy_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetConfigPolicyV2WriteResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/config_policies",
+                "operation_id": "create_fleet_config_policy_v2",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (FleetConfigPolicyV2CreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._create_fleet_deployment_configure_v2_endpoint = _Endpoint(
             settings={
                 "response_type": (FleetDeploymentConfigureV2DryRunResponse,),
@@ -142,6 +167,29 @@ class FleetAutomationApi:
             api_client=api_client,
         )
 
+        self._delete_fleet_config_policy_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/config_policies/{id}",
+                "operation_id": "delete_fleet_config_policy_v2",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_fleet_schedule_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -186,6 +234,29 @@ class FleetAutomationApi:
                     "openapi_types": (str,),
                     "attribute": "include",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_fleet_config_policy_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetConfigPolicyV2Response,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/config_policies/{id}",
+                "operation_id": "get_fleet_config_policy_v2",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
                 },
             },
             headers_map={
@@ -360,6 +431,22 @@ class FleetAutomationApi:
             api_client=api_client,
         )
 
+        self._list_fleet_config_policies_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetConfigPoliciesV2Response,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/config_policies",
+                "operation_id": "list_fleet_config_policies_v2",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_fleet_deployments_v2_endpoint = _Endpoint(
             settings={
                 "response_type": (FleetDeploymentsV2Response,),
@@ -496,6 +583,32 @@ class FleetAutomationApi:
             api_client=api_client,
         )
 
+        self._update_fleet_config_policy_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetConfigPolicyV2WriteResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/config_policies/{id}",
+                "operation_id": "update_fleet_config_policy_v2",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (FleetConfigPolicyV2UpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_fleet_schedule_endpoint = _Endpoint(
             settings={
                 "response_type": (FleetScheduleResponse,),
@@ -548,6 +661,27 @@ class FleetAutomationApi:
         kwargs["deployment_id"] = deployment_id
 
         return self._cancel_fleet_deployment_v2_endpoint.call_with_http_info(**kwargs)
+
+    def create_fleet_config_policy_v2(
+        self,
+        body: FleetConfigPolicyV2CreateRequest,
+    ) -> FleetConfigPolicyV2WriteResponse:
+        """Create a configuration policy.
+
+        Create a reusable host query and set of configuration operations in the authenticated
+        organization. The server assigns the policy ID and version ``1`` ; supplying a non-empty
+        ``data.id`` returns ``400`` and server-owned fields are ignored. Omitted optional fields use
+        defaults ( ``active`` status, empty description and query, empty packages and tags). Creating a
+        policy does not deploy configuration to hosts.
+
+        :param body: Configuration policy payload to create.
+        :type body: FleetConfigPolicyV2CreateRequest
+        :rtype: FleetConfigPolicyV2WriteResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_fleet_config_policy_v2_endpoint.call_with_http_info(**kwargs)
 
     def create_fleet_deployment_configure_v2(
         self,
@@ -639,6 +773,25 @@ class FleetAutomationApi:
 
         return self._create_fleet_schedule_endpoint.call_with_http_info(**kwargs)
 
+    def delete_fleet_config_policy_v2(
+        self,
+        id: str,
+    ) -> None:
+        """Delete a configuration policy.
+
+        Delete a configuration policy in the authenticated organization. Historical deployment
+        records and immutable secret snapshots are retained. Deleting a missing policy or one in
+        another organization returns ``404``.
+
+        :param id: Configuration policy ID in the authenticated organization.
+        :type id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._delete_fleet_config_policy_v2_endpoint.call_with_http_info(**kwargs)
+
     def delete_fleet_schedule(
         self,
         id: str,
@@ -691,6 +844,25 @@ class FleetAutomationApi:
             kwargs["include"] = include
 
         return self._get_fleet_agent_detail_v2_endpoint.call_with_http_info(**kwargs)
+
+    def get_fleet_config_policy_v2(
+        self,
+        id: str,
+    ) -> FleetConfigPolicyV2Response:
+        """Get a configuration policy.
+
+        Retrieve a single configuration policy and its latest reconciliation summary in the
+        authenticated organization. Missing IDs and IDs belonging to another organization return
+        ``404``. Secret values are returned as ``SEC[uuid]`` references, never plain text.
+
+        :param id: Configuration policy ID in the authenticated organization.
+        :type id: str
+        :rtype: FleetConfigPolicyV2Response
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._get_fleet_config_policy_v2_endpoint.call_with_http_info(**kwargs)
 
     def get_fleet_deployment_v2(
         self,
@@ -843,6 +1015,20 @@ class FleetAutomationApi:
         kwargs: Dict[str, Any] = {}
         return self._list_fleet_agent_versions_v2_endpoint.call_with_http_info(**kwargs)
 
+    def list_fleet_config_policies_v2(
+        self,
+    ) -> FleetConfigPoliciesV2Response:
+        """List configuration policies.
+
+        Retrieve all configuration policies in the authenticated organization, ordered by most
+        recent update. This endpoint does not support pagination or filtering. Secret values are
+        always returned as ``SEC[uuid]`` references, never plain text.
+
+        :rtype: FleetConfigPoliciesV2Response
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_fleet_config_policies_v2_endpoint.call_with_http_info(**kwargs)
+
     def list_fleet_deployments_v2(
         self,
         *,
@@ -989,6 +1175,35 @@ class FleetAutomationApi:
         kwargs["id"] = id
 
         return self._trigger_fleet_schedule_endpoint.call_with_http_info(**kwargs)
+
+    def update_fleet_config_policy_v2(
+        self,
+        id: str,
+        body: FleetConfigPolicyV2UpdateRequest,
+    ) -> FleetConfigPolicyV2WriteResponse:
+        """Replace a configuration policy.
+
+        Replace all mutable fields of a configuration policy while preserving creation metadata and
+        increasing the version. Omitted optional fields reset to their defaults ( ``active`` status,
+        empty description and query, empty packages and tags). Supply ``version`` for optimistic
+        concurrency control ( ``409`` on mismatch). Retaining the exact unchanged set of ``SEC[uuid]``
+        references reuses the existing secret revision; modifying managed secrets while retaining
+        existing ``SEC[uuid]`` references requires organization-matching secret access and returns
+        ``403`` without saving if denied. Replacing a
+        policy does not deploy configuration to hosts.
+
+        :param id: Configuration policy ID in the authenticated organization.
+        :type id: str
+        :param body: Full replacement payload for the configuration policy.
+        :type body: FleetConfigPolicyV2UpdateRequest
+        :rtype: FleetConfigPolicyV2WriteResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["body"] = body
+
+        return self._update_fleet_config_policy_v2_endpoint.call_with_http_info(**kwargs)
 
     def update_fleet_schedule(
         self,

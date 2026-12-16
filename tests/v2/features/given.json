@@ -1,5 +1,18 @@
 [
   {
+    "key": "fleet_config_policy",
+    "operationId": "CreateFleetConfigPolicyV2",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"config_policy\",\n    \"attributes\": {\n      \"name\": \"Test {{ unique }} policy\",\n      \"description\": \"Configuration policy created by BDD test\",\n      \"status\": \"inactive\",\n      \"tags\": [\"team:fleet\"],\n      \"query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"config_operations\": \"[{\\\"file_op\\\":\\\"delete\\\",\\\"file_path\\\":\\\"/conf.d/custom.d/conf.yaml\\\"}]\"\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"fleet_config_policy\" in the system",
+    "tag": "Fleet Automation"
+  },
+  {
     "key": "schedule",
     "operationId": "CreateFleetSchedule",
     "parameters": [
