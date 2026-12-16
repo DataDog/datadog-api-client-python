@@ -3088,6 +3088,19 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityAgentSkill": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "operationId": "DeleteSecurityAgentSkill",
+      "parameters": [
+        {
+          "name": "knowledge_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {
@@ -5096,6 +5109,12 @@
     }
   },
   "DeleteSecurityAgentSituationalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityAgentSkill": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
@@ -7589,6 +7608,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentSkill": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {
@@ -10035,6 +10060,12 @@
     }
   },
   "ListSecurityAgentSituationalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentSkills": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
@@ -12851,6 +12882,12 @@
     }
   },
   "UpdateSecurityAgentSituationalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentSkill": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"

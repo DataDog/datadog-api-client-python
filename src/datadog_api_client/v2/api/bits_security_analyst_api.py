@@ -53,6 +53,11 @@ from datadog_api_client.v2.model.security_agent_situational_knowledge_create_req
 from datadog_api_client.v2.model.security_agent_situational_knowledge_update_request import (
     SecurityAgentSituationalKnowledgeUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_skill_list_response import SecurityAgentSkillListResponse
+from datadog_api_client.v2.model.security_agent_skill_status import SecurityAgentSkillStatus
+from datadog_api_client.v2.model.security_agent_skill_response import SecurityAgentSkillResponse
+from datadog_api_client.v2.model.security_agent_skill_create_request import SecurityAgentSkillCreateRequest
+from datadog_api_client.v2.model.security_agent_skill_update_request import SecurityAgentSkillUpdateRequest
 
 
 class BitsSecurityAnalystApi:
@@ -200,12 +205,55 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._create_security_agent_skill_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSkillResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/skills",
+                "operation_id": "create_security_agent_skill",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentSkillCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._delete_security_agent_situational_knowledge_endpoint = _Endpoint(
             settings={
                 "response_type": None,
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}",
                 "operation_id": "delete_security_agent_situational_knowledge",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_security_agent_skill_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}",
+                "operation_id": "delete_security_agent_skill",
                 "http_method": "DELETE",
                 "version": "v2",
             },
@@ -290,6 +338,29 @@ class BitsSecurityAnalystApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}",
                 "operation_id": "get_security_agent_situational_knowledge",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_skill_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSkillResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}",
+                "operation_id": "get_security_agent_skill",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -487,6 +558,45 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._list_security_agent_skills_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSkillListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/skills",
+                "operation_id": "list_security_agent_skills",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_status": {
+                    "openapi_types": (SecurityAgentSkillStatus,),
+                    "attribute": "filter[status]",
+                    "location": "query",
+                },
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 50,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._remove_security_agent_outreach_policy_domain_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentOutreachPolicyResponse,),
@@ -589,6 +699,32 @@ class BitsSecurityAnalystApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityAgentSituationalKnowledgeUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_skill_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSkillResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}",
+                "operation_id": "update_security_agent_skill",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "knowledge_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "knowledge_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentSkillUpdateRequest,),
                     "location": "body",
                 },
             },
@@ -750,6 +886,23 @@ class BitsSecurityAnalystApi:
 
         return self._create_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
 
+    def create_security_agent_skill(
+        self,
+        body: SecurityAgentSkillCreateRequest,
+    ) -> SecurityAgentSkillResponse:
+        """Create a skill.
+
+        Create a skill (also called a playbook).
+
+        :param body: The skill to create.
+        :type body: SecurityAgentSkillCreateRequest
+        :rtype: SecurityAgentSkillResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_security_agent_skill_endpoint.call_with_http_info(**kwargs)
+
     def delete_security_agent_situational_knowledge(
         self,
         knowledge_id: str,
@@ -766,6 +919,23 @@ class BitsSecurityAnalystApi:
         kwargs["knowledge_id"] = knowledge_id
 
         return self._delete_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def delete_security_agent_skill(
+        self,
+        knowledge_id: str,
+    ) -> None:
+        """Delete a skill.
+
+        Delete a skill (also called a playbook).
+
+        :param knowledge_id: The ID of the skill.
+        :type knowledge_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._delete_security_agent_skill_endpoint.call_with_http_info(**kwargs)
 
     def get_security_agent_global_knowledge(
         self,
@@ -839,6 +1009,23 @@ class BitsSecurityAnalystApi:
         kwargs["knowledge_id"] = knowledge_id
 
         return self._get_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_skill(
+        self,
+        knowledge_id: str,
+    ) -> SecurityAgentSkillResponse:
+        """Get a skill.
+
+        Get a skill (also called a playbook) by its ID.
+
+        :param knowledge_id: The ID of the skill.
+        :type knowledge_id: str
+        :rtype: SecurityAgentSkillResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        return self._get_security_agent_skill_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -1030,6 +1217,38 @@ class BitsSecurityAnalystApi:
 
         return self._list_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
 
+    def list_security_agent_skills(
+        self,
+        *,
+        filter_status: Union[SecurityAgentSkillStatus, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> SecurityAgentSkillListResponse:
+        """List skills.
+
+        List the organization's skills: step-by-step guidance, also called playbooks, that Bits
+        Security Analyst follows in the investigations their tags match.
+
+        :param filter_status: Only return skills with this status.
+        :type filter_status: SecurityAgentSkillStatus, optional
+        :param page_number: Page number, starting at 1.
+        :type page_number: int, optional
+        :param page_size: Number of skills per page, at most 50. Larger values return ``400``.
+        :type page_size: int, optional
+        :rtype: SecurityAgentSkillListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_status is not unset:
+            kwargs["filter_status"] = filter_status
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._list_security_agent_skills_endpoint.call_with_http_info(**kwargs)
+
     def remove_security_agent_outreach_policy_domain(
         self,
         domain: str,
@@ -1126,3 +1345,27 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_situational_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_skill(
+        self,
+        knowledge_id: str,
+        body: SecurityAgentSkillUpdateRequest,
+    ) -> SecurityAgentSkillResponse:
+        """Update a skill.
+
+        Replace a skill (also called a playbook). The request replaces the whole skill: send ``name`` ,
+        ``content`` , ``status`` , and the tags to keep, and omit ``tags`` to clear them. The skill keeps its ID and gets
+        a new version.
+
+        :param knowledge_id: The ID of the skill.
+        :type knowledge_id: str
+        :param body: The new skill.
+        :type body: SecurityAgentSkillUpdateRequest
+        :rtype: SecurityAgentSkillResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["knowledge_id"] = knowledge_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_skill_endpoint.call_with_http_info(**kwargs)
