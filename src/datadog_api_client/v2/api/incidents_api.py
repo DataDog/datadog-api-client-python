@@ -83,6 +83,8 @@ from datadog_api_client.v2.model.incident_user_defined_role_patch_request import
 from datadog_api_client.v2.model.incident_import_response import IncidentImportResponse
 from datadog_api_client.v2.model.incident_import_related_object import IncidentImportRelatedObject
 from datadog_api_client.v2.model.incident_import_request import IncidentImportRequest
+from datadog_api_client.v2.model.incident_postmortem_response import IncidentPostmortemResponse
+from datadog_api_client.v2.model.incident_postmortem_related_object import IncidentPostmortemRelatedObject
 from datadog_api_client.v2.model.incident_search_response import IncidentSearchResponse
 from datadog_api_client.v2.model.incident_search_sort_order import IncidentSearchSortOrder
 from datadog_api_client.v2.model.incident_search_response_incidents_data import IncidentSearchResponseIncidentsData
@@ -106,6 +108,8 @@ from datadog_api_client.v2.model.incident_impact_patch_request import IncidentIm
 from datadog_api_client.v2.model.incident_create_on_call_page_request import IncidentCreateOnCallPageRequest
 from datadog_api_client.v2.model.incident_integration_metadata_response import IncidentIntegrationMetadataResponse
 from datadog_api_client.v2.model.incident_on_call_page_link_request import IncidentOnCallPageLinkRequest
+from datadog_api_client.v2.model.incident_postmortem_update_request import IncidentPostmortemUpdateRequest
+from datadog_api_client.v2.model.incident_postmortem_create_request import IncidentPostmortemCreateRequest
 from datadog_api_client.v2.model.incident_integration_metadata_list_response import (
     IncidentIntegrationMetadataListResponse,
 )
@@ -393,6 +397,32 @@ class IncidentsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (CreateIncidentNotificationTemplateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_incident_postmortem_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentPostmortemResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/{incident_id}/postmortem",
+                "operation_id": "create_incident_postmortem",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "incident_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "incident_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IncidentPostmortemCreateRequest,),
                     "location": "body",
                 },
             },
@@ -897,6 +927,29 @@ class IncidentsApi:
             api_client=api_client,
         )
 
+        self._delete_incident_postmortem_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/{incident_id}/postmortem",
+                "operation_id": "delete_incident_postmortem",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "incident_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "incident_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_incident_postmortem_template_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -1244,6 +1297,64 @@ class IncidentsApi:
                     "openapi_types": (str,),
                     "attribute": "include",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_incident_postmortem_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentPostmortemResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/{incident_id}/postmortem",
+                "operation_id": "get_incident_postmortem",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "incident_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "incident_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": ([IncidentPostmortemRelatedObject],),
+                    "attribute": "include",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_incident_postmortem_by_id_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentPostmortemResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/postmortems/{postmortem_id}",
+                "operation_id": "get_incident_postmortem_by_id",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "postmortem_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "postmortem_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": ([IncidentPostmortemRelatedObject],),
+                    "attribute": "include",
+                    "location": "query",
+                    "collection_format": "csv",
                 },
             },
             headers_map={
@@ -2395,6 +2506,38 @@ class IncidentsApi:
             api_client=api_client,
         )
 
+        self._update_incident_postmortem_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentPostmortemResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/{incident_id}/postmortem",
+                "operation_id": "update_incident_postmortem",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "incident_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "incident_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": ([IncidentPostmortemRelatedObject],),
+                    "attribute": "include",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IncidentPostmortemUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_incident_postmortem_template_endpoint = _Endpoint(
             settings={
                 "response_type": (PostmortemTemplateResponse,),
@@ -2823,6 +2966,32 @@ class IncidentsApi:
 
         return self._create_incident_notification_template_endpoint.call_with_http_info(**kwargs)
 
+    def create_incident_postmortem(
+        self,
+        incident_id: str,
+        body: IncidentPostmortemCreateRequest,
+    ) -> IncidentPostmortemResponse:
+        """Create incident postmortem.
+
+        Create the postmortem of an incident. An incident has at most one postmortem.
+
+        To link an existing document, send ``title`` and ``document_url``. To generate a document
+        from a postmortem template, send ``postmortem_template_id``. For a template stored in
+        Confluence, Google Docs, or Notion, send the postmortem as Markdown in ``content``. For a
+        template stored in Datadog Notebooks, send the postmortem as ``cells``.
+
+        :param incident_id: The UUID of the incident.
+        :type incident_id: str
+        :type body: IncidentPostmortemCreateRequest
+        :rtype: IncidentPostmortemResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["incident_id"] = incident_id
+
+        kwargs["body"] = body
+
+        return self._create_incident_postmortem_endpoint.call_with_http_info(**kwargs)
+
     def create_incident_postmortem_attachment(
         self,
         incident_id: str,
@@ -3240,6 +3409,23 @@ class IncidentsApi:
 
         return self._delete_incident_notification_template_endpoint.call_with_http_info(**kwargs)
 
+    def delete_incident_postmortem(
+        self,
+        incident_id: str,
+    ) -> None:
+        """Delete incident postmortem.
+
+        Delete the postmortem of an incident. The linked document is not deleted.
+
+        :param incident_id: The UUID of the incident.
+        :type incident_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["incident_id"] = incident_id
+
+        return self._delete_incident_postmortem_endpoint.call_with_http_info(**kwargs)
+
     def delete_incident_postmortem_template(
         self,
         template_id: str,
@@ -3513,6 +3699,55 @@ class IncidentsApi:
             kwargs["include"] = include
 
         return self._get_incident_notification_template_endpoint.call_with_http_info(**kwargs)
+
+    def get_incident_postmortem(
+        self,
+        incident_id: str,
+        *,
+        include: Union[List[IncidentPostmortemRelatedObject], UnsetType] = unset,
+    ) -> IncidentPostmortemResponse:
+        """Get incident postmortem.
+
+        Get the postmortem of an incident, including its review status
+        ( ``draft`` , ``in_review`` , or ``completed`` ) and the linked document.
+
+        :param incident_id: The UUID of the incident.
+        :type incident_id: str
+        :param include: Comma-separated list of related resources to include in the response.
+        :type include: [IncidentPostmortemRelatedObject], optional
+        :rtype: IncidentPostmortemResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["incident_id"] = incident_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._get_incident_postmortem_endpoint.call_with_http_info(**kwargs)
+
+    def get_incident_postmortem_by_id(
+        self,
+        postmortem_id: str,
+        *,
+        include: Union[List[IncidentPostmortemRelatedObject], UnsetType] = unset,
+    ) -> IncidentPostmortemResponse:
+        """Get incident postmortem by ID.
+
+        Get an incident postmortem by its own ID.
+
+        :param postmortem_id: The ID of the incident postmortem.
+        :type postmortem_id: str
+        :param include: Comma-separated list of related resources to include in the response.
+        :type include: [IncidentPostmortemRelatedObject], optional
+        :rtype: IncidentPostmortemResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["postmortem_id"] = postmortem_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._get_incident_postmortem_by_id_endpoint.call_with_http_info(**kwargs)
 
     def get_incident_postmortem_template(
         self,
@@ -4602,6 +4837,34 @@ class IncidentsApi:
         kwargs["body"] = body
 
         return self._update_incident_notification_template_endpoint.call_with_http_info(**kwargs)
+
+    def update_incident_postmortem(
+        self,
+        incident_id: str,
+        body: IncidentPostmortemUpdateRequest,
+        *,
+        include: Union[List[IncidentPostmortemRelatedObject], UnsetType] = unset,
+    ) -> IncidentPostmortemResponse:
+        """Update incident postmortem.
+
+        Update the review status of the postmortem of an incident.
+
+        :param incident_id: The UUID of the incident.
+        :type incident_id: str
+        :type body: IncidentPostmortemUpdateRequest
+        :param include: Comma-separated list of related resources to include in the response.
+        :type include: [IncidentPostmortemRelatedObject], optional
+        :rtype: IncidentPostmortemResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["incident_id"] = incident_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._update_incident_postmortem_endpoint.call_with_http_info(**kwargs)
 
     def update_incident_postmortem_template(
         self,

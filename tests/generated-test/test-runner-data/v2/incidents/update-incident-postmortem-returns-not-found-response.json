@@ -1,0 +1,50 @@
+{
+  "api": "Incidents",
+  "expected_status": 404,
+  "feature": "Incidents",
+  "id": "v2/Incidents/Update incident postmortem returns \"Not Found\" response",
+  "operation_id": "UpdateIncidentPostmortem",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "IncidentPostmortemUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "status": "completed"
+          },
+          "type": "incident_postmortems"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "incident_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "incident.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/incidents/{incident_id}/postmortem"
+  },
+  "scenario": "Update incident postmortem returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
