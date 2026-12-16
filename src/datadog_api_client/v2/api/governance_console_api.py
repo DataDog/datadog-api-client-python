@@ -10,6 +10,7 @@ from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
     UnsetType,
     unset,
+    UUID,
 )
 from datadog_api_client.v2.model.governance_config_response import GovernanceConfigResponse
 from datadog_api_client.v2.model.governance_controls_response import GovernanceControlsResponse
@@ -30,6 +31,10 @@ from datadog_api_client.v2.model.governance_notification_settings_response impor
 from datadog_api_client.v2.model.governance_notification_settings_update_request import (
     GovernanceNotificationSettingsUpdateRequest,
 )
+from datadog_api_client.v2.model.telemetry_quotas_response import TelemetryQuotasResponse
+from datadog_api_client.v2.model.telemetry_quota_response import TelemetryQuotaResponse
+from datadog_api_client.v2.model.telemetry_quota_create_request import TelemetryQuotaCreateRequest
+from datadog_api_client.v2.model.telemetry_quota_update_request import TelemetryQuotaUpdateRequest
 
 
 class GovernanceConsoleApi:
@@ -53,6 +58,49 @@ class GovernanceConsoleApi:
         if api_client is None:
             api_client = ApiClient(Configuration())
         self.api_client = api_client
+
+        self._create_telemetry_quota_endpoint = _Endpoint(
+            settings={
+                "response_type": (TelemetryQuotaResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/governance/telemetry_quotas",
+                "operation_id": "create_telemetry_quota",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (TelemetryQuotaCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._delete_telemetry_quota_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/governance/telemetry_quotas/{quota_id}",
+                "operation_id": "delete_telemetry_quota",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "quota_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "quota_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
 
         self._get_governance_config_endpoint = _Endpoint(
             settings={
@@ -155,6 +203,29 @@ class GovernanceConsoleApi:
             api_client=api_client,
         )
 
+        self._get_telemetry_quota_endpoint = _Endpoint(
+            settings={
+                "response_type": (TelemetryQuotaResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/governance/telemetry_quotas/{quota_id}",
+                "operation_id": "get_telemetry_quota",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "quota_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "quota_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_governance_control_detections_endpoint = _Endpoint(
             settings={
                 "response_type": (GovernanceControlDetectionsResponse,),
@@ -236,6 +307,22 @@ class GovernanceConsoleApi:
                     "collection_format": "multi",
                 },
             },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_telemetry_quotas_endpoint = _Endpoint(
+            settings={
+                "response_type": (TelemetryQuotasResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/governance/telemetry_quotas",
+                "operation_id": "list_telemetry_quotas",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
             headers_map={
                 "accept": ["application/json"],
             },
@@ -360,6 +447,75 @@ class GovernanceConsoleApi:
             api_client=api_client,
         )
 
+        self._update_telemetry_quota_endpoint = _Endpoint(
+            settings={
+                "response_type": (TelemetryQuotaResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/governance/telemetry_quotas/{quota_id}",
+                "operation_id": "update_telemetry_quota",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "quota_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "quota_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (TelemetryQuotaUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+    def create_telemetry_quota(
+        self,
+        body: TelemetryQuotaCreateRequest,
+    ) -> TelemetryQuotaResponse:
+        """Create a telemetry quota.
+
+        Create a telemetry quota that caps how many events of one telemetry origin the
+        organization ingests in each daily or monthly window. Once usage passes the configured
+        thresholds, the quota can send notifications, sample events, or drop events.
+
+        An organization can have one quota for each combination of origin and granularity; creating
+        another returns ``409 Conflict``. An organization can have at most 100 quotas.
+
+        Requires the ``telemetry_quota_write`` permission. Creating a quota that samples or drops events
+        (with ``sampling_rate`` and ``sampling_threshold`` , or ``dropping_threshold`` ) also requires the
+        ``telemetry_quotas_enforce`` permission.
+
+        :type body: TelemetryQuotaCreateRequest
+        :rtype: TelemetryQuotaResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_telemetry_quota_endpoint.call_with_http_info(**kwargs)
+
+    def delete_telemetry_quota(
+        self,
+        quota_id: UUID,
+    ) -> None:
+        """Delete a telemetry quota.
+
+        Delete a telemetry quota. The quota stops being enforced. Requires the
+        ``telemetry_quota_write`` permission.
+
+        :param quota_id: The unique identifier (UUID) of the telemetry quota.
+        :type quota_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["quota_id"] = quota_id
+
+        return self._delete_telemetry_quota_endpoint.call_with_http_info(**kwargs)
+
     def get_governance_config(
         self,
     ) -> GovernanceConfigResponse:
@@ -440,6 +596,24 @@ class GovernanceConsoleApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_governance_notification_settings_endpoint.call_with_http_info(**kwargs)
+
+    def get_telemetry_quota(
+        self,
+        quota_id: UUID,
+    ) -> TelemetryQuotaResponse:
+        """Get a telemetry quota.
+
+        Retrieve a single telemetry quota by its unique identifier, with its current enforcement
+        status. Requires the ``telemetry_quota_read`` permission.
+
+        :param quota_id: The unique identifier (UUID) of the telemetry quota.
+        :type quota_id: UUID
+        :rtype: TelemetryQuotaResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["quota_id"] = quota_id
+
+        return self._get_telemetry_quota_endpoint.call_with_http_info(**kwargs)
 
     def list_governance_control_detections(
         self,
@@ -530,6 +704,19 @@ class GovernanceConsoleApi:
             kwargs["filter_product"] = filter_product
 
         return self._list_governance_insights_endpoint.call_with_http_info(**kwargs)
+
+    def list_telemetry_quotas(
+        self,
+    ) -> TelemetryQuotasResponse:
+        """List telemetry quotas.
+
+        Retrieve all telemetry quotas configured for the organization, with the current
+        enforcement status of each quota. Requires the ``telemetry_quota_read`` permission.
+
+        :rtype: TelemetryQuotasResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_telemetry_quotas_endpoint.call_with_http_info(**kwargs)
 
     def mitigate_governance_detections(
         self,
@@ -634,3 +821,32 @@ class GovernanceConsoleApi:
         kwargs["body"] = body
 
         return self._update_governance_notification_settings_endpoint.call_with_http_info(**kwargs)
+
+    def update_telemetry_quota(
+        self,
+        quota_id: UUID,
+        body: TelemetryQuotaUpdateRequest,
+    ) -> TelemetryQuotaResponse:
+        """Update a telemetry quota.
+
+        Update a telemetry quota. Only the attributes present in the request are changed. The
+        ``origin`` and ``granularity`` of a quota can't be changed; requests that include them are
+        rejected. Send ``0`` for both ``sampling_rate`` and ``sampling_threshold`` to turn off sampling, or
+        ``0`` for ``dropping_threshold`` to turn off dropping. ``notification_thresholds`` replaces the
+        whole list.
+
+        Requires the ``telemetry_quota_write`` permission. Adding sampling or dropping to a quota, or
+        re-enabling a quota that samples or drops events, also requires the ``telemetry_quotas_enforce``
+        permission.
+
+        :param quota_id: The unique identifier (UUID) of the telemetry quota.
+        :type quota_id: UUID
+        :type body: TelemetryQuotaUpdateRequest
+        :rtype: TelemetryQuotaResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["quota_id"] = quota_id
+
+        kwargs["body"] = body
+
+        return self._update_telemetry_quota_endpoint.call_with_http_info(**kwargs)

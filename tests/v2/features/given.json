@@ -2379,5 +2379,17 @@
     ],
     "step": "there is a valid \"issue_team_owner\" in the system",
     "tag": "Error Tracking"
+  },
+  {
+    "key": "telemetry_quota",
+    "operationId": "CreateTelemetryQuota",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"telemetry_quota\", \"attributes\": {\"origin\": \"spans\", \"name\": \"{{ unique }}\", \"limit\": 1000000000000, \"granularity\": \"monthly\", \"enabled\": false, \"notification_thresholds\": []}}}"
+      }
+    ],
+    "step": "there is a valid \"telemetry_quota\" in the system",
+    "tag": "Governance Console"
   }
 ]

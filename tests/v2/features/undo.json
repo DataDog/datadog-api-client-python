@@ -3646,6 +3646,19 @@
       "type": "unsafe"
     }
   },
+  "CreateTelemetryQuota": {
+    "tag": "Governance Console",
+    "undo": {
+      "operationId": "DeleteTelemetryQuota",
+      "parameters": [
+        {
+          "name": "quota_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateTemporalCloudOpenMetricsIntegrationAccount": {
     "tag": "Temporal Cloud OpenMetrics Integration",
     "undo": {
@@ -5336,6 +5349,12 @@
   },
   "DeleteTeamsOwnershipMapping": {
     "tag": "RUM Teams Ownership",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteTelemetryQuota": {
+    "tag": "Governance Console",
     "undo": {
       "type": "idempotent"
     }
@@ -8002,6 +8021,12 @@
       "type": "safe"
     }
   },
+  "GetTelemetryQuota": {
+    "tag": "Governance Console",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetTemporalCloudOpenMetricsIntegrationAccount": {
     "tag": "Temporal Cloud OpenMetrics Integration",
     "undo": {
@@ -10389,6 +10414,12 @@
   },
   "ListTeamsOwnershipRules": {
     "tag": "RUM Teams Ownership",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListTelemetryQuotas": {
+    "tag": "Governance Console",
     "undo": {
       "type": "safe"
     }
@@ -13037,6 +13068,12 @@
   },
   "UpdateTeamPermissionSetting": {
     "tag": "Teams",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateTelemetryQuota": {
+    "tag": "Governance Console",
     "undo": {
       "type": "idempotent"
     }

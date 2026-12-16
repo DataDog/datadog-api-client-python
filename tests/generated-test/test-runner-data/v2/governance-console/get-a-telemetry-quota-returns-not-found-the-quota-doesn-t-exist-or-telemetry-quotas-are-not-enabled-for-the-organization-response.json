@@ -1,0 +1,35 @@
+{
+  "api": "GovernanceConsole",
+  "expected_status": 404,
+  "feature": "Governance Console",
+  "id": "v2/Governance Console/Get a telemetry quota returns \"Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization\" response",
+  "operation_id": "GetTelemetryQuota",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "quota_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "00000000-0000-0000-0000-000000000000"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/governance/telemetry_quotas/{quota_id}"
+  },
+  "scenario": "Get a telemetry quota returns \"Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -14941,6 +14941,21 @@ from datadog_api_client.v2.model.teams_response import TeamsResponse
 from datadog_api_client.v2.model.teams_response_links import TeamsResponseLinks
 from datadog_api_client.v2.model.teams_response_meta import TeamsResponseMeta
 from datadog_api_client.v2.model.teams_response_meta_pagination import TeamsResponseMetaPagination
+from datadog_api_client.v2.model.telemetry_quota_attributes import TelemetryQuotaAttributes
+from datadog_api_client.v2.model.telemetry_quota_create_attributes import TelemetryQuotaCreateAttributes
+from datadog_api_client.v2.model.telemetry_quota_create_data import TelemetryQuotaCreateData
+from datadog_api_client.v2.model.telemetry_quota_create_request import TelemetryQuotaCreateRequest
+from datadog_api_client.v2.model.telemetry_quota_data import TelemetryQuotaData
+from datadog_api_client.v2.model.telemetry_quota_granularity import TelemetryQuotaGranularity
+from datadog_api_client.v2.model.telemetry_quota_notification_threshold import TelemetryQuotaNotificationThreshold
+from datadog_api_client.v2.model.telemetry_quota_origin import TelemetryQuotaOrigin
+from datadog_api_client.v2.model.telemetry_quota_response import TelemetryQuotaResponse
+from datadog_api_client.v2.model.telemetry_quota_status import TelemetryQuotaStatus
+from datadog_api_client.v2.model.telemetry_quota_type import TelemetryQuotaType
+from datadog_api_client.v2.model.telemetry_quota_update_attributes import TelemetryQuotaUpdateAttributes
+from datadog_api_client.v2.model.telemetry_quota_update_data import TelemetryQuotaUpdateData
+from datadog_api_client.v2.model.telemetry_quota_update_request import TelemetryQuotaUpdateRequest
+from datadog_api_client.v2.model.telemetry_quotas_response import TelemetryQuotasResponse
 from datadog_api_client.v2.model.temporal_cloud_open_metrics_integration_account_authentication_request import (
     TemporalCloudOpenMetricsIntegrationAccountAuthenticationRequest,
 )
@@ -25662,6 +25677,21 @@ __all__ = [
     "TeamsResponseLinks",
     "TeamsResponseMeta",
     "TeamsResponseMetaPagination",
+    "TelemetryQuotaAttributes",
+    "TelemetryQuotaCreateAttributes",
+    "TelemetryQuotaCreateData",
+    "TelemetryQuotaCreateRequest",
+    "TelemetryQuotaData",
+    "TelemetryQuotaGranularity",
+    "TelemetryQuotaNotificationThreshold",
+    "TelemetryQuotaOrigin",
+    "TelemetryQuotaResponse",
+    "TelemetryQuotaStatus",
+    "TelemetryQuotaType",
+    "TelemetryQuotaUpdateAttributes",
+    "TelemetryQuotaUpdateData",
+    "TelemetryQuotaUpdateRequest",
+    "TelemetryQuotasResponse",
     "TemporalCloudOpenMetricsIntegrationAccountAuthenticationRequest",
     "TemporalCloudOpenMetricsIntegrationAccountAuthenticationResponse",
     "TemporalCloudOpenMetricsIntegrationAccountAuthenticationUpdate",

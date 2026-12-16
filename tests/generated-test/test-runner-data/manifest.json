@@ -7442,6 +7442,83 @@
       "version": "v2"
     },
     {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/list-telemetry-quotas-returns-ok-response.json",
+      "scenario": "List telemetry quotas returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/create-a-telemetry-quota-returns-bad-request-response.json",
+      "scenario": "Create a telemetry quota returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/create-a-telemetry-quota-returns-conflict-response.json",
+      "scenario": "Create a telemetry quota returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/create-a-telemetry-quota-returns-created-response.json",
+      "scenario": "Create a telemetry quota returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/get-a-telemetry-quota-returns-not-found-the-quota-doesn-t-exist-or-telemetry-quotas-are-not-enabled-for-the-organization-response.json",
+      "scenario": "Get a telemetry quota returns \"Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/get-a-telemetry-quota-returns-ok-response.json",
+      "scenario": "Get a telemetry quota returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/update-a-telemetry-quota-returns-bad-request-response.json",
+      "scenario": "Update a telemetry quota returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/update-a-telemetry-quota-returns-not-found-the-quota-doesn-t-exist-or-telemetry-quotas-are-not-enabled-for-the-organization-response.json",
+      "scenario": "Update a telemetry quota returns \"Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/update-a-telemetry-quota-returns-ok-response.json",
+      "scenario": "Update a telemetry quota returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/delete-a-telemetry-quota-returns-no-content-response.json",
+      "scenario": "Delete a telemetry quota returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Governance Console",
+      "feature_file": "../../v2/features/governance_console.feature",
+      "file": "v2/governance-console/delete-a-telemetry-quota-returns-not-found-the-quota-doesn-t-exist-or-telemetry-quotas-are-not-enabled-for-the-organization-response.json",
+      "scenario": "Delete a telemetry quota returns \"Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization\" response",
+      "version": "v2"
+    },
+    {
       "feature": "GPU Benchmarks",
       "feature_file": "../../v2/features/gpu_benchmarks.feature",
       "file": "v2/gpu-benchmarks/delete-a-gpu-benchmark-dataset-returns-no-content-response.json",
