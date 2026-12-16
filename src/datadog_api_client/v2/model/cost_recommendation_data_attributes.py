@@ -24,6 +24,7 @@ if TYPE_CHECKING:
         CostRecommendationDataAttributesPotentialDailySavings,
     )
     from datadog_api_client.v2.model.cost_recommendation_tag import CostRecommendationTag
+    from datadog_api_client.v2.model.cost_recommendation_work_item import CostRecommendationWorkItem
 
 
 class CostRecommendationDataAttributes(ModelNormal):
@@ -38,6 +39,7 @@ class CostRecommendationDataAttributes(ModelNormal):
             CostRecommendationDataAttributesPotentialDailySavings,
         )
         from datadog_api_client.v2.model.cost_recommendation_tag import CostRecommendationTag
+        from datadog_api_client.v2.model.cost_recommendation_work_item import CostRecommendationWorkItem
 
         return {
             "cloud_provider": (str,),
@@ -56,6 +58,7 @@ class CostRecommendationDataAttributes(ModelNormal):
             "tag": (CostRecommendationTag,),
             "tags": ([str],),
             "timestamp": (datetime,),
+            "work_item": (CostRecommendationWorkItem,),
         }
 
     attribute_map = {
@@ -75,6 +78,7 @@ class CostRecommendationDataAttributes(ModelNormal):
         "tag": "tag",
         "tags": "tags",
         "timestamp": "timestamp",
+        "work_item": "work_item",
     }
 
     def __init__(
@@ -95,6 +99,7 @@ class CostRecommendationDataAttributes(ModelNormal):
         tag: Union[CostRecommendationTag, UnsetType] = unset,
         tags: Union[List[str], UnsetType] = unset,
         timestamp: Union[datetime, UnsetType] = unset,
+        work_item: Union[CostRecommendationWorkItem, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -163,6 +168,10 @@ class CostRecommendationDataAttributes(ModelNormal):
         :param timestamp: Time of the generation this row comes from. Recommendations are generated once a day, so a
             request over several days returns one row per recommendation per generation.
         :type timestamp: datetime, optional
+
+        :param work_item: The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
+            has no work item. Use its ``key`` with the Case Management API to read or update the work item.
+        :type work_item: CostRecommendationWorkItem, optional
         """
         if cloud_provider is not unset:
             kwargs["cloud_provider"] = cloud_provider
@@ -196,4 +205,6 @@ class CostRecommendationDataAttributes(ModelNormal):
             kwargs["tags"] = tags
         if timestamp is not unset:
             kwargs["timestamp"] = timestamp
+        if work_item is not unset:
+            kwargs["work_item"] = work_item
         super().__init__(kwargs)
