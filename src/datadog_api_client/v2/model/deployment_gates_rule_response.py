@@ -15,6 +15,7 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.deployment_gate_rule_failure_evidence import DeploymentGateRuleFailureEvidence
+    from datadog_api_client.v2.model.deployment_gates_rule_recommendation import DeploymentGatesRuleRecommendation
     from datadog_api_client.v2.model.deployment_gates_evaluation_result_response_attributes_gate_status import (
         DeploymentGatesEvaluationResultResponseAttributesGateStatus,
     )
@@ -24,6 +25,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.deployment_gate_rule_failure_evidence import DeploymentGateRuleFailureEvidence
+        from datadog_api_client.v2.model.deployment_gates_rule_recommendation import DeploymentGatesRuleRecommendation
         from datadog_api_client.v2.model.deployment_gates_evaluation_result_response_attributes_gate_status import (
             DeploymentGatesEvaluationResultResponseAttributesGateStatus,
         )
@@ -33,6 +35,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
             "evidence": ([DeploymentGateRuleFailureEvidence],),
             "name": (str,),
             "reason": (str,),
+            "recommendation": (DeploymentGatesRuleRecommendation,),
             "relevant_signals": ([str],),
             "status": (DeploymentGatesEvaluationResultResponseAttributesGateStatus,),
         }
@@ -42,6 +45,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
         "evidence": "evidence",
         "name": "name",
         "reason": "reason",
+        "recommendation": "recommendation",
         "relevant_signals": "relevant_signals",
         "status": "status",
     }
@@ -52,6 +56,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
         evidence: Union[List[DeploymentGateRuleFailureEvidence], UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
         reason: Union[str, UnsetType] = unset,
+        recommendation: Union[DeploymentGatesRuleRecommendation, UnsetType] = unset,
         relevant_signals: Union[List[str], UnsetType] = unset,
         status: Union[DeploymentGatesEvaluationResultResponseAttributesGateStatus, UnsetType] = unset,
         **kwargs,
@@ -71,6 +76,12 @@ class DeploymentGatesRuleResponse(ModelNormal):
         :param reason: The reason for the rule result, if applicable.
         :type reason: str, optional
 
+        :param recommendation: The follow-up action suggested for a failed Bits Deployment Analysis rule.
+            Only set when a Bits Deployment Analysis rule fails, including in dry-run mode.
+            Recommendations from dry-run rules or gates are informational; check both
+            the rule-level and gate-level ``dry_run`` flags before acting on the action.
+        :type recommendation: DeploymentGatesRuleRecommendation, optional
+
         :param relevant_signals: Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
         :type relevant_signals: [str], optional
 
@@ -89,6 +100,8 @@ class DeploymentGatesRuleResponse(ModelNormal):
             kwargs["name"] = name
         if reason is not unset:
             kwargs["reason"] = reason
+        if recommendation is not unset:
+            kwargs["recommendation"] = recommendation
         if relevant_signals is not unset:
             kwargs["relevant_signals"] = relevant_signals
         if status is not unset:

@@ -3774,6 +3774,10 @@ from datadog_api_client.v2.model.deployment_gates_list_response_meta_page import
 from datadog_api_client.v2.model.deployment_gates_monitor_rule import DeploymentGatesMonitorRule
 from datadog_api_client.v2.model.deployment_gates_monitor_rule_options import DeploymentGatesMonitorRuleOptions
 from datadog_api_client.v2.model.deployment_gates_monitor_rule_type import DeploymentGatesMonitorRuleType
+from datadog_api_client.v2.model.deployment_gates_rule_recommendation import DeploymentGatesRuleRecommendation
+from datadog_api_client.v2.model.deployment_gates_rule_recommendation_action import (
+    DeploymentGatesRuleRecommendationAction,
+)
 from datadog_api_client.v2.model.deployment_gates_rule_response import DeploymentGatesRuleResponse
 from datadog_api_client.v2.model.deployment_metadata import DeploymentMetadata
 from datadog_api_client.v2.model.deployment_relationship import DeploymentRelationship
@@ -18450,6 +18454,8 @@ __all__ = [
     "DeploymentGatesMonitorRule",
     "DeploymentGatesMonitorRuleOptions",
     "DeploymentGatesMonitorRuleType",
+    "DeploymentGatesRuleRecommendation",
+    "DeploymentGatesRuleRecommendationAction",
     "DeploymentGatesRuleResponse",
     "DeploymentMetadata",
     "DeploymentRelationship",
