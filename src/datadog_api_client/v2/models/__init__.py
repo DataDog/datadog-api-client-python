@@ -12528,6 +12528,20 @@ from datadog_api_client.v2.model.security_agent_situational_knowledge_update_dat
 from datadog_api_client.v2.model.security_agent_situational_knowledge_update_request import (
     SecurityAgentSituationalKnowledgeUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_skill_attributes import SecurityAgentSkillAttributes
+from datadog_api_client.v2.model.security_agent_skill_create_attributes import SecurityAgentSkillCreateAttributes
+from datadog_api_client.v2.model.security_agent_skill_create_data import SecurityAgentSkillCreateData
+from datadog_api_client.v2.model.security_agent_skill_create_request import SecurityAgentSkillCreateRequest
+from datadog_api_client.v2.model.security_agent_skill_data import SecurityAgentSkillData
+from datadog_api_client.v2.model.security_agent_skill_list_meta import SecurityAgentSkillListMeta
+from datadog_api_client.v2.model.security_agent_skill_list_page import SecurityAgentSkillListPage
+from datadog_api_client.v2.model.security_agent_skill_list_response import SecurityAgentSkillListResponse
+from datadog_api_client.v2.model.security_agent_skill_response import SecurityAgentSkillResponse
+from datadog_api_client.v2.model.security_agent_skill_status import SecurityAgentSkillStatus
+from datadog_api_client.v2.model.security_agent_skill_type import SecurityAgentSkillType
+from datadog_api_client.v2.model.security_agent_skill_update_attributes import SecurityAgentSkillUpdateAttributes
+from datadog_api_client.v2.model.security_agent_skill_update_data import SecurityAgentSkillUpdateData
+from datadog_api_client.v2.model.security_agent_skill_update_request import SecurityAgentSkillUpdateRequest
 from datadog_api_client.v2.model.security_automation_rules_links import SecurityAutomationRulesLinks
 from datadog_api_client.v2.model.security_automation_rules_meta import SecurityAutomationRulesMeta
 from datadog_api_client.v2.model.security_automation_rules_page_info import SecurityAutomationRulesPageInfo
@@ -24247,6 +24261,20 @@ __all__ = [
     "SecurityAgentSituationalKnowledgeUpdateAttributes",
     "SecurityAgentSituationalKnowledgeUpdateData",
     "SecurityAgentSituationalKnowledgeUpdateRequest",
+    "SecurityAgentSkillAttributes",
+    "SecurityAgentSkillCreateAttributes",
+    "SecurityAgentSkillCreateData",
+    "SecurityAgentSkillCreateRequest",
+    "SecurityAgentSkillData",
+    "SecurityAgentSkillListMeta",
+    "SecurityAgentSkillListPage",
+    "SecurityAgentSkillListResponse",
+    "SecurityAgentSkillResponse",
+    "SecurityAgentSkillStatus",
+    "SecurityAgentSkillType",
+    "SecurityAgentSkillUpdateAttributes",
+    "SecurityAgentSkillUpdateData",
+    "SecurityAgentSkillUpdateRequest",
     "SecurityAutomationRulesLinks",
     "SecurityAutomationRulesMeta",
     "SecurityAutomationRulesPageInfo",
