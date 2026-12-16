@@ -16,7 +16,7 @@ class RetentionFilterAllType(ModelSimple):
     """
     The type of retention filter.
 
-    :param value: If omitted defaults to "spans-sampling-processor". Must be one of ["spans-sampling-processor", "spans-errors-sampling-processor", "spans-appsec-sampling-processor"].
+    :param value: If omitted defaults to "spans-sampling-processor". Must be one of ["spans-sampling-processor", "spans-errors-sampling-processor", "spans-appsec-sampling-processor", "spans-aiguard-sampling-processor"].
     :type value: str
     """
 
@@ -24,10 +24,12 @@ class RetentionFilterAllType(ModelSimple):
         "spans-sampling-processor",
         "spans-errors-sampling-processor",
         "spans-appsec-sampling-processor",
+        "spans-aiguard-sampling-processor",
     }
     SPANS_SAMPLING_PROCESSOR: ClassVar["RetentionFilterAllType"]
     SPANS_ERRORS_SAMPLING_PROCESSOR: ClassVar["RetentionFilterAllType"]
     SPANS_APPSEC_SAMPLING_PROCESSOR: ClassVar["RetentionFilterAllType"]
+    SPANS_AIGUARD_SAMPLING_PROCESSOR: ClassVar["RetentionFilterAllType"]
 
     @cached_property
     def openapi_types(_):
@@ -39,3 +41,4 @@ class RetentionFilterAllType(ModelSimple):
 RetentionFilterAllType.SPANS_SAMPLING_PROCESSOR = RetentionFilterAllType("spans-sampling-processor")
 RetentionFilterAllType.SPANS_ERRORS_SAMPLING_PROCESSOR = RetentionFilterAllType("spans-errors-sampling-processor")
 RetentionFilterAllType.SPANS_APPSEC_SAMPLING_PROCESSOR = RetentionFilterAllType("spans-appsec-sampling-processor")
+RetentionFilterAllType.SPANS_AIGUARD_SAMPLING_PROCESSOR = RetentionFilterAllType("spans-aiguard-sampling-processor")
