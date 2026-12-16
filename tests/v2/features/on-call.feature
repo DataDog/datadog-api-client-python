@@ -773,3 +773,188 @@ Feature: On-Call
     Then the response status is 200 OK
     And the response "included" has length 1
     And the response "data.attributes.delay_minutes" is equal to 1
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Create an On-Call configuration policy returns "Bad Request" response
+    Given operation "CreateOnCallConfigurationPolicy" enabled
+    And new "CreateOnCallConfigurationPolicy" request
+    And body with value {"data": {"attributes": {"enabled": true, "enforced": true, "policy_type": "notification_profile", "scope": {"channel": "push", "max_delay_minutes": 5, "urgency": "high"}}, "relationships": {"teams": {"data": [{"id": "00000000-da3a-0000-0000-000000000000", "type": "teams"}]}}, "type": "configuration_policies"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Create an On-Call configuration policy returns "Created" response
+    Given operation "CreateOnCallConfigurationPolicy" enabled
+    And new "CreateOnCallConfigurationPolicy" request
+    And body with value {"data": {"attributes": {"enabled": true, "enforced": true, "policy_type": "notification_profile", "scope": {"channel": "push", "max_delay_minutes": 5, "urgency": "high"}}, "relationships": {"teams": {"data": [{"id": "00000000-da3a-0000-0000-000000000000", "type": "teams"}]}}, "type": "configuration_policies"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Delete an On-Call configuration policy returns "Bad Request" response
+    Given operation "DeleteOnCallConfigurationPolicy" enabled
+    And new "DeleteOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Delete an On-Call configuration policy returns "No Content" response
+    Given operation "DeleteOnCallConfigurationPolicy" enabled
+    And new "DeleteOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Delete an On-Call configuration policy returns "Not Found" response
+    Given operation "DeleteOnCallConfigurationPolicy" enabled
+    And new "DeleteOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Get an On-Call configuration policy returns "Bad Request" response
+    Given operation "GetOnCallConfigurationPolicy" enabled
+    And new "GetOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Get an On-Call configuration policy returns "Not Found" response
+    Given operation "GetOnCallConfigurationPolicy" enabled
+    And new "GetOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Get an On-Call configuration policy returns "OK" response
+    Given operation "GetOnCallConfigurationPolicy" enabled
+    And new "GetOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List On-Call configuration policies for a user returns "Bad Request" response
+    Given operation "ListOnCallUserConfigurationPolicies" enabled
+    And new "ListOnCallUserConfigurationPolicies" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List On-Call configuration policies for a user returns "OK" response
+    Given operation "ListOnCallUserConfigurationPolicies" enabled
+    And new "ListOnCallUserConfigurationPolicies" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List On-Call configuration policies returns "Bad Request" response
+    Given operation "ListOnCallConfigurationPolicies" enabled
+    And new "ListOnCallConfigurationPolicies" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List On-Call configuration policies returns "OK" response
+    Given operation "ListOnCallConfigurationPolicies" enabled
+    And new "ListOnCallConfigurationPolicies" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List configuration policies a user violates returns "Bad Request" response
+    Given operation "ListOnCallUserConfigurationPolicyViolations" enabled
+    And new "ListOnCallUserConfigurationPolicyViolations" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List configuration policies a user violates returns "OK" response
+    Given operation "ListOnCallUserConfigurationPolicyViolations" enabled
+    And new "ListOnCallUserConfigurationPolicyViolations" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List violations of an On-Call configuration policy returns "Bad Request" response
+    Given operation "ListOnCallConfigurationPolicyViolations" enabled
+    And new "ListOnCallConfigurationPolicyViolations" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List violations of an On-Call configuration policy returns "Not Found" response
+    Given operation "ListOnCallConfigurationPolicyViolations" enabled
+    And new "ListOnCallConfigurationPolicyViolations" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: List violations of an On-Call configuration policy returns "OK" response
+    Given operation "ListOnCallConfigurationPolicyViolations" enabled
+    And new "ListOnCallConfigurationPolicyViolations" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Update an On-Call configuration policy returns "Bad Request" response
+    Given operation "UpdateOnCallConfigurationPolicy" enabled
+    And new "UpdateOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true, "enforced": true, "policy_type": "notification_profile", "scope": {"channel": "push", "max_delay_minutes": 5, "urgency": "high"}}, "id": "3f2c9c3e-5f5b-4c8f-9a5e-2f0e7b0d1a11", "relationships": {"teams": {"data": [{"id": "00000000-da3a-0000-0000-000000000000", "type": "teams"}]}}, "type": "configuration_policies"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Update an On-Call configuration policy returns "Not Found" response
+    Given operation "UpdateOnCallConfigurationPolicy" enabled
+    And new "UpdateOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true, "enforced": true, "policy_type": "notification_profile", "scope": {"channel": "push", "max_delay_minutes": 5, "urgency": "high"}}, "id": "3f2c9c3e-5f5b-4c8f-9a5e-2f0e7b0d1a11", "relationships": {"teams": {"data": [{"id": "00000000-da3a-0000-0000-000000000000", "type": "teams"}]}}, "type": "configuration_policies"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Update an On-Call configuration policy returns "OK" response
+    Given operation "UpdateOnCallConfigurationPolicy" enabled
+    And new "UpdateOnCallConfigurationPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true, "enforced": true, "policy_type": "notification_profile", "scope": {"channel": "push", "max_delay_minutes": 5, "urgency": "high"}}, "id": "3f2c9c3e-5f5b-4c8f-9a5e-2f0e7b0d1a11", "relationships": {"teams": {"data": [{"id": "00000000-da3a-0000-0000-000000000000", "type": "teams"}]}}, "type": "configuration_policies"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Validate a notification rule change returns "Bad Request" response
+    Given operation "ValidateOnCallConfigurationPolicies" enabled
+    And new "ValidateOnCallConfigurationPolicies" request
+    And body with value {"data": {"attributes": {"notification_rule": {"category": "high_urgency", "channel_type": "email", "delay_minutes": 15}, "notification_rule_id": "1562fab3-a8c2-49e2-8f3a-28dcda2405e2", "policy_type": "notification_profile"}, "type": "configuration_policy_validations"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Validate a notification rule change returns "Not Found" response
+    Given operation "ValidateOnCallConfigurationPolicies" enabled
+    And new "ValidateOnCallConfigurationPolicies" request
+    And body with value {"data": {"attributes": {"notification_rule": {"category": "high_urgency", "channel_type": "email", "delay_minutes": 15}, "notification_rule_id": "1562fab3-a8c2-49e2-8f3a-28dcda2405e2", "policy_type": "notification_profile"}, "type": "configuration_policy_validations"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/on-call
+  Scenario: Validate a notification rule change returns "OK" response
+    Given operation "ValidateOnCallConfigurationPolicies" enabled
+    And new "ValidateOnCallConfigurationPolicies" request
+    And body with value {"data": {"attributes": {"notification_rule": {"category": "high_urgency", "channel_type": "email", "delay_minutes": 15}, "notification_rule_id": "1562fab3-a8c2-49e2-8f3a-28dcda2405e2", "policy_type": "notification_profile"}, "type": "configuration_policy_validations"}}
+    When the request is sent
+    Then the response status is 200 OK
