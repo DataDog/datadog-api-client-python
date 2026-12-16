@@ -166710,6 +166710,374 @@ components:
           description: Pagination type. One of `offset_limit` or `number_size`.
           type: string
       type: object
+    TelemetryQuotaAttributes:
+      description: The attributes of a telemetry quota.
+      properties:
+        created_at:
+          description: The time the quota was created.
+          example: "2026-11-02T09:30:00Z"
+          format: date-time
+          type: string
+        created_by:
+          description: The UUID of the user who created the quota.
+          example: "11111111-2222-3333-4444-555555555555"
+          format: uuid
+          type: string
+        dropping_threshold:
+          description: |-
+            The percentage of the limit above which all events are dropped. Omitted when dropping is
+            turned off.
+          example: 100
+          format: int32
+          maximum: 150
+          minimum: 1
+          type: integer
+        enabled:
+          description: Whether the quota is enforced.
+          example: true
+          type: boolean
+        granularity:
+          $ref: "#/components/schemas/TelemetryQuotaGranularity"
+        limit:
+          description: The maximum number of events allowed in each quota window.
+          example: 1000000000
+          format: int64
+          type: integer
+        name:
+          description: The name of the quota.
+          example: "Daily logs quota"
+          type: string
+        notification_thresholds:
+          $ref: "#/components/schemas/TelemetryQuotaNotificationThresholds"
+        origin:
+          $ref: "#/components/schemas/TelemetryQuotaOrigin"
+        sampling_rate:
+          description: |-
+            The percentage of events kept while the quota is sampling. Omitted when sampling is
+            turned off.
+          example: 10
+          format: int32
+          maximum: 99
+          minimum: 1
+          type: integer
+        sampling_threshold:
+          description: |-
+            The percentage of the limit above which events are sampled. Omitted when sampling is
+            turned off.
+          example: 80
+          format: int32
+          maximum: 149
+          minimum: 1
+          type: integer
+        status:
+          $ref: "#/components/schemas/TelemetryQuotaStatus"
+        updated_at:
+          description: The time the quota was last updated.
+          example: "2026-11-20T16:45:00Z"
+          format: date-time
+          type: string
+      required:
+        - origin
+        - name
+        - limit
+        - granularity
+        - enabled
+        - notification_thresholds
+        - created_at
+        - updated_at
+      type: object
+    TelemetryQuotaCreateAttributes:
+      description: |-
+        The attributes of a new telemetry quota. To sample events, set both `sampling_rate` and
+        `sampling_threshold`; sampling isn't supported for `metrics` quotas.
+      properties:
+        dropping_threshold:
+          description: |-
+            The percentage of the limit above which all events are dropped, from 1 to 150. Must be
+            greater than `sampling_threshold` when both are set.
+          example: 100
+          format: int32
+          maximum: 150
+          minimum: 1
+          type: integer
+        enabled:
+          default: true
+          description: Whether the quota is enforced. Defaults to `true`.
+          example: true
+          type: boolean
+        granularity:
+          $ref: "#/components/schemas/TelemetryQuotaGranularity"
+        limit:
+          description: The maximum number of events allowed in each quota window, from 1 to 1,000,000,000,000.
+          example: 1000000000
+          format: int64
+          maximum: 1000000000000
+          minimum: 1
+          type: integer
+        name:
+          description: The name of the quota. At most 200 characters.
+          example: "Daily logs quota"
+          maxLength: 200
+          minLength: 1
+          type: string
+        notification_thresholds:
+          $ref: "#/components/schemas/TelemetryQuotaNotificationThresholds"
+        origin:
+          $ref: "#/components/schemas/TelemetryQuotaOrigin"
+        sampling_rate:
+          description: |-
+            The percentage of events to keep while the quota is sampling, from 1 to 99. Requires
+            `sampling_threshold`. Not supported for `metrics` quotas.
+          example: 10
+          format: int32
+          maximum: 99
+          minimum: 1
+          type: integer
+        sampling_threshold:
+          description: |-
+            The percentage of the limit above which events are sampled, from 1 to 149. Requires
+            `sampling_rate`. Not supported for `metrics` quotas.
+          example: 80
+          format: int32
+          maximum: 149
+          minimum: 1
+          type: integer
+      required:
+        - origin
+        - name
+        - limit
+        - granularity
+      type: object
+    TelemetryQuotaCreateData:
+      description: The data of a telemetry quota creation request.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/TelemetryQuotaCreateAttributes"
+        type:
+          $ref: "#/components/schemas/TelemetryQuotaType"
+      required:
+        - type
+        - attributes
+      type: object
+    TelemetryQuotaCreateRequest:
+      description: A request to create a telemetry quota.
+      properties:
+        data:
+          $ref: "#/components/schemas/TelemetryQuotaCreateData"
+      required:
+        - data
+      type: object
+    TelemetryQuotaData:
+      description: A telemetry quota resource.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/TelemetryQuotaAttributes"
+        id:
+          description: The unique identifier of the telemetry quota.
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          format: uuid
+          type: string
+        type:
+          $ref: "#/components/schemas/TelemetryQuotaType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    TelemetryQuotaDataArray:
+      description: An array of telemetry quota resources.
+      items:
+        $ref: "#/components/schemas/TelemetryQuotaData"
+      type: array
+    TelemetryQuotaGranularity:
+      description: |-
+        The length of the quota window: `daily` or `monthly`. Set when the quota is created; it
+        can't be changed.
+      enum:
+        - daily
+        - monthly
+      example: "daily"
+      type: string
+      x-enum-varnames:
+        - DAILY
+        - MONTHLY
+    TelemetryQuotaNotificationTargets:
+      description: |-
+        The notification targets, such as `@user@example.com` or `@slack-channel`. Between 1 and 10
+        targets, each at most 200 characters.
+      example:
+        - "@user@example.com"
+      items:
+        description: A notification target.
+        maxLength: 200
+        type: string
+      maxItems: 10
+      minItems: 1
+      type: array
+    TelemetryQuotaNotificationThreshold:
+      description: A usage percentage at which notifications are sent, and the targets that receive them.
+      properties:
+        targets:
+          $ref: "#/components/schemas/TelemetryQuotaNotificationTargets"
+        threshold:
+          description: |-
+            The percentage of the quota limit at which notifications are sent, from 0 to 150. Each
+            threshold of a quota must be unique.
+          example: 90
+          format: int32
+          maximum: 150
+          minimum: 0
+          type: integer
+      required:
+        - threshold
+        - targets
+      type: object
+    TelemetryQuotaNotificationThresholds:
+      description: The notification thresholds of the quota. At most 10.
+      items:
+        $ref: "#/components/schemas/TelemetryQuotaNotificationThreshold"
+      maxItems: 10
+      type: array
+    TelemetryQuotaOrigin:
+      description: The telemetry source the quota applies to. Set when the quota is created; it can't be changed.
+      enum:
+        - logs
+        - spans
+        - metrics
+      example: "logs"
+      type: string
+      x-enum-varnames:
+        - LOGS
+        - SPANS
+        - METRICS
+    TelemetryQuotaResponse:
+      description: A single telemetry quota.
+      properties:
+        data:
+          $ref: "#/components/schemas/TelemetryQuotaData"
+      required:
+        - data
+      type: object
+    TelemetryQuotaStatus:
+      description: |-
+        The current enforcement status of the quota.
+        - `ok`: no notification threshold has been crossed.
+        - `notified`: a notification threshold has been crossed, but events aren't being limited.
+        - `quota_met`: usage has reached the limit, but no sampling or dropping applies yet.
+        - `sampling`: the quota is sampling events.
+        - `dropping`: the quota is dropping events.
+        - `disabled`: the quota isn't enabled.
+      enum:
+        - ok
+        - notified
+        - quota_met
+        - sampling
+        - dropping
+        - disabled
+      example: "ok"
+      type: string
+      x-enum-varnames:
+        - OK
+        - NOTIFIED
+        - QUOTA_MET
+        - SAMPLING
+        - DROPPING
+        - DISABLED
+    TelemetryQuotaType:
+      default: telemetry_quota
+      description: JSON:API resource type for a telemetry quota.
+      enum:
+        - telemetry_quota
+      example: "telemetry_quota"
+      type: string
+      x-enum-varnames:
+        - TELEMETRY_QUOTA
+    TelemetryQuotaUpdateAttributes:
+      description: |-
+        The attributes of a telemetry quota to update. Omitted attributes keep their current values.
+        `origin` and `granularity` can't be changed.
+      properties:
+        dropping_threshold:
+          description: |-
+            The percentage of the limit above which all events are dropped, from 1 to 150. Must be
+            greater than `sampling_threshold` when both are set. Send `0` to turn off dropping.
+          example: 100
+          format: int32
+          maximum: 150
+          minimum: 0
+          type: integer
+        enabled:
+          description: Whether the quota is enforced.
+          example: true
+          type: boolean
+        limit:
+          description: The maximum number of events allowed in each quota window, from 1 to 1,000,000,000,000.
+          example: 2000000000
+          format: int64
+          maximum: 1000000000000
+          minimum: 1
+          type: integer
+        name:
+          description: The name of the quota. At most 200 characters.
+          example: "Daily logs quota (production)"
+          maxLength: 200
+          minLength: 1
+          type: string
+        notification_thresholds:
+          $ref: "#/components/schemas/TelemetryQuotaNotificationThresholds"
+        sampling_rate:
+          description: |-
+            The percentage of events to keep while the quota is sampling, from 1 to 99. Send `0`
+            with `sampling_threshold` set to `0` to turn off sampling. Not supported for `metrics`
+            quotas.
+          example: 10
+          format: int32
+          maximum: 99
+          minimum: 0
+          type: integer
+        sampling_threshold:
+          description: |-
+            The percentage of the limit above which events are sampled, from 1 to 149. Send `0` with
+            `sampling_rate` set to `0` to turn off sampling. Not supported for `metrics` quotas.
+          example: 80
+          format: int32
+          maximum: 149
+          minimum: 0
+          type: integer
+      type: object
+    TelemetryQuotaUpdateData:
+      description: The data of a telemetry quota update request.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/TelemetryQuotaUpdateAttributes"
+        id:
+          description: The unique identifier of the telemetry quota to update. Same as the `quota_id` path parameter.
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          format: uuid
+          type: string
+        type:
+          $ref: "#/components/schemas/TelemetryQuotaType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    TelemetryQuotaUpdateRequest:
+      description: A request to update a telemetry quota.
+      properties:
+        data:
+          $ref: "#/components/schemas/TelemetryQuotaUpdateData"
+      required:
+        - data
+      type: object
+    TelemetryQuotasResponse:
+      description: A list of telemetry quotas.
+      properties:
+        data:
+          $ref: "#/components/schemas/TelemetryQuotaDataArray"
+      required:
+        - data
+      type: object
     TemporalCloudOpenMetricsIntegrationAccountAuthenticationRequest:
       description: Authentication for creating the Temporal Cloud OpenMetrics integration account. Exactly one method is set.
       oneOf:
@@ -217757,6 +218125,477 @@ paths:
         permissions:
           - telemetry_rules_read
           - metrics_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+  /api/v2/governance/telemetry_quotas:
+    get:
+      description: |-
+        Retrieve all telemetry quotas configured for the organization, with the current
+        enforcement status of each quota. Requires the `telemetry_quota_read` permission.
+      operationId: ListTelemetryQuotas
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      - attributes:
+                          created_at: "2026-11-02T09:30:00Z"
+                          created_by: "11111111-2222-3333-4444-555555555555"
+                          dropping_threshold: 100
+                          enabled: true
+                          granularity: "daily"
+                          limit: 1000000000
+                          name: "Daily logs quota"
+                          notification_thresholds:
+                            - targets:
+                                - "@user@example.com"
+                              threshold: 50
+                            - targets:
+                                - "@slack-ops-channel"
+                              threshold: 90
+                          origin: "logs"
+                          sampling_rate: 10
+                          sampling_threshold: 80
+                          status: "sampling"
+                          updated_at: "2026-11-20T16:45:00Z"
+                        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                        type: "telemetry_quota"
+                      - attributes:
+                          created_at: "2026-10-15T08:00:00Z"
+                          created_by: "11111111-2222-3333-4444-555555555555"
+                          dropping_threshold: 120
+                          enabled: true
+                          granularity: "monthly"
+                          limit: 50000000
+                          name: "Monthly metrics quota"
+                          notification_thresholds: []
+                          origin: "metrics"
+                          status: "ok"
+                          updated_at: "2026-10-15T08:00:00Z"
+                        id: "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                        type: "telemetry_quota"
+              schema:
+                $ref: "#/components/schemas/TelemetryQuotasResponse"
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: "Not Found: telemetry quotas are not enabled for the organization"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ: []
+      summary: List telemetry quotas
+      tags:
+        - Governance Console
+      "x-permission":
+        operator: AND
+        permissions:
+          - telemetry_quota_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    post:
+      description: |-
+        Create a telemetry quota that caps how many events of one telemetry origin the
+        organization ingests in each daily or monthly window. Once usage passes the configured
+        thresholds, the quota can send notifications, sample events, or drop events.
+
+        An organization can have one quota for each combination of origin and granularity; creating
+        another returns `409 Conflict`. An organization can have at most 100 quotas.
+
+        Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events
+        (with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the
+        `telemetry_quotas_enforce` permission.
+      operationId: CreateTelemetryQuota
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      dropping_threshold: 100
+                      enabled: true
+                      granularity: "daily"
+                      limit: 1000000000
+                      name: "Daily logs quota"
+                      notification_thresholds:
+                        - targets:
+                            - "@user@example.com"
+                          threshold: 50
+                        - targets:
+                            - "@slack-ops-channel"
+                          threshold: 90
+                      origin: "logs"
+                      sampling_rate: 10
+                      sampling_threshold: 80
+                    type: "telemetry_quota"
+            schema:
+              $ref: "#/components/schemas/TelemetryQuotaCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created_at: "2026-11-02T09:30:00Z"
+                        created_by: "11111111-2222-3333-4444-555555555555"
+                        dropping_threshold: 100
+                        enabled: true
+                        granularity: "daily"
+                        limit: 1000000000
+                        name: "Daily logs quota"
+                        notification_thresholds:
+                          - targets:
+                              - "@user@example.com"
+                            threshold: 50
+                          - targets:
+                              - "@slack-ops-channel"
+                            threshold: 90
+                        origin: "logs"
+                        sampling_rate: 10
+                        sampling_threshold: 80
+                        updated_at: "2026-11-02T09:30:00Z"
+                      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                      type: "telemetry_quota"
+              schema:
+                $ref: "#/components/schemas/TelemetryQuotaResponse"
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: "Not Found: telemetry quotas are not enabled for the organization, or not for the requested origin"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Conflict
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unprocessable Entity
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ: []
+      summary: Create a telemetry quota
+      tags:
+        - Governance Console
+      "x-permission":
+        operator: AND
+        permissions:
+          - telemetry_quota_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+  /api/v2/governance/telemetry_quotas/{quota_id}:
+    delete:
+      description: |-
+        Delete a telemetry quota. The quota stops being enforced. Requires the
+        `telemetry_quota_write` permission.
+      operationId: DeleteTelemetryQuota
+      parameters:
+        - description: The unique identifier (UUID) of the telemetry quota.
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          in: path
+          name: quota_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: "Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ: []
+      summary: Delete a telemetry quota
+      tags:
+        - Governance Console
+      "x-permission":
+        operator: AND
+        permissions:
+          - telemetry_quota_write
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    get:
+      description: |-
+        Retrieve a single telemetry quota by its unique identifier, with its current enforcement
+        status. Requires the `telemetry_quota_read` permission.
+      operationId: GetTelemetryQuota
+      parameters:
+        - description: The unique identifier (UUID) of the telemetry quota.
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          in: path
+          name: quota_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created_at: "2026-11-02T09:30:00Z"
+                        created_by: "11111111-2222-3333-4444-555555555555"
+                        dropping_threshold: 100
+                        enabled: true
+                        granularity: "daily"
+                        limit: 1000000000
+                        name: "Daily logs quota"
+                        notification_thresholds:
+                          - targets:
+                              - "@user@example.com"
+                            threshold: 50
+                          - targets:
+                              - "@slack-ops-channel"
+                            threshold: 90
+                        origin: "logs"
+                        sampling_rate: 10
+                        sampling_threshold: 80
+                        status: "notified"
+                        updated_at: "2026-11-20T16:45:00Z"
+                      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                      type: "telemetry_quota"
+              schema:
+                $ref: "#/components/schemas/TelemetryQuotaResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: "Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ: []
+      summary: Get a telemetry quota
+      tags:
+        - Governance Console
+      "x-permission":
+        operator: AND
+        permissions:
+          - telemetry_quota_read
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    patch:
+      description: |-
+        Update a telemetry quota. Only the attributes present in the request are changed. The
+        `origin` and `granularity` of a quota can't be changed; requests that include them are
+        rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or
+        `0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the
+        whole list.
+
+        Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or
+        re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`
+        permission.
+      operationId: UpdateTelemetryQuota
+      parameters:
+        - description: The unique identifier (UUID) of the telemetry quota.
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          in: path
+          name: quota_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      limit: 2000000000
+                      name: "Daily logs quota (production)"
+                      notification_thresholds:
+                        - targets:
+                            - "@user@example.com"
+                          threshold: 75
+                      sampling_rate: 0
+                      sampling_threshold: 0
+                    id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                    type: "telemetry_quota"
+            schema:
+              $ref: "#/components/schemas/TelemetryQuotaUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        created_at: "2026-11-02T09:30:00Z"
+                        created_by: "11111111-2222-3333-4444-555555555555"
+                        dropping_threshold: 100
+                        enabled: true
+                        granularity: "daily"
+                        limit: 2000000000
+                        name: "Daily logs quota (production)"
+                        notification_thresholds:
+                          - targets:
+                              - "@user@example.com"
+                            threshold: 75
+                        origin: "logs"
+                        updated_at: "2026-12-01T10:15:00Z"
+                      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                      type: "telemetry_quota"
+              schema:
+                $ref: "#/components/schemas/TelemetryQuotaResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: "Not Found: the quota doesn't exist, or telemetry quotas are not enabled for the organization"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Conflict
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ: []
+      summary: Update a telemetry quota
+      tags:
+        - Governance Console
+      "x-permission":
+        operator: AND
+        permissions:
+          - telemetry_quota_write
       x-unstable: |-
         **Note**: This endpoint is in preview and is subject to change.
         If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).

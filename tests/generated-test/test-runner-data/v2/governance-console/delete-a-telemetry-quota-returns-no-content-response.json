@@ -1,0 +1,35 @@
+{
+  "api": "GovernanceConsole",
+  "expected_status": 204,
+  "feature": "Governance Console",
+  "id": "v2/Governance Console/Delete a telemetry quota returns \"No Content\" response",
+  "operation_id": "DeleteTelemetryQuota",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "quota_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "telemetry_quota.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/governance/telemetry_quotas/{quota_id}"
+  },
+  "scenario": "Delete a telemetry quota returns \"No Content\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

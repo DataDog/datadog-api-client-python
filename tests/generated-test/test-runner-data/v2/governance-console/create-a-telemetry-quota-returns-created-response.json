@@ -1,0 +1,45 @@
+{
+  "api": "GovernanceConsole",
+  "expected_status": 201,
+  "feature": "Governance Console",
+  "id": "v2/Governance Console/Create a telemetry quota returns \"Created\" response",
+  "operation_id": "CreateTelemetryQuota",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "TelemetryQuotaCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "enabled": false,
+            "granularity": "monthly",
+            "limit": 1000000000000,
+            "name": "{{ unique }}",
+            "notification_thresholds": [
+              {
+                "targets": [
+                  "@test@example.com"
+                ],
+                "threshold": 90
+              }
+            ],
+            "origin": "spans"
+          },
+          "type": "telemetry_quota"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/governance/telemetry_quotas"
+  },
+  "scenario": "Create a telemetry quota returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
