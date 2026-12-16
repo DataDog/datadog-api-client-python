@@ -57,6 +57,22 @@ Feature: Fleet Automation
     When the request is sent
     Then the response status is 200 OK
 
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Create a configuration policy returns "Bad Request" response
+    Given operation "CreateFleetConfigPolicyV2" enabled
+    And new "CreateFleetConfigPolicyV2" request
+    And body with value {"data": {"attributes": {"config_operations": "[]", "name": ""}, "type": "config_policy"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Create a configuration policy returns "Created" response
+    Given operation "CreateFleetConfigPolicyV2" enabled
+    And new "CreateFleetConfigPolicyV2" request
+    And body with value {"data": {"attributes": {"config_operations": "[{\"file_op\":\"merge-patch\",\"file_path\":\"/datadog.yaml\",\"patch\":{\"tags\":[\"env:prod\"]}}]", "description": "Configuration policy created by BDD test", "name": "Test {{ unique }} policy", "query": "env:prod AND service:{{ unique_lower }}", "status": "inactive", "tags": ["team:fleet"]}, "type": "config_policy"}}
+    When the request is sent
+    Then the response status is 201 Created
+
   @generated @skip @team:ddoghq/fleet-automation
   Scenario: Create a schedule returns "Bad Request" response
     Given operation "CreateFleetSchedule" enabled
@@ -72,6 +88,23 @@ Feature: Fleet Automation
     And body with value {"data": {"attributes": {"name": "Weekly Production Agent Updates", "query": "env:prod AND service:web", "rule": {"days_of_week": ["Mon", "Wed", "Fri"], "maintenance_window_duration": 1200, "start_maintenance_window": "02:00", "timezone": "America/New_York"}, "status": "active", "version_to_latest": 0}, "type": "schedule"}}
     When the request is sent
     Then the response status is 201 CREATED
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Delete a configuration policy returns "No Content" response
+    Given operation "DeleteFleetConfigPolicyV2" enabled
+    And there is a valid "fleet_config_policy" in the system
+    And new "DeleteFleetConfigPolicyV2" request
+    And request contains "id" parameter from "fleet_config_policy.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Delete a configuration policy returns "Not Found" response
+    Given operation "DeleteFleetConfigPolicyV2" enabled
+    And new "DeleteFleetConfigPolicyV2" request
+    And request contains "id" parameter with value "0000-00000-0000"
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/fleet-automation
   Scenario: Delete a schedule returns "Bad Request" response
@@ -96,6 +129,23 @@ Feature: Fleet Automation
     And request contains "id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Schedule successfully deleted.
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Get a configuration policy returns "Not Found" response
+    Given operation "GetFleetConfigPolicyV2" enabled
+    And new "GetFleetConfigPolicyV2" request
+    And request contains "id" parameter with value "0000-00000-0000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Get a configuration policy returns "OK" response
+    Given operation "GetFleetConfigPolicyV2" enabled
+    And there is a valid "fleet_config_policy" in the system
+    And new "GetFleetConfigPolicyV2" request
+    And request contains "id" parameter from "fleet_config_policy.id"
+    When the request is sent
+    Then the response status is 200 OK
 
   @skip @team:ddoghq/fleet-automation
   Scenario: Get a deployment by ID returns "Bad Request" response
@@ -231,6 +281,13 @@ Feature: Fleet Automation
     When the request is sent
     Then the response status is 200 OK
 
+  @skip @team:ddoghq/fleet-automation
+  Scenario: List configuration policies returns "OK" response
+    Given operation "ListFleetConfigPoliciesV2" enabled
+    And new "ListFleetConfigPoliciesV2" request
+    When the request is sent
+    Then the response status is 200 OK
+
   @generated @skip @team:ddoghq/fleet-automation
   Scenario: List tracers for a specific agent returns "Bad Request" response
     Given operation "ListFleetAgentTracers" enabled
@@ -252,6 +309,45 @@ Feature: Fleet Automation
     Given operation "ListFleetAgentTracers" enabled
     And new "ListFleetAgentTracers" request
     And request contains "agent_key" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Replace a configuration policy returns "Bad Request" response
+    Given operation "UpdateFleetConfigPolicyV2" enabled
+    And there is a valid "fleet_config_policy" in the system
+    And new "UpdateFleetConfigPolicyV2" request
+    And request contains "id" parameter from "fleet_config_policy.id"
+    And body with value {"data": {"attributes": {"config_operations": "[]", "name": ""}, "id": "{{ fleet_config_policy.id }}", "type": "config_policy"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Replace a configuration policy returns "Conflict" response
+    Given operation "UpdateFleetConfigPolicyV2" enabled
+    And there is a valid "fleet_config_policy" in the system
+    And new "UpdateFleetConfigPolicyV2" request
+    And request contains "id" parameter from "fleet_config_policy.id"
+    And body with value {"data": {"attributes": {"config_operations": "[{\"file_op\":\"merge-patch\",\"file_path\":\"/datadog.yaml\",\"patch\":{\"tags\":[\"env:prod\"]}}]", "name": "Updated {{ unique }} policy", "query": "env:prod AND service:{{ unique_lower }}", "status": "inactive", "version": 999}, "id": "{{ fleet_config_policy.id }}", "type": "config_policy"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Replace a configuration policy returns "Not Found" response
+    Given operation "UpdateFleetConfigPolicyV2" enabled
+    And new "UpdateFleetConfigPolicyV2" request
+    And request contains "id" parameter with value "0000-00000-0000"
+    And body with value {"data": {"attributes": {"config_operations": "[{\"file_op\":\"merge-patch\",\"file_path\":\"/datadog.yaml\",\"patch\":{\"tags\":[\"env:prod\"]}}]", "name": "Updated {{ unique }} policy", "query": "env:prod AND service:{{ unique_lower }}", "status": "inactive"}, "id": "0000-00000-0000", "type": "config_policy"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Replace a configuration policy returns "OK" response
+    Given operation "UpdateFleetConfigPolicyV2" enabled
+    And there is a valid "fleet_config_policy" in the system
+    And new "UpdateFleetConfigPolicyV2" request
+    And request contains "id" parameter from "fleet_config_policy.id"
+    And body with value {"data": {"attributes": {"config_operations": "[{\"file_op\":\"merge-patch\",\"file_path\":\"/datadog.yaml\",\"patch\":{\"tags\":[\"env:prod\",\"updated:true\"]}}]", "description": "Updated configuration policy", "name": "Updated {{ unique }} policy", "query": "env:prod AND service:{{ unique_lower }}", "status": "inactive", "tags": ["team:fleet", "updated:true"], "version": 1}, "id": "{{ fleet_config_policy.id }}", "type": "config_policy"}}
     When the request is sent
     Then the response status is 200 OK
 

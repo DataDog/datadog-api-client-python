@@ -1653,6 +1653,19 @@
       "type": "unsafe"
     }
   },
+  "CreateFleetConfigPolicyV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "operationId": "DeleteFleetConfigPolicyV2",
+      "parameters": [
+        {
+          "name": "id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateFleetDeploymentConfigureV2": {
     "tag": "Fleet Automation",
     "undo": {
@@ -4403,6 +4416,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteFleetConfigPolicyV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteFleetSchedule": {
     "tag": "Fleet Automation",
     "undo": {
@@ -6561,6 +6580,12 @@
     }
   },
   "GetFleetAgentDetailV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetFleetConfigPolicyV2": {
     "tag": "Fleet Automation",
     "undo": {
       "type": "safe"
@@ -8994,6 +9019,12 @@
     }
   },
   "ListFleetAgentsV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListFleetConfigPoliciesV2": {
     "tag": "Fleet Automation",
     "undo": {
       "type": "safe"
@@ -12073,6 +12104,12 @@
     "tag": "Test Optimization",
     "undo": {
       "type": "unsafe"
+    }
+  },
+  "UpdateFleetConfigPolicyV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "type": "idempotent"
     }
   },
   "UpdateFleetSchedule": {
