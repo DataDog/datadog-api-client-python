@@ -18,6 +18,9 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.monitor_notification_rule_conditional_recipients import (
         MonitorNotificationRuleConditionalRecipients,
     )
+    from datadog_api_client.v2.model.monitor_notification_rule_dynamic_recipients import (
+        MonitorNotificationRuleDynamicRecipients,
+    )
     from datadog_api_client.v2.model.monitor_notification_rule_filter import MonitorNotificationRuleFilter
     from datadog_api_client.v2.model.monitor_notification_rule_options import MonitorNotificationRuleOptions
     from datadog_api_client.v2.model.monitor_notification_rule_filter_tags import MonitorNotificationRuleFilterTags
@@ -48,12 +51,16 @@ class MonitorNotificationRuleAttributes(ModelNormal):
         from datadog_api_client.v2.model.monitor_notification_rule_conditional_recipients import (
             MonitorNotificationRuleConditionalRecipients,
         )
+        from datadog_api_client.v2.model.monitor_notification_rule_dynamic_recipients import (
+            MonitorNotificationRuleDynamicRecipients,
+        )
         from datadog_api_client.v2.model.monitor_notification_rule_filter import MonitorNotificationRuleFilter
         from datadog_api_client.v2.model.monitor_notification_rule_options import MonitorNotificationRuleOptions
 
         return {
             "bundle_config": (MonitorNotificationRuleBundleConfig,),
             "conditional_recipients": (MonitorNotificationRuleConditionalRecipients,),
+            "dynamic_recipients": (MonitorNotificationRuleDynamicRecipients,),
             "filter": (MonitorNotificationRuleFilter,),
             "name": (str,),
             "recipients": ([str],),
@@ -63,6 +70,7 @@ class MonitorNotificationRuleAttributes(ModelNormal):
     attribute_map = {
         "bundle_config": "bundle_config",
         "conditional_recipients": "conditional_recipients",
+        "dynamic_recipients": "dynamic_recipients",
         "filter": "filter",
         "name": "name",
         "recipients": "recipients",
@@ -74,6 +82,7 @@ class MonitorNotificationRuleAttributes(ModelNormal):
         name: str,
         bundle_config: Union[MonitorNotificationRuleBundleConfig, UnsetType] = unset,
         conditional_recipients: Union[MonitorNotificationRuleConditionalRecipients, UnsetType] = unset,
+        dynamic_recipients: Union[MonitorNotificationRuleDynamicRecipients, UnsetType] = unset,
         filter: Union[
             MonitorNotificationRuleFilter,
             MonitorNotificationRuleFilterTags,
@@ -91,8 +100,13 @@ class MonitorNotificationRuleAttributes(ModelNormal):
             If you have any feedback, contact `Datadog support <https://docs.datadoghq.com/help/>`_.
         :type bundle_config: MonitorNotificationRuleBundleConfig, optional
 
-        :param conditional_recipients: Use conditional recipients to define different recipients for different situations. Cannot be used with ``recipients``.
+        :param conditional_recipients: Use conditional recipients to define different recipients for different situations. Cannot be used with ``recipients`` or ``dynamic_recipients``.
         :type conditional_recipients: MonitorNotificationRuleConditionalRecipients, optional
+
+        :param dynamic_recipients: Use dynamic recipients to route notifications to the owners of the team or service
+            tagged on the monitor alert, instead of a fixed list of recipients.
+            Cannot be used with ``recipients`` or ``conditional_recipients`` , or with an enabled ``bundle_config``.
+        :type dynamic_recipients: MonitorNotificationRuleDynamicRecipients, optional
 
         :param filter: Specifies the matching criteria for monitor notifications.
         :type filter: MonitorNotificationRuleFilter, optional
@@ -100,7 +114,7 @@ class MonitorNotificationRuleAttributes(ModelNormal):
         :param name: The name of the monitor notification rule.
         :type name: str
 
-        :param recipients: A list of recipients to notify. Uses the same format as the monitor ``message`` field. Must not start with an '@'. Cannot be used with ``conditional_recipients``.
+        :param recipients: A list of recipients to notify. Uses the same format as the monitor ``message`` field. Must not start with an '@'. Cannot be used with ``conditional_recipients`` or ``dynamic_recipients``.
         :type recipients: [str], optional
 
         :param rule_options: Additional options for the monitor notification rule.
@@ -110,6 +124,8 @@ class MonitorNotificationRuleAttributes(ModelNormal):
             kwargs["bundle_config"] = bundle_config
         if conditional_recipients is not unset:
             kwargs["conditional_recipients"] = conditional_recipients
+        if dynamic_recipients is not unset:
+            kwargs["dynamic_recipients"] = dynamic_recipients
         if filter is not unset:
             kwargs["filter"] = filter
         if recipients is not unset:

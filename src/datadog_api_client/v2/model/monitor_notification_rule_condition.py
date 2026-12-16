@@ -40,7 +40,7 @@ class MonitorNotificationRuleCondition(ModelNormal):
         A conditional recipient rule composed of a ``scope`` (the matching condition) and
         ``recipients`` (who to notify when it matches).
 
-        :param recipients: A list of recipients to notify. Uses the same format as the monitor ``message`` field. Must not start with an '@'. Cannot be used with ``conditional_recipients``.
+        :param recipients: A list of recipients to notify. Uses the same format as the monitor ``message`` field. Must not start with an '@'. Cannot be used with ``conditional_recipients`` or ``dynamic_recipients``.
         :type recipients: [str]
 
         :param scope: Defines the condition under which the recipients are notified. Supported formats:

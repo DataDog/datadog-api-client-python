@@ -80,6 +80,15 @@ Feature: Monitors
     And the response "data.attributes.name" is equal to "test rule"
 
   @team:ddoghq/monitor-app
+  Scenario: Create a monitor notification rule with dynamic recipients returns "OK" response
+    Given new "CreateMonitorNotificationRule" request
+    And body with value {"data": {"attributes": {"filter": {"tags": ["test:{{ unique_lower }}"]}, "name": "test rule", "dynamic_recipients": {"type": "team", "fallback_recipients": ["slack-test-channel"]}}, "type": "monitor-notification-rule"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.name" is equal to "test rule"
+    And the response "data.attributes.dynamic_recipients.type" is equal to "team"
+
+  @team:ddoghq/monitor-app
   Scenario: Create a monitor notification rule with rule options returns "OK" response
     Given new "CreateMonitorNotificationRule" request
     And body with value {"data": {"attributes": {"filter": {"tags": ["test:{{ unique_lower }}"]}, "name": "test rule", "recipients": ["slack-test-channel"], "rule_options": {"is_threaded": true}}, "type": "monitor-notification-rule"}}
@@ -340,6 +349,17 @@ Feature: Monitors
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.name" is equal to "updated rule"
+
+  @team:ddoghq/monitor-app
+  Scenario: Update a monitor notification rule with dynamic recipients returns "OK" response
+    Given there is a valid "monitor_notification_rule" in the system
+    And new "UpdateMonitorNotificationRule" request
+    And request contains "rule_id" parameter from "monitor_notification_rule.data.id"
+    And body with value {"data": {"attributes": {"filter": {"tags": ["test:{{ unique_lower }}"]}, "name": "updated rule", "dynamic_recipients": {"type": "service", "channel_types": ["email"], "fallback_recipients": ["slack-test-channel"]}}, "id": "{{ monitor_notification_rule.data.id }}", "type": "monitor-notification-rule"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.name" is equal to "updated rule"
+    And the response "data.attributes.dynamic_recipients.type" is equal to "service"
 
   @team:ddoghq/monitor-app
   Scenario: Update a monitor notification rule with rule options returns "OK" response
