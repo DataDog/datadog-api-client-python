@@ -453,6 +453,7 @@ class ErrorTrackingApi:
             Possible values are ``assignee`` , ``bits_investigation`` , ``case`` , ``lifecycle`` , ``pull_requests`` , ``samples`` ,
             ``team_owners`` , and ``watches``.
             Values must not contain spaces. ``case`` and ``assignee`` return nothing, without an error, if the caller lacks the ``cases_read`` permission.
+            ``case`` doesn't include the case's comments: read them with the Case Management ``ListCaseTimeline`` endpoint, using the case ID.
         :type include: [GetIssueIncludeQueryParameterItem], optional
         :param filter_samples_biases: Comma-separated list of biases used to pick the samples returned with ``include=samples``.
             Requires ``include=samples``. Defaults to all biases.
