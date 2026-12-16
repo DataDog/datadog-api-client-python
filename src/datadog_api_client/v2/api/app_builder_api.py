@@ -39,7 +39,12 @@ from datadog_api_client.v2.model.app_builder_list_tags_response import AppBuilde
 
 class AppBuilderApi:
     """
-    Datadog App Builder provides a low-code solution to rapidly develop and integrate secure, customized applications into your monitoring stack that are built to accelerate remediation at scale. These API endpoints allow you to create, read, update, delete, and publish apps.
+    Use these endpoints to create, read, update, delete, and publish low-code or classic App Builder apps. To build
+    a new code-based app, use `Datadog Apps <https://docs.datadoghq.com/actions/datadog_apps/>`_ instead.
+
+    Datadog Apps are built as code with React and TypeScript, stored in source control, and deployed from the
+    command line. Scaffold a new app with ``npm create @datadog/apps@latest``. If you use an AI coding agent,
+    install the ` ``datadog-app`` skill <https://github.com/datadog-labs/agent-skills/tree/main/dd-apps/datadog-app>`_.
     """
 
     def __init__(self, api_client=None):
@@ -625,7 +630,15 @@ class AppBuilderApi:
     ) -> CreateAppResponse:
         """Create App.
 
-        Create a new app, returning the app ID. This API requires a `registered application key <https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>`_. Alternatively, you can configure these permissions `in the UI <https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>`_.
+        Create a low-code or classic App Builder app, returning the app ID. To build a new code-based app, use
+        `Datadog Apps <https://docs.datadoghq.com/actions/datadog_apps/>`_ instead. Scaffold one with
+        ``npm create @datadog/apps@latest``. If you use an AI coding agent, install the
+        ` ``datadog-app`` skill <https://github.com/datadog-labs/agent-skills/tree/main/dd-apps/datadog-app>`_.
+
+        This API requires a
+        `registered application key <https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>`_.
+        Alternatively, you can configure these permissions
+        `in the UI <https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>`_.
 
         :type body: CreateAppRequest
         :rtype: CreateAppResponse
