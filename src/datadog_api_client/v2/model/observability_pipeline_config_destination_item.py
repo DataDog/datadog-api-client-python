@@ -278,6 +278,14 @@ class ObservabilityPipelineConfigDestinationItem(ModelComposed):
         :param unity_catalog_endpoint_key: Name of the environment variable or the secret identifier that references your Databricks workspace URL, which is used to communicate with the Unity Catalog API.
         :type unity_catalog_endpoint_key: str, optional
 
+        :param default_source_identifier: XSIAM source identifier used when the event field set in `source_identifier_field` is absent.
+            Use it when the incoming logs belong to one known source type.
+        :type default_source_identifier: str, optional
+
+        :param source_identifier_field: The name of the event field that holds the XSIAM source identifier.
+            Its value is sent in the `Source-Identifier` HTTP header of each request.
+        :type source_identifier_field: str
+
         :param default_namespace: The default namespace to add as a prefix to metric names that do not already have one.
         :type default_namespace: str, optional
 
@@ -372,6 +380,9 @@ class ObservabilityPipelineConfigDestinationItem(ModelComposed):
         from datadog_api_client.v2.model.observability_pipeline_databricks_zerobus_destination import (
             ObservabilityPipelineDatabricksZerobusDestination,
         )
+        from datadog_api_client.v2.model.observability_pipeline_xsiam_destination import (
+            ObservabilityPipelineXsiamDestination,
+        )
         from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination import (
             ObservabilityPipelineDatadogMetricsDestination,
         )
@@ -416,6 +427,7 @@ class ObservabilityPipelineConfigDestinationItem(ModelComposed):
                 ObservabilityPipelineSumoLogicDestination,
                 ObservabilityPipelineSyslogNgDestination,
                 ObservabilityPipelineDatabricksZerobusDestination,
+                ObservabilityPipelineXsiamDestination,
                 ObservabilityPipelineDatadogMetricsDestination,
                 ObservabilityPipelinePrometheusRemoteWriteDestination,
                 ObservabilityPipelineSplunkHecMetricsDestination,
