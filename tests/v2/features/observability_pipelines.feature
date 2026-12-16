@@ -143,6 +143,7 @@ Feature: Observability Pipelines
     And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"not-base64"}}}}
     When the request is sent
     Then the response status is 200 OK
+    And the response "data.attributes" has field "config"
     And the response "data.attributes.config" does not have field "ui_metadata"
 
   @team:ddoghq/observability-pipelines
@@ -153,6 +154,7 @@ Feature: Observability Pipelines
     And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}],"ui_metadata":"eyJ1bmtub3duIjoidmFsdWUifQ=="}}}}
     When the request is sent
     Then the response status is 200 OK
+    And the response "data.attributes" has field "config"
     And the response "data.attributes.config" does not have field "ui_metadata"
 
   @team:ddoghq/observability-pipelines
@@ -173,6 +175,7 @@ Feature: Observability Pipelines
     And body with value {"data":{"id":"{{ pipeline_with_ui_metadata.data.id }}","type":"pipelines","attributes":{"name":"Updated UI metadata {{ unique }}","config":{"sources":[{"id":"source-1","type":"datadog_agent"}],"processor_groups":[{"id":"group-1","inputs":["source-1"],"enabled":true,"include":"*","processors":[{"id":"filter-1","type":"filter","include":"*","enabled":true}]}],"destinations":[{"id":"destination-1","type":"datadog_logs","inputs":["group-1"]}]}}}}
     When the request is sent
     Then the response status is 200 OK
+    And the response "data.attributes" has field "config"
     And the response "data.attributes.config" does not have field "ui_metadata"
 
   @team:ddoghq/observability-pipelines
