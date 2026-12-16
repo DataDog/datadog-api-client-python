@@ -8380,6 +8380,15 @@ from datadog_api_client.v2.model.monitor_notification_rule_create_request_data i
     MonitorNotificationRuleCreateRequestData,
 )
 from datadog_api_client.v2.model.monitor_notification_rule_data import MonitorNotificationRuleData
+from datadog_api_client.v2.model.monitor_notification_rule_dynamic_recipients import (
+    MonitorNotificationRuleDynamicRecipients,
+)
+from datadog_api_client.v2.model.monitor_notification_rule_dynamic_recipients_channel_type import (
+    MonitorNotificationRuleDynamicRecipientsChannelType,
+)
+from datadog_api_client.v2.model.monitor_notification_rule_dynamic_recipients_type import (
+    MonitorNotificationRuleDynamicRecipientsType,
+)
 from datadog_api_client.v2.model.monitor_notification_rule_filter import MonitorNotificationRuleFilter
 from datadog_api_client.v2.model.monitor_notification_rule_filter_scope import MonitorNotificationRuleFilterScope
 from datadog_api_client.v2.model.monitor_notification_rule_filter_tags import MonitorNotificationRuleFilterTags
@@ -21766,6 +21775,9 @@ __all__ = [
     "MonitorNotificationRuleCreateRequest",
     "MonitorNotificationRuleCreateRequestData",
     "MonitorNotificationRuleData",
+    "MonitorNotificationRuleDynamicRecipients",
+    "MonitorNotificationRuleDynamicRecipientsChannelType",
+    "MonitorNotificationRuleDynamicRecipientsType",
     "MonitorNotificationRuleFilter",
     "MonitorNotificationRuleFilterScope",
     "MonitorNotificationRuleFilterTags",
