@@ -1,0 +1,67 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Update a findings notification rule returns \"Successfully updated the notification rule\" response",
+  "operation_id": "UpdateSecurityFindingsNotificationRule",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "UpdateFindingNotificationRuleRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "aggregation": {
+              "window": 0
+            },
+            "enabled": false,
+            "name": "{{ unique }}",
+            "routing": {
+              "mode": "manual",
+              "targets": [
+                "@email@email.com"
+              ]
+            },
+            "rule": {
+              "finding_types": [
+                "misconfiguration"
+              ],
+              "query": "env:staging"
+            }
+          },
+          "id": "{{ valid_finding_notification_rule.data.id }}",
+          "type": "notification_rules"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "notification_rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "valid_finding_notification_rule.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+  },
+  "scenario": "Update a findings notification rule returns \"Successfully updated the notification rule\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

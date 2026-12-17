@@ -952,23 +952,24 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Create a findings notification rule returns "Bad Request" response
     Given operation "CreateSecurityFindingsNotificationRule" enabled
     And new "CreateSecurityFindingsNotificationRule" request
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["unknown_finding_type"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Create a findings notification rule returns "Conflict" response
     Given operation "CreateSecurityFindingsNotificationRule" enabled
+    And there is a valid "valid_finding_notification_rule" in the system
     And new "CreateSecurityFindingsNotificationRule" request
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule {{ unique }}", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
     When the request is sent
     Then the response status is 409 Conflict
 
-  @skip @team:ddoghq/k9-shared-capabilities
+  @team:ddoghq/k9-shared-capabilities
   Scenario: Create a findings notification rule returns "Successfully created the notification rule" response
     Given operation "CreateSecurityFindingsNotificationRule" enabled
     And new "CreateSecurityFindingsNotificationRule" request
@@ -979,15 +980,7 @@ Feature: Security Monitoring
     And the response "data.attributes.name" is equal to "{{ unique }}"
     And the response "data.attributes.enabled" is equal to true
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
-  Scenario: Create a findings notification rule returns "Unprocessable Entity" response
-    Given operation "CreateSecurityFindingsNotificationRule" enabled
-    And new "CreateSecurityFindingsNotificationRule" request
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "type": "notification_rules"}}
-    When the request is sent
-    Then the response status is 422 Unprocessable Entity
-
-  @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Create a findings notification rule with dynamic routing returns "Successfully created the notification rule" response
     Given operation "CreateSecurityFindingsNotificationRule" enabled
     And new "CreateSecurityFindingsNotificationRule" request
@@ -1464,15 +1457,15 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 204 Successfully deleted the due date rule
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Delete a findings notification rule returns "Not Found" response
     Given operation "DeleteSecurityFindingsNotificationRule" enabled
     And new "DeleteSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And request contains "notification_rule_id" parameter with value "non-existent-rule-id"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-shared-capabilities
+@skip @team:ddoghq/k9-shared-capabilities
   Scenario: Delete a findings notification rule returns "Successfully deleted the notification rule" response
     Given operation "DeleteSecurityFindingsNotificationRule" enabled
     And there is a valid "valid_finding_notification_rule" in the system
@@ -2099,23 +2092,15 @@ Feature: Security Monitoring
     Then the response status is 200 OK
     And the response "data.attributes.evaluation" is equal to "pass"
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
-  Scenario: Get a findings notification rule returns "Bad Request" response
-    Given operation "GetSecurityFindingsNotificationRule" enabled
-    And new "GetSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
-    When the request is sent
-    Then the response status is 400 Bad Request
-
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Get a findings notification rule returns "Not Found" response
     Given operation "GetSecurityFindingsNotificationRule" enabled
     And new "GetSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And request contains "notification_rule_id" parameter with value "non-existent-rule-id"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Get a findings notification rule returns "Notification rule details" response
     Given operation "GetSecurityFindingsNotificationRule" enabled
     And there is a valid "valid_finding_notification_rule" in the system
@@ -2126,11 +2111,12 @@ Feature: Security Monitoring
     And the response "data.type" is equal to "notification_rules"
     And the response "data.attributes.name" is equal to "Rule {{ unique }}"
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Get a findings notification rule returns "Successfully retrieved the notification rule" response
     Given operation "GetSecurityFindingsNotificationRule" enabled
     And new "GetSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
+    And there is a valid "valid_finding_notification_rule" in the system
+    And request contains "notification_rule_id" parameter from "valid_finding_notification_rule.data.id"
     When the request is sent
     Then the response status is 200 Successfully retrieved the notification rule
 
@@ -2522,21 +2508,22 @@ Feature: Security Monitoring
     Then the response status is 200 Successfully retrieved the list of due date rules
     And the response "data" has item with field "id" with value "{{ valid_due_date_rule.data.id }}"
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@skip @team:ddoghq/k9-shared-capabilities
   Scenario: Get all findings notification rules returns "Bad Request" response
     Given operation "ListSecurityFindingsNotificationRules" enabled
     And new "ListSecurityFindingsNotificationRules" request
+    And request contains "page[size]" parameter with value "-1"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Get all findings notification rules returns "Successfully retrieved the list of notification rules" response
     Given operation "ListSecurityFindingsNotificationRules" enabled
     And new "ListSecurityFindingsNotificationRules" request
     When the request is sent
     Then the response status is 200 Successfully retrieved the list of notification rules
 
-  @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Get all findings notification rules returns "The list of notification rules for security findings" response
     Given operation "ListSecurityFindingsNotificationRules" enabled
     And there is a valid "valid_finding_notification_rule" in the system
@@ -4329,34 +4316,35 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Update a findings notification rule returns "Bad Request" response
     Given operation "UpdateSecurityFindingsNotificationRule" enabled
     And new "UpdateSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    And there is a valid "valid_finding_notification_rule" in the system
+    And request contains "notification_rule_id" parameter with value "non-existent-rule-id"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["unknown_finding_type"], "query": "@severity:critical env:prod"}}, "id": "non-existent-rule-id", "type": "notification_rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@skip @team:ddoghq/k9-shared-capabilities
   Scenario: Update a findings notification rule returns "Conflict" response
     Given operation "UpdateSecurityFindingsNotificationRule" enabled
     And new "UpdateSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    And request contains "notification_rule_id" parameter with value "non-existent-rule-id"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["unknown_finding_type"], "query": "@severity:critical env:prod"}}, "id": "non-existent-rule-id", "type": "notification_rules"}}
     When the request is sent
     Then the response status is 409 Conflict
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Update a findings notification rule returns "Not Found" response
     Given operation "UpdateSecurityFindingsNotificationRule" enabled
     And new "UpdateSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    And request contains "notification_rule_id" parameter with value "non-existent-rule-id"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "non-existent-rule-id", "type": "notification_rules"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Update a findings notification rule returns "Successfully updated the notification rule" response
     Given operation "UpdateSecurityFindingsNotificationRule" enabled
     And there is a valid "valid_finding_notification_rule" in the system
@@ -4368,12 +4356,12 @@ Feature: Security Monitoring
     And the response "data.attributes.name" is equal to "{{ unique }}"
     And the response "data.attributes.enabled" is equal to false
 
-  @generated @skip @team:ddoghq/k9-shared-capabilities
+@team:ddoghq/k9-shared-capabilities
   Scenario: Update a findings notification rule returns "Unprocessable Entity" response
     Given operation "UpdateSecurityFindingsNotificationRule" enabled
     And new "UpdateSecurityFindingsNotificationRule" request
-    And request contains "notification_rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "aaa-bbb-ccc", "type": "notification_rules"}}
+    And request contains "notification_rule_id" parameter with value "non-existent-rule-id"
+    And body with value {"data": {"attributes": {"aggregation": {"window": 86400000}, "enabled": true, "name": "Rule 1", "routing": {"mode": "manual", "targets": ["@slack-test"]}, "rule": {"finding_types": ["misconfiguration"], "query": "@severity:critical env:prod"}}, "id": "different-id", "type": "notification_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 

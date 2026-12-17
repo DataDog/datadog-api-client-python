@@ -1,0 +1,67 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 404,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Update a findings notification rule returns \"Not Found\" response",
+  "operation_id": "UpdateSecurityFindingsNotificationRule",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "UpdateFindingNotificationRuleRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "aggregation": {
+              "window": 86400000
+            },
+            "enabled": true,
+            "name": "Rule 1",
+            "routing": {
+              "mode": "manual",
+              "targets": [
+                "@slack-test"
+              ]
+            },
+            "rule": {
+              "finding_types": [
+                "misconfiguration"
+              ],
+              "query": "@severity:critical env:prod"
+            }
+          },
+          "id": "non-existent-rule-id",
+          "type": "notification_rules"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "notification_rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "non-existent-rule-id"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+  },
+  "scenario": "Update a findings notification rule returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

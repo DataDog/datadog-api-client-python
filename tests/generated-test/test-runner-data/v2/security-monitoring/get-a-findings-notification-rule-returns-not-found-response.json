@@ -1,0 +1,35 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 404,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Get a findings notification rule returns \"Not Found\" response",
+  "operation_id": "GetSecurityFindingsNotificationRule",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "notification_rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "non-existent-rule-id"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+  },
+  "scenario": "Get a findings notification rule returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

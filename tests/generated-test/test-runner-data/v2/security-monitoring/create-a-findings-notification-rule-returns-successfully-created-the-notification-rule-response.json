@@ -1,0 +1,49 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 201,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Create a findings notification rule returns \"Successfully created the notification rule\" response",
+  "operation_id": "CreateSecurityFindingsNotificationRule",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CreateFindingNotificationRuleRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "aggregation": {
+              "window": 0
+            },
+            "enabled": true,
+            "name": "{{ unique }}",
+            "routing": {
+              "mode": "manual",
+              "targets": [
+                "@email@email.com"
+              ]
+            },
+            "rule": {
+              "finding_types": [
+                "misconfiguration"
+              ],
+              "query": "env:staging"
+            }
+          },
+          "type": "notification_rules"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security/findings/notification_rules"
+  },
+  "scenario": "Create a findings notification rule returns \"Successfully created the notification rule\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
