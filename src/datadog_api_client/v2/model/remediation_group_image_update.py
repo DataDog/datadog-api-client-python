@@ -54,9 +54,9 @@ class RemediationGroupImageUpdate(ModelNormal):
         **kwargs,
     ):
         """
-        A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
-        ( ``cloudvm.image_update`` ). The group gathers the open vulnerabilities of running production images that have
-        a fix available, and groups them by ``repository_id`` , ``grouping_location`` , ``remediation_kind`` , and ``action``.
+        A container image, base image, or package to upgrade, for a group of host and container vulnerabilities. The
+        group gathers the open vulnerabilities of running production images that have a fix available, and groups
+        them by ``repository_id`` , ``grouping_location`` , ``remediation_kind`` , and ``action``.
 
         :param action: Name of the container image, base image, or package to upgrade. The value comes from the first of these
             attributes that the findings have: ``@remediation.container_image.latest_major.name`` ,

@@ -14,7 +14,7 @@ from typing import ClassVar
 
 class RemediationGroupFindingType(ModelSimple):
     """
-    Value of the findings' `@finding_type` attribute that a grouping definition covers.
+    Value of the findings' `@finding_type` attribute that a remediation group covers.
 
     :param value: Must be one of ["library_vulnerability", "host_and_container_vulnerability"].
     :type value: str
