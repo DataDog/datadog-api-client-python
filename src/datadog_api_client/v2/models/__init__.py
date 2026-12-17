@@ -2076,6 +2076,29 @@ from datadog_api_client.v2.model.cloud_cost_account import CloudCostAccount
 from datadog_api_client.v2.model.cloud_cost_account_attributes import CloudCostAccountAttributes
 from datadog_api_client.v2.model.cloud_cost_account_type import CloudCostAccountType
 from datadog_api_client.v2.model.cloud_cost_accounts_response import CloudCostAccountsResponse
+from datadog_api_client.v2.model.cloud_integration_account_create_attributes import (
+    CloudIntegrationAccountCreateAttributes,
+)
+from datadog_api_client.v2.model.cloud_integration_account_create_data import CloudIntegrationAccountCreateData
+from datadog_api_client.v2.model.cloud_integration_account_create_request import CloudIntegrationAccountCreateRequest
+from datadog_api_client.v2.model.cloud_integration_account_response import CloudIntegrationAccountResponse
+from datadog_api_client.v2.model.cloud_integration_account_response_attributes import (
+    CloudIntegrationAccountResponseAttributes,
+)
+from datadog_api_client.v2.model.cloud_integration_account_response_data import CloudIntegrationAccountResponseData
+from datadog_api_client.v2.model.cloud_integration_account_secrets import CloudIntegrationAccountSecrets
+from datadog_api_client.v2.model.cloud_integration_account_settings import CloudIntegrationAccountSettings
+from datadog_api_client.v2.model.cloud_integration_account_type import CloudIntegrationAccountType
+from datadog_api_client.v2.model.cloud_integration_account_update_attributes import (
+    CloudIntegrationAccountUpdateAttributes,
+)
+from datadog_api_client.v2.model.cloud_integration_account_update_data import CloudIntegrationAccountUpdateData
+from datadog_api_client.v2.model.cloud_integration_account_update_request import CloudIntegrationAccountUpdateRequest
+from datadog_api_client.v2.model.cloud_integration_accounts_response import CloudIntegrationAccountsResponse
+from datadog_api_client.v2.model.cloud_integration_schema_attributes import CloudIntegrationSchemaAttributes
+from datadog_api_client.v2.model.cloud_integration_schema_response import CloudIntegrationSchemaResponse
+from datadog_api_client.v2.model.cloud_integration_schema_response_data import CloudIntegrationSchemaResponseData
+from datadog_api_client.v2.model.cloud_integration_schema_type import CloudIntegrationSchemaType
 from datadog_api_client.v2.model.cloud_inventory_cloud_provider_id import CloudInventoryCloudProviderId
 from datadog_api_client.v2.model.cloud_inventory_cloud_provider_request_type import (
     CloudInventoryCloudProviderRequestType,
@@ -17668,6 +17691,23 @@ __all__ = [
     "CloudCostAccountAttributes",
     "CloudCostAccountType",
     "CloudCostAccountsResponse",
+    "CloudIntegrationAccountCreateAttributes",
+    "CloudIntegrationAccountCreateData",
+    "CloudIntegrationAccountCreateRequest",
+    "CloudIntegrationAccountResponse",
+    "CloudIntegrationAccountResponseAttributes",
+    "CloudIntegrationAccountResponseData",
+    "CloudIntegrationAccountSecrets",
+    "CloudIntegrationAccountSettings",
+    "CloudIntegrationAccountType",
+    "CloudIntegrationAccountUpdateAttributes",
+    "CloudIntegrationAccountUpdateData",
+    "CloudIntegrationAccountUpdateRequest",
+    "CloudIntegrationAccountsResponse",
+    "CloudIntegrationSchemaAttributes",
+    "CloudIntegrationSchemaResponse",
+    "CloudIntegrationSchemaResponseData",
+    "CloudIntegrationSchemaType",
     "CloudInventoryCloudProviderId",
     "CloudInventoryCloudProviderRequestType",
     "CloudInventorySyncConfigAWSRequestAttributes",
