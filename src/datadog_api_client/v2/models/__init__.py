@@ -11531,6 +11531,15 @@ from datadog_api_client.v2.model.rum_retention_filter_event_type import RUMReten
 from datadog_api_client.v2.model.rum_retention_filter_meta import RUMRetentionFilterMeta
 from datadog_api_client.v2.model.rum_retention_filter_meta_source import RUMRetentionFilterMetaSource
 from datadog_api_client.v2.model.rum_retention_filter_response import RUMRetentionFilterResponse
+from datadog_api_client.v2.model.rum_retention_filter_suggestion import RUMRetentionFilterSuggestion
+from datadog_api_client.v2.model.rum_retention_filter_suggestion_attributes import (
+    RUMRetentionFilterSuggestionAttributes,
+)
+from datadog_api_client.v2.model.rum_retention_filter_suggestion_category import RUMRetentionFilterSuggestionCategory
+from datadog_api_client.v2.model.rum_retention_filter_suggestion_event_type import RUMRetentionFilterSuggestionEventType
+from datadog_api_client.v2.model.rum_retention_filter_suggestion_source import RUMRetentionFilterSuggestionSource
+from datadog_api_client.v2.model.rum_retention_filter_suggestion_type import RUMRetentionFilterSuggestionType
+from datadog_api_client.v2.model.rum_retention_filter_suggestions_response import RUMRetentionFilterSuggestionsResponse
 from datadog_api_client.v2.model.rum_retention_filter_track import RUMRetentionFilterTrack
 from datadog_api_client.v2.model.rum_retention_filter_type import RUMRetentionFilterType
 from datadog_api_client.v2.model.rum_retention_filter_update_attributes import RUMRetentionFilterUpdateAttributes
@@ -23533,6 +23542,13 @@ __all__ = [
     "RUMRetentionFilterMeta",
     "RUMRetentionFilterMetaSource",
     "RUMRetentionFilterResponse",
+    "RUMRetentionFilterSuggestion",
+    "RUMRetentionFilterSuggestionAttributes",
+    "RUMRetentionFilterSuggestionCategory",
+    "RUMRetentionFilterSuggestionEventType",
+    "RUMRetentionFilterSuggestionSource",
+    "RUMRetentionFilterSuggestionType",
+    "RUMRetentionFilterSuggestionsResponse",
     "RUMRetentionFilterTrack",
     "RUMRetentionFilterType",
     "RUMRetentionFilterUpdateAttributes",

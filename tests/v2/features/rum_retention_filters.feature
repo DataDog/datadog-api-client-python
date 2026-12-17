@@ -178,6 +178,18 @@ Feature: RUM Retention Filters
     When the request is sent
     Then the response status is 200 OK
 
+  @replay-only @team:ddoghq/rum-backend
+  Scenario: List RUM retention filter suggestions returns "OK" response
+    Given new "ListRUMRetentionFilterSuggestions" request
+    And request contains "app_id" parameter with value "49651cb8-64f0-4673-abab-83a61caf5ab0"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].type" is equal to "retention_filter_suggestions"
+    And the response "data[0].attributes.source" is equal to "edit"
+    And the response "data[0].attributes.retention_filter_to_edit_id" is equal to "default_sessions"
+    And the response "data[0].attributes.sample_rate" is equal to 5
+    And the response "data" has item with field "attributes.source" with value "static"
+
   @team:ddoghq/rum-backend
   Scenario: Order RUM retention filters returns "Bad Request" response
     Given new "OrderRetentionFilters" request

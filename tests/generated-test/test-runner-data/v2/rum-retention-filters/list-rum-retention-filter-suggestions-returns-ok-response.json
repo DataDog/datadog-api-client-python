@@ -1,0 +1,35 @@
+{
+  "api": "RUMRetentionFilters",
+  "expected_status": 200,
+  "feature": "RUM Retention Filters",
+  "id": "v2/RUM Retention Filters/List RUM retention filter suggestions returns \"OK\" response",
+  "operation_id": "ListRUMRetentionFilterSuggestions",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "app_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "49651cb8-64f0-4673-abab-83a61caf5ab0"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/rum/applications/{app_id}/retention_filter_suggestions"
+  },
+  "scenario": "List RUM retention filter suggestions returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

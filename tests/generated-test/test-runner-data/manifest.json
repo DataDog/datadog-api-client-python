@@ -11770,6 +11770,13 @@
     {
       "feature": "RUM Retention Filters",
       "feature_file": "../../v2/features/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/list-rum-retention-filter-suggestions-returns-ok-response.json",
+      "scenario": "List RUM retention filter suggestions returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Retention Filters",
+      "feature_file": "../../v2/features/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/order-rum-retention-filters-returns-bad-request-response.json",
       "scenario": "Order RUM retention filters returns \"Bad Request\" response",
       "version": "v2"
