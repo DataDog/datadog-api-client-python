@@ -6598,7 +6598,22 @@ class SecurityMonitoringApi:
     ) -> SecurityMonitoringRuleResponse:
         """Create a detection rule.
 
-        Create a detection rule.
+        Create a custom detection rule. A detection rule runs its ``queries`` over a data source
+        and generates a security signal when one of its ``cases`` matches. ``type`` picks the rule
+        family: ``log_detection`` or ``signal_correlation`` for Cloud SIEM,
+        ``application_security`` for App and API Protection and AI Guard, ``workload_security``
+        for Workload Protection, and ``cloud_configuration`` for Cloud Security misconfigurations.
+
+        ``queries[].query`` uses the search syntax of the query's data source: log search syntax
+        for ``logs`` , and span search syntax for ``spans`` ( ``app_sec_spans`` is deprecated). For
+        example, an AI Guard rule can count
+        ``@_dd.ai_guard.enabled:1 @ai_guard.action:(DENY OR ABORT)`` on ``spans`` , as the default AI Guard
+        rule does, with the tag
+        ``ai_guard_rule:true``. Each case sets a ``condition`` over the query names (for example ``a > 3`` ),
+        a ``status`` (severity), and ``notifications``. Write notifications as handles such as
+        ``@slack-security-alerts`` , ``@team-handle`` , or ``@user@example.com``.
+        ``regoRule`` applies only to custom ``cloud_configuration`` rules. Blocking actions in
+        ``cases[].actions`` need the App and API Protection write permission.
 
         :type body: SecurityMonitoringRuleCreatePayload
         :rtype: SecurityMonitoringRuleResponse
@@ -8126,7 +8141,9 @@ class SecurityMonitoringApi:
     ) -> SecurityMonitoringRuleResponse:
         """Get a rule's details.
 
-        Get a rule's details.
+        Get a detection rule's full definition, including its queries, cases, options, and
+        tags. Take ``rule_id`` from ``ListSecurityMonitoringRules`` , or from
+        the ``workflow.rule.id`` attribute of a security signal.
 
         :param rule_id: The ID of the rule.
         :type rule_id: str
@@ -9688,13 +9705,28 @@ class SecurityMonitoringApi:
     ) -> SecurityMonitoringListRulesResponse:
         """List rules.
 
-        List rules.
+        List the organization's detection rules, default and custom, for the rule types of the
+        security products enabled in the organization:
+
+        * Cloud SIEM: ``log_detection`` and ``signal_correlation``
+        * Cloud Security: ``cloud_configuration`` and ``infrastructure_configuration``
+        * Workload Protection: ``workload_security``
+        * App and API Protection, which includes AI Guard rules: ``application_security`` and
+          ``api_security``
+
+        Filter with ``query`` , for example ``type:application_security ai_guard_rule:true`` for AI
+        Guard detection rules, ``source:cloudtrail enabled:true`` , or ``defaultRule:false`` for
+        custom rules. Use a rule's ``id`` with ``GetSecurityMonitoringRule`` for its full
+        definition. Results are paged with ``page[size]`` and ``page[number]``.
 
         :param page_size: Number of items to return per page. The maximum allowed value is 100.
         :type page_size: int, optional
         :param page_number: Specific page number to return.
         :type page_number: int, optional
-        :param query: A search query to filter security rules. You can filter by attributes such as ``type`` , ``source`` , ``tags``.
+        :param query: A search query to filter security rules. Free text matches the rule name. ``key:value``
+            terms filter on attributes such as ``type`` , ``source`` , ``severity`` , ``enabled`` , and
+            ``defaultRule`` , or on a rule tag written as is, such as ``ai_guard_rule:true``. Combine
+            terms with spaces.
         :type query: str, optional
         :param sort: Attribute used to sort rules. Prefix with ``-`` to sort in descending order.
         :type sort: SecurityMonitoringRuleSort, optional
@@ -10928,6 +10960,21 @@ class SecurityMonitoringApi:
         Both this endpoint and the GET endpoint can be used interchangeably for listing
         security signals.
 
+        ``filter.query`` uses the same search syntax as the Signals Explorer: free text,
+        ``key:value`` terms (for example ``source:cloudtrail`` , ``env:prod`` , or ``status:high`` ), and
+        ``@`` -prefixed attributes such as ``@workflow.rule.type:log_detection`` or
+        ``@workflow.triage.state:open``. Combine terms with ``AND`` , ``OR`` , and ``-``.
+        Rule tags are copied to the signals a rule generates, so signals from AI Guard
+        detection rules match ``ai_guard_rule:true``.
+
+        ``filter.from`` and ``filter.to`` are ISO 8601 timestamps (date-time values in the SDKs).
+        Over raw HTTP, the API also accepts a Unix timestamp in milliseconds or a relative time
+        such as ``now-15m``. SDK callers convert those to a date-time first. Without them, the
+        search covers the last 15 minutes. With the default ``sort`` ( ``timestamp`` ), the newest signals come
+        first. ``-timestamp`` returns the oldest first. To read past the first page, pass
+        ``meta.page.after`` from the response as ``page.cursor``. Use a signal's ``id`` with
+        ``GetSecurityMonitoringSignal`` for its full details.
+
         :type body: SecurityMonitoringSignalListRequest, optional
         :rtype: SecurityMonitoringSignalsListResponse
         """
@@ -11505,6 +11552,9 @@ class SecurityMonitoringApi:
 
         Update an existing rule. When updating ``cases`` , ``queries`` or ``options`` , the whole field
         must be included. For example, when modifying a query all queries must be included.
+        Get the current definition with ``GetSecurityMonitoringRule`` first, change it, and send
+        the full field back. ``queries[].query`` , ``cases`` , and ``notifications`` follow the same
+        syntax as in ``CreateSecurityMonitoringRule``.
         Default rules can only be updated to be enabled, to change notifications, or to update
         the tags (default tags cannot be removed).
 
