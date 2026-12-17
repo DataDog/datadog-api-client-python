@@ -67,7 +67,7 @@ class IPAllowlistApi:
     ) -> IPAllowlistResponse:
         """Get IP Allowlist.
 
-        Returns the IP allowlist and its enabled or disabled state.
+        Returns the IP allowlist and its current enabled or disabled state.
 
         :rtype: IPAllowlistResponse
         """
