@@ -1233,7 +1233,7 @@ Feature: Case Management
     Given new "UpdateCaseComment" request
     And request contains "case_id" parameter from "REPLACE.ME"
     And request contains "cell_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"comment": "Updated comment text"}, "type": "case"}}
+    And body with value {"data": {"attributes": {"attachment_ids": ["aeadc05e-98a8-11ec-ac2c-da7ad0900002"], "comment": "Updated comment text"}, "type": "case"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1242,7 +1242,7 @@ Feature: Case Management
     Given new "UpdateCaseComment" request
     And request contains "case_id" parameter from "REPLACE.ME"
     And request contains "cell_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"comment": "Updated comment text"}, "type": "case"}}
+    And body with value {"data": {"attributes": {"attachment_ids": ["aeadc05e-98a8-11ec-ac2c-da7ad0900002"], "comment": "Updated comment text"}, "type": "case"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1251,7 +1251,7 @@ Feature: Case Management
     Given new "UpdateCaseComment" request
     And request contains "case_id" parameter from "REPLACE.ME"
     And request contains "cell_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"comment": "Updated comment text"}, "type": "case"}}
+    And body with value {"data": {"attributes": {"attachment_ids": ["aeadc05e-98a8-11ec-ac2c-da7ad0900002"], "comment": "Updated comment text"}, "type": "case"}}
     When the request is sent
     Then the response status is 200 OK
 
