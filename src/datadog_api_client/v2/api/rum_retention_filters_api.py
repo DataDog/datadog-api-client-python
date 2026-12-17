@@ -12,6 +12,7 @@ from datadog_api_client.model_utils import (
 )
 from datadog_api_client.v2.model.rum_retention_filters_order_response import RUMRetentionFiltersOrderResponse
 from datadog_api_client.v2.model.rum_retention_filters_order_request import RUMRetentionFiltersOrderRequest
+from datadog_api_client.v2.model.rum_retention_filter_suggestions_response import RUMRetentionFilterSuggestionsResponse
 from datadog_api_client.v2.model.rum_retention_filters_response import RUMRetentionFiltersResponse
 from datadog_api_client.v2.model.rum_retention_filter_response import RUMRetentionFilterResponse
 from datadog_api_client.v2.model.rum_retention_filter_create_request import RUMRetentionFilterCreateRequest
@@ -287,6 +288,29 @@ class RUMRetentionFiltersApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/rum/applications/{app_id}/retention_filters",
                 "operation_id": "list_retention_filters",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "app_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "app_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_rum_retention_filter_suggestions_endpoint = _Endpoint(
+            settings={
+                "response_type": (RUMRetentionFilterSuggestionsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/rum/applications/{app_id}/retention_filter_suggestions",
+                "operation_id": "list_rum_retention_filter_suggestions",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -637,6 +661,27 @@ class RUMRetentionFiltersApi:
         kwargs["app_id"] = app_id
 
         return self._list_retention_filters_endpoint.call_with_http_info(**kwargs)
+
+    def list_rum_retention_filter_suggestions(
+        self,
+        app_id: UUID,
+    ) -> RUMRetentionFilterSuggestionsResponse:
+        """List RUM retention filter suggestions.
+
+        List retention filter suggestions for a RUM application. The response includes static suggestions and,
+        when available, suggestions based on the application's RUM data. If no app-specific suggestions are
+        available, including for an unknown application ID, the response contains generic suggestions.
+        When coverage information is available, the response identifies existing filters that cover the suggestions.
+        The response can also suggest lowering the retention rate of an existing filter.
+
+        :param app_id: RUM application ID.
+        :type app_id: UUID
+        :rtype: RUMRetentionFilterSuggestionsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["app_id"] = app_id
+
+        return self._list_rum_retention_filter_suggestions_endpoint.call_with_http_info(**kwargs)
 
     def order_retention_filters(
         self,

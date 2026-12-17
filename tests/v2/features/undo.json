@@ -9952,6 +9952,12 @@
       "type": "safe"
     }
   },
+  "ListRUMRetentionFilterSuggestions": {
+    "tag": "RUM Retention Filters",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListReferenceTableRows": {
     "tag": "Reference Tables",
     "undo": {
