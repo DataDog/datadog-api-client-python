@@ -10972,6 +10972,27 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/get-geoip-processing-configuration-returns-bad-request-response.json",
+      "scenario": "Get GeoIP processing configuration returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/get-geoip-processing-configuration-returns-not-found-response.json",
+      "scenario": "Get GeoIP processing configuration returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/get-geoip-processing-configuration-returns-ok-response.json",
+      "scenario": "Get GeoIP processing configuration returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
       "file": "v2/rum/get-a-javascript-source-map-returns-bad-request-response.json",
       "scenario": "Get a JavaScript source map returns \"Bad Request\" response",
       "version": "v2"
@@ -11107,6 +11128,34 @@
       "feature_file": "../../v2/features/rum.feature",
       "file": "v2/rum/search-rum-events-returns-ok-response-with-pagination.json",
       "scenario": "Search RUM events returns \"OK\" response with pagination",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/update-geoip-processing-configuration-returns-bad-request-response.json",
+      "scenario": "Update GeoIP processing configuration returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/update-geoip-processing-configuration-returns-conflict-response.json",
+      "scenario": "Update GeoIP processing configuration returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/update-geoip-processing-configuration-returns-not-found-response.json",
+      "scenario": "Update GeoIP processing configuration returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/features/rum.feature",
+      "file": "v2/rum/update-geoip-processing-configuration-returns-ok-response.json",
+      "scenario": "Update GeoIP processing configuration returns \"OK\" response",
       "version": "v2"
     },
     {
