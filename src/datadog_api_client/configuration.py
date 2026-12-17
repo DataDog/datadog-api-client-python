@@ -603,6 +603,7 @@ class Configuration:
                 "v2.get_gpu_benchmark_dataset": False,
                 "v2.get_gpu_benchmark_run": False,
                 "v2.get_gpu_benchmark_sweep": False,
+                "v2.import_gpu_benchmark_run": False,
                 "v2.list_gpu_benchmark_datasets": False,
                 "v2.list_gpu_benchmark_runs": False,
                 "v2.list_gpu_benchmarks": False,

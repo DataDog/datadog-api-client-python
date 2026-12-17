@@ -334,6 +334,46 @@ Feature: GPU Benchmarks
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/new-workloads
+  Scenario: Import a GPU benchmark run returns "Bad Request" response
+    Given operation "ImportGPUBenchmarkRun" enabled
+    And new "ImportGPUBenchmarkRun" request
+    And request contains "benchmark_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/new-workloads
+  Scenario: Import a GPU benchmark run returns "Conflict" response
+    Given operation "ImportGPUBenchmarkRun" enabled
+    And new "ImportGPUBenchmarkRun" request
+    And request contains "benchmark_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/new-workloads
+  Scenario: Import a GPU benchmark run returns "Created" response
+    Given operation "ImportGPUBenchmarkRun" enabled
+    And new "ImportGPUBenchmarkRun" request
+    And request contains "benchmark_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/new-workloads
+  Scenario: Import a GPU benchmark run returns "Not Found" response
+    Given operation "ImportGPUBenchmarkRun" enabled
+    And new "ImportGPUBenchmarkRun" request
+    And request contains "benchmark_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/new-workloads
+  Scenario: Import a GPU benchmark run returns "Payload Too Large" response
+    Given operation "ImportGPUBenchmarkRun" enabled
+    And new "ImportGPUBenchmarkRun" request
+    And request contains "benchmark_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 413 Payload Too Large
+
+  @generated @skip @team:ddoghq/new-workloads
   Scenario: List GPU benchmark datasets returns "Bad Request" response
     Given operation "ListGPUBenchmarkDatasets" enabled
     And new "ListGPUBenchmarkDatasets" request
