@@ -949,6 +949,51 @@ from datadog_api_client.v2.model.application_key_update_data import ApplicationK
 from datadog_api_client.v2.model.application_key_update_request import ApplicationKeyUpdateRequest
 from datadog_api_client.v2.model.application_keys_sort import ApplicationKeysSort
 from datadog_api_client.v2.model.application_keys_type import ApplicationKeysType
+from datadog_api_client.v2.model.application_security_data_scanner_attributes import (
+    ApplicationSecurityDataScannerAttributes,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_condition import (
+    ApplicationSecurityDataScannerCondition,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_condition_operator import (
+    ApplicationSecurityDataScannerConditionOperator,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_condition_options import (
+    ApplicationSecurityDataScannerConditionOptions,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_condition_parameters import (
+    ApplicationSecurityDataScannerConditionParameters,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_create_attributes import (
+    ApplicationSecurityDataScannerCreateAttributes,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_create_data import (
+    ApplicationSecurityDataScannerCreateData,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_create_request import (
+    ApplicationSecurityDataScannerCreateRequest,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_data import ApplicationSecurityDataScannerData
+from datadog_api_client.v2.model.application_security_data_scanner_metadata import (
+    ApplicationSecurityDataScannerMetadata,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_response import (
+    ApplicationSecurityDataScannerResponse,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_tags import ApplicationSecurityDataScannerTags
+from datadog_api_client.v2.model.application_security_data_scanner_type import ApplicationSecurityDataScannerType
+from datadog_api_client.v2.model.application_security_data_scanner_update_attributes import (
+    ApplicationSecurityDataScannerUpdateAttributes,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_update_data import (
+    ApplicationSecurityDataScannerUpdateData,
+)
+from datadog_api_client.v2.model.application_security_data_scanner_update_request import (
+    ApplicationSecurityDataScannerUpdateRequest,
+)
+from datadog_api_client.v2.model.application_security_data_scanners_response import (
+    ApplicationSecurityDataScannersResponse,
+)
 from datadog_api_client.v2.model.application_security_policy_attributes import ApplicationSecurityPolicyAttributes
 from datadog_api_client.v2.model.application_security_policy_create_attributes import (
     ApplicationSecurityPolicyCreateAttributes,
@@ -16751,6 +16796,23 @@ __all__ = [
     "ApplicationKeyUpdateRequest",
     "ApplicationKeysSort",
     "ApplicationKeysType",
+    "ApplicationSecurityDataScannerAttributes",
+    "ApplicationSecurityDataScannerCondition",
+    "ApplicationSecurityDataScannerConditionOperator",
+    "ApplicationSecurityDataScannerConditionOptions",
+    "ApplicationSecurityDataScannerConditionParameters",
+    "ApplicationSecurityDataScannerCreateAttributes",
+    "ApplicationSecurityDataScannerCreateData",
+    "ApplicationSecurityDataScannerCreateRequest",
+    "ApplicationSecurityDataScannerData",
+    "ApplicationSecurityDataScannerMetadata",
+    "ApplicationSecurityDataScannerResponse",
+    "ApplicationSecurityDataScannerTags",
+    "ApplicationSecurityDataScannerType",
+    "ApplicationSecurityDataScannerUpdateAttributes",
+    "ApplicationSecurityDataScannerUpdateData",
+    "ApplicationSecurityDataScannerUpdateRequest",
+    "ApplicationSecurityDataScannersResponse",
     "ApplicationSecurityPolicyAttributes",
     "ApplicationSecurityPolicyCreateAttributes",
     "ApplicationSecurityPolicyCreateData",

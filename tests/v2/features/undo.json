@@ -828,6 +828,19 @@
       "type": "unsafe"
     }
   },
+  "CreateApplicationSecurityDataScanner": {
+    "tag": "Application Security",
+    "undo": {
+      "operationId": "DeleteApplicationSecurityDataScanner",
+      "parameters": [
+        {
+          "name": "scanner_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateApplicationSecurityWafCustomRule": {
     "tag": "Application Security",
     "undo": {
@@ -4059,6 +4072,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteApplicationSecurityDataScanner": {
+    "tag": "Application Security",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteApplicationSecurityWafCustomRule": {
     "tag": "Application Security",
     "undo": {
@@ -5918,6 +5937,12 @@
   },
   "GetApplicationKey": {
     "tag": "Key Management",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetApplicationSecurityDataScanner": {
+    "tag": "Application Security",
     "undo": {
       "type": "safe"
     }
@@ -8483,6 +8508,12 @@
   },
   "ListApplicationKeys": {
     "tag": "Key Management",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListApplicationSecurityDataScanners": {
+    "tag": "Application Security",
     "undo": {
       "type": "safe"
     }
@@ -11774,6 +11805,12 @@
   },
   "UpdateApplicationKey": {
     "tag": "Key Management",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateApplicationSecurityDataScanner": {
+    "tag": "Application Security",
     "undo": {
       "type": "idempotent"
     }

@@ -347,3 +347,118 @@ Feature: Application Security
     And body with value {"data": {"type": "custom_rule", "attributes": {"blocking": false, "conditions": [{"operator": "match_regex", "parameters": {"inputs": [{"address": "server.request.query", "key_path": ["id"]}], "regex": "badactor"}}], "enabled": false, "name": "test", "path_glob": "/test", "policies": [{"policy_id": "unknown-waf-policy", "enabled": true, "blocking": false}], "scope": [{"env": "test", "service": "test"}], "tags": {"category": "attack_attempt", "type": "test"}}}}
     When the request is sent
     Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: List all API data scanners returns "OK" response
+    Given operation "ListApplicationSecurityDataScanners" enabled
+    And new "ListApplicationSecurityDataScanners" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Get an API data scanner returns "Not Found" response
+    Given operation "GetApplicationSecurityDataScanner" enabled
+    And new "GetApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Get an API data scanner returns "OK" response
+    Given operation "GetApplicationSecurityDataScanner" enabled
+    And new "GetApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Create an API data scanner returns "Bad Request" response
+    Given operation "CreateApplicationSecurityDataScanner" enabled
+    And new "CreateApplicationSecurityDataScanner" request
+    And body with value {"data": {"type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Create an API data scanner returns "Concurrent Modification" response
+    Given operation "CreateApplicationSecurityDataScanner" enabled
+    And new "CreateApplicationSecurityDataScanner" request
+    And body with value {"data": {"type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}}}}
+    When the request is sent
+    Then the response status is 409 Concurrent Modification
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Create an API data scanner returns "Created" response
+    Given operation "CreateApplicationSecurityDataScanner" enabled
+    And new "CreateApplicationSecurityDataScanner" request
+    And body with value {"data": {"type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Update an API data scanner returns "Bad Request" response
+    Given operation "UpdateApplicationSecurityDataScanner" enabled
+    And new "UpdateApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "2f2d5b2e-3f6a-4c8e-9a51-0b7d4c1e8f20", "type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}, "is_enabled": false}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Update an API data scanner returns "Concurrent Modification" response
+    Given operation "UpdateApplicationSecurityDataScanner" enabled
+    And new "UpdateApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "2f2d5b2e-3f6a-4c8e-9a51-0b7d4c1e8f20", "type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}, "is_enabled": false}}}
+    When the request is sent
+    Then the response status is 409 Concurrent Modification
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Update an API data scanner returns "Not Found" response
+    Given operation "UpdateApplicationSecurityDataScanner" enabled
+    And new "UpdateApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "2f2d5b2e-3f6a-4c8e-9a51-0b7d4c1e8f20", "type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}, "is_enabled": false}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Update an API data scanner returns "OK" response
+    Given operation "UpdateApplicationSecurityDataScanner" enabled
+    And new "UpdateApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "2f2d5b2e-3f6a-4c8e-9a51-0b7d4c1e8f20", "type": "application_security_data_scanner", "attributes": {"name": "My token scanner", "description": "Finds API tokens in request and response parameters.", "key": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "value": {"operator": "match_regex", "parameters": {"regex": "(?i)token", "list": ["api_token"], "options": {"case_sensitive": false, "min_length": 8}}}, "tags": {"category": "credentials", "type": "token"}, "is_enabled": false}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Delete an API data scanner returns "Bad Request" response
+    Given operation "DeleteApplicationSecurityDataScanner" enabled
+    And new "DeleteApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Delete an API data scanner returns "Concurrent Modification" response
+    Given operation "DeleteApplicationSecurityDataScanner" enabled
+    And new "DeleteApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Concurrent Modification
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Delete an API data scanner returns "No Content" response
+    Given operation "DeleteApplicationSecurityDataScanner" enabled
+    And new "DeleteApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/asm-backend
+  Scenario: Delete an API data scanner returns "Not Found" response
+    Given operation "DeleteApplicationSecurityDataScanner" enabled
+    And new "DeleteApplicationSecurityDataScanner" request
+    And request contains "scanner_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
