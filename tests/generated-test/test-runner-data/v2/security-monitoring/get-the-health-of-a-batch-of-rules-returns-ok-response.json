@@ -1,0 +1,35 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Get the health of a batch of rules returns \"OK\" response",
+  "operation_id": "BatchGetSecurityMonitoringRuleHealth",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SecurityMonitoringRuleHealthBatchGetRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "ruleIds": [
+              "{{ rule_health.attributes.ruleId }}"
+            ]
+          },
+          "type": "batch_get_rule_health_request"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security_monitoring/rules/health/batch"
+  },
+  "scenario": "Get the health of a batch of rules returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
