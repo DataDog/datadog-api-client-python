@@ -108,6 +108,14 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
             selected fields in each element, and a path that ends on an object returns the whole object.
             The other attributes are still returned. A maximum of 256 paths can be requested. A request
             can't have both ``projection`` and ``extra_fields``.
+
+            The default paths ``@code_location.file_path`` , ``@actions.recommender.id`` ,
+            ``@actions.ccm_work_item.id`` , ``@actions.ccm_work_item.key`` , and ``@actions.ccm_work_item.status``
+            are always added to the request's paths, so each result shows the file that defines the
+            resource, when known, and its actions' Cloud Cost Management work items. Add paths for more
+            fields, for example ``@code_location.*`` , ``@actions.ccm_work_item.updated_at`` , or
+            ``@actions.ccm_work_item.*``. An action without a work item still returns its
+            ``recommender.id`` , so the actions stay aligned with the event's ``actions``.
         :type projection: [str], optional
 
         :param scope: Recommendations scope. Defaults to ``ccm`` ; use ``experiment`` for experimental recommendations
