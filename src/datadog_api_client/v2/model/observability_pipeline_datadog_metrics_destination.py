@@ -15,6 +15,9 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
+    from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination_route import (
+        ObservabilityPipelineDatadogMetricsDestinationRoute,
+    )
     from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination_type import (
         ObservabilityPipelineDatadogMetricsDestinationType,
     )
@@ -30,9 +33,18 @@ if TYPE_CHECKING:
 
 
 class ObservabilityPipelineDatadogMetricsDestination(ModelNormal):
+    validations = {
+        "routes": {
+            "max_items": 100,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
+        from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination_route import (
+            ObservabilityPipelineDatadogMetricsDestinationRoute,
+        )
         from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination_type import (
             ObservabilityPipelineDatadogMetricsDestinationType,
         )
@@ -41,6 +53,7 @@ class ObservabilityPipelineDatadogMetricsDestination(ModelNormal):
             "buffer": (ObservabilityPipelineBufferOptions,),
             "id": (str,),
             "inputs": ([str],),
+            "routes": ([ObservabilityPipelineDatadogMetricsDestinationRoute],),
             "type": (ObservabilityPipelineDatadogMetricsDestinationType,),
         }
 
@@ -48,6 +61,7 @@ class ObservabilityPipelineDatadogMetricsDestination(ModelNormal):
         "buffer": "buffer",
         "id": "id",
         "inputs": "inputs",
+        "routes": "routes",
         "type": "type",
     }
 
@@ -63,6 +77,7 @@ class ObservabilityPipelineDatadogMetricsDestination(ModelNormal):
             ObservabilityPipelineMemoryBufferSizeOptions,
             UnsetType,
         ] = unset,
+        routes: Union[List[ObservabilityPipelineDatadogMetricsDestinationRoute], UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -79,11 +94,20 @@ class ObservabilityPipelineDatadogMetricsDestination(ModelNormal):
         :param inputs: A list of component IDs whose output is used as the input for this component.
         :type inputs: [str]
 
+        :param routes: A list of routing rules that forward matching metrics to Datadog organizations
+            using dedicated API keys. Each metric is sent to every route whose ``include`` query
+            it matches. When one or more routes are configured, metrics that match no route are
+            dropped and are not sent to the Worker's own organization.
+            Requires Observability Pipelines Worker 2.27.0 or later.
+        :type routes: [ObservabilityPipelineDatadogMetricsDestinationRoute], optional
+
         :param type: The destination type. The value should always be ``datadog_metrics``.
         :type type: ObservabilityPipelineDatadogMetricsDestinationType
         """
         if buffer is not unset:
             kwargs["buffer"] = buffer
+        if routes is not unset:
+            kwargs["routes"] = routes
         super().__init__(kwargs)
 
         self_.id = id
