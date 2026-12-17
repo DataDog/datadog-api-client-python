@@ -16,9 +16,15 @@ from datadog_api_client.model_utils import (
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.deployment_gate_rule_failure_evidence import DeploymentGateRuleFailureEvidence
     from datadog_api_client.v2.model.deployment_gates_rule_recommendation import DeploymentGatesRuleRecommendation
+    from datadog_api_client.v2.model.deployment_gates_rule_root_cause import DeploymentGatesRuleRootCause
     from datadog_api_client.v2.model.deployment_gates_evaluation_result_response_attributes_gate_status import (
         DeploymentGatesEvaluationResultResponseAttributesGateStatus,
     )
+    from datadog_api_client.v2.model.deployment_gates_rule_code_change_root_cause import (
+        DeploymentGatesRuleCodeChangeRootCause,
+    )
+    from datadog_api_client.v2.model.deployment_gates_rule_infra_root_cause import DeploymentGatesRuleInfraRootCause
+    from datadog_api_client.v2.model.deployment_gates_rule_service_root_cause import DeploymentGatesRuleServiceRootCause
 
 
 class DeploymentGatesRuleResponse(ModelNormal):
@@ -26,6 +32,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
     def openapi_types(_):
         from datadog_api_client.v2.model.deployment_gate_rule_failure_evidence import DeploymentGateRuleFailureEvidence
         from datadog_api_client.v2.model.deployment_gates_rule_recommendation import DeploymentGatesRuleRecommendation
+        from datadog_api_client.v2.model.deployment_gates_rule_root_cause import DeploymentGatesRuleRootCause
         from datadog_api_client.v2.model.deployment_gates_evaluation_result_response_attributes_gate_status import (
             DeploymentGatesEvaluationResultResponseAttributesGateStatus,
         )
@@ -37,6 +44,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
             "reason": (str,),
             "recommendation": (DeploymentGatesRuleRecommendation,),
             "relevant_signals": ([str],),
+            "root_cause": ([DeploymentGatesRuleRootCause],),
             "status": (DeploymentGatesEvaluationResultResponseAttributesGateStatus,),
         }
 
@@ -47,6 +55,7 @@ class DeploymentGatesRuleResponse(ModelNormal):
         "reason": "reason",
         "recommendation": "recommendation",
         "relevant_signals": "relevant_signals",
+        "root_cause": "root_cause",
         "status": "status",
     }
 
@@ -58,6 +67,17 @@ class DeploymentGatesRuleResponse(ModelNormal):
         reason: Union[str, UnsetType] = unset,
         recommendation: Union[DeploymentGatesRuleRecommendation, UnsetType] = unset,
         relevant_signals: Union[List[str], UnsetType] = unset,
+        root_cause: Union[
+            List[
+                Union[
+                    DeploymentGatesRuleRootCause,
+                    DeploymentGatesRuleCodeChangeRootCause,
+                    DeploymentGatesRuleInfraRootCause,
+                    DeploymentGatesRuleServiceRootCause,
+                ]
+            ],
+            UnsetType,
+        ] = unset,
         status: Union[DeploymentGatesEvaluationResultResponseAttributesGateStatus, UnsetType] = unset,
         **kwargs,
     ):
@@ -85,6 +105,10 @@ class DeploymentGatesRuleResponse(ModelNormal):
         :param relevant_signals: Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
         :type relevant_signals: [str], optional
 
+        :param root_cause: The causes of a failed Bits Deployment Analysis rule, as attributed by the evaluation.
+            Only set when a Bits Deployment Analysis rule fails and names at least one cause.
+        :type root_cause: [DeploymentGatesRuleRootCause], optional
+
         :param status: The recorded result of a gate or rule evaluation.
 
             * ``in_progress`` : The evaluation is still running.
@@ -104,6 +128,8 @@ class DeploymentGatesRuleResponse(ModelNormal):
             kwargs["recommendation"] = recommendation
         if relevant_signals is not unset:
             kwargs["relevant_signals"] = relevant_signals
+        if root_cause is not unset:
+            kwargs["root_cause"] = root_cause
         if status is not unset:
             kwargs["status"] = status
         super().__init__(kwargs)
