@@ -1,0 +1,51 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 201,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Record a rule's hygiene action returns \"Created\" response",
+  "operation_id": "RecordSecurityMonitoringRuleHygieneAction",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SecurityMonitoringRuleHygieneActionRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "action": "NO_ACTION",
+            "note": "Cleared by the API spec test suite."
+          },
+          "type": "rule_hygiene_action"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "def-000-ijp"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions"
+  },
+  "scenario": "Record a rule's hygiene action returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
