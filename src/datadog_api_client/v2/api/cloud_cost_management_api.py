@@ -3785,6 +3785,13 @@ class CloudCostManagementApi:
         ``projection`` returns in ``custom.a.b`` , and a bare ``a`` refers to the tag ``a`` , which ``projection``
         returns in ``tag.a``.
 
+        Each result's ``custom`` always holds ``code_location.file_path`` , the file that defines the resource
+        when it is known, and in ``actions`` every action's ``recommender.id`` and its work item's ``id`` ,
+        ``key`` , and ``status`` under ``ccm_work_item``. They are at the same paths as the filter attributes
+        ``@code_location.file_path`` , ``@actions.recommender.id`` , and ``@actions.ccm_work_item.*``. For example,
+        ``@actions.ccm_work_item.status:"In Progress"`` matches a recommendation when any of its actions
+        has a work item in progress.
+
         Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
         the same amounts as the ``@potential_daily_savings`` and ``@daily_cost`` attributes and the monetary
         computes of ``AggregateCostRecommendations``. Multiply them by 30 for a monthly amount or by 365 for
@@ -3795,7 +3802,10 @@ class CloudCostManagementApi:
         changes made in the last few minutes, which the ``@status`` attribute can take up to about
         3 minutes to reflect. Otherwise, for any range that includes an older generation (even one alone),
         every row, including those of the latest generation, is returned as stored: ``status`` , a projected
-        ``@status`` , and ``view`` use the stored status.
+        ``@status`` , and ``view`` use the stored status. Projected ``@actions.ccm_work_item.*`` fields follow
+        the same rule, but ``filter`` always matches the stored values: right after a work item changes, a
+        filter on ``@status`` or ``@actions.ccm_work_item.*`` can match or miss a recommendation according to
+        its previous values for up to about 3 minutes.
 
         To get the next page, send the same request with ``page[token]`` set to ``meta.page.next_page_token``.
         With absolute ``from`` and ``to`` , the pages are stable. Without them, or with relative times such as
