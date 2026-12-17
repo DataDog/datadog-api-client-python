@@ -251,6 +251,11 @@ class WorkflowAutomationApi:
                     "attribute": "filter[query]",
                     "location": "query",
                 },
+                "filter_search": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[search]",
+                    "location": "query",
+                },
                 "filter_trigger_ids": {
                     "openapi_types": ([str],),
                     "attribute": "filter[triggerIds]",
@@ -452,6 +457,7 @@ class WorkflowAutomationApi:
         page: Union[int, UnsetType] = unset,
         sort: Union[str, UnsetType] = unset,
         filter_query: Union[str, UnsetType] = unset,
+        filter_search: Union[str, UnsetType] = unset,
         filter_trigger_ids: Union[List[str], UnsetType] = unset,
         filter_include_unpublished: Union[bool, UnsetType] = unset,
         filter_include_specs: Union[bool, UnsetType] = unset,
@@ -466,8 +472,10 @@ class WorkflowAutomationApi:
         :type page: int, optional
         :param sort: The sort order for the returned workflows. Provide a comma-separated list of fields, each optionally prefixed with ``-`` for descending order. Supported fields are ``name`` , ``createdAt`` , ``updatedAt`` , ``creatorName`` , ``ownerName`` , and ``lastExecutedAt``.
         :type sort: str, optional
-        :param filter_query: A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, ``team:infra`` ), the query is treated as a ``key:value`` tag filter.
+        :param filter_query: A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, ``team:infra`` ), the query is treated as a ``key:value`` tag filter. To filter by owner, status, or other fields, or to combine conditions, use ``filter[search]`` instead.
         :type filter_query: str, optional
+        :param filter_search: A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as ``deploy`` , matches the workflow name, creator, owner, or handle (same as ``text:deploy`` ). To filter on a field, name it, for example ``owner:jane@example.com`` , ``name:deploy*`` , ``status:published`` , ``trigger:monitor`` , ``tag:env:prod`` , ``team:infra`` , or ``createdAt:>2025-01-01``. Adjacent terms are combined with ``AND``. Combine terms with ``AND`` , ``OR`` , ``NOT`` (or ``-`` ), and parentheses. ``*`` and ``?`` wildcards are supported for text fields. Supported fields are ``id`` , ``name`` , ``text`` , ``owner`` , ``trigger`` , ``status`` , ``handle`` , ``createdAt`` , ``updatedAt`` , ``lastExecutedAt`` , ``hasDraft`` , ``tag`` , ``team`` , and ``service``. Unlike the other filters, workflows of every status are returned unless the expression filters on ``status``. Cannot be combined with ``filter[query]`` , ``filter[triggerIds]`` , or ``filter[includeUnpublished]``. An invalid expression returns a 400 error.
+        :type filter_search: str, optional
         :param filter_trigger_ids: Filters the returned workflows by one or more trigger types, such as ``monitor`` , ``schedule`` , or ``githubWebhook``. To specify the multiple types, repeat this parameter.
         :type filter_trigger_ids: [str], optional
         :param filter_include_unpublished: Whether to include unpublished workflows in the response.
@@ -489,6 +497,9 @@ class WorkflowAutomationApi:
         if filter_query is not unset:
             kwargs["filter_query"] = filter_query
 
+        if filter_search is not unset:
+            kwargs["filter_search"] = filter_search
+
         if filter_trigger_ids is not unset:
             kwargs["filter_trigger_ids"] = filter_trigger_ids
 
@@ -507,6 +518,7 @@ class WorkflowAutomationApi:
         page: Union[int, UnsetType] = unset,
         sort: Union[str, UnsetType] = unset,
         filter_query: Union[str, UnsetType] = unset,
+        filter_search: Union[str, UnsetType] = unset,
         filter_trigger_ids: Union[List[str], UnsetType] = unset,
         filter_include_unpublished: Union[bool, UnsetType] = unset,
         filter_include_specs: Union[bool, UnsetType] = unset,
@@ -521,8 +533,10 @@ class WorkflowAutomationApi:
         :type page: int, optional
         :param sort: The sort order for the returned workflows. Provide a comma-separated list of fields, each optionally prefixed with ``-`` for descending order. Supported fields are ``name`` , ``createdAt`` , ``updatedAt`` , ``creatorName`` , ``ownerName`` , and ``lastExecutedAt``.
         :type sort: str, optional
-        :param filter_query: A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, ``team:infra`` ), the query is treated as a ``key:value`` tag filter.
+        :param filter_query: A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, ``team:infra`` ), the query is treated as a ``key:value`` tag filter. To filter by owner, status, or other fields, or to combine conditions, use ``filter[search]`` instead.
         :type filter_query: str, optional
+        :param filter_search: A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as ``deploy`` , matches the workflow name, creator, owner, or handle (same as ``text:deploy`` ). To filter on a field, name it, for example ``owner:jane@example.com`` , ``name:deploy*`` , ``status:published`` , ``trigger:monitor`` , ``tag:env:prod`` , ``team:infra`` , or ``createdAt:>2025-01-01``. Adjacent terms are combined with ``AND``. Combine terms with ``AND`` , ``OR`` , ``NOT`` (or ``-`` ), and parentheses. ``*`` and ``?`` wildcards are supported for text fields. Supported fields are ``id`` , ``name`` , ``text`` , ``owner`` , ``trigger`` , ``status`` , ``handle`` , ``createdAt`` , ``updatedAt`` , ``lastExecutedAt`` , ``hasDraft`` , ``tag`` , ``team`` , and ``service``. Unlike the other filters, workflows of every status are returned unless the expression filters on ``status``. Cannot be combined with ``filter[query]`` , ``filter[triggerIds]`` , or ``filter[includeUnpublished]``. An invalid expression returns a 400 error.
+        :type filter_search: str, optional
         :param filter_trigger_ids: Filters the returned workflows by one or more trigger types, such as ``monitor`` , ``schedule`` , or ``githubWebhook``. To specify the multiple types, repeat this parameter.
         :type filter_trigger_ids: [str], optional
         :param filter_include_unpublished: Whether to include unpublished workflows in the response.
@@ -545,6 +559,9 @@ class WorkflowAutomationApi:
 
         if filter_query is not unset:
             kwargs["filter_query"] = filter_query
+
+        if filter_search is not unset:
+            kwargs["filter_search"] = filter_search
 
         if filter_trigger_ids is not unset:
             kwargs["filter_trigger_ids"] = filter_trigger_ids
