@@ -411,3 +411,39 @@ Feature: Model Lab API
     And request contains "project_id" parameter with value 2387
     When the request is sent
     Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a Model Lab run returns "Bad Request" response
+    Given operation "UpdateModelLabRun" enabled
+    And new "UpdateModelLabRun" request
+    And request contains "run_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "42", "type": "runs", "attributes": {"name": "llama-8b sweep 3"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a Model Lab run returns "Not Found" response
+    Given operation "UpdateModelLabRun" enabled
+    And new "UpdateModelLabRun" request
+    And request contains "run_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "42", "type": "runs", "attributes": {"name": "llama-8b sweep 3"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a Model Lab run returns "OK" response
+    Given operation "UpdateModelLabRun" enabled
+    And new "UpdateModelLabRun" request
+    And request contains "run_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "42", "type": "runs", "attributes": {"name": "llama-8b sweep 3"}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a Model Lab run returns "Unprocessable Entity" response
+    Given operation "UpdateModelLabRun" enabled
+    And new "UpdateModelLabRun" request
+    And request contains "run_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "42", "type": "runs", "attributes": {"name": "llama-8b sweep 3"}}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity

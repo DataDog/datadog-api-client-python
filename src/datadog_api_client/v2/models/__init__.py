@@ -8391,6 +8391,11 @@ from datadog_api_client.v2.model.model_lab_run_param import ModelLabRunParam
 from datadog_api_client.v2.model.model_lab_run_response import ModelLabRunResponse
 from datadog_api_client.v2.model.model_lab_run_status import ModelLabRunStatus
 from datadog_api_client.v2.model.model_lab_run_type import ModelLabRunType
+from datadog_api_client.v2.model.model_lab_run_update_data_attributes_request import (
+    ModelLabRunUpdateDataAttributesRequest,
+)
+from datadog_api_client.v2.model.model_lab_run_update_data_request import ModelLabRunUpdateDataRequest
+from datadog_api_client.v2.model.model_lab_run_update_request import ModelLabRunUpdateRequest
 from datadog_api_client.v2.model.model_lab_runs_response import ModelLabRunsResponse
 from datadog_api_client.v2.model.model_lab_tag import ModelLabTag
 from datadog_api_client.v2.model.monitor_alert_trigger import MonitorAlertTrigger
@@ -21850,6 +21855,9 @@ __all__ = [
     "ModelLabRunResponse",
     "ModelLabRunStatus",
     "ModelLabRunType",
+    "ModelLabRunUpdateDataAttributesRequest",
+    "ModelLabRunUpdateDataRequest",
+    "ModelLabRunUpdateRequest",
     "ModelLabRunsResponse",
     "ModelLabTag",
     "MonitorAlertTrigger",

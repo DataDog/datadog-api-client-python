@@ -23,6 +23,7 @@ from datadog_api_client.v2.model.model_lab_project_artifacts_response import Mod
 from datadog_api_client.v2.model.model_lab_runs_response import ModelLabRunsResponse
 from datadog_api_client.v2.model.model_lab_run_status import ModelLabRunStatus
 from datadog_api_client.v2.model.model_lab_run_response import ModelLabRunResponse
+from datadog_api_client.v2.model.model_lab_run_update_request import ModelLabRunUpdateRequest
 from datadog_api_client.v2.model.model_lab_run_artifacts_response import ModelLabRunArtifactsResponse
 
 
@@ -578,6 +579,32 @@ class ModelLabAPIApi:
             api_client=api_client,
         )
 
+        self._update_model_lab_run_endpoint = _Endpoint(
+            settings={
+                "response_type": (ModelLabRunResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/model-lab-api/runs/{run_id}",
+                "operation_id": "update_model_lab_run",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "run_id": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "run_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ModelLabRunUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
     def add_model_lab_project_owner(
         self,
         project_id: int,
@@ -1032,3 +1059,26 @@ class ModelLabAPIApi:
         kwargs["project_id"] = project_id
 
         return self._unstar_model_lab_project_endpoint.call_with_http_info(**kwargs)
+
+    def update_model_lab_run(
+        self,
+        run_id: int,
+        body: ModelLabRunUpdateRequest,
+    ) -> ModelLabRunResponse:
+        """Update a Model Lab run.
+
+        Rename a Model Lab run. If the run has an ``mlflow.runName`` tag, the tag
+        is updated to the new name.
+
+        :param run_id: The ID of the Model Lab run.
+        :type run_id: int
+        :param body: Update run payload.
+        :type body: ModelLabRunUpdateRequest
+        :rtype: ModelLabRunResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["run_id"] = run_id
+
+        kwargs["body"] = body
+
+        return self._update_model_lab_run_endpoint.call_with_http_info(**kwargs)
