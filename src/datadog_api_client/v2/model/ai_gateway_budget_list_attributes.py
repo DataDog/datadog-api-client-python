@@ -25,6 +25,12 @@ if TYPE_CHECKING:
 
 
 class AiGatewayBudgetListAttributes(ModelNormal):
+    validations = {
+        "monitor_tags": {
+            "max_items": 20,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
@@ -42,6 +48,7 @@ class AiGatewayBudgetListAttributes(ModelNormal):
             "enabled": (bool,),
             "enforcement": (AiGatewayBudgetEnforcement,),
             "monitor_id": (int, none_type),
+            "monitor_tags": ([str],),
             "name": (str,),
             "reporting_summary": (AiGatewayBudgetReportingSummary,),
             "scope_restricted": (bool,),
@@ -66,6 +73,7 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         "enabled": "enabled",
         "enforcement": "enforcement",
         "monitor_id": "monitor_id",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "reporting_summary": "reporting_summary",
         "scope_restricted": "scope_restricted",
@@ -99,6 +107,7 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         window_end: datetime,
         window_policy: AiGatewayBudgetWindowPolicy,
         window_start: datetime,
+        monitor_tags: Union[List[str], UnsetType] = unset,
         reporting_summary: Union[AiGatewayBudgetReportingSummary, UnsetType] = unset,
         scope_updated_at: Union[datetime, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], none_type, UnsetType] = unset,
@@ -132,6 +141,9 @@ class AiGatewayBudgetListAttributes(ModelNormal):
 
         :param monitor_id: Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
         :type monitor_id: int, none_type
+
+        :param monitor_tags: Tags added to the budget's Datadog monitor. Empty when there are none.
+        :type monitor_tags: [str], optional
 
         :param name: Human-readable resource name.
         :type name: str
@@ -175,6 +187,8 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         :param window_start: Start of the active accounting window.
         :type window_start: datetime
         """
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if reporting_summary is not unset:
             kwargs["reporting_summary"] = reporting_summary
         if scope_updated_at is not unset:

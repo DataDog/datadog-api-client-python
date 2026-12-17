@@ -88,7 +88,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway budget returns "Bad Request" response
     Given operation "CreateAiGatewayBudget" enabled
     And new "CreateAiGatewayBudget" request
-    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:00000000-0000-0000-0000-000000000001"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
+    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:00000000-0000-0000-0000-000000000001"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -96,7 +96,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway budget returns "Conflict" response
     Given operation "CreateAiGatewayBudget" enabled
     And new "CreateAiGatewayBudget" request
-    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:00000000-0000-0000-0000-000000000001"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
+    And body with value {"data": {"attributes": {"bindings": [{"principals": ["user:00000000-0000-0000-0000-000000000001"], "relation": "editor"}], "capacity_microcents": 100000000, "enforcement": "BLOCK", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Coding agents", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "tags": {"model": "gpt-5.2-codex"}, "track_existing": false, "warning_threshold": 0.9, "window_policy": "MONTHLY"}, "type": "budgets"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -185,7 +185,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway rate limit returns "Bad Request" response
     Given operation "CreateAiGatewayRateLimit" enabled
     And new "CreateAiGatewayRateLimit" request
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": 100000000, "input_tokens_per_minute": null, "mode": "ALERT", "name": "Default rate limit", "output_tokens_per_minute": null, "requests_per_minute": 600, "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "team_id": "00000000-0000-4000-8000-000000000002", "user_id": "00000000-0000-4000-8000-000000000001", "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": 100000000, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Default rate limit", "output_tokens_per_minute": null, "requests_per_minute": 600, "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "team_id": "00000000-0000-4000-8000-000000000002", "user_id": "00000000-0000-4000-8000-000000000001", "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "type": "rate-limits"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -193,7 +193,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway rate limit returns "Conflict" response
     Given operation "CreateAiGatewayRateLimit" enabled
     And new "CreateAiGatewayRateLimit" request
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": 100000000, "input_tokens_per_minute": null, "mode": "ALERT", "name": "Default rate limit", "output_tokens_per_minute": null, "requests_per_minute": 600, "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "team_id": "00000000-0000-4000-8000-000000000002", "user_id": "00000000-0000-4000-8000-000000000001", "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": 100000000, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Default rate limit", "output_tokens_per_minute": null, "requests_per_minute": 600, "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "team_id": "00000000-0000-4000-8000-000000000002", "user_id": "00000000-0000-4000-8000-000000000001", "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "type": "rate-limits"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -201,7 +201,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway rate limit returns "Created" response
     Given operation "CreateAiGatewayRateLimit" enabled
     And new "CreateAiGatewayRateLimit" request
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": 100000000, "input_tokens_per_minute": null, "mode": "ALERT", "name": "Default rate limit", "output_tokens_per_minute": null, "requests_per_minute": 600, "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "team_id": "00000000-0000-4000-8000-000000000002", "user_id": "00000000-0000-4000-8000-000000000001", "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": 100000000, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Default rate limit", "output_tokens_per_minute": null, "requests_per_minute": 600, "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111"]}], "team_id": "00000000-0000-4000-8000-000000000002", "user_id": "00000000-0000-4000-8000-000000000001", "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "type": "rate-limits"}}
     When the request is sent
     Then the response status is 201 Created
 
@@ -1111,7 +1111,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
+    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"]}], "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1120,7 +1120,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
+    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"]}], "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1129,7 +1129,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
+    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"]}], "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -1210,7 +1210,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRateLimit" enabled
     And new "UpdateAiGatewayRateLimit" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1219,7 +1219,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRateLimit" enabled
     And new "UpdateAiGatewayRateLimit" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -1228,7 +1228,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRateLimit" enabled
     And new "UpdateAiGatewayRateLimit" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1237,7 +1237,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRateLimit" enabled
     And new "UpdateAiGatewayRateLimit" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
+    And body with value {"data": {"attributes": {"cost_microcents_per_minute": null, "input_tokens_per_minute": null, "mode": "ALERT", "monitor_tags": ["team:ml-platform", "env:prod"], "output_tokens_per_minute": null, "requests_per_minute": null, "tags": null, "team_id": null, "user_id": null, "window_limits": [{"amount": 2000000000, "metric": "cost", "window": "24h"}]}, "id": "11111111-1111-1111-1111-111111111111", "type": "rate-limits"}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -1282,6 +1282,6 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
+    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "monitor_tags": ["team:ml-platform", "env:prod"], "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "selector": [{"dim": "user_id", "per_value": true, "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"]}], "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
     When the request is sent
     Then the response status is 409 Conflict
