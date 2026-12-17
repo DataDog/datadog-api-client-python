@@ -15,6 +15,9 @@ class TimelineCellContent(ModelComposed):
         """
         The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their ``cell_content`` unparsed.
 
+        :param attachments: Attachments linked to the comment.
+        :type attachments: [TimelineCellContentCommentAttachment], optional
+
         :param message: The text content of the comment. Supports Markdown formatting.
         :type message: str
 

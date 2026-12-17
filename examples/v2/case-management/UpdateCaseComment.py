@@ -13,6 +13,9 @@ from datadog_api_client.v2.model.case_update_comment_request import CaseUpdateCo
 body = CaseUpdateCommentRequest(
     data=CaseUpdateComment(
         attributes=CaseUpdateCommentAttributes(
+            attachment_ids=[
+                "aeadc05e-98a8-11ec-ac2c-da7ad0900002",
+            ],
             comment="Updated comment text",
         ),
         type=CaseResourceType.CASE,

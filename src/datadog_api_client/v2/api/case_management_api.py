@@ -1070,6 +1070,11 @@ class CaseManagementApi:
                     "attribute": "sort[ascending]",
                     "location": "query",
                 },
+                "parent_cell_id": {
+                    "openapi_types": (str,),
+                    "attribute": "parent_cell_id",
+                    "location": "query",
+                },
             },
             headers_map={
                 "accept": ["application/json"],
@@ -1915,7 +1920,7 @@ class CaseManagementApi:
     ) -> TimelineResponse:
         """Comment case.
 
-        Add a comment to a work item.
+        Add a comment to a work item. To reply to a thread, set ``parent_cell_id``. You can also mention users with ``mentioned_users_uuids`` , link attachments already uploaded to the work item with ``attachment_ids`` , and store client metadata with ``action_metadata``.
 
         :param case_id: Work item's UUID or key
         :type case_id: str
@@ -2189,7 +2194,7 @@ class CaseManagementApi:
 
         :param case_id: Work item's UUID or key
         :type case_id: str
-        :param cell_id: The UUID of the timeline cell (comment) to update.
+        :param cell_id: The UUID of the timeline cell (comment).
         :type cell_id: str
         :rtype: None
         """
@@ -2572,10 +2577,11 @@ class CaseManagementApi:
         page_size: Union[int, UnsetType] = unset,
         page_number: Union[int, UnsetType] = unset,
         sort_ascending: Union[bool, UnsetType] = unset,
+        parent_cell_id: Union[str, UnsetType] = unset,
     ) -> TimelineResponse:
         """Get case timeline.
 
-        Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination and sort order.
+        Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with ``parent_cell_id``.
 
         :param case_id: Work item's UUID or key
         :type case_id: str
@@ -2585,6 +2591,8 @@ class CaseManagementApi:
         :type page_number: int, optional
         :param sort_ascending: If ``true`` , returns timeline cells in chronological order (oldest first). Defaults to ``false`` (newest first).
         :type sort_ascending: bool, optional
+        :param parent_cell_id: UUID of a root timeline cell to list active direct replies for. When omitted, only root timeline cells are returned.
+        :type parent_cell_id: str, optional
         :rtype: TimelineResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -2598,6 +2606,9 @@ class CaseManagementApi:
 
         if sort_ascending is not unset:
             kwargs["sort_ascending"] = sort_ascending
+
+        if parent_cell_id is not unset:
+            kwargs["parent_cell_id"] = parent_cell_id
 
         return self._list_case_timeline_endpoint.call_with_http_info(**kwargs)
 
@@ -2964,11 +2975,11 @@ class CaseManagementApi:
     ) -> None:
         """Update case comment.
 
-        Updates the text content of an existing comment on a work item timeline. The comment is identified by its cell ID.
+        Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set ``attachment_ids``. The comment is identified by its cell ID.
 
         :param case_id: Work item's UUID or key
         :type case_id: str
-        :param cell_id: The UUID of the timeline cell (comment) to update.
+        :param cell_id: The UUID of the timeline cell (comment).
         :type cell_id: str
         :param body: Work item update comment payload.
         :type body: CaseUpdateCommentRequest

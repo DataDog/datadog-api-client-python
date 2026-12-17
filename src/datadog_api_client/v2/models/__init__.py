@@ -15333,6 +15333,7 @@ from datadog_api_client.v2.model.timeline_cell_content_attribute_change import T
 from datadog_api_client.v2.model.timeline_cell_content_attribute_update import TimelineCellContentAttributeUpdate
 from datadog_api_client.v2.model.timeline_cell_content_case_created import TimelineCellContentCaseCreated
 from datadog_api_client.v2.model.timeline_cell_content_comment import TimelineCellContentComment
+from datadog_api_client.v2.model.timeline_cell_content_comment_attachment import TimelineCellContentCommentAttachment
 from datadog_api_client.v2.model.timeline_cell_content_custom_attribute_update import (
     TimelineCellContentCustomAttributeUpdate,
 )
@@ -25991,6 +25992,7 @@ __all__ = [
     "TimelineCellContentAttributeUpdate",
     "TimelineCellContentCaseCreated",
     "TimelineCellContentComment",
+    "TimelineCellContentCommentAttachment",
     "TimelineCellContentCustomAttributeUpdate",
     "TimelineCellContentLifecycle",
     "TimelineCellResource",
