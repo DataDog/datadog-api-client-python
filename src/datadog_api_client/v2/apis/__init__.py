@@ -36,6 +36,7 @@ from datadog_api_client.v2.api.chat_gpt_enterprise_integration_api import ChatGP
 from datadog_api_client.v2.api.claude_compliance_integration_api import ClaudeComplianceIntegrationApi
 from datadog_api_client.v2.api.cloud_authentication_api import CloudAuthenticationApi
 from datadog_api_client.v2.api.cloud_cost_management_api import CloudCostManagementApi
+from datadog_api_client.v2.api.cloud_integrations_api import CloudIntegrationsApi
 from datadog_api_client.v2.api.cloud_network_monitoring_api import CloudNetworkMonitoringApi
 from datadog_api_client.v2.api.cloudflare_integration_api import CloudflareIntegrationApi
 from datadog_api_client.v2.api.code_coverage_api import CodeCoverageApi
@@ -212,6 +213,7 @@ __all__ = [
     "ClaudeComplianceIntegrationApi",
     "CloudAuthenticationApi",
     "CloudCostManagementApi",
+    "CloudIntegrationsApi",
     "CloudNetworkMonitoringApi",
     "CloudflareIntegrationApi",
     "CodeCoverageApi",

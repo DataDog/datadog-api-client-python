@@ -1106,6 +1106,23 @@
       "type": "unsafe"
     }
   },
+  "CreateCloudIntegrationAccount": {
+    "tag": "Cloud Integrations",
+    "undo": {
+      "operationId": "DeleteCloudIntegrationAccount",
+      "parameters": [
+        {
+          "name": "account_id",
+          "source": "data.id"
+        },
+        {
+          "name": "integration",
+          "source": "path"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateCloudflareAccount": {
     "tag": "Cloudflare Integration",
     "undo": {
@@ -4210,6 +4227,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteCloudIntegrationAccount": {
+    "tag": "Cloud Integrations",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "DeleteCloudflareAccount": {
     "tag": "Cloudflare Integration",
     "undo": {
@@ -6129,6 +6152,18 @@
   },
   "GetClaudeComplianceIntegrationAccount": {
     "tag": "Claude Compliance Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetCloudIntegrationAccount": {
+    "tag": "Cloud Integrations",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetCloudIntegrationAccountSchema": {
+    "tag": "Cloud Integrations",
     "undo": {
       "type": "safe"
     }
@@ -8736,6 +8771,12 @@
   },
   "ListClaudeComplianceIntegrationAccounts": {
     "tag": "Claude Compliance Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListCloudIntegrationAccounts": {
+    "tag": "Cloud Integrations",
     "undo": {
       "type": "safe"
     }
@@ -11955,6 +11996,12 @@
   },
   "UpdateClaudeComplianceIntegrationAccount": {
     "tag": "Claude Compliance Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateCloudIntegrationAccount": {
+    "tag": "Cloud Integrations",
     "undo": {
       "type": "idempotent"
     }
