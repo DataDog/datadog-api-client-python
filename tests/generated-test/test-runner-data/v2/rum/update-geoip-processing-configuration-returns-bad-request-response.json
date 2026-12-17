@@ -1,0 +1,51 @@
+{
+  "api": "RUM",
+  "expected_status": 400,
+  "feature": "RUM",
+  "id": "v2/RUM/Update GeoIP processing configuration returns \"Bad Request\" response",
+  "operation_id": "UpdateRUMGeoIPProcessing",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "RUMGeoIPProcessingUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "remove_ip": true
+          },
+          "id": "not-a-uuid",
+          "type": "rum_geoip_processing"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "app_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "not-a-uuid"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/rum/applications/{app_id}/geoip_processing"
+  },
+  "scenario": "Update GeoIP processing configuration returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

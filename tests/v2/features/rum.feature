@@ -151,26 +151,29 @@ Feature: RUM
     Then the response status is 200 OK
     And the response "data" has length 0
 
-  @generated @skip @team:ddoghq/rum-backend
+  @skip-go @skip-java @skip-python @team:ddoghq/rum-backend
   Scenario: Get GeoIP processing configuration returns "Bad Request" response
     Given new "GetRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
+    And request contains "app_id" parameter with value "not-a-uuid"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Get GeoIP processing configuration returns "Not Found" response
     Given new "GetRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
+    And request contains "app_id" parameter with value "00000000-0000-0000-0000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Get GeoIP processing configuration returns "OK" response
-    Given new "GetRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
+    Given there is a valid "rum_application" in the system
+    And new "GetRUMGeoIPProcessing" request
+    And request contains "app_id" parameter from "rum_application.data.id"
     When the request is sent
     Then the response status is 200 OK
+    And the response "data.type" is equal to "rum_geoip_processing"
+    And the response "data.id" has the same value as "rum_application.data.id"
 
   @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "Bad Request" response
@@ -374,37 +377,41 @@ Feature: RUM
     Then the response status is 200 OK
     And the response has 3 items
 
-  @generated @skip @team:ddoghq/rum-backend
+  @skip-go @skip-java @skip-python @team:ddoghq/rum-backend
   Scenario: Update GeoIP processing configuration returns "Bad Request" response
     Given new "UpdateRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_geoip_processing"}}
+    And request contains "app_id" parameter with value "not-a-uuid"
+    And body with value {"data": {"attributes": {"remove_ip": true}, "id": "not-a-uuid", "type": "rum_geoip_processing"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Update GeoIP processing configuration returns "Conflict" response
-    Given new "UpdateRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_geoip_processing"}}
+    Given there is a valid "rum_application" in the system
+    And new "UpdateRUMGeoIPProcessing" request
+    And request contains "app_id" parameter from "rum_application.data.id"
+    And body with value {"data": {"attributes": {"remove_ip": true}, "id": "00000000-0000-0000-0000-000000000000", "type": "rum_geoip_processing"}}
     When the request is sent
     Then the response status is 409 Conflict
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Update GeoIP processing configuration returns "Not Found" response
     Given new "UpdateRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_geoip_processing"}}
+    And request contains "app_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And body with value {"data": {"attributes": {"remove_ip": true}, "id": "00000000-0000-0000-0000-000000000000", "type": "rum_geoip_processing"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Update GeoIP processing configuration returns "OK" response
-    Given new "UpdateRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_geoip_processing"}}
+    Given there is a valid "rum_application" in the system
+    And new "UpdateRUMGeoIPProcessing" request
+    And request contains "app_id" parameter from "rum_application.data.id"
+    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "{{ rum_application.data.id }}", "type": "rum_geoip_processing"}}
     When the request is sent
     Then the response status is 200 OK
+    And the response "data.attributes.remove_ip" is equal to true
+    And the response "data.attributes.remove_geo" is equal to false
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: Update a RUM application returns "Bad Request" response
