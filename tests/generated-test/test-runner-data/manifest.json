@@ -9971,6 +9971,20 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-http-server-source-client-identity-inline-allowlist-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with HTTP server source client_identity inline allowlist returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-http-server-source-client-identity-without-verify-certificate-returns-bad-request-response.json",
+      "scenario": "Validate an observability pipeline with HTTP server source client_identity without verify_certificate returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-http-server-source-headers-returns-ok-response.json",
       "scenario": "Validate an observability pipeline with HTTP server source headers returns \"OK\" response",
       "version": "v2"
@@ -10043,6 +10057,13 @@
       "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-splunk-hec-source-valid-tokens-returns-ok-response.json",
       "scenario": "Validate an observability pipeline with Splunk HEC source valid_tokens returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-splunk-tcp-source-client-identity-allowlist-file-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with Splunk TCP source client_identity allowlist file returns \"OK\" response",
       "version": "v2"
     },
     {
