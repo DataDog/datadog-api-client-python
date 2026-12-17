@@ -1,0 +1,35 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Get a findings notification rule returns \"Successfully retrieved the notification rule\" response",
+  "operation_id": "GetSecurityFindingsNotificationRule",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "notification_rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "valid_finding_notification_rule.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+  },
+  "scenario": "Get a findings notification rule returns \"Successfully retrieved the notification rule\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

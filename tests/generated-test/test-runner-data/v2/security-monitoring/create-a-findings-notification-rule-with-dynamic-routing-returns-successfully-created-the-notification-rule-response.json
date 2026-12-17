@@ -1,0 +1,47 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 201,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Create a findings notification rule with dynamic routing returns \"Successfully created the notification rule\" response",
+  "operation_id": "CreateSecurityFindingsNotificationRule",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CreateFindingNotificationRuleRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "aggregation": {
+              "window": 0
+            },
+            "enabled": true,
+            "name": "{{ unique }}",
+            "routing": {
+              "fallback": "@slack-fallback",
+              "mode": "dynamic"
+            },
+            "rule": {
+              "finding_types": [
+                "static_code_vulnerability"
+              ],
+              "query": "@risk.has_exploit_available:true @severity:critical"
+            }
+          },
+          "type": "notification_rules"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security/findings/notification_rules"
+  },
+  "scenario": "Create a findings notification rule with dynamic routing returns \"Successfully created the notification rule\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

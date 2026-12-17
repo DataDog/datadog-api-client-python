@@ -12470,6 +12470,34 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/create-a-findings-notification-rule-returns-bad-request-response.json",
+      "scenario": "Create a findings notification rule returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/create-a-findings-notification-rule-returns-conflict-response.json",
+      "scenario": "Create a findings notification rule returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/create-a-findings-notification-rule-returns-successfully-created-the-notification-rule-response.json",
+      "scenario": "Create a findings notification rule returns \"Successfully created the notification rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/create-a-findings-notification-rule-with-dynamic-routing-returns-successfully-created-the-notification-rule-response.json",
+      "scenario": "Create a findings notification rule with dynamic routing returns \"Successfully created the notification rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/create-a-mute-rule-returns-successfully-created-the-mute-rule-response.json",
       "scenario": "Create a mute rule returns \"Successfully created the mute rule\" response",
       "version": "v2"
@@ -12640,6 +12668,13 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/delete-a-due-date-rule-returns-rule-successfully-deleted-response.json",
       "scenario": "Delete a due date rule returns \"Rule successfully deleted.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/delete-a-findings-notification-rule-returns-not-found-response.json",
+      "scenario": "Delete a findings notification rule returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -12855,6 +12890,27 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-findings-notification-rule-returns-not-found-response.json",
+      "scenario": "Get a findings notification rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-findings-notification-rule-returns-notification-rule-details-response.json",
+      "scenario": "Get a findings notification rule returns \"Notification rule details\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-findings-notification-rule-returns-successfully-retrieved-the-notification-rule-response.json",
+      "scenario": "Get a findings notification rule returns \"Successfully retrieved the notification rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/get-a-job-s-details-returns-bad-request-response.json",
       "scenario": "Get a job's details returns \"Bad Request\" response",
       "version": "v2"
@@ -13025,6 +13081,20 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/get-all-due-date-rules-returns-successfully-retrieved-the-list-of-due-date-rules-response.json",
       "scenario": "Get all due date rules returns \"Successfully retrieved the list of due date rules\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-all-findings-notification-rules-returns-successfully-retrieved-the-list-of-notification-rules-response.json",
+      "scenario": "Get all findings notification rules returns \"Successfully retrieved the list of notification rules\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-all-findings-notification-rules-returns-the-list-of-notification-rules-for-security-findings-response.json",
+      "scenario": "Get all findings notification rules returns \"The list of notification rules for security findings\" response",
       "version": "v2"
     },
     {
@@ -13634,6 +13704,34 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/update-a-due-date-rule-returns-successfully-updated-the-due-date-rule-response.json",
       "scenario": "Update a due date rule returns \"Successfully updated the due date rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/update-a-findings-notification-rule-returns-bad-request-response.json",
+      "scenario": "Update a findings notification rule returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/update-a-findings-notification-rule-returns-not-found-response.json",
+      "scenario": "Update a findings notification rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/update-a-findings-notification-rule-returns-successfully-updated-the-notification-rule-response.json",
+      "scenario": "Update a findings notification rule returns \"Successfully updated the notification rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/update-a-findings-notification-rule-returns-unprocessable-entity-response.json",
+      "scenario": "Update a findings notification rule returns \"Unprocessable Entity\" response",
       "version": "v2"
     },
     {
