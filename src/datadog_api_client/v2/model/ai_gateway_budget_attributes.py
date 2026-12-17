@@ -25,6 +25,12 @@ if TYPE_CHECKING:
 
 
 class AiGatewayBudgetAttributes(ModelNormal):
+    validations = {
+        "monitor_tags": {
+            "max_items": 20,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
@@ -42,6 +48,7 @@ class AiGatewayBudgetAttributes(ModelNormal):
             "enabled": (bool,),
             "enforcement": (AiGatewayBudgetEnforcement,),
             "monitor_id": (int, none_type),
+            "monitor_tags": ([str],),
             "name": (str,),
             "scope_restricted": (bool,),
             "scope_updated_at": (datetime, none_type),
@@ -62,6 +69,7 @@ class AiGatewayBudgetAttributes(ModelNormal):
         "enabled": "enabled",
         "enforcement": "enforcement",
         "monitor_id": "monitor_id",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "scope_restricted": "scope_restricted",
         "scope_updated_at": "scope_updated_at",
@@ -89,6 +97,7 @@ class AiGatewayBudgetAttributes(ModelNormal):
         updated_at: datetime,
         warning_threshold: float,
         window_policy: AiGatewayBudgetWindowPolicy,
+        monitor_tags: Union[List[str], UnsetType] = unset,
         scope_updated_at: Union[datetime, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], none_type, UnsetType] = unset,
         team_id: Union[UUID, UnsetType] = unset,
@@ -116,6 +125,9 @@ class AiGatewayBudgetAttributes(ModelNormal):
 
         :param monitor_id: Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
         :type monitor_id: int, none_type
+
+        :param monitor_tags: Tags added to the budget's Datadog monitor. Empty when there are none.
+        :type monitor_tags: [str], optional
 
         :param name: Human-readable resource name.
         :type name: str
@@ -155,6 +167,8 @@ class AiGatewayBudgetAttributes(ModelNormal):
         :param window_policy: UTC accounting period for a budget.
         :type window_policy: AiGatewayBudgetWindowPolicy
         """
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if scope_updated_at is not unset:
             kwargs["scope_updated_at"] = scope_updated_at
         if selector is not unset:

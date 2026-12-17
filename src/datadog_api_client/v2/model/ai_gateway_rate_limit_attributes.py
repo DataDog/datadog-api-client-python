@@ -31,6 +31,9 @@ class AiGatewayRateLimitAttributes(ModelNormal):
             "inclusive_maximum": 100000000000,
             "inclusive_minimum": 1,
         },
+        "monitor_tags": {
+            "max_items": 20,
+        },
         "output_tokens_per_minute": {
             "inclusive_maximum": 100000000000,
             "inclusive_minimum": 1,
@@ -59,6 +62,7 @@ class AiGatewayRateLimitAttributes(ModelNormal):
             "is_template": (bool,),
             "mode": (AiGatewayRateLimitMode,),
             "monitor_id": (int, none_type),
+            "monitor_tags": ([str],),
             "name": (str,),
             "output_tokens_per_minute": (int, none_type),
             "requests_per_minute": (int, none_type),
@@ -83,6 +87,7 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         "is_template": "is_template",
         "mode": "mode",
         "monitor_id": "monitor_id",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "output_tokens_per_minute": "output_tokens_per_minute",
         "requests_per_minute": "requests_per_minute",
@@ -115,6 +120,7 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         cost_microcents_per_minute: Union[int, none_type, UnsetType] = unset,
         input_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         monitor_id: Union[int, none_type, UnsetType] = unset,
+        monitor_tags: Union[List[str], UnsetType] = unset,
         output_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         requests_per_minute: Union[int, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayRateLimitSelectorEntry], none_type, UnsetType] = unset,
@@ -149,6 +155,9 @@ class AiGatewayRateLimitAttributes(ModelNormal):
 
         :param monitor_id: Datadog monitor that alerts on this rule. Null until one is provisioned.
         :type monitor_id: int, none_type, optional
+
+        :param monitor_tags: Tags added to the rate limit's Datadog monitor. Empty when there are none.
+        :type monitor_tags: [str], optional
 
         :param name: Rate limit name.
         :type name: str
@@ -195,6 +204,8 @@ class AiGatewayRateLimitAttributes(ModelNormal):
             kwargs["input_tokens_per_minute"] = input_tokens_per_minute
         if monitor_id is not unset:
             kwargs["monitor_id"] = monitor_id
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if output_tokens_per_minute is not unset:
             kwargs["output_tokens_per_minute"] = output_tokens_per_minute
         if requests_per_minute is not unset:
