@@ -12555,6 +12555,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateModelLabRun": {
+    "tag": "Model Lab API",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateMonitorConfigPolicy": {
     "tag": "Monitors",
     "undo": {

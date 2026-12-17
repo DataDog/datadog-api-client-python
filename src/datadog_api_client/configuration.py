@@ -846,6 +846,7 @@ class Configuration:
                 "v2.star_model_lab_project": False,
                 "v2.unpin_model_lab_run": False,
                 "v2.unstar_model_lab_project": False,
+                "v2.update_model_lab_run": False,
                 "v2.create_monitor_user_template": False,
                 "v2.delete_monitor_user_template": False,
                 "v2.get_monitor_user_template": False,
