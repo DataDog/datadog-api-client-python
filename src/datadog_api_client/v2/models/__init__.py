@@ -3775,11 +3775,26 @@ from datadog_api_client.v2.model.deployment_gates_list_response_meta_page import
 from datadog_api_client.v2.model.deployment_gates_monitor_rule import DeploymentGatesMonitorRule
 from datadog_api_client.v2.model.deployment_gates_monitor_rule_options import DeploymentGatesMonitorRuleOptions
 from datadog_api_client.v2.model.deployment_gates_monitor_rule_type import DeploymentGatesMonitorRuleType
+from datadog_api_client.v2.model.deployment_gates_rule_code_change_root_cause import (
+    DeploymentGatesRuleCodeChangeRootCause,
+)
+from datadog_api_client.v2.model.deployment_gates_rule_code_change_root_cause_type import (
+    DeploymentGatesRuleCodeChangeRootCauseType,
+)
+from datadog_api_client.v2.model.deployment_gates_rule_infra_root_cause import DeploymentGatesRuleInfraRootCause
+from datadog_api_client.v2.model.deployment_gates_rule_infra_root_cause_type import (
+    DeploymentGatesRuleInfraRootCauseType,
+)
 from datadog_api_client.v2.model.deployment_gates_rule_recommendation import DeploymentGatesRuleRecommendation
 from datadog_api_client.v2.model.deployment_gates_rule_recommendation_action import (
     DeploymentGatesRuleRecommendationAction,
 )
 from datadog_api_client.v2.model.deployment_gates_rule_response import DeploymentGatesRuleResponse
+from datadog_api_client.v2.model.deployment_gates_rule_root_cause import DeploymentGatesRuleRootCause
+from datadog_api_client.v2.model.deployment_gates_rule_service_root_cause import DeploymentGatesRuleServiceRootCause
+from datadog_api_client.v2.model.deployment_gates_rule_service_root_cause_type import (
+    DeploymentGatesRuleServiceRootCauseType,
+)
 from datadog_api_client.v2.model.deployment_metadata import DeploymentMetadata
 from datadog_api_client.v2.model.deployment_relationship import DeploymentRelationship
 from datadog_api_client.v2.model.deployment_relationship_data import DeploymentRelationshipData
@@ -18603,9 +18618,16 @@ __all__ = [
     "DeploymentGatesMonitorRule",
     "DeploymentGatesMonitorRuleOptions",
     "DeploymentGatesMonitorRuleType",
+    "DeploymentGatesRuleCodeChangeRootCause",
+    "DeploymentGatesRuleCodeChangeRootCauseType",
+    "DeploymentGatesRuleInfraRootCause",
+    "DeploymentGatesRuleInfraRootCauseType",
     "DeploymentGatesRuleRecommendation",
     "DeploymentGatesRuleRecommendationAction",
     "DeploymentGatesRuleResponse",
+    "DeploymentGatesRuleRootCause",
+    "DeploymentGatesRuleServiceRootCause",
+    "DeploymentGatesRuleServiceRootCauseType",
     "DeploymentMetadata",
     "DeploymentRelationship",
     "DeploymentRelationshipData",
