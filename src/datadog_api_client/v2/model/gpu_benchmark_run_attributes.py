@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.gpu_benchmark_endpoint import GpuBenchmarkEndpoint
     from datadog_api_client.v2.model.gpu_benchmark_gpu import GpuBenchmarkGpu
     from datadog_api_client.v2.model.gpu_benchmark_location import GpuBenchmarkLocation
+    from datadog_api_client.v2.model.gpu_benchmark_run_source import GpuBenchmarkRunSource
     from datadog_api_client.v2.model.gpu_benchmark_run_status import GpuBenchmarkRunStatus
     from datadog_api_client.v2.model.gpu_benchmark_run_summary import GpuBenchmarkRunSummary
     from datadog_api_client.v2.model.gpu_benchmark_targets import GpuBenchmarkTargets
@@ -44,6 +45,7 @@ class GpuBenchmarkRunAttributes(ModelNormal):
         from datadog_api_client.v2.model.gpu_benchmark_endpoint import GpuBenchmarkEndpoint
         from datadog_api_client.v2.model.gpu_benchmark_gpu import GpuBenchmarkGpu
         from datadog_api_client.v2.model.gpu_benchmark_location import GpuBenchmarkLocation
+        from datadog_api_client.v2.model.gpu_benchmark_run_source import GpuBenchmarkRunSource
         from datadog_api_client.v2.model.gpu_benchmark_run_status import GpuBenchmarkRunStatus
         from datadog_api_client.v2.model.gpu_benchmark_run_summary import GpuBenchmarkRunSummary
         from datadog_api_client.v2.model.gpu_benchmark_targets import GpuBenchmarkTargets
@@ -62,9 +64,11 @@ class GpuBenchmarkRunAttributes(ModelNormal):
             "endpoint": (GpuBenchmarkEndpoint,),
             "finished_at": (datetime,),
             "gpu": (GpuBenchmarkGpu,),
+            "imported_at": (datetime,),
             "location": (GpuBenchmarkLocation,),
             "max_duration_seconds": (int,),
             "reason": (str,),
+            "source": (GpuBenchmarkRunSource,),
             "status": (GpuBenchmarkRunStatus,),
             "summary": (GpuBenchmarkRunSummary,),
             "sweep_id": (UUID,),
@@ -87,9 +91,11 @@ class GpuBenchmarkRunAttributes(ModelNormal):
         "endpoint": "endpoint",
         "finished_at": "finished_at",
         "gpu": "gpu",
+        "imported_at": "imported_at",
         "location": "location",
         "max_duration_seconds": "max_duration_seconds",
         "reason": "reason",
+        "source": "source",
         "status": "status",
         "summary": "summary",
         "sweep_id": "sweep_id",
@@ -118,7 +124,9 @@ class GpuBenchmarkRunAttributes(ModelNormal):
         deployment_config: Union[GpuBenchmarkDeploymentConfig, UnsetType] = unset,
         finished_at: Union[datetime, UnsetType] = unset,
         gpu: Union[GpuBenchmarkGpu, UnsetType] = unset,
+        imported_at: Union[datetime, UnsetType] = unset,
         reason: Union[str, UnsetType] = unset,
+        source: Union[GpuBenchmarkRunSource, UnsetType] = unset,
         summary: Union[GpuBenchmarkRunSummary, UnsetType] = unset,
         sweep_id: Union[UUID, UnsetType] = unset,
         tags: Union[List[str], UnsetType] = unset,
@@ -170,6 +178,9 @@ class GpuBenchmarkRunAttributes(ModelNormal):
             declared GPUs as a whole, and ``{}`` clears them.
         :type gpu: GpuBenchmarkGpu, optional
 
+        :param imported_at: When an imported run was imported. Its ``created_at`` and ``finished_at`` are when it ran.
+        :type imported_at: datetime, optional
+
         :param location: Where runs execute. Part of the run definition.
         :type location: GpuBenchmarkLocation
 
@@ -178,6 +189,9 @@ class GpuBenchmarkRunAttributes(ModelNormal):
 
         :param reason: Why the run failed, was invalid or timed out.
         :type reason: str, optional
+
+        :param source: Who ran the run: ``datadog`` from Datadog's infrastructure, ``cluster`` in your cluster through its Private Action Runner, or ``imported`` : run by you and imported from its AIPerf summary.
+        :type source: GpuBenchmarkRunSource, optional
 
         :param status: Status of a run. ``queued`` , ``applying`` , ``running`` and ``collecting`` are in progress; ``completed`` , ``cancelled`` , ``failed`` , ``invalid`` and ``timeout`` are final.
         :type status: GpuBenchmarkRunStatus
@@ -222,8 +236,12 @@ class GpuBenchmarkRunAttributes(ModelNormal):
             kwargs["finished_at"] = finished_at
         if gpu is not unset:
             kwargs["gpu"] = gpu
+        if imported_at is not unset:
+            kwargs["imported_at"] = imported_at
         if reason is not unset:
             kwargs["reason"] = reason
+        if source is not unset:
+            kwargs["source"] = source
         if summary is not unset:
             kwargs["summary"] = summary
         if sweep_id is not unset:

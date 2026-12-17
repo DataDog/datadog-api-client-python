@@ -443,6 +443,32 @@ class GPUBenchmarksApi:
             api_client=api_client,
         )
 
+        self._import_gpu_benchmark_run_endpoint = _Endpoint(
+            settings={
+                "response_type": (GpuBenchmarkRunResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import",
+                "operation_id": "import_gpu_benchmark_run",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "benchmark_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "benchmark_id",
+                    "location": "path",
+                },
+                "file": {
+                    "openapi_types": (file_type,),
+                    "attribute": "file",
+                    "location": "form",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["multipart/form-data"]},
+            api_client=api_client,
+        )
+
         self._list_gpu_benchmark_datasets_endpoint = _Endpoint(
             settings={
                 "response_type": (GpuBenchmarkDatasetsResponse,),
@@ -1030,6 +1056,41 @@ class GPUBenchmarksApi:
         kwargs["sweep_id"] = sweep_id
 
         return self._get_gpu_benchmark_sweep_endpoint.call_with_http_info(**kwargs)
+
+    def import_gpu_benchmark_run(
+        self,
+        benchmark_id: UUID,
+        *,
+        file: Union[file_type, UnsetType] = unset,
+    ) -> GpuBenchmarkRunResponse:
+        """Import a GPU benchmark run.
+
+        Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
+        Send its summary file, ``profile_export_aiperf.json`` , as the multipart field ``file``. It can be
+        at most 16 MiB. The run is recorded as ``completed`` on the benchmark's current definition, with
+        ``source`` set to ``imported``. Its ``created_at`` and ``finished_at`` are the file's ``start_time`` and
+        ``end_time``. Imported runs have the summary's numbers only: no metrics during the run, request
+        distributions or captured deployment configuration. When the run settings match, comparing an
+        imported run with a run that was not imported reports ``source_changed`` , because they were
+        measured from different networks.
+
+        The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
+        request, or ends in the future. An organization can import the same file only once: importing it
+        again returns 409.
+
+        :param benchmark_id: ID of the benchmark.
+        :type benchmark_id: UUID
+        :param file: The run's AIPerf summary file, ``profile_export_aiperf.json`` , from AIPerf 0.13 or later. Required.
+        :type file: file_type, optional
+        :rtype: GpuBenchmarkRunResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["benchmark_id"] = benchmark_id
+
+        if file is not unset:
+            kwargs["file"] = file
+
+        return self._import_gpu_benchmark_run_endpoint.call_with_http_info(**kwargs)
 
     def list_gpu_benchmark_datasets(
         self,

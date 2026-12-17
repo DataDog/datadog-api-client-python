@@ -8271,6 +8271,12 @@
       "type": "unsafe"
     }
   },
+  "ImportGPUBenchmarkRun": {
+    "tag": "GPU Benchmarks",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "ImportIncident": {
     "tag": "Incidents",
     "undo": {

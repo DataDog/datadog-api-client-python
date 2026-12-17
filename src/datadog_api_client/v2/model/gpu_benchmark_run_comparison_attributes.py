@@ -74,7 +74,7 @@ class GpuBenchmarkRunComparisonAttributes(ModelNormal):
         """
         A run compared with another run.
 
-        :param comparability: Whether two runs measure the same thing. ``settings_changed`` : a field of the run definition differs; across benchmarks, only the workload and the request body count.
+        :param comparability: Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count. `source_changed`: the settings match, but only one of the runs was imported, so they were measured from different networks.
         :type comparability: GpuBenchmarkComparability
 
         :param cross_benchmark: Whether the runs belong to different benchmarks, for example a self-hosted deployment and a hosted API.

@@ -6186,7 +6186,9 @@ from datadog_api_client.v2.model.gpu_benchmark_run_comparison_data import GpuBen
 from datadog_api_client.v2.model.gpu_benchmark_run_comparison_response import GpuBenchmarkRunComparisonResponse
 from datadog_api_client.v2.model.gpu_benchmark_run_comparison_type import GpuBenchmarkRunComparisonType
 from datadog_api_client.v2.model.gpu_benchmark_run_data import GpuBenchmarkRunData
+from datadog_api_client.v2.model.gpu_benchmark_run_import_request import GpuBenchmarkRunImportRequest
 from datadog_api_client.v2.model.gpu_benchmark_run_response import GpuBenchmarkRunResponse
+from datadog_api_client.v2.model.gpu_benchmark_run_source import GpuBenchmarkRunSource
 from datadog_api_client.v2.model.gpu_benchmark_run_status import GpuBenchmarkRunStatus
 from datadog_api_client.v2.model.gpu_benchmark_run_summary import GpuBenchmarkRunSummary
 from datadog_api_client.v2.model.gpu_benchmark_run_type import GpuBenchmarkRunType
@@ -20234,7 +20236,9 @@ __all__ = [
     "GpuBenchmarkRunComparisonResponse",
     "GpuBenchmarkRunComparisonType",
     "GpuBenchmarkRunData",
+    "GpuBenchmarkRunImportRequest",
     "GpuBenchmarkRunResponse",
+    "GpuBenchmarkRunSource",
     "GpuBenchmarkRunStatus",
     "GpuBenchmarkRunSummary",
     "GpuBenchmarkRunType",

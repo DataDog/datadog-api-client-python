@@ -63,7 +63,7 @@ class GpuBenchmarkRunVerdict(ModelNormal):
         """
         The run compared with its benchmark's baseline or previous run. Only returned with a single run that has results.
 
-        :param comparability: Whether two runs measure the same thing. ``settings_changed`` : a field of the run definition differs; across benchmarks, only the workload and the request body count.
+        :param comparability: Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count. `source_changed`: the settings match, but only one of the runs was imported, so they were measured from different networks.
         :type comparability: GpuBenchmarkComparability
 
         :param compared_with_run_id: The run compared with.
