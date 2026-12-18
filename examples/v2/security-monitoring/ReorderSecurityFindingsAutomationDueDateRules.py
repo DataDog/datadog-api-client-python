@@ -23,7 +23,6 @@ body = DueDateRuleReorderRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["reorder_security_findings_automation_due_date_rules"] = True
 with ApiClient(configuration) as api_client:
     api_instance = SecurityMonitoringApi(api_client)
     response = api_instance.reorder_security_findings_automation_due_date_rules(body=body)
