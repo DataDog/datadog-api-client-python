@@ -60,7 +60,7 @@ class ViewershipHistorySessionDataAttributes(ModelNormal):
         """
         Attributes of a viewership history session entry, capturing when it was last watched and the associated event data.
 
-        :param event_id: Unique identifier of the RUM event associated with the watched session.
+        :param event_id: Event ID sent when the watch was recorded. Sessions on the ``replay`` track are looked up by session ID, not by this event ID.
         :type event_id: str, optional
 
         :param last_watched_at: Timestamp when the session was last watched by the user.
@@ -69,7 +69,7 @@ class ViewershipHistorySessionDataAttributes(ModelNormal):
         :param session_event: Raw event data associated with the replay session.
         :type session_event: {str: (bool, date, datetime, dict, float, int, list, str, UUID, none_type,)}, optional
 
-        :param track: Replay track identifier indicating which recording track the session belongs to.
+        :param track: Track the session was recorded on: ``replay`` , ``rum`` , or ``prodlytics``. Watches recorded without ``data_source`` are on ``replay``.
         :type track: str, optional
         """
         if event_id is not unset:
