@@ -7497,6 +7497,36 @@ from datadog_api_client.v2.model.llm_obs_custom_eval_config_user import LLMObsCu
 from datadog_api_client.v2.model.llm_obs_custom_eval_config_vertex_ai_options import (
     LLMObsCustomEvalConfigVertexAIOptions,
 )
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_meta import LLMObsCustomPricingCatalogMeta
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_model_attributes import (
+    LLMObsCustomPricingCatalogModelAttributes,
+)
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_model_data import LLMObsCustomPricingCatalogModelData
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_model_type import LLMObsCustomPricingCatalogModelType
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_response import LLMObsCustomPricingCatalogResponse
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_rule import LLMObsCustomPricingCatalogRule
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_tier import LLMObsCustomPricingCatalogTier
+from datadog_api_client.v2.model.llm_obs_custom_pricing_model_match import LLMObsCustomPricingModelMatch
+from datadog_api_client.v2.model.llm_obs_custom_pricing_model_match_clause import LLMObsCustomPricingModelMatchClause
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_attributes import LLMObsCustomPricingRuleAttributes
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_create_attributes import (
+    LLMObsCustomPricingRuleCreateAttributes,
+)
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_create_data import LLMObsCustomPricingRuleCreateData
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_create_request import LLMObsCustomPricingRuleCreateRequest
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_data import LLMObsCustomPricingRuleData
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_kind import LLMObsCustomPricingRuleKind
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_response import LLMObsCustomPricingRuleResponse
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_status import LLMObsCustomPricingRuleStatus
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_type import LLMObsCustomPricingRuleType
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_update_attributes import (
+    LLMObsCustomPricingRuleUpdateAttributes,
+)
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_update_data import LLMObsCustomPricingRuleUpdateData
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_update_request import LLMObsCustomPricingRuleUpdateRequest
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rules_response import LLMObsCustomPricingRulesResponse
+from datadog_api_client.v2.model.llm_obs_custom_pricing_service_tier import LLMObsCustomPricingServiceTier
+from datadog_api_client.v2.model.llm_obs_custom_pricing_tier import LLMObsCustomPricingTier
 from datadog_api_client.v2.model.llm_obs_dataset_batch_update_data_attributes_request import (
     LLMObsDatasetBatchUpdateDataAttributesRequest,
 )
@@ -21405,6 +21435,30 @@ __all__ = [
     "LLMObsCustomEvalConfigUpdateRequest",
     "LLMObsCustomEvalConfigUser",
     "LLMObsCustomEvalConfigVertexAIOptions",
+    "LLMObsCustomPricingCatalogMeta",
+    "LLMObsCustomPricingCatalogModelAttributes",
+    "LLMObsCustomPricingCatalogModelData",
+    "LLMObsCustomPricingCatalogModelType",
+    "LLMObsCustomPricingCatalogResponse",
+    "LLMObsCustomPricingCatalogRule",
+    "LLMObsCustomPricingCatalogTier",
+    "LLMObsCustomPricingModelMatch",
+    "LLMObsCustomPricingModelMatchClause",
+    "LLMObsCustomPricingRuleAttributes",
+    "LLMObsCustomPricingRuleCreateAttributes",
+    "LLMObsCustomPricingRuleCreateData",
+    "LLMObsCustomPricingRuleCreateRequest",
+    "LLMObsCustomPricingRuleData",
+    "LLMObsCustomPricingRuleKind",
+    "LLMObsCustomPricingRuleResponse",
+    "LLMObsCustomPricingRuleStatus",
+    "LLMObsCustomPricingRuleType",
+    "LLMObsCustomPricingRuleUpdateAttributes",
+    "LLMObsCustomPricingRuleUpdateData",
+    "LLMObsCustomPricingRuleUpdateRequest",
+    "LLMObsCustomPricingRulesResponse",
+    "LLMObsCustomPricingServiceTier",
+    "LLMObsCustomPricingTier",
     "LLMObsDatasetBatchUpdateDataAttributesRequest",
     "LLMObsDatasetBatchUpdateDataRequest",
     "LLMObsDatasetBatchUpdateInsertRecord",
