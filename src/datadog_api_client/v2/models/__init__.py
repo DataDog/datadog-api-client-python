@@ -4547,6 +4547,12 @@ from datadog_api_client.v2.model.experiments_analysis_plan_write_v2_request_data
 from datadog_api_client.v2.model.experiments_analysis_plan_write_v2_request_data_type import (
     ExperimentsAnalysisPlanWriteV2RequestDataType,
 )
+from datadog_api_client.v2.model.experiments_attach_experiment_holdout_v2_request import (
+    ExperimentsAttachExperimentHoldoutV2Request,
+)
+from datadog_api_client.v2.model.experiments_attach_experiment_holdout_v2_request_data import (
+    ExperimentsAttachExperimentHoldoutV2RequestData,
+)
 from datadog_api_client.v2.model.experiments_bandit_arm_data_status import ExperimentsBanditArmDataStatus
 from datadog_api_client.v2.model.experiments_bandit_bayesian_prior_input_v2 import ExperimentsBanditBayesianPriorInputV2
 from datadog_api_client.v2.model.experiments_bandit_bayesian_prior_v2 import ExperimentsBanditBayesianPriorV2
@@ -4657,6 +4663,13 @@ from datadog_api_client.v2.model.experiments_conclude_experiment_v2_request_data
     ExperimentsConcludeExperimentV2RequestDataType,
 )
 from datadog_api_client.v2.model.experiments_confidence_interval import ExperimentsConfidenceInterval
+from datadog_api_client.v2.model.experiments_covered_experiment_v2_dto_array import (
+    ExperimentsCoveredExperimentV2DTOArray,
+)
+from datadog_api_client.v2.model.experiments_covered_experiment_v2_dto_data import ExperimentsCoveredExperimentV2DTOData
+from datadog_api_client.v2.model.experiments_covered_experiment_v2_dto_data_attributes import (
+    ExperimentsCoveredExperimentV2DTODataAttributes,
+)
 from datadog_api_client.v2.model.experiments_create_bandit_v2_request import ExperimentsCreateBanditV2Request
 from datadog_api_client.v2.model.experiments_create_bandit_v2_request_data import ExperimentsCreateBanditV2RequestData
 from datadog_api_client.v2.model.experiments_create_bandit_v2_request_data_attributes import (
@@ -4728,6 +4741,17 @@ from datadog_api_client.v2.model.experiments_create_exposure_sql_model_v2_reques
 )
 from datadog_api_client.v2.model.experiments_create_exposure_sql_model_v2_request_data_attributes_subject_types_items import (
     ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems,
+)
+from datadog_api_client.v2.model.experiments_create_external_holdout_v2_request_attributes import (
+    ExperimentsCreateExternalHoldoutV2RequestAttributes,
+)
+from datadog_api_client.v2.model.experiments_create_holdout_v2_request import ExperimentsCreateHoldoutV2Request
+from datadog_api_client.v2.model.experiments_create_holdout_v2_request_data import ExperimentsCreateHoldoutV2RequestData
+from datadog_api_client.v2.model.experiments_create_holdout_v2_request_data_attributes import (
+    ExperimentsCreateHoldoutV2RequestDataAttributes,
+)
+from datadog_api_client.v2.model.experiments_create_managed_holdout_v2_request_attributes import (
+    ExperimentsCreateManagedHoldoutV2RequestAttributes,
 )
 from datadog_api_client.v2.model.experiments_create_metric_collection_v2_request import (
     ExperimentsCreateMetricCollectionV2Request,
@@ -4830,6 +4854,9 @@ from datadog_api_client.v2.model.experiments_experiment_diagnostics_v2_dto_data_
 from datadog_api_client.v2.model.experiments_experiment_diagnostics_v2_dto_data_type import (
     ExperimentsExperimentDiagnosticsV2DTODataType,
 )
+from datadog_api_client.v2.model.experiments_experiment_holdout_order_v2_dto_data_type import (
+    ExperimentsExperimentHoldoutOrderV2DTODataType,
+)
 from datadog_api_client.v2.model.experiments_experiment_holdout_v2_dto_array import (
     ExperimentsExperimentHoldoutV2DTOArray,
 )
@@ -4894,6 +4921,60 @@ from datadog_api_client.v2.model.experiments_exposure_sql_model_v2_dto_data_attr
 )
 from datadog_api_client.v2.model.experiments_exposure_sql_model_v2_dto_data_attributes_items import (
     ExperimentsExposureSQLModelV2DTODataAttributesItems,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_attributes import (
+    ExperimentsHoldoutAnalysisPlanV2Attributes,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_data import ExperimentsHoldoutAnalysisPlanV2Data
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_mutation_response import (
+    ExperimentsHoldoutAnalysisPlanV2MutationResponse,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_request import (
+    ExperimentsHoldoutAnalysisPlanV2Request,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_request_data import (
+    ExperimentsHoldoutAnalysisPlanV2RequestData,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_response import (
+    ExperimentsHoldoutAnalysisPlanV2Response,
+)
+from datadog_api_client.v2.model.experiments_holdout_configuration_v2 import ExperimentsHoldoutConfigurationV2
+from datadog_api_client.v2.model.experiments_holdout_filter_status import ExperimentsHoldoutFilterStatus
+from datadog_api_client.v2.model.experiments_holdout_filter_type import ExperimentsHoldoutFilterType
+from datadog_api_client.v2.model.experiments_holdout_include import ExperimentsHoldoutInclude
+from datadog_api_client.v2.model.experiments_holdout_metric_group_metric_v2 import ExperimentsHoldoutMetricGroupMetricV2
+from datadog_api_client.v2.model.experiments_holdout_metric_group_v2 import ExperimentsHoldoutMetricGroupV2
+from datadog_api_client.v2.model.experiments_holdout_results_phase import ExperimentsHoldoutResultsPhase
+from datadog_api_client.v2.model.experiments_holdout_results_refresh_v2_dto import ExperimentsHoldoutResultsRefreshV2DTO
+from datadog_api_client.v2.model.experiments_holdout_results_refresh_v2_dto_data import (
+    ExperimentsHoldoutResultsRefreshV2DTOData,
+)
+from datadog_api_client.v2.model.experiments_holdout_results_refresh_v2_dto_data_attributes import (
+    ExperimentsHoldoutResultsRefreshV2DTODataAttributes,
+)
+from datadog_api_client.v2.model.experiments_holdout_results_refresh_v2_dto_data_type import (
+    ExperimentsHoldoutResultsRefreshV2DTODataType,
+)
+from datadog_api_client.v2.model.experiments_holdout_v2_dto import ExperimentsHoldoutV2DTO
+from datadog_api_client.v2.model.experiments_holdout_v2_dto_array import ExperimentsHoldoutV2DTOArray
+from datadog_api_client.v2.model.experiments_holdout_v2_dto_data import ExperimentsHoldoutV2DTOData
+from datadog_api_client.v2.model.experiments_holdout_v2_dto_data_attributes import ExperimentsHoldoutV2DTODataAttributes
+from datadog_api_client.v2.model.experiments_holdout_v2_dto_data_attributes_state import (
+    ExperimentsHoldoutV2DTODataAttributesState,
+)
+from datadog_api_client.v2.model.experiments_holdout_v2_dto_data_type import ExperimentsHoldoutV2DTODataType
+from datadog_api_client.v2.model.experiments_holdout_v2_mutation_response import ExperimentsHoldoutV2MutationResponse
+from datadog_api_client.v2.model.experiments_holdout_variant_results_v2_dto_array import (
+    ExperimentsHoldoutVariantResultsV2DTOArray,
+)
+from datadog_api_client.v2.model.experiments_holdout_variant_results_v2_dto_data import (
+    ExperimentsHoldoutVariantResultsV2DTOData,
+)
+from datadog_api_client.v2.model.experiments_holdout_variant_results_v2_dto_data_attributes import (
+    ExperimentsHoldoutVariantResultsV2DTODataAttributes,
+)
+from datadog_api_client.v2.model.experiments_holdout_variant_results_v2_dto_data_type import (
+    ExperimentsHoldoutVariantResultsV2DTODataType,
 )
 from datadog_api_client.v2.model.experiments_inline_condition import ExperimentsInlineCondition
 from datadog_api_client.v2.model.experiments_measure_comparison_filter_input import (
@@ -5201,6 +5282,15 @@ from datadog_api_client.v2.model.experiments_traffic_summary_v2_dto_data_attribu
 from datadog_api_client.v2.model.experiments_traffic_summary_v2_dto_data_type import (
     ExperimentsTrafficSummaryV2DTODataType,
 )
+from datadog_api_client.v2.model.experiments_update_experiment_holdout_order_v2_request import (
+    ExperimentsUpdateExperimentHoldoutOrderV2Request,
+)
+from datadog_api_client.v2.model.experiments_update_experiment_holdout_order_v2_request_data import (
+    ExperimentsUpdateExperimentHoldoutOrderV2RequestData,
+)
+from datadog_api_client.v2.model.experiments_update_experiment_holdout_order_v2_request_data_attributes import (
+    ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes,
+)
 from datadog_api_client.v2.model.experiments_update_exposure_sql_model_v2_request_data_attributes import (
     ExperimentsUpdateExposureSQLModelV2RequestDataAttributes,
 )
@@ -5212,6 +5302,11 @@ from datadog_api_client.v2.model.experiments_update_exposure_sql_model_v2_respon
 )
 from datadog_api_client.v2.model.experiments_update_exposure_sql_model_v2_response_meta import (
     ExperimentsUpdateExposureSQLModelV2ResponseMeta,
+)
+from datadog_api_client.v2.model.experiments_update_holdout_v2_request import ExperimentsUpdateHoldoutV2Request
+from datadog_api_client.v2.model.experiments_update_holdout_v2_request_data import ExperimentsUpdateHoldoutV2RequestData
+from datadog_api_client.v2.model.experiments_update_holdout_v2_request_data_attributes import (
+    ExperimentsUpdateHoldoutV2RequestDataAttributes,
 )
 from datadog_api_client.v2.model.experiments_update_metric_sql_model_v2_request_data_attributes import (
     ExperimentsUpdateMetricSQLModelV2RequestDataAttributes,
@@ -19341,6 +19436,8 @@ __all__ = [
     "ExperimentsAnalysisPlanWriteV2RequestDataAttributes",
     "ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior",
     "ExperimentsAnalysisPlanWriteV2RequestDataType",
+    "ExperimentsAttachExperimentHoldoutV2Request",
+    "ExperimentsAttachExperimentHoldoutV2RequestData",
     "ExperimentsBanditArmDataStatus",
     "ExperimentsBanditBayesianPriorInputV2",
     "ExperimentsBanditBayesianPriorV2",
@@ -19403,6 +19500,9 @@ __all__ = [
     "ExperimentsConcludeExperimentV2RequestDataAttributes",
     "ExperimentsConcludeExperimentV2RequestDataType",
     "ExperimentsConfidenceInterval",
+    "ExperimentsCoveredExperimentV2DTOArray",
+    "ExperimentsCoveredExperimentV2DTOData",
+    "ExperimentsCoveredExperimentV2DTODataAttributes",
     "ExperimentsCreateBanditV2Request",
     "ExperimentsCreateBanditV2RequestData",
     "ExperimentsCreateBanditV2RequestDataAttributes",
@@ -19429,6 +19529,11 @@ __all__ = [
     "ExperimentsCreateExposureSQLModelV2RequestData",
     "ExperimentsCreateExposureSQLModelV2RequestDataAttributesItemsColumnType",
     "ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems",
+    "ExperimentsCreateExternalHoldoutV2RequestAttributes",
+    "ExperimentsCreateHoldoutV2Request",
+    "ExperimentsCreateHoldoutV2RequestData",
+    "ExperimentsCreateHoldoutV2RequestDataAttributes",
+    "ExperimentsCreateManagedHoldoutV2RequestAttributes",
     "ExperimentsCreateMetricCollectionV2Request",
     "ExperimentsCreateMetricCollectionV2RequestData",
     "ExperimentsCreateMetricCollectionV2RequestDataAttributes",
@@ -19468,6 +19573,7 @@ __all__ = [
     "ExperimentsExperimentDiagnosticsV2DTODataAttributesResult",
     "ExperimentsExperimentDiagnosticsV2DTODataAttributesState",
     "ExperimentsExperimentDiagnosticsV2DTODataType",
+    "ExperimentsExperimentHoldoutOrderV2DTODataType",
     "ExperimentsExperimentHoldoutV2DTOArray",
     "ExperimentsExperimentHoldoutV2DTOData",
     "ExperimentsExperimentHoldoutV2DTODataAttributes",
@@ -19495,6 +19601,34 @@ __all__ = [
     "ExperimentsExposureSQLModelV2DTOData",
     "ExperimentsExposureSQLModelV2DTODataAttributes",
     "ExperimentsExposureSQLModelV2DTODataAttributesItems",
+    "ExperimentsHoldoutAnalysisPlanV2Attributes",
+    "ExperimentsHoldoutAnalysisPlanV2Data",
+    "ExperimentsHoldoutAnalysisPlanV2MutationResponse",
+    "ExperimentsHoldoutAnalysisPlanV2Request",
+    "ExperimentsHoldoutAnalysisPlanV2RequestData",
+    "ExperimentsHoldoutAnalysisPlanV2Response",
+    "ExperimentsHoldoutConfigurationV2",
+    "ExperimentsHoldoutFilterStatus",
+    "ExperimentsHoldoutFilterType",
+    "ExperimentsHoldoutInclude",
+    "ExperimentsHoldoutMetricGroupMetricV2",
+    "ExperimentsHoldoutMetricGroupV2",
+    "ExperimentsHoldoutResultsPhase",
+    "ExperimentsHoldoutResultsRefreshV2DTO",
+    "ExperimentsHoldoutResultsRefreshV2DTOData",
+    "ExperimentsHoldoutResultsRefreshV2DTODataAttributes",
+    "ExperimentsHoldoutResultsRefreshV2DTODataType",
+    "ExperimentsHoldoutV2DTO",
+    "ExperimentsHoldoutV2DTOArray",
+    "ExperimentsHoldoutV2DTOData",
+    "ExperimentsHoldoutV2DTODataAttributes",
+    "ExperimentsHoldoutV2DTODataAttributesState",
+    "ExperimentsHoldoutV2DTODataType",
+    "ExperimentsHoldoutV2MutationResponse",
+    "ExperimentsHoldoutVariantResultsV2DTOArray",
+    "ExperimentsHoldoutVariantResultsV2DTOData",
+    "ExperimentsHoldoutVariantResultsV2DTODataAttributes",
+    "ExperimentsHoldoutVariantResultsV2DTODataType",
     "ExperimentsInlineCondition",
     "ExperimentsMeasureComparisonFilterInput",
     "ExperimentsMeasureComparisonFilterInputOperation",
@@ -19629,10 +19763,16 @@ __all__ = [
     "ExperimentsTrafficSummaryV2DTODataAttributes",
     "ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems",
     "ExperimentsTrafficSummaryV2DTODataType",
+    "ExperimentsUpdateExperimentHoldoutOrderV2Request",
+    "ExperimentsUpdateExperimentHoldoutOrderV2RequestData",
+    "ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes",
     "ExperimentsUpdateExposureSQLModelV2RequestDataAttributes",
     "ExperimentsUpdateExposureSQLModelV2RequestDataType",
     "ExperimentsUpdateExposureSQLModelV2Response",
     "ExperimentsUpdateExposureSQLModelV2ResponseMeta",
+    "ExperimentsUpdateHoldoutV2Request",
+    "ExperimentsUpdateHoldoutV2RequestData",
+    "ExperimentsUpdateHoldoutV2RequestDataAttributes",
     "ExperimentsUpdateMetricSQLModelV2RequestDataAttributes",
     "ExperimentsUpdateMetricSQLModelV2RequestDataType",
     "ExperimentsUpdateMetricSQLModelV2Response",

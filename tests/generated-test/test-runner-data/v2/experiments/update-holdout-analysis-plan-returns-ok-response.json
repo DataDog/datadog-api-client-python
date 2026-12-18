@@ -1,0 +1,52 @@
+{
+  "api": "Experiments",
+  "expected_status": 200,
+  "feature": "Experiments",
+  "id": "v2/Experiments/Update holdout analysis plan returns \"OK\" response",
+  "operation_id": "UpdateHoldoutAnalysisPlan",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ExperimentsHoldoutAnalysisPlanV2Request",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "confidence_level": 0.9,
+            "is_cuped_enabled": true
+          },
+          "id": "{{ holdout.data.id }}",
+          "type": "analysis-plans"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "holdout_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "holdout.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan"
+  },
+  "scenario": "Update holdout analysis plan returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

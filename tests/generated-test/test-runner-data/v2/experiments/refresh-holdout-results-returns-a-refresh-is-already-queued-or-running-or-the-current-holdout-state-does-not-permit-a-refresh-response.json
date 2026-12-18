@@ -1,0 +1,35 @@
+{
+  "api": "Experiments",
+  "expected_status": 409,
+  "feature": "Experiments",
+  "id": "v2/Experiments/Refresh holdout results returns \"A refresh is already queued or running, or the current holdout state does not permit a refresh.\" response",
+  "operation_id": "RefreshHoldoutResults",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "holdout_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "holdout.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/experiments/holdouts/{holdout_id}/results/refresh"
+  },
+  "scenario": "Refresh holdout results returns \"A refresh is already queued or running, or the current holdout state does not permit a refresh.\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

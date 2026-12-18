@@ -1,0 +1,51 @@
+{
+  "api": "Experiments",
+  "expected_status": 200,
+  "feature": "Experiments",
+  "id": "v2/Experiments/Get a holdout returns \"OK\" response",
+  "operation_id": "GetHoldout",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "holdout_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "holdout.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "include",
+        "required": false,
+        "schema": {
+          "format": null,
+          "ref": "ExperimentsHoldoutInclude",
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "configuration"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/experiments/holdouts/{holdout_id}"
+  },
+  "scenario": "Get a holdout returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

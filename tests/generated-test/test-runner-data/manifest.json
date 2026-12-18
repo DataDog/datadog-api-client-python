@@ -6261,8 +6261,29 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/attach-a-holdout-to-an-experiment-returns-the-holdout-was-attached-response.json",
+      "scenario": "Attach a holdout to an experiment returns \"The holdout was attached.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/cancel-experiment-returns-the-experiment-was-canceled-and-unlinked-from-its-feature-flag-allocations-response.json",
       "scenario": "Cancel experiment returns \"The experiment was canceled and unlinked from its feature flag allocations.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/cancel-holdout-run-returns-the-latest-run-has-already-ended-a-newly-triggered-run-is-still-starting-or-the-current-state-does-not-permit-cancellation-response.json",
+      "scenario": "Cancel holdout run returns \"The latest run has already ended, a newly triggered run is still starting, or the current state does not permit cancellation.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/create-a-holdout-returns-created-response.json",
+      "scenario": "Create a holdout returns \"Created\" response",
       "version": "v2"
     },
     {
@@ -6324,6 +6345,13 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/delete-a-holdout-returns-the-holdout-was-deleted-response.json",
+      "scenario": "Delete a holdout returns \"The holdout was deleted.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/delete-bandit-returns-the-bandit-was-deleted-response.json",
       "scenario": "Delete bandit returns \"The bandit was deleted.\" response",
       "version": "v2"
@@ -6368,6 +6396,20 @@
       "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/delete-subject-type-returns-no-content-response.json",
       "scenario": "Delete subject type returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/detach-a-holdout-from-an-experiment-returns-the-holdout-was-detached-response.json",
+      "scenario": "Detach a holdout from an experiment returns \"The holdout was detached.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/get-a-holdout-returns-ok-response.json",
+      "scenario": "Get a holdout returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -6450,6 +6492,20 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/get-holdout-analysis-plan-returns-ok-response.json",
+      "scenario": "Get holdout analysis plan returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/get-holdout-results-returns-the-holdout-does-not-exist-or-the-requested-phase-has-no-successful-results-yet-response.json",
+      "scenario": "Get holdout results returns \"The holdout does not exist or the requested phase has no successful results yet.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/get-metric-collection-returns-ok-response.json",
       "scenario": "Get metric collection returns \"OK\" response",
       "version": "v2"
@@ -6527,6 +6583,20 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/list-holdout-experiments-returns-ok-response.json",
+      "scenario": "List holdout experiments returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/list-holdouts-returns-ok-response.json",
+      "scenario": "List holdouts returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/list-metric-sql-models-returns-ok-response.json",
       "scenario": "List metric SQL models returns \"OK\" response",
       "version": "v2"
@@ -6590,6 +6660,13 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/refresh-holdout-results-returns-a-refresh-is-already-queued-or-running-or-the-current-holdout-state-does-not-permit-a-refresh-response.json",
+      "scenario": "Refresh holdout results returns \"A refresh is already queued or running, or the current holdout state does not permit a refresh.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/replace-experiment-protocol-returns-ok-response.json",
       "scenario": "Replace experiment protocol returns \"OK\" response",
       "version": "v2"
@@ -6625,6 +6702,13 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/update-a-holdout-returns-ok-response.json",
+      "scenario": "Update a holdout returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/update-bandit-returns-ok-response.json",
       "scenario": "Update bandit returns \"OK\" response",
       "version": "v2"
@@ -6639,6 +6723,13 @@
     {
       "feature": "Experiments",
       "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/update-experiment-holdout-evaluation-order-returns-ok-response.json",
+      "scenario": "Update experiment holdout evaluation order returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/update-experiment-metric-group-returns-ok-response.json",
       "scenario": "Update experiment metric group returns \"OK\" response",
       "version": "v2"
@@ -6648,6 +6739,13 @@
       "feature_file": "../../v2/features/experiments.feature",
       "file": "v2/experiments/update-experiment-protocol-returns-ok-response.json",
       "scenario": "Update experiment protocol returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Experiments",
+      "feature_file": "../../v2/features/experiments.feature",
+      "file": "v2/experiments/update-holdout-analysis-plan-returns-ok-response.json",
+      "scenario": "Update holdout analysis plan returns \"OK\" response",
       "version": "v2"
     },
     {

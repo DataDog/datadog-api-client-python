@@ -502,6 +502,30 @@
     "tag": "Experiments"
   },
   {
+    "key": "holdout",
+    "operationId": "CreateHoldout",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"holdouts\", \"attributes\": {\"name\": \"holdout-{{ unique_hash }}\", \"uses_datadog_feature_flags\": true, \"holdout_type\": \"SELECTIVE\", \"subject_type_id\": \"{{ experiment_subject_type.data.id }}\", \"traffic_allocation\": 0.05, \"experiment_inclusion_start\": \"{{ timeISO('now + 1d') }}\", \"experiment_inclusion_end\": \"{{ timeISO('now + 7d') }}\", \"analysis_start\": \"{{ timeISO('now + 7d') }}\", \"analysis_end\": \"{{ timeISO('now + 14d') }}\", \"decision_metrics\": [{\"metric_id\": \"{{ experiment_metric.data.id }}\", \"is_primary\": true}]}}}"
+      }
+    ],
+    "step": "there is a valid \"holdout\" in the system",
+    "tag": "Experiments"
+  },
+  {
+    "key": "holdout_with_experiment",
+    "operationId": "CreateHoldout",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"holdouts\", \"attributes\": {\"name\": \"holdout-{{ unique_hash }}\", \"uses_datadog_feature_flags\": true, \"holdout_type\": \"SELECTIVE\", \"subject_type_id\": \"{{ experiment_subject_type.data.id }}\", \"traffic_allocation\": 0.05, \"experiment_inclusion_start\": \"{{ timeISO('now + 1d') }}\", \"experiment_inclusion_end\": \"{{ timeISO('now + 7d') }}\", \"analysis_start\": \"{{ timeISO('now + 7d') }}\", \"analysis_end\": \"{{ timeISO('now + 14d') }}\", \"covered_experiment_ids\": [\"{{ configured_experiment.data.id }}\"], \"decision_metrics\": [{\"metric_id\": \"{{ experiment_metric.data.id }}\", \"is_primary\": true}]}}}"
+      }
+    ],
+    "step": "there is a valid \"holdout_with_experiment\" in the system",
+    "tag": "Experiments"
+  },
+  {
     "key": "experiment_metric_collection",
     "operationId": "CreateMetricCollection",
     "parameters": [
