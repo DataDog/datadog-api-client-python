@@ -1695,6 +1695,19 @@
       "type": "unsafe"
     }
   },
+  "CreateFleetAccessScopeV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "operationId": "DeleteFleetAccessScopeV2",
+      "parameters": [
+        {
+          "name": "id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateFleetConfigPolicyV2": {
     "tag": "Fleet Automation",
     "undo": {
@@ -4509,6 +4522,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteFleetAccessScopeV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteFleetConfigPolicyV2": {
     "tag": "Fleet Automation",
     "undo": {
@@ -6704,6 +6723,12 @@
   },
   "GetFlakyTestsManagementPolicies": {
     "tag": "Test Optimization",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetFleetAccessScopeV2": {
+    "tag": "Fleet Automation",
     "undo": {
       "type": "safe"
     }
@@ -9179,6 +9204,12 @@
   },
   "ListFindings": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListFleetAccessScopesV2": {
+    "tag": "Fleet Automation",
     "undo": {
       "type": "safe"
     }
@@ -12329,6 +12360,12 @@
     "tag": "Test Optimization",
     "undo": {
       "type": "unsafe"
+    }
+  },
+  "UpdateFleetAccessScopeV2": {
+    "tag": "Fleet Automation",
+    "undo": {
+      "type": "idempotent"
     }
   },
   "UpdateFleetConfigPolicyV2": {

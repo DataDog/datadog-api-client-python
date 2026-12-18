@@ -90,6 +90,22 @@ Feature: Fleet Automation
     Then the response status is 201 CREATED
 
   @skip @team:ddoghq/fleet-automation
+  Scenario: Create an access scope returns "Bad Request" response
+    Given operation "CreateFleetAccessScopeV2" enabled
+    And new "CreateFleetAccessScopeV2" request
+    And body with value {"data": {"attributes": {"description": "", "features": {"configure": false, "upgrade": false}}, "type": "access_scope"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Create an access scope returns "Created" response
+    Given operation "CreateFleetAccessScopeV2" enabled
+    And new "CreateFleetAccessScopeV2" request
+    And body with value {"data": {"attributes": {"description": "Test {{ unique }} scope", "features": {"configure": false, "upgrade": true}, "query": "env:prod AND service:{{ unique_lower }}"}, "type": "access_scope"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @skip @team:ddoghq/fleet-automation
   Scenario: Delete a configuration policy returns "No Content" response
     Given operation "DeleteFleetConfigPolicyV2" enabled
     And there is a valid "fleet_config_policy" in the system
@@ -129,6 +145,23 @@ Feature: Fleet Automation
     And request contains "id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Schedule successfully deleted.
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Delete an access scope returns "No Content" response
+    Given operation "DeleteFleetAccessScopeV2" enabled
+    And there is a valid "fleet_access_scope" in the system
+    And new "DeleteFleetAccessScopeV2" request
+    And request contains "id" parameter from "fleet_access_scope.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Delete an access scope returns "Not Found" response
+    Given operation "DeleteFleetAccessScopeV2" enabled
+    And new "DeleteFleetAccessScopeV2" request
+    And request contains "id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @skip @team:ddoghq/fleet-automation
   Scenario: Get a configuration policy returns "Not Found" response
@@ -192,6 +225,23 @@ Feature: Fleet Automation
     Then the response status is 200 OK
 
   @skip @team:ddoghq/fleet-automation
+  Scenario: Get an access scope returns "Not Found" response
+    Given operation "GetFleetAccessScopeV2" enabled
+    And new "GetFleetAccessScopeV2" request
+    And request contains "id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Get an access scope returns "OK" response
+    Given operation "GetFleetAccessScopeV2" enabled
+    And there is a valid "fleet_access_scope" in the system
+    And new "GetFleetAccessScopeV2" request
+    And request contains "id" parameter from "fleet_access_scope.id"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @skip @team:ddoghq/fleet-automation
   Scenario: Get detailed information about an agent returns "Bad Request" response
     Given new "GetFleetAgentDetailV2" request
     And request contains "agent_key" parameter with value "not-a-valid-agent-key"
@@ -209,6 +259,21 @@ Feature: Fleet Automation
   Scenario: Get detailed information about an agent returns "OK" response
     Given new "GetFleetAgentDetailV2" request
     And request contains "agent_key" parameter with value "a1b2c3d4e5f67890a1b2c3d4e5f67890"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: List access scopes returns "Bad Request" response
+    Given operation "ListFleetAccessScopesV2" enabled
+    And new "ListFleetAccessScopesV2" request
+    And request contains "page_size" parameter with value 0
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: List access scopes returns "OK" response
+    Given operation "ListFleetAccessScopesV2" enabled
+    And new "ListFleetAccessScopesV2" request
     When the request is sent
     Then the response status is 200 OK
 
@@ -375,6 +440,35 @@ Feature: Fleet Automation
     And new "UpdateFleetSchedule" request
     And request contains "id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"name": "Weekly Production Agent Updates", "query": "env:prod AND service:web", "rule": {"days_of_week": ["Mon", "Wed", "Fri"], "maintenance_window_duration": 1200, "start_maintenance_window": "02:00", "timezone": "America/New_York"}, "status": "active", "version_to_latest": 0}, "type": "schedule"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Update an access scope returns "Bad Request" response
+    Given operation "UpdateFleetAccessScopeV2" enabled
+    And there is a valid "fleet_access_scope" in the system
+    And new "UpdateFleetAccessScopeV2" request
+    And request contains "id" parameter from "fleet_access_scope.id"
+    And body with value {"data": {"attributes": {"features": {"configure": false, "upgrade": false}}, "type": "access_scope"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Update an access scope returns "Not Found" response
+    Given operation "UpdateFleetAccessScopeV2" enabled
+    And new "UpdateFleetAccessScopeV2" request
+    And request contains "id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And body with value {"data": {"attributes": {"features": {"configure": true}}, "type": "access_scope"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/fleet-automation
+  Scenario: Update an access scope returns "OK" response
+    Given operation "UpdateFleetAccessScopeV2" enabled
+    And there is a valid "fleet_access_scope" in the system
+    And new "UpdateFleetAccessScopeV2" request
+    And request contains "id" parameter from "fleet_access_scope.id"
+    And body with value {"data": {"attributes": {"features": {"configure": true}}, "type": "access_scope"}}
     When the request is sent
     Then the response status is 200 OK
 
