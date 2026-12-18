@@ -203,7 +203,7 @@ Feature: Roles
     And the response "data[0].type" is equal to "{{ permission.type }}"
     And the response "data" has item with field "id" with value "{{ permission.id }}"
 
-  @team:ddoghq/aaa-core-access @team:ddoghq/access-policies-lifecycle
+  @team:ddoghq/access-policies-lifecycle
   Scenario: List permissions including scopes returns "OK" response
     Given new "ListPermissions" request
     And request contains "include_scopes" parameter with value true
@@ -211,13 +211,13 @@ Feature: Roles
     Then the response status is 200 OK
     And the response "data" has item with field "attributes.name" with value "admin"
 
-  @generated @skip @team:ddoghq/aaa-core-access @team:ddoghq/access-policies-lifecycle
+  @generated @skip @team:ddoghq/access-policies-lifecycle
   Scenario: List permissions returns "Bad Request" response
     Given new "ListPermissions" request
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/aaa-core-access @team:ddoghq/access-policies-lifecycle
+  @team:ddoghq/access-policies-lifecycle
   Scenario: List permissions returns "OK" response
     Given new "ListPermissions" request
     When the request is sent
