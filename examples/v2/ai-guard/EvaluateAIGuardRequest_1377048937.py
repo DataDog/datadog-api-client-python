@@ -37,7 +37,6 @@ body = AIGuardEvaluateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["evaluate_ai_guard_request"] = True
 with ApiClient(configuration) as api_client:
     api_instance = AIGuardApi(api_client)
     response = api_instance.evaluate_ai_guard_request(body=body)
