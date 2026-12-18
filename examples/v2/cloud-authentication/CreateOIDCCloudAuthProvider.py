@@ -16,8 +16,9 @@ body = OIDCCloudAuthProviderCreateRequest(
         type=OIDCCloudAuthProviderType.CUSTOM_OIDC_PROVIDER_CONFIG,
         attributes=OIDCCloudAuthProviderCreateAttributes(
             provider_name="oidc-de20b7e944abfac3",
-            issuer_url="https://oidc-de20b7e944abfac3.example.com",
-            discovery_type=OIDCCloudAuthDiscoveryType.OIDC_DISCOVERY,
+            issuer_url="https://example.com/oidc-de20b7e944abfac3",
+            discovery_type=OIDCCloudAuthDiscoveryType.DIRECT_JWKS,
+            jwks_url="https://www.googleapis.com/oauth2/v3/certs",
             audiences=[
                 "sdk-test",
             ],

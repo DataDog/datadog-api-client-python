@@ -109,11 +109,15 @@ Feature: Cloud Authentication
     When the request is sent
     Then the response status is 409 Conflict
 
+  # The issuer and keys are deliberately mismatched. The issuer is a unique fake so runs
+  # do not collide (provider name and issuer URL are unique per org), and the keys are a
+  # real public key set because only the jwks_url is fetched at create. The issuer is
+  # compared only against a real token's iss at exchange time, and no token is exchanged here.
   @team:ddoghq/credential-management @team:ddoghq/delegated-auth-login
   Scenario: Create a Custom OIDC provider returns "Created" response
     Given operation "CreateOIDCCloudAuthProvider" enabled
     And new "CreateOIDCCloudAuthProvider" request
-    And body with value {"data": {"type": "custom_oidc_provider_config", "attributes": {"provider_name": "oidc-{{ unique_hash }}", "issuer_url": "https://oidc-{{ unique_hash }}.example.com", "discovery_type": "oidc_discovery", "audiences": ["sdk-test"]}}}
+    And body with value {"data": {"type": "custom_oidc_provider_config", "attributes": {"provider_name": "oidc-{{ unique_hash }}", "issuer_url": "https://example.com/oidc-{{ unique_hash }}", "discovery_type": "direct_jwks", "jwks_url": "https://www.googleapis.com/oauth2/v3/certs", "audiences": ["sdk-test"]}}}
     When the request is sent
     Then the response status is 201 Created
     And the response "data.type" is equal to "custom_oidc_provider_config"
