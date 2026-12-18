@@ -3741,6 +3741,7 @@ from datadog_api_client.v2.model.dem_inferred_journey_ignored_attributes import 
 from datadog_api_client.v2.model.dem_inferred_journey_ignored_data import DemInferredJourneyIgnoredData
 from datadog_api_client.v2.model.dem_inferred_journey_item import DemInferredJourneyItem
 from datadog_api_client.v2.model.dem_inferred_journey_status import DemInferredJourneyStatus
+from datadog_api_client.v2.model.dem_journey_burn_rate_snapshot import DemJourneyBurnRateSnapshot
 from datadog_api_client.v2.model.dem_journey_create_attributes import DemJourneyCreateAttributes
 from datadog_api_client.v2.model.dem_journey_create_data import DemJourneyCreateData
 from datadog_api_client.v2.model.dem_journey_create_request import DemJourneyCreateRequest
@@ -3748,6 +3749,9 @@ from datadog_api_client.v2.model.dem_journey_response import DemJourneyResponse
 from datadog_api_client.v2.model.dem_journey_response_attributes import DemJourneyResponseAttributes
 from datadog_api_client.v2.model.dem_journey_response_data import DemJourneyResponseData
 from datadog_api_client.v2.model.dem_journey_rum import DemJourneyRum
+from datadog_api_client.v2.model.dem_journey_signal import DemJourneySignal
+from datadog_api_client.v2.model.dem_journey_signal_detail import DemJourneySignalDetail
+from datadog_api_client.v2.model.dem_journey_state import DemJourneyState
 from datadog_api_client.v2.model.dem_journey_test_suite_response import DemJourneyTestSuiteResponse
 from datadog_api_client.v2.model.dem_journey_test_suite_response_attributes import DemJourneyTestSuiteResponseAttributes
 from datadog_api_client.v2.model.dem_journey_test_suite_response_data import DemJourneyTestSuiteResponseData
@@ -18873,6 +18877,7 @@ __all__ = [
     "DemInferredJourneyIgnoredData",
     "DemInferredJourneyItem",
     "DemInferredJourneyStatus",
+    "DemJourneyBurnRateSnapshot",
     "DemJourneyCreateAttributes",
     "DemJourneyCreateData",
     "DemJourneyCreateRequest",
@@ -18880,6 +18885,9 @@ __all__ = [
     "DemJourneyResponseAttributes",
     "DemJourneyResponseData",
     "DemJourneyRum",
+    "DemJourneySignal",
+    "DemJourneySignalDetail",
+    "DemJourneyState",
     "DemJourneyTestSuiteResponse",
     "DemJourneyTestSuiteResponseAttributes",
     "DemJourneyTestSuiteResponseData",

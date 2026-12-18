@@ -14,22 +14,25 @@ class DemUser(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
+            "uuid": (str,),
             "email": (str,),
             "handle": (str,),
             "name": (str,),
-            "uuid": (str,),
         }
 
     attribute_map = {
+        "uuid": "UUID",
         "email": "email",
         "handle": "handle",
         "name": "name",
-        "uuid": "uuid",
     }
 
-    def __init__(self_, email: str, handle: str, name: str, uuid: str, **kwargs):
+    def __init__(self_, uuid: str, email: str, handle: str, name: str, **kwargs):
         """
         A Datadog user associated with a DEM operation.
+
+        :param uuid: The UUID of the user.
+        :type uuid: str
 
         :param email: The email address of the user.
         :type email: str
@@ -39,13 +42,10 @@ class DemUser(ModelNormal):
 
         :param name: The display name of the user.
         :type name: str
-
-        :param uuid: The UUID of the user.
-        :type uuid: str
         """
         super().__init__(kwargs)
 
+        self_.uuid = uuid
         self_.email = email
         self_.handle = handle
         self_.name = name
-        self_.uuid = uuid
