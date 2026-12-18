@@ -12,9 +12,12 @@ from datadog_api_client.v2.model.rum_retention_filter_update_data import RUMRete
 from datadog_api_client.v2.model.rum_retention_filter_update_request import RUMRetentionFilterUpdateRequest
 from uuid import UUID
 
+# there is a valid "rum_retention_filter" in the system
+RUM_RETENTION_FILTER_DATA_ID = environ["RUM_RETENTION_FILTER_DATA_ID"]
+
 body = RUMRetentionFilterUpdateRequest(
     data=RUMRetentionFilterUpdateData(
-        id="4b95d361-f65d-4515-9824-c9aaeba5ac2a",
+        id=RUM_RETENTION_FILTER_DATA_ID,
         type=RUMRetentionFilterType.RETENTION_FILTERS,
         attributes=RUMRetentionFilterUpdateAttributes(
             name="Test updating retention filter",
@@ -31,7 +34,7 @@ configuration.access_token = environ["DD_BEARER_TOKEN"]
 with ApiClient(configuration) as api_client:
     api_instance = RUMRetentionFiltersApi(api_client)
     response = api_instance.update_retention_filter(
-        app_id=UUID("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), rf_id="4b95d361-f65d-4515-9824-c9aaeba5ac2a", body=body
+        app_id=UUID("15941ba1-e256-4701-9443-96c824b13e88"), rf_id=RUM_RETENTION_FILTER_DATA_ID, body=body
     )
 
     print(response)

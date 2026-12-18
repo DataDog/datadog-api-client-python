@@ -20,7 +20,7 @@ from uuid import UUID
 body = AggregatedLongTasksRequest(
     data=AggregatedLongTasksRequestData(
         attributes=AggregatedLongTasksRequestAttributes(
-            application_id=UUID("ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b"),
+            application_id=UUID("15941ba1-e256-4701-9443-96c824b13e88"),
             criteria=AggregatedWaterfallPerformanceCriteria(
                 max=5.0,
                 metric=AggregatedWaterfallPerformanceCriteriaMetric.LARGEST_CONTENTFUL_PAINT,

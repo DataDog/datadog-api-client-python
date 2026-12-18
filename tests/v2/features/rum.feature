@@ -6,6 +6,7 @@ Feature: RUM
   information.
 
   Background:
+    # 15941ba1-e256-4701-9443-96c824b13e88 is a fixed RUM application of the test org: see tests/README.md#fixed-test-resources.
     Given a valid "apiKeyAuth" key in the system
     And a valid "appKeyAuth" key in the system
     And an instance of "RUM" API
@@ -41,8 +42,8 @@ Feature: RUM
   @team:ddoghq/rum-backend
   Scenario: Aggregate RUM session timeseries returns "Successful response" response
     Given new "AggregateRUMTimeseries" request
-    And request contains "session_id" parameter with value "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
-    And request contains "application_id" parameter with value "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+    And request contains "session_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And request contains "application_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     And request contains "timeseries_name" parameter with value "cpu"
     And request contains "from" parameter with value 1785924000000
     And request contains "to" parameter with value 1785924001000
@@ -167,13 +168,12 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Get GeoIP processing configuration returns "OK" response
-    Given there is a valid "rum_application" in the system
-    And new "GetRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "rum_application.data.id"
+    Given new "GetRUMGeoIPProcessing" request
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     When the request is sent
     Then the response status is 200 OK
     And the response "data.type" is equal to "rum_geoip_processing"
-    And the response "data.id" has the same value as "rum_application.data.id"
+    And the response "data.id" is equal to "15941ba1-e256-4701-9443-96c824b13e88"
 
   @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "Bad Request" response
@@ -210,14 +210,13 @@ Feature: RUM
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: Get a RUM application returns "OK" response
-    Given there is a valid "rum_application" in the system
-    And new "GetRUMApplication" request
-    And request contains "id" parameter from "rum_application.data.id"
+    Given new "GetRUMApplication" request
+    And request contains "id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     When the request is sent
     Then the response status is 200 OK
     And the response "data.type" is equal to "rum_application"
-    And the response "data.attributes.type" is equal to "ios"
-    And the response "data.attributes.name" is equal to "test-rum-{{ unique_hash }}"
+    And the response "data.attributes.type" is equal to "browser"
+    And the response "data.attributes.name" is equal to "datadog-api-spec BDD tests"
     And the response "data.attributes" has field "product_scales"
 
   @team:ddoghq/rum-backend
@@ -265,11 +264,10 @@ Feature: RUM
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: List all the RUM applications returns "OK" response
-    Given there is a valid "rum_application" in the system
-    And new "GetRUMApplications" request
+    Given new "GetRUMApplications" request
     When the request is sent
     Then the response status is 200 OK
-    And the response "data" has item with field "attributes.application_id" with value "{{ rum_application.data.id }}"
+    And the response "data" has item with field "attributes.application_id" with value "15941ba1-e256-4701-9443-96c824b13e88"
     And the response "data" has item with field "attributes.product_scales.rum_event_processing_scale.state" with value "ALL"
     And the response "data" has item with field "attributes.product_scales.product_analytics_retention_scale.state" with value "NONE"
 
@@ -312,8 +310,8 @@ Feature: RUM
   @team:ddoghq/rum-backend
   Scenario: Query RUM session timeseries returns "Successful response" response
     Given new "QueryRUMTimeseries" request
-    And request contains "session_id" parameter with value "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
-    And request contains "application_id" parameter with value "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+    And request contains "session_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    And request contains "application_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     And request contains "timeseries_name" parameter with value "cpu"
     And request contains "from" parameter with value 1785924000000
     And request contains "to" parameter with value 1785924001000
@@ -387,9 +385,8 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Update GeoIP processing configuration returns "Conflict" response
-    Given there is a valid "rum_application" in the system
-    And new "UpdateRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "rum_application.data.id"
+    Given new "UpdateRUMGeoIPProcessing" request
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     And body with value {"data": {"attributes": {"remove_ip": true}, "id": "00000000-0000-0000-0000-000000000000", "type": "rum_geoip_processing"}}
     When the request is sent
     Then the response status is 409 Conflict
@@ -404,10 +401,9 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Update GeoIP processing configuration returns "OK" response
-    Given there is a valid "rum_application" in the system
-    And new "UpdateRUMGeoIPProcessing" request
-    And request contains "app_id" parameter from "rum_application.data.id"
-    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "{{ rum_application.data.id }}", "type": "rum_geoip_processing"}}
+    Given new "UpdateRUMGeoIPProcessing" request
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
+    And body with value {"data": {"attributes": {"remove_geo": false, "remove_ip": true}, "id": "15941ba1-e256-4701-9443-96c824b13e88", "type": "rum_geoip_processing"}}
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.remove_ip" is equal to true
@@ -415,10 +411,9 @@ Feature: RUM
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: Update a RUM application returns "Bad Request" response
-    Given there is a valid "rum_application" in the system
-    And new "UpdateRUMApplication" request
-    And request contains "id" parameter from "rum_application.data.id"
-    And body with value {"data": {"attributes": {"rum_event_processing_state": "INVALID_STATE"}, "id": "{{ rum_application.data.id }}", "type": "rum_application_update"}}
+    Given new "UpdateRUMApplication" request
+    And request contains "id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
+    And body with value {"data": {"attributes": {"rum_event_processing_state": "INVALID_STATE"}, "id": "15941ba1-e256-4701-9443-96c824b13e88", "type": "rum_application_update"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -449,9 +444,8 @@ Feature: RUM
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: Update a RUM application returns "Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter." response
-    Given there is a valid "rum_application" in the system
-    And new "UpdateRUMApplication" request
-    And request contains "id" parameter from "rum_application.data.id"
+    Given new "UpdateRUMApplication" request
+    And request contains "id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     And body with value {"data": {"id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter.
@@ -471,9 +465,9 @@ Feature: RUM
     And the response "data.attributes.product_scales.rum_event_processing_scale" has field "last_modified_at"
     And the response "data.attributes.product_scales.product_analytics_retention_scale" has field "last_modified_at"
 
-  @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Create a new RUM application returns "Conflict" response
     Given new "CreateRUMApplication" request
-    And body with value {"data": {"attributes": {"apm_rum_flat_sampling_replay_enabled": true, "apm_rum_flat_sampling_replay_sample_rate": 1, "create_default_retention_filters": false, "error_tracking_exclusion_filter_enabled": false, "name": "my_new_rum_application", "product_analytics_replay_sample_rate": 100, "product_analytics_retention_state": "MAX", "rum_event_processing_state": "ALL", "tags": ["team:rum"], "type": "browser"}, "type": "rum_application_create"}}
+    And body with value {"data": {"id": "15941ba1-e256-4701-9443-96c824b13e88", "attributes": {"name": "datadog-api-spec BDD tests", "type": "browser"}, "type": "rum_application_create"}}
     When the request is sent
     Then the response status is 409 Conflict

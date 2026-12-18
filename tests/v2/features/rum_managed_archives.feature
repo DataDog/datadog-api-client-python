@@ -6,16 +6,16 @@ Feature: RUM Managed Archives
   update, or delete them.
 
   Background:
+    # 15941ba1-e256-4701-9443-96c824b13e88 is a fixed RUM application of the test org: see tests/README.md#fixed-test-resources.
     Given a valid "apiKeyAuth" key in the system
     And a valid "appKeyAuth" key in the system
     And an instance of "RUMManagedArchives" API
 
   @skip-terraform-config @team:ddoghq/rum-backend
   Scenario: Create or update an archive configuration returns "Bad Request" response
-    Given there is a valid "rum_application" in the system
-    And new "UpdateRUMArchiveConfig" request
-    And request contains "app_id" parameter from "rum_application.data.id"
-    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 31}, "id": "{{ rum_application.data.id }}", "type": "rum_archive_config"}}
+    Given new "UpdateRUMArchiveConfig" request
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
+    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 31}, "id": "15941ba1-e256-4701-9443-96c824b13e88", "type": "rum_archive_config"}}
     When the request is sent
     Then the response status is 400 Bad Request
     And the response "errors" has length 1
@@ -30,13 +30,12 @@ Feature: RUM Managed Archives
 
   @skip-terraform-config @team:ddoghq/rum-backend
   Scenario: Create or update an archive configuration returns "OK" response
-    Given there is a valid "rum_application" in the system
-    And new "UpdateRUMArchiveConfig" request
-    And request contains "app_id" parameter from "rum_application.data.id"
-    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "{{ rum_application.data.id }}", "type": "rum_archive_config"}}
+    Given new "UpdateRUMArchiveConfig" request
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
+    And body with value {"data": {"attributes": {"enabled": true, "retention_days": 90}, "id": "15941ba1-e256-4701-9443-96c824b13e88", "type": "rum_archive_config"}}
     When the request is sent
     Then the response status is 200 OK
-    And the response "data.id" is equal to "{{ rum_application.data.id }}"
+    And the response "data.id" is equal to "15941ba1-e256-4701-9443-96c824b13e88"
     And the response "data.attributes.enabled" is equal to true
     And the response "data.attributes.retention_days" is equal to 90
 
@@ -49,10 +48,9 @@ Feature: RUM Managed Archives
 
   @skip-terraform-config @team:ddoghq/rum-backend
   Scenario: Delete an archive configuration returns "No Content" response
-    Given there is a valid "rum_application" in the system
-    And there is a valid "rum_archive_config" in the system
+    Given there is a valid "rum_archive_config" in the system
     And new "DeleteRUMArchiveConfig" request
-    And request contains "app_id" parameter from "rum_application.data.id"
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     When the request is sent
     Then the response status is 204 No Content
 
@@ -80,13 +78,12 @@ Feature: RUM Managed Archives
 
   @skip-terraform-config @team:ddoghq/rum-backend
   Scenario: Get an archive configuration returns "OK" response
-    Given there is a valid "rum_application" in the system
-    And there is a valid "rum_archive_config" in the system
+    Given there is a valid "rum_archive_config" in the system
     And new "GetRUMArchiveConfig" request
-    And request contains "app_id" parameter from "rum_application.data.id"
+    And request contains "app_id" parameter with value "15941ba1-e256-4701-9443-96c824b13e88"
     When the request is sent
     Then the response status is 200 OK
-    And the response "data.id" is equal to "{{ rum_application.data.id }}"
+    And the response "data.id" is equal to "15941ba1-e256-4701-9443-96c824b13e88"
     And the response "data.attributes.retention_days" is equal to 90
 
   @skip-python @skip-ruby @skip-terraform-config @team:ddoghq/rum-backend
