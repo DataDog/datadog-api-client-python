@@ -275,21 +275,7 @@ Feature: Synthetics
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/synthetics-orchestrating-managing
-  Scenario: Get a presigned URL for downloading a test file returns "API error response." response
-    Given new "GetTestFileDownloadUrl" request
-    And request contains "public_id" parameter from "REPLACE.ME"
-    And body with value {"bucketKey": "api-upload-file/abc-def-123/2024-01-01T00:00:00_uuid.json"}
-    When the request is sent
-    Then the response status is 404 API error response.
 
-  @generated @skip @team:ddoghq/synthetics-orchestrating-managing
-  Scenario: Get a presigned URL for downloading a test file returns "OK" response
-    Given new "GetTestFileDownloadUrl" request
-    And request contains "public_id" parameter from "REPLACE.ME"
-    And body with value {"bucketKey": "api-upload-file/abc-def-123/2024-01-01T00:00:00_uuid.json"}
-    When the request is sent
-    Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/synthetics-orchestrating-managing
   Scenario: Get a specific version of a test returns "API error response." response
@@ -559,5 +545,29 @@ Feature: Synthetics
     Given new "UpdateSyntheticsDowntime" request
     And request contains "downtime_id" parameter from "REPLACE.ME"
     And body with value {"data": {"attributes": {"isEnabled": true, "name": "Weekly maintenance", "testIds": ["abc-def-123"], "timeSlots": [{"duration": 3600, "start": {"day": 15, "hour": 10, "minute": 30, "month": 1, "year": 2024}, "timezone": "Europe/Paris"}]}, "type": "downtime"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/synthetics-orchestrating-managing
+  Scenario: Get a download URL for an uploaded file returns "API error response." response
+    Given new "GetTestFileDownloadUrl" request
+    And request contains "public_id" parameter from "REPLACE.ME"
+    And body with value {"bucketKey": "api-upload-file/abc-def-123/2024-01-01T00:00:00_uuid.json"}
+    When the request is sent
+    Then the response status is 404 API error response.
+
+  @generated @skip @team:ddoghq/synthetics-orchestrating-managing
+  Scenario: Get a download URL for an uploaded file returns "Invalid request body or invalid or unauthorized bucket key." response
+    Given new "GetTestFileDownloadUrl" request
+    And request contains "public_id" parameter from "REPLACE.ME"
+    And body with value {"bucketKey": "api-upload-file/abc-def-123/2024-01-01T00:00:00_uuid.json"}
+    When the request is sent
+    Then the response status is 400 Invalid request body or invalid or unauthorized bucket key.
+
+  @generated @skip @team:ddoghq/synthetics-orchestrating-managing
+  Scenario: Get a download URL for an uploaded file returns "OK" response
+    Given new "GetTestFileDownloadUrl" request
+    And request contains "public_id" parameter from "REPLACE.ME"
+    And body with value {"bucketKey": "api-upload-file/abc-def-123/2024-01-01T00:00:00_uuid.json"}
     When the request is sent
     Then the response status is 200 OK
