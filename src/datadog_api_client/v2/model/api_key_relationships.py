@@ -15,18 +15,16 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
-    from datadog_api_client.v2.model.relationship_to_user import RelationshipToUser
     from datadog_api_client.v2.model.nullable_relationship_to_user import NullableRelationshipToUser
 
 
 class APIKeyRelationships(ModelNormal):
     @cached_property
     def openapi_types(_):
-        from datadog_api_client.v2.model.relationship_to_user import RelationshipToUser
         from datadog_api_client.v2.model.nullable_relationship_to_user import NullableRelationshipToUser
 
         return {
-            "created_by": (RelationshipToUser,),
+            "created_by": (NullableRelationshipToUser,),
             "modified_by": (NullableRelationshipToUser,),
         }
 
@@ -37,7 +35,7 @@ class APIKeyRelationships(ModelNormal):
 
     def __init__(
         self_,
-        created_by: Union[RelationshipToUser, UnsetType] = unset,
+        created_by: Union[NullableRelationshipToUser, none_type, UnsetType] = unset,
         modified_by: Union[NullableRelationshipToUser, none_type, UnsetType] = unset,
         **kwargs,
     ):
@@ -45,7 +43,7 @@ class APIKeyRelationships(ModelNormal):
         Resources related to the API key.
 
         :param created_by: Relationship to user.
-        :type created_by: RelationshipToUser, optional
+        :type created_by: NullableRelationshipToUser, none_type, optional
 
         :param modified_by: Relationship to user.
         :type modified_by: NullableRelationshipToUser, none_type, optional
