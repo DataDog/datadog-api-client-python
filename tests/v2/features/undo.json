@@ -6180,12 +6180,6 @@
       "type": "safe"
     }
   },
-  "GetCloudWorkloadSecurityAgentRule": {
-    "tag": "CSM Threats",
-    "undo": {
-      "type": "safe"
-    }
-  },
   "GetCloudflareAccount": {
     "tag": "Cloudflare Integration",
     "undo": {
@@ -8801,12 +8795,6 @@
   },
   "ListCloudIntegrationAccounts": {
     "tag": "Cloud Integrations",
-    "undo": {
-      "type": "safe"
-    }
-  },
-  "ListCloudWorkloadSecurityAgentRules": {
-    "tag": "CSM Threats",
     "undo": {
       "type": "safe"
     }

@@ -114,20 +114,6 @@ Feature: CSM Threats
     Then the response status is 200 OK
 
   @team:ddoghq/k9-cws-backend
-  Scenario: Get a Workload Protection agent rule (US1-FED) returns "Not Found" response
-    Given new "GetCloudWorkloadSecurityAgentRule" request
-    And request contains "agent_rule_id" parameter with value "abc-def-ghi"
-    When the request is sent
-    Then the response status is 404 Not Found
-
-  @generated @skip @team:ddoghq/k9-cws-backend
-  Scenario: Get a Workload Protection agent rule (US1-FED) returns "OK" response
-    Given new "GetCloudWorkloadSecurityAgentRule" request
-    And request contains "agent_rule_id" parameter from "REPLACE.ME"
-    When the request is sent
-    Then the response status is 200 OK
-
-  @team:ddoghq/k9-cws-backend
   Scenario: Get a Workload Protection agent rule returns "Not Found" response
     Given new "GetCSMThreatsAgentRule" request
     And request contains "agent_rule_id" parameter with value "abc-def-ghi"
@@ -156,12 +142,6 @@ Feature: CSM Threats
     Given there is a valid "policy_rc" in the system
     And new "GetCSMThreatsAgentPolicy" request
     And request contains "policy_id" parameter from "policy.data.id"
-    When the request is sent
-    Then the response status is 200 OK
-
-  @team:ddoghq/k9-cws-backend
-  Scenario: Get all Workload Protection agent rules (US1-FED) returns "OK" response
-    Given new "ListCloudWorkloadSecurityAgentRules" request
     When the request is sent
     Then the response status is 200 OK
 

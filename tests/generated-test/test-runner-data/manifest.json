@@ -5141,13 +5141,6 @@
     {
       "feature": "CSM Threats",
       "feature_file": "../../v2/features/csm_threats.feature",
-      "file": "v2/csm-threats/get-a-workload-protection-agent-rule-us1-fed-returns-not-found-response.json",
-      "scenario": "Get a Workload Protection agent rule (US1-FED) returns \"Not Found\" response",
-      "version": "v2"
-    },
-    {
-      "feature": "CSM Threats",
-      "feature_file": "../../v2/features/csm_threats.feature",
       "file": "v2/csm-threats/get-a-workload-protection-agent-rule-returns-not-found-response.json",
       "scenario": "Get a Workload Protection agent rule returns \"Not Found\" response",
       "version": "v2"
@@ -5171,13 +5164,6 @@
       "feature_file": "../../v2/features/csm_threats.feature",
       "file": "v2/csm-threats/get-a-workload-protection-policy-returns-ok-response.json",
       "scenario": "Get a Workload Protection policy returns \"OK\" response",
-      "version": "v2"
-    },
-    {
-      "feature": "CSM Threats",
-      "feature_file": "../../v2/features/csm_threats.feature",
-      "file": "v2/csm-threats/get-all-workload-protection-agent-rules-us1-fed-returns-ok-response.json",
-      "scenario": "Get all Workload Protection agent rules (US1-FED) returns \"OK\" response",
       "version": "v2"
     },
     {
