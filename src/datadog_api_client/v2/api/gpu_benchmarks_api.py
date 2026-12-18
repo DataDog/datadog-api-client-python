@@ -464,6 +464,12 @@ class GPUBenchmarksApi:
                     "attribute": "file",
                     "location": "form",
                 },
+                "utc_offset": {
+                    "validation": {},
+                    "openapi_types": (str,),
+                    "attribute": "utc_offset",
+                    "location": "form",
+                },
             },
             headers_map={"accept": ["application/json"], "content_type": ["multipart/form-data"]},
             api_client=api_client,
@@ -1062,6 +1068,7 @@ class GPUBenchmarksApi:
         benchmark_id: UUID,
         *,
         file: Union[file_type, UnsetType] = unset,
+        utc_offset: Union[str, UnsetType] = unset,
     ) -> GpuBenchmarkRunResponse:
         """Import a GPU benchmark run.
 
@@ -1074,14 +1081,21 @@ class GPUBenchmarksApi:
         imported run with a run that was not imported reports ``source_changed`` , because they were
         measured from different networks.
 
+        AIPerf writes ``start_time`` and ``end_time`` in the time zone of the machine that ran it, without an
+        offset. Send that time zone's offset, like ``+02:00`` , as the multipart field ``utc_offset`` , or the
+        times are read as UTC.
+
         The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
-        request, or ends in the future. An organization can import the same file only once: importing it
-        again returns 409.
+        request, has a negative or out-of-range value, starts before 2025, or ends in the future. An
+        organization can import the same file only once: importing it again returns 409.
 
         :param benchmark_id: ID of the benchmark.
         :type benchmark_id: UUID
         :param file: The run's AIPerf summary file, ``profile_export_aiperf.json`` , from AIPerf 0.13 or later. Required.
         :type file: file_type, optional
+        :param utc_offset: The UTC offset of the file's ``start_time`` and ``end_time`` when they have none, from ``-12:00`` to
+            ``+14:00``. Times with an offset keep it. Defaults to UTC.
+        :type utc_offset: str, optional
         :rtype: GpuBenchmarkRunResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -1089,6 +1103,9 @@ class GPUBenchmarksApi:
 
         if file is not unset:
             kwargs["file"] = file
+
+        if utc_offset is not unset:
+            kwargs["utc_offset"] = utc_offset
 
         return self._import_gpu_benchmark_run_endpoint.call_with_http_info(**kwargs)
 
