@@ -532,6 +532,8 @@ class Configuration:
                 "v2.update_dataset": False,
                 "v2.add_error_tracking_issue_team_owner": False,
                 "v2.get_error_tracking_ingestion_summary": False,
+                "v2.get_error_tracking_issue_impacted_accounts": False,
+                "v2.get_error_tracking_issue_impacted_users": False,
                 "v2.get_issue_impact": False,
                 "v2.list_error_tracking_skip_reasons": False,
                 "v2.remove_error_tracking_issue_team_owner": False,

@@ -6588,6 +6588,18 @@
       "type": "safe"
     }
   },
+  "GetErrorTrackingIssueImpactedAccounts": {
+    "tag": "Error Tracking",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetErrorTrackingIssueImpactedUsers": {
+    "tag": "Error Tracking",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetEstimatedCostByOrg": {
     "tag": "Usage Metering",
     "undo": {
