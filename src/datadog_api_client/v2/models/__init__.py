@@ -2620,7 +2620,6 @@ from datadog_api_client.v2.model.cost_recommendation_data_attributes_potential_d
     CostRecommendationDataAttributesPotentialDailySavings,
 )
 from datadog_api_client.v2.model.cost_recommendation_data_type import CostRecommendationDataType
-from datadog_api_client.v2.model.cost_recommendation_extra_field import CostRecommendationExtraField
 from datadog_api_client.v2.model.cost_recommendation_tag import CostRecommendationTag
 from datadog_api_client.v2.model.cost_recommendation_window import CostRecommendationWindow
 from datadog_api_client.v2.model.cost_tag import CostTag
@@ -18050,7 +18049,6 @@ __all__ = [
     "CostRecommendationDataAttributesDailyCost",
     "CostRecommendationDataAttributesPotentialDailySavings",
     "CostRecommendationDataType",
-    "CostRecommendationExtraField",
     "CostRecommendationTag",
     "CostRecommendationWindow",
     "CostTag",

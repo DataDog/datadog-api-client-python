@@ -22,9 +22,6 @@ if TYPE_CHECKING:
 
 class RecommendationsFilterRequestDataAttributes(ModelNormal):
     validations = {
-        "extra_fields": {
-            "max_items": 256,
-        },
         "projection": {
             "max_items": 256,
         },
@@ -38,7 +35,6 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
         )
 
         return {
-            "extra_fields": ([str],),
             "filter": (str,),
             "_from": (str,),
             "projection": ([str],),
@@ -49,7 +45,6 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
         }
 
     attribute_map = {
-        "extra_fields": "extra_fields",
         "filter": "filter",
         "_from": "from",
         "projection": "projection",
@@ -61,7 +56,6 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
 
     def __init__(
         self_,
-        extra_fields: Union[List[str], UnsetType] = unset,
         filter: Union[str, UnsetType] = unset,
         _from: Union[str, UnsetType] = unset,
         projection: Union[List[str], UnsetType] = unset,
@@ -73,14 +67,6 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
     ):
         """
         Attributes used to filter and sort cost recommendations.
-
-        :param extra_fields: Additional fields to return from the recommendation event's custom attributes, selected
-            by dotted paths such as ``tags.env`` or wildcard patterns such as ``*target*``.
-            Arrays are traversed without indexes. Matched objects and arrays are returned whole.
-            A maximum of 256 selectors can be requested. Selectors that match nothing return no field.
-            Deprecated: use ``projection`` , which keeps the structure of the selected fields.
-            A request can't have both ``extra_fields`` and ``projection``. **Deprecated**.
-        :type extra_fields: [str], optional
 
         :param filter: Filter expression applied to the recommendations. When supplied, this attribute overrides
             ``data.id`` , including when empty. When omitted, ``data.id`` is used. If the resulting filter
@@ -106,8 +92,7 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
             A ``*`` matches any characters within one path segment or tag key, for example ``@actions.*_state``.
             Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the
             selected fields in each element, and a path that ends on an object returns the whole object.
-            The other attributes are still returned. A maximum of 256 paths can be requested. A request
-            can't have both ``projection`` and ``extra_fields``.
+            The other attributes are still returned. A maximum of 256 paths can be requested.
 
             The default paths ``@code_location.file_path`` , ``@actions.recommender.id`` ,
             ``@actions.ccm_work_item.id`` , ``@actions.ccm_work_item.key`` , and ``@actions.ccm_work_item.status``
@@ -135,8 +120,6 @@ class RecommendationsFilterRequestDataAttributes(ModelNormal):
             Unless the time range holds only the latest generation, rows match on their stored status.
         :type view: str, optional
         """
-        if extra_fields is not unset:
-            kwargs["extra_fields"] = extra_fields
         if filter is not unset:
             kwargs["filter"] = filter
         if _from is not unset:
