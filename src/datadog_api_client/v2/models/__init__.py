@@ -13168,6 +13168,18 @@ from datadog_api_client.v2.model.security_monitoring_entra_id_integration_config
 from datadog_api_client.v2.model.security_monitoring_entra_id_integration_credentials_validate_attributes import (
     SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes,
 )
+from datadog_api_client.v2.model.security_monitoring_failed_scheduled_rule_attributes import (
+    SecurityMonitoringFailedScheduledRuleAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_failed_scheduled_rule_data import (
+    SecurityMonitoringFailedScheduledRuleData,
+)
+from datadog_api_client.v2.model.security_monitoring_failed_scheduled_rule_type import (
+    SecurityMonitoringFailedScheduledRuleType,
+)
+from datadog_api_client.v2.model.security_monitoring_failed_scheduled_rules_response import (
+    SecurityMonitoringFailedScheduledRulesResponse,
+)
 from datadog_api_client.v2.model.security_monitoring_filter import SecurityMonitoringFilter
 from datadog_api_client.v2.model.security_monitoring_filter_action import SecurityMonitoringFilterAction
 from datadog_api_client.v2.model.security_monitoring_google_workspace_integration_config_create_attributes import (
@@ -13518,6 +13530,33 @@ from datadog_api_client.v2.model.security_monitoring_rule_type_test import Secur
 from datadog_api_client.v2.model.security_monitoring_rule_update_payload import SecurityMonitoringRuleUpdatePayload
 from datadog_api_client.v2.model.security_monitoring_rule_validate_payload import SecurityMonitoringRuleValidatePayload
 from datadog_api_client.v2.model.security_monitoring_sku import SecurityMonitoringSKU
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_execution_count import (
+    SecurityMonitoringScheduledRuleExecutionCount,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_executions_attributes import (
+    SecurityMonitoringScheduledRuleExecutionsAttributes,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_executions_data import (
+    SecurityMonitoringScheduledRuleExecutionsData,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_executions_response import (
+    SecurityMonitoringScheduledRuleExecutionsResponse,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_executions_type import (
+    SecurityMonitoringScheduledRuleExecutionsType,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_failed_execution import (
+    SecurityMonitoringScheduledRuleFailedExecution,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_failure_reason import (
+    SecurityMonitoringScheduledRuleFailureReason,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_last_failure import (
+    SecurityMonitoringScheduledRuleLastFailure,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_last_status import (
+    SecurityMonitoringScheduledRuleLastStatus,
+)
 from datadog_api_client.v2.model.security_monitoring_scheduling_options import SecurityMonitoringSchedulingOptions
 from datadog_api_client.v2.model.security_monitoring_sentinel_one_integration_config_create_attributes import (
     SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes,
@@ -24782,6 +24821,10 @@ __all__ = [
     "SecurityMonitoringEntraIdIntegrationConfigCreateAttributes",
     "SecurityMonitoringEntraIdIntegrationConfigUpdateAttributes",
     "SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes",
+    "SecurityMonitoringFailedScheduledRuleAttributes",
+    "SecurityMonitoringFailedScheduledRuleData",
+    "SecurityMonitoringFailedScheduledRuleType",
+    "SecurityMonitoringFailedScheduledRulesResponse",
     "SecurityMonitoringFilter",
     "SecurityMonitoringFilterAction",
     "SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes",
@@ -24926,6 +24969,15 @@ __all__ = [
     "SecurityMonitoringRuleUpdatePayload",
     "SecurityMonitoringRuleValidatePayload",
     "SecurityMonitoringSKU",
+    "SecurityMonitoringScheduledRuleExecutionCount",
+    "SecurityMonitoringScheduledRuleExecutionsAttributes",
+    "SecurityMonitoringScheduledRuleExecutionsData",
+    "SecurityMonitoringScheduledRuleExecutionsResponse",
+    "SecurityMonitoringScheduledRuleExecutionsType",
+    "SecurityMonitoringScheduledRuleFailedExecution",
+    "SecurityMonitoringScheduledRuleFailureReason",
+    "SecurityMonitoringScheduledRuleLastFailure",
+    "SecurityMonitoringScheduledRuleLastStatus",
     "SecurityMonitoringSchedulingOptions",
     "SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes",
     "SecurityMonitoringSentinelOneIntegrationConfigUpdateAttributes",
