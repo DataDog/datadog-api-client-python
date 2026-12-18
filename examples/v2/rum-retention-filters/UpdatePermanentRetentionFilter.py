@@ -15,9 +15,7 @@ from datadog_api_client.v2.model.rum_permanent_retention_filter_update_data impo
 from datadog_api_client.v2.model.rum_permanent_retention_filter_update_request import (
     RUMPermanentRetentionFilterUpdateRequest,
 )
-
-# there is a valid "rum_application" in the system
-RUM_APPLICATION_DATA_ID = environ["RUM_APPLICATION_DATA_ID"]
+from uuid import UUID
 
 body = RUMPermanentRetentionFilterUpdateRequest(
     data=RUMPermanentRetentionFilterUpdateData(
@@ -37,7 +35,9 @@ configuration.access_token = environ["DD_BEARER_TOKEN"]
 with ApiClient(configuration) as api_client:
     api_instance = RUMRetentionFiltersApi(api_client)
     response = api_instance.update_permanent_retention_filter(
-        app_id=RUM_APPLICATION_DATA_ID, permanent_rf_id=RUMPermanentRetentionFilterID.SYNTHETICS_SESSIONS, body=body
+        app_id=UUID("15941ba1-e256-4701-9443-96c824b13e88"),
+        permanent_rf_id=RUMPermanentRetentionFilterID.SYNTHETICS_SESSIONS,
+        body=body,
     )
 
     print(response)

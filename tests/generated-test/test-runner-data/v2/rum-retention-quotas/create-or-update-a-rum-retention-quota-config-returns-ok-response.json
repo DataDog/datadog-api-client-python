@@ -24,7 +24,7 @@
             },
             "mode": "custom"
           },
-          "id": "{{ rum_application.data.id }}",
+          "id": "15941ba1-e256-4701-9443-96c824b13e88",
           "type": "rum_quota_config"
         }
       }
@@ -60,8 +60,8 @@
           "type": "string"
         },
         "source": {
-          "path": "rum_application.data.id",
-          "type": "fixture"
+          "type": "literal",
+          "value": "15941ba1-e256-4701-9443-96c824b13e88"
         },
         "style": null
       }

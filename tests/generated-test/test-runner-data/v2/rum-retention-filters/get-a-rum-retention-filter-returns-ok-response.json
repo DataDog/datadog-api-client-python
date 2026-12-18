@@ -22,7 +22,7 @@
         },
         "source": {
           "type": "literal",
-          "value": "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"
+          "value": "15941ba1-e256-4701-9443-96c824b13e88"
         },
         "style": null
       },
@@ -37,8 +37,8 @@
           "type": "string"
         },
         "source": {
-          "type": "literal",
-          "value": "4b95d361-f65d-4515-9824-c9aaeba5ac2a"
+          "path": "rum_retention_filter.data.id",
+          "type": "fixture"
         },
         "style": null
       }

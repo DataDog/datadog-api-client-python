@@ -15,7 +15,7 @@ configuration.access_token = environ["DD_BEARER_TOKEN"]
 with ApiClient(configuration) as api_client:
     api_instance = RUMRetentionFiltersApi(api_client)
     response = api_instance.get_exclusion_filter(
-        app_id=UUID("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"),
+        app_id=UUID("15941ba1-e256-4701-9443-96c824b13e88"),
         ef_id=RUM_EXCLUSION_FILTER_DATA_ID,
     )
 
