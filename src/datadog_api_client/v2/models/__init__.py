@@ -6431,6 +6431,8 @@ from datadog_api_client.v2.model.incident_field_attributes_single_value_type imp
     IncidentFieldAttributesSingleValueType,
 )
 from datadog_api_client.v2.model.incident_field_attributes_value_type import IncidentFieldAttributesValueType
+from datadog_api_client.v2.model.incident_follow_up_mode import IncidentFollowUpMode
+from datadog_api_client.v2.model.incident_follow_up_mode_meta import IncidentFollowUpModeMeta
 from datadog_api_client.v2.model.incident_google_chat_configuration_data_attributes_request import (
     IncidentGoogleChatConfigurationDataAttributesRequest,
 )
@@ -6826,6 +6828,7 @@ from datadog_api_client.v2.model.incident_todo_assignee_array import IncidentTod
 from datadog_api_client.v2.model.incident_todo_attributes import IncidentTodoAttributes
 from datadog_api_client.v2.model.incident_todo_create_data import IncidentTodoCreateData
 from datadog_api_client.v2.model.incident_todo_create_request import IncidentTodoCreateRequest
+from datadog_api_client.v2.model.incident_todo_expected_follow_up_mode import IncidentTodoExpectedFollowUpMode
 from datadog_api_client.v2.model.incident_todo_list_response import IncidentTodoListResponse
 from datadog_api_client.v2.model.incident_todo_patch_data import IncidentTodoPatchData
 from datadog_api_client.v2.model.incident_todo_patch_request import IncidentTodoPatchRequest
@@ -20589,6 +20592,8 @@ __all__ = [
     "IncidentFieldAttributesSingleValue",
     "IncidentFieldAttributesSingleValueType",
     "IncidentFieldAttributesValueType",
+    "IncidentFollowUpMode",
+    "IncidentFollowUpModeMeta",
     "IncidentGoogleChatConfigurationDataAttributesRequest",
     "IncidentGoogleChatConfigurationDataAttributesResponse",
     "IncidentGoogleChatConfigurationDataRequest",
@@ -20842,6 +20847,7 @@ __all__ = [
     "IncidentTodoAttributes",
     "IncidentTodoCreateData",
     "IncidentTodoCreateRequest",
+    "IncidentTodoExpectedFollowUpMode",
     "IncidentTodoListResponse",
     "IncidentTodoPatchData",
     "IncidentTodoPatchRequest",
