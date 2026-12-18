@@ -38,7 +38,6 @@ body = TicketCreationRuleCreateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["create_security_findings_automation_ticket_creation_rule"] = True
 with ApiClient(configuration) as api_client:
     api_instance = SecurityMonitoringApi(api_client)
     response = api_instance.create_security_findings_automation_ticket_creation_rule(body=body)
