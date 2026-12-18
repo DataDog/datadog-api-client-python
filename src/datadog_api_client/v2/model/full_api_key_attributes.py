@@ -32,7 +32,7 @@ class FullAPIKeyAttributes(ModelNormal):
             "key": (str,),
             "last4": (str,),
             "modified_at": (datetime,),
-            "name": (str,),
+            "name": (str, none_type),
             "private_action_runner_enroll_enabled": (bool,),
             "remote_config_read_enabled": (bool,),
         }
@@ -64,7 +64,7 @@ class FullAPIKeyAttributes(ModelNormal):
         key: Union[str, UnsetType] = unset,
         last4: Union[str, UnsetType] = unset,
         modified_at: Union[datetime, UnsetType] = unset,
-        name: Union[str, UnsetType] = unset,
+        name: Union[str, none_type, UnsetType] = unset,
         private_action_runner_enroll_enabled: Union[bool, UnsetType] = unset,
         remote_config_read_enabled: Union[bool, UnsetType] = unset,
         **kwargs,
@@ -91,7 +91,7 @@ class FullAPIKeyAttributes(ModelNormal):
         :type modified_at: datetime, optional
 
         :param name: Name of the API key.
-        :type name: str, optional
+        :type name: str, none_type, optional
 
         :param private_action_runner_enroll_enabled: Whether the API key can enroll a Private Action Runner.
         :type private_action_runner_enroll_enabled: bool, optional

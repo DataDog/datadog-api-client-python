@@ -31,7 +31,7 @@ class PartialAPIKeyAttributes(ModelNormal):
             "date_last_used": (datetime, none_type),
             "last4": (str,),
             "modified_at": (str,),
-            "name": (str,),
+            "name": (str, none_type),
             "private_action_runner_enroll_enabled": (bool,),
             "remote_config_read_enabled": (bool,),
         }
@@ -60,7 +60,7 @@ class PartialAPIKeyAttributes(ModelNormal):
         date_last_used: Union[datetime, none_type, UnsetType] = unset,
         last4: Union[str, UnsetType] = unset,
         modified_at: Union[str, UnsetType] = unset,
-        name: Union[str, UnsetType] = unset,
+        name: Union[str, none_type, UnsetType] = unset,
         private_action_runner_enroll_enabled: Union[bool, UnsetType] = unset,
         remote_config_read_enabled: Union[bool, UnsetType] = unset,
         **kwargs,
@@ -84,7 +84,7 @@ class PartialAPIKeyAttributes(ModelNormal):
         :type modified_at: str, optional
 
         :param name: Name of the API key.
-        :type name: str, optional
+        :type name: str, none_type, optional
 
         :param private_action_runner_enroll_enabled: Whether the API key can enroll a Private Action Runner.
         :type private_action_runner_enroll_enabled: bool, optional
