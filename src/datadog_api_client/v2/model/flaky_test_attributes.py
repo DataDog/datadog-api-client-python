@@ -52,6 +52,7 @@ class FlakyTestAttributes(ModelNormal):
             "history": ([FlakyTestHistory],),
             "impact_level": (FlakyTestImpactLevel,),
             "impact_score": (float, none_type),
+            "is_suspected_flaky": (bool,),
             "last_flaked_branch": (str,),
             "last_flaked_sha": (str,),
             "last_flaked_ts": (int,),
@@ -76,6 +77,7 @@ class FlakyTestAttributes(ModelNormal):
         "history": "history",
         "impact_level": "impact_level",
         "impact_score": "impact_score",
+        "is_suspected_flaky": "is_suspected_flaky",
         "last_flaked_branch": "last_flaked_branch",
         "last_flaked_sha": "last_flaked_sha",
         "last_flaked_ts": "last_flaked_ts",
@@ -101,6 +103,7 @@ class FlakyTestAttributes(ModelNormal):
         history: Union[List[FlakyTestHistory], UnsetType] = unset,
         impact_level: Union[FlakyTestImpactLevel, UnsetType] = unset,
         impact_score: Union[float, none_type, UnsetType] = unset,
+        is_suspected_flaky: Union[bool, UnsetType] = unset,
         last_flaked_branch: Union[str, UnsetType] = unset,
         last_flaked_sha: Union[str, UnsetType] = unset,
         last_flaked_ts: Union[int, UnsetType] = unset,
@@ -152,6 +155,10 @@ class FlakyTestAttributes(ModelNormal):
 
         :param impact_score: A score from 0 to 1 indicating the impact of this flaky test, based on factors such as how often it fails and how many pipelines it affects.
         :type impact_score: float, none_type, optional
+
+        :param is_suspected_flaky: Whether the test is suspected flaky: it has flaked, but its flakiness has not been confirmed yet.
+            Only returned for organizations with suspected flaky detection enabled.
+        :type is_suspected_flaky: bool, optional
 
         :param last_flaked_branch: The branch name where the test exhibited flakiness for the last time.
         :type last_flaked_branch: str, optional
@@ -214,6 +221,8 @@ class FlakyTestAttributes(ModelNormal):
             kwargs["impact_level"] = impact_level
         if impact_score is not unset:
             kwargs["impact_score"] = impact_score
+        if is_suspected_flaky is not unset:
+            kwargs["is_suspected_flaky"] = is_suspected_flaky
         if last_flaked_branch is not unset:
             kwargs["last_flaked_branch"] = last_flaked_branch
         if last_flaked_sha is not unset:
