@@ -1803,6 +1803,11 @@ from datadog_api_client.v2.model.case_link_create_request import CaseLinkCreateR
 from datadog_api_client.v2.model.case_link_resource_type import CaseLinkResourceType
 from datadog_api_client.v2.model.case_link_response import CaseLinkResponse
 from datadog_api_client.v2.model.case_links_response import CaseLinksResponse
+from datadog_api_client.v2.model.case_management_integration_template import CaseManagementIntegrationTemplate
+from datadog_api_client.v2.model.case_management_integration_template_data import CaseManagementIntegrationTemplateData
+from datadog_api_client.v2.model.case_management_integration_template_data_type import (
+    CaseManagementIntegrationTemplateDataType,
+)
 from datadog_api_client.v2.model.case_management_project import CaseManagementProject
 from datadog_api_client.v2.model.case_management_project_data import CaseManagementProjectData
 from datadog_api_client.v2.model.case_management_project_data_type import CaseManagementProjectDataType
@@ -17633,6 +17638,9 @@ __all__ = [
     "CaseLinkResourceType",
     "CaseLinkResponse",
     "CaseLinksResponse",
+    "CaseManagementIntegrationTemplate",
+    "CaseManagementIntegrationTemplateData",
+    "CaseManagementIntegrationTemplateDataType",
     "CaseManagementProject",
     "CaseManagementProjectData",
     "CaseManagementProjectDataType",
