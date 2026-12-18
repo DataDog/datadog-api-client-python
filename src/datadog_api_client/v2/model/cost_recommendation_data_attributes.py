@@ -19,7 +19,6 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.cost_recommendation_data_attributes_daily_cost import (
         CostRecommendationDataAttributesDailyCost,
     )
-    from datadog_api_client.v2.model.cost_recommendation_extra_field import CostRecommendationExtraField
     from datadog_api_client.v2.model.cost_recommendation_data_attributes_potential_daily_savings import (
         CostRecommendationDataAttributesPotentialDailySavings,
     )
@@ -33,7 +32,6 @@ class CostRecommendationDataAttributes(ModelNormal):
         from datadog_api_client.v2.model.cost_recommendation_data_attributes_daily_cost import (
             CostRecommendationDataAttributesDailyCost,
         )
-        from datadog_api_client.v2.model.cost_recommendation_extra_field import CostRecommendationExtraField
         from datadog_api_client.v2.model.cost_recommendation_data_attributes_potential_daily_savings import (
             CostRecommendationDataAttributesPotentialDailySavings,
         )
@@ -45,7 +43,6 @@ class CostRecommendationDataAttributes(ModelNormal):
             "daily_cost": (CostRecommendationDataAttributesDailyCost,),
             "dd_resource_key": (str,),
             "effort": (str,),
-            "extra_fields": ([CostRecommendationExtraField],),
             "potential_daily_savings": (CostRecommendationDataAttributesPotentialDailySavings,),
             "recommendation_type": (str,),
             "recommender_id": (str,),
@@ -64,7 +61,6 @@ class CostRecommendationDataAttributes(ModelNormal):
         "daily_cost": "daily_cost",
         "dd_resource_key": "dd_resource_key",
         "effort": "effort",
-        "extra_fields": "extra_fields",
         "potential_daily_savings": "potential_daily_savings",
         "recommendation_type": "recommendation_type",
         "recommender_id": "recommender_id",
@@ -84,7 +80,6 @@ class CostRecommendationDataAttributes(ModelNormal):
         daily_cost: Union[CostRecommendationDataAttributesDailyCost, UnsetType] = unset,
         dd_resource_key: Union[str, UnsetType] = unset,
         effort: Union[str, UnsetType] = unset,
-        extra_fields: Union[List[CostRecommendationExtraField], UnsetType] = unset,
         potential_daily_savings: Union[CostRecommendationDataAttributesPotentialDailySavings, UnsetType] = unset,
         recommendation_type: Union[str, UnsetType] = unset,
         recommender_id: Union[str, UnsetType] = unset,
@@ -121,10 +116,6 @@ class CostRecommendationDataAttributes(ModelNormal):
         :param effort: Effort to apply the recommendation ( ``low`` , ``medium`` , or ``high`` ), the same value as the ``@effort``
             attribute. Sort by ``@effort_ordinal`` to order by effort.
         :type effort: str, optional
-
-        :param extra_fields: Selected recommendation fields. Omitted when no requested fields match.
-            Deprecated: use ``projection`` and the ``custom`` attribute instead. **Deprecated**.
-        :type extra_fields: [CostRecommendationExtraField], optional
 
         :param potential_daily_savings: Estimated daily savings if the recommendation is applied, the same amount as the
             ``@potential_daily_savings`` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
@@ -177,8 +168,6 @@ class CostRecommendationDataAttributes(ModelNormal):
             kwargs["dd_resource_key"] = dd_resource_key
         if effort is not unset:
             kwargs["effort"] = effort
-        if extra_fields is not unset:
-            kwargs["extra_fields"] = extra_fields
         if potential_daily_savings is not unset:
             kwargs["potential_daily_savings"] = potential_daily_savings
         if recommendation_type is not unset:
