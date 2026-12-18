@@ -740,6 +740,14 @@ class MetricsApi:
                 "version": "v2",
             },
             params_map={
+                "filter_metrics_id": {
+                    "validation": {
+                        "max_length": 200,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "filter[metrics.id]",
+                    "location": "query",
+                },
                 "filter_configured": {
                     "openapi_types": (bool,),
                     "attribute": "filter[configured]",
@@ -787,14 +795,6 @@ class MetricsApi:
                 "filter_related_assets": {
                     "openapi_types": (bool,),
                     "attribute": "filter[related_assets]",
-                    "location": "query",
-                },
-                "filter_metrics_id": {
-                    "validation": {
-                        "max_length": 200,
-                    },
-                    "openapi_types": (str,),
-                    "attribute": "filter[metrics.id]",
                     "location": "query",
                 },
                 "filter_historical_metrics": {
@@ -1816,6 +1816,7 @@ class MetricsApi:
     def list_tag_configurations(
         self,
         *,
+        filter_metrics_id: Union[str, UnsetType] = unset,
         filter_configured: Union[bool, UnsetType] = unset,
         filter_is_configurable: Union[bool, UnsetType] = unset,
         filter_tags_configured: Union[str, UnsetType] = unset,
@@ -1825,7 +1826,6 @@ class MetricsApi:
         filter_queried_window_seconds: Union[int, UnsetType] = unset,
         filter_tags: Union[str, UnsetType] = unset,
         filter_related_assets: Union[bool, UnsetType] = unset,
-        filter_metrics_id: Union[str, UnsetType] = unset,
         filter_historical_metrics: Union[bool, UnsetType] = unset,
         include: Union[str, UnsetType] = unset,
         sort: Union[str, UnsetType] = unset,
@@ -1886,6 +1886,18 @@ class MetricsApi:
         Pass them as standard URL query strings, URL-encoding the brackets if your client does not handle them.
         For example: ``GET /api/v2/metrics?filter[tags]=env:prod&window[seconds]=86400&page[size]=500``.
 
+        :param filter_metrics_id: Only return metrics whose name matches this value.
+            A value without ``*`` matches metric names that contain it, ignoring case (for example, ``http.request``
+            matches ``app.HTTP.request.count`` ). A full metric name also matches longer names that contain it.
+            ``*`` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
+            ``*.request.count`` matches names that end with ``.request.count`` , and ``app.*.count`` matches names that
+            start with ``app.`` and end with ``.count``. The exception is a value whose only ``*`` is at the end (for
+            example, ``http.request*`` ): it matches names that start with that text and is case-sensitive.
+            Spaces are treated as ``*``. Only one value is accepted; repeating the parameter returns
+            ``400 Bad Request``. Allowed characters are letters, digits, ``_`` , ``.`` , ``*`` , and spaces. Surrounding spaces
+            are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
+            longest metric name); a longer value returns ``400 Bad Request``.
+        :type filter_metrics_id: str, optional
         :param filter_configured: Only return custom metrics that have been configured ( ``true`` ) or not configured ( ``false`` ) with Metrics Without Limits.
         :type filter_configured: bool, optional
         :param filter_is_configurable: Only return metrics that are eligible ( ``true`` ) or ineligible ( ``false`` ) for configuration with Metrics Without Limits.
@@ -1906,18 +1918,6 @@ class MetricsApi:
         :type filter_tags: str, optional
         :param filter_related_assets: Only return metrics that are used in at least one dashboard, monitor, notebook, or SLO.
         :type filter_related_assets: bool, optional
-        :param filter_metrics_id: Only return metrics whose name matches this value.
-            A value without ``*`` matches metric names that contain it, ignoring case (for example, ``http.request``
-            matches ``app.HTTP.request.count`` ). A full metric name also matches longer names that contain it.
-            ``*`` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
-            ``*.request.count`` matches names that end with ``.request.count`` , and ``app.*.count`` matches names that
-            start with ``app.`` and end with ``.count``. The exception is a value whose only ``*`` is at the end (for
-            example, ``http.request*`` ): it matches names that start with that text and is case-sensitive.
-            Spaces are treated as ``*``. Only one value is accepted; repeating the parameter returns
-            ``400 Bad Request``. Allowed characters are letters, digits, ``_`` , ``.`` , ``*`` , and spaces. Surrounding spaces
-            are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
-            longest metric name); a longer value returns ``400 Bad Request``.
-        :type filter_metrics_id: str, optional
         :param filter_historical_metrics: Only return metrics that have historical metrics ingestion enabled ( ``true`` ) or not enabled ( ``false`` ).
         :type filter_historical_metrics: bool, optional
         :param include: Include related resources in the response. Set to ``metric_volumes`` to include indexed and ingested volume counts for each metric.
@@ -1939,6 +1939,9 @@ class MetricsApi:
         :rtype: MetricsAndMetricTagConfigurationsResponse
         """
         kwargs: Dict[str, Any] = {}
+        if filter_metrics_id is not unset:
+            kwargs["filter_metrics_id"] = filter_metrics_id
+
         if filter_configured is not unset:
             kwargs["filter_configured"] = filter_configured
 
@@ -1965,9 +1968,6 @@ class MetricsApi:
 
         if filter_related_assets is not unset:
             kwargs["filter_related_assets"] = filter_related_assets
-
-        if filter_metrics_id is not unset:
-            kwargs["filter_metrics_id"] = filter_metrics_id
 
         if filter_historical_metrics is not unset:
             kwargs["filter_historical_metrics"] = filter_historical_metrics
@@ -1992,6 +1992,7 @@ class MetricsApi:
     def list_tag_configurations_with_pagination(
         self,
         *,
+        filter_metrics_id: Union[str, UnsetType] = unset,
         filter_configured: Union[bool, UnsetType] = unset,
         filter_is_configurable: Union[bool, UnsetType] = unset,
         filter_tags_configured: Union[str, UnsetType] = unset,
@@ -2001,7 +2002,6 @@ class MetricsApi:
         filter_queried_window_seconds: Union[int, UnsetType] = unset,
         filter_tags: Union[str, UnsetType] = unset,
         filter_related_assets: Union[bool, UnsetType] = unset,
-        filter_metrics_id: Union[str, UnsetType] = unset,
         filter_historical_metrics: Union[bool, UnsetType] = unset,
         include: Union[str, UnsetType] = unset,
         sort: Union[str, UnsetType] = unset,
@@ -2013,6 +2013,18 @@ class MetricsApi:
 
         Provide a paginated version of :meth:`list_tag_configurations`, returning all items.
 
+        :param filter_metrics_id: Only return metrics whose name matches this value.
+            A value without ``*`` matches metric names that contain it, ignoring case (for example, ``http.request``
+            matches ``app.HTTP.request.count`` ). A full metric name also matches longer names that contain it.
+            ``*`` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
+            ``*.request.count`` matches names that end with ``.request.count`` , and ``app.*.count`` matches names that
+            start with ``app.`` and end with ``.count``. The exception is a value whose only ``*`` is at the end (for
+            example, ``http.request*`` ): it matches names that start with that text and is case-sensitive.
+            Spaces are treated as ``*``. Only one value is accepted; repeating the parameter returns
+            ``400 Bad Request``. Allowed characters are letters, digits, ``_`` , ``.`` , ``*`` , and spaces. Surrounding spaces
+            are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
+            longest metric name); a longer value returns ``400 Bad Request``.
+        :type filter_metrics_id: str, optional
         :param filter_configured: Only return custom metrics that have been configured ( ``true`` ) or not configured ( ``false`` ) with Metrics Without Limits.
         :type filter_configured: bool, optional
         :param filter_is_configurable: Only return metrics that are eligible ( ``true`` ) or ineligible ( ``false`` ) for configuration with Metrics Without Limits.
@@ -2033,18 +2045,6 @@ class MetricsApi:
         :type filter_tags: str, optional
         :param filter_related_assets: Only return metrics that are used in at least one dashboard, monitor, notebook, or SLO.
         :type filter_related_assets: bool, optional
-        :param filter_metrics_id: Only return metrics whose name matches this value.
-            A value without ``*`` matches metric names that contain it, ignoring case (for example, ``http.request``
-            matches ``app.HTTP.request.count`` ). A full metric name also matches longer names that contain it.
-            ``*`` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
-            ``*.request.count`` matches names that end with ``.request.count`` , and ``app.*.count`` matches names that
-            start with ``app.`` and end with ``.count``. The exception is a value whose only ``*`` is at the end (for
-            example, ``http.request*`` ): it matches names that start with that text and is case-sensitive.
-            Spaces are treated as ``*``. Only one value is accepted; repeating the parameter returns
-            ``400 Bad Request``. Allowed characters are letters, digits, ``_`` , ``.`` , ``*`` , and spaces. Surrounding spaces
-            are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
-            longest metric name); a longer value returns ``400 Bad Request``.
-        :type filter_metrics_id: str, optional
         :param filter_historical_metrics: Only return metrics that have historical metrics ingestion enabled ( ``true`` ) or not enabled ( ``false`` ).
         :type filter_historical_metrics: bool, optional
         :param include: Include related resources in the response. Set to ``metric_volumes`` to include indexed and ingested volume counts for each metric.
@@ -2068,6 +2068,9 @@ class MetricsApi:
         :rtype: collections.abc.Iterable[MetricsAndMetricTagConfigurations]
         """
         kwargs: Dict[str, Any] = {}
+        if filter_metrics_id is not unset:
+            kwargs["filter_metrics_id"] = filter_metrics_id
+
         if filter_configured is not unset:
             kwargs["filter_configured"] = filter_configured
 
@@ -2094,9 +2097,6 @@ class MetricsApi:
 
         if filter_related_assets is not unset:
             kwargs["filter_related_assets"] = filter_related_assets
-
-        if filter_metrics_id is not unset:
-            kwargs["filter_metrics_id"] = filter_metrics_id
 
         if filter_historical_metrics is not unset:
             kwargs["filter_historical_metrics"] = filter_historical_metrics
