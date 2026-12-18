@@ -106,6 +106,7 @@ from datadog_api_client.v2.api.on_call_api import OnCallApi
 from datadog_api_client.v2.api.on_call_paging_api import OnCallPagingApi
 from datadog_api_client.v2.api.open_ai_audit_logs_integration_api import OpenAIAuditLogsIntegrationApi
 from datadog_api_client.v2.api.open_ai_codex_integration_api import OpenAICodexIntegrationApi
+from datadog_api_client.v2.api.open_ai_compliance_integration_api import OpenAIComplianceIntegrationApi
 from datadog_api_client.v2.api.open_ai_model_inference_integration_api import OpenAIModelInferenceIntegrationApi
 from datadog_api_client.v2.api.open_ai_usage_and_costs_integration_api import OpenAIUsageAndCostsIntegrationApi
 from datadog_api_client.v2.api.opsgenie_integration_api import OpsgenieIntegrationApi
@@ -283,6 +284,7 @@ __all__ = [
     "OnCallPagingApi",
     "OpenAIAuditLogsIntegrationApi",
     "OpenAICodexIntegrationApi",
+    "OpenAIComplianceIntegrationApi",
     "OpenAIModelInferenceIntegrationApi",
     "OpenAIUsageAndCostsIntegrationApi",
     "OpsgenieIntegrationApi",
