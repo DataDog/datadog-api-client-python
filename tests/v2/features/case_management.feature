@@ -10,7 +10,7 @@ Feature: Case Management
     And a valid "appKeyAuth" key in the system
     And an instance of "CaseManagement" API
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Add insights to a case returns "Bad Request" response
     Given new "AddCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -18,7 +18,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Add insights to a case returns "Not Found" response
     Given new "AddCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -26,7 +26,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Add insights to a case returns "OK" response
     Given new "AddCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -34,21 +34,21 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Aggregate cases returns "Bad Request" response
     Given new "AggregateCases" request
     And body with value {"data": {"attributes": {"group_by": {"groups": ["status"], "limit": 14}, "query_filter": "status:OPEN"}, "type": "aggregate"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Aggregate cases returns "Not Found" response
     Given new "AggregateCases" request
     And body with value {"data": {"attributes": {"group_by": {"groups": ["status"], "limit": 14}, "query_filter": "service:case-api"}, "type": "aggregate"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Aggregate cases returns "OK" response
     Given new "AggregateCases" request
     And request contains "from" parameter with value {{ timestamp("now - 1h") }}000
@@ -60,7 +60,7 @@ Feature: Case Management
     And the response "data.attributes" has field "total"
     And the response "data.attributes" has field "groups"
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Archive case returns "Bad Request" response
     Given new "ArchiveCase" request
     And there is a valid "case" in the system
@@ -69,7 +69,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Archive case returns "Not Found" response
     Given new "ArchiveCase" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -77,7 +77,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Archive case returns "OK" response
     Given new "ArchiveCase" request
     And there is a valid "case" in the system
@@ -86,7 +86,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Assign case returns "Bad Request" response
     Given new "AssignCase" request
     And there is a valid "case" in the system
@@ -95,7 +95,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Assign case returns "Not Found" response
     Given new "AssignCase" request
     And there is a valid "user" in the system
@@ -104,7 +104,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Assign case returns "OK" response
     Given new "AssignCase" request
     And there is a valid "case" in the system
@@ -114,28 +114,28 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Bulk update cases returns "Bad Request" response
     Given new "BulkUpdateCases" request
     And body with value {"data": {"attributes": {"case_ids": ["case-id-1", "case-id-2"], "payload": {"priority": "P1"}, "type": "priority"}, "type": "bulk"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Bulk update cases returns "Not Found" response
     Given new "BulkUpdateCases" request
     And body with value {"data": {"attributes": {"case_ids": ["case-id-1", "case-id-2"], "payload": {"priority": "P1"}, "type": "priority"}, "type": "bulk"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Bulk update cases returns "OK" response
     Given new "BulkUpdateCases" request
     And body with value {"data": {"attributes": {"case_ids": ["case-id-1", "case-id-2"], "payload": {"priority": "P1"}, "type": "priority"}, "type": "bulk"}}
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Comment case returns "Bad Request" response
     Given new "CommentCase" request
     And there is a valid "case" in the system
@@ -144,7 +144,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Comment case returns "Not Found" response
     Given new "CommentCase" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -152,7 +152,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Comment case returns "OK" response
     Given new "CommentCase" request
     And there is a valid "case" in the system
@@ -161,53 +161,53 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Count cases returns "Bad Request" response
     Given new "CountCases" request
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Count cases returns "Not Found" response
     Given new "CountCases" request
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Count cases returns "OK" response
     Given new "CountCases" request
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a case link returns "Bad Request" response
     Given new "CreateCaseLink" request
     And body with value {"data": {"attributes": {"child_entity_id": "4417921d-0866-4a38-822c-6f2a0f65f77d", "child_entity_type": "CASE", "parent_entity_id": "bf0cbac6-4c16-4cfb-b6bf-ca5e0ec37a4f", "parent_entity_type": "CASE", "relationship": "BLOCKS"}, "type": "link"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a case link returns "Created" response
     Given new "CreateCaseLink" request
     And body with value {"data": {"attributes": {"child_entity_id": "4417921d-0866-4a38-822c-6f2a0f65f77d", "child_entity_type": "CASE", "parent_entity_id": "bf0cbac6-4c16-4cfb-b6bf-ca5e0ec37a4f", "parent_entity_type": "CASE", "relationship": "BLOCKS"}, "type": "link"}}
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a case link returns "Not Found" response
     Given new "CreateCaseLink" request
     And body with value {"data": {"attributes": {"child_entity_id": "4417921d-0866-4a38-822c-6f2a0f65f77d", "child_entity_type": "CASE", "parent_entity_id": "bf0cbac6-4c16-4cfb-b6bf-ca5e0ec37a4f", "parent_entity_type": "CASE", "relationship": "BLOCKS"}, "type": "link"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Create a case returns "Bad Request" response
     Given new "CreateCase" request
     And body with value {"data": {"attributes": {"priority": "NOT_DEFINED", "title": "Security breach investigation", "type_id": "00000000-0000-0000-0000-000000000001"}, "relationships": {"assignee": {"data": {"id": "e555e290-ed65-49bd-ae18-8acbfcf18db7", "type": "userx"}}, "project": {"data": {"id": "e555e290-ed65-49bd-ae18-8acbfcf18db7", "type": "project"}}}, "type": "case"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Create a case returns "CREATED" response
     Given new "CreateCase" request
     And there is a valid "user" in the system
@@ -219,35 +219,35 @@ Feature: Case Management
     And the response "data.attributes.type" is equal to "STANDARD"
     And the response "data.attributes.priority" is equal to "NOT_DEFINED"
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Create a case returns "Not Found" response
     Given new "CreateCase" request
     And body with value {"data": {"attributes": {"priority": "NOT_DEFINED", "title": "Security breach investigation", "type_id": "00000000-0000-0000-0000-000000000001"}, "relationships": {"assignee": {"data": {"id": "721074c8-63df-4d8f-a43d-ab41dd24ec35", "type": "user"}}, "project": {"data": {"id": "721074c8-63df-4d8f-a43d-ab41dd24ec35", "type": "project"}}}, "type": "case"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a case view returns "Bad Request" response
     Given new "CreateCaseView" request
     And body with value {"data": {"attributes": {"name": "Open bugs", "project_id": "e555e290-ed65-49bd-ae18-8acbfcf18db7", "query": "status:open type:bug"}, "type": "view"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a case view returns "Created" response
     Given new "CreateCaseView" request
     And body with value {"data": {"attributes": {"name": "Open bugs", "project_id": "e555e290-ed65-49bd-ae18-8acbfcf18db7", "query": "status:open type:bug"}, "type": "view"}}
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a case view returns "Not Found" response
     Given new "CreateCaseView" request
     And body with value {"data": {"attributes": {"name": "Open bugs", "project_id": "e555e290-ed65-49bd-ae18-8acbfcf18db7", "query": "status:open type:bug"}, "type": "view"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip-validation @team:ddoghq/case-management
+  @skip-validation @team:ddoghq/work-management
   Scenario: Create a case with insights returns "CREATED" response
     Given new "CreateCase" request
     And body with value {"data": {"attributes": {"priority": "NOT_DEFINED", "title": "Case with insights in {{ unique_hash }}", "type_id": "00000000-0000-0000-0000-000000000001", "insights": [{"type": "SECURITY_SIGNAL", "ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId"}, {"type": "ERROR_TRACKING", "ref": "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5", "resource_id": "2841440d-e780-4fe2-96cd-6a8c1d194da5"}]}, "relationships": {"project": {"data": {"id": "d4bbe1af-f36e-42f1-87c1-493ca35c320e", "type": "project"}}}, "type": "case"}}
@@ -258,28 +258,28 @@ Feature: Case Management
     And the response "data.attributes.insights[1].type" is equal to "ERROR_TRACKING"
     And the response "data.attributes.insights[1].resource_id" is equal to "2841440d-e780-4fe2-96cd-6a8c1d194da5"
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a maintenance window returns "Bad Request" response
     Given new "CreateMaintenanceWindow" request
     And body with value {"data": {"attributes": {"end_at": "2026-06-01T06:00:00Z", "name": "Weekly maintenance", "query": "project:SEC", "start_at": "2026-06-01T00:00:00Z"}, "type": "maintenance_window"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a maintenance window returns "Created" response
     Given new "CreateMaintenanceWindow" request
     And body with value {"data": {"attributes": {"end_at": "2026-06-01T06:00:00Z", "name": "Weekly maintenance", "query": "project:SEC", "start_at": "2026-06-01T00:00:00Z"}, "type": "maintenance_window"}}
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a maintenance window returns "Not Found" response
     Given new "CreateMaintenanceWindow" request
     And body with value {"data": {"attributes": {"end_at": "2026-06-01T06:00:00Z", "name": "Weekly maintenance", "query": "project:SEC", "start_at": "2026-06-01T00:00:00Z"}, "type": "maintenance_window"}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a notification rule returns "Bad Request" response
     Given new "CreateProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -287,7 +287,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a notification rule returns "CREATED" response
     Given new "CreateProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -295,7 +295,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 201 CREATED
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a notification rule returns "Not Found" response
     Given new "CreateProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -303,28 +303,28 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a project returns "Bad Request" response
     Given new "CreateProject" request
     And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a project returns "CREATED" response
     Given new "CreateProject" request
     And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 201 CREATED
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create a project returns "Not Found" response
     Given new "CreateProject" request
     And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create an automation rule returns "Bad Request" response
     Given new "CreateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -332,7 +332,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create an automation rule returns "Created" response
     Given new "CreateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -340,7 +340,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Create an automation rule returns "Not Found" response
     Given new "CreateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -348,7 +348,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Create an automation rule with integration template routing returns "Created" response
     Given new "CreateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -356,70 +356,70 @@ Feature: Case Management
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a case link returns "Bad Request" response
     Given new "DeleteCaseLink" request
     And request contains "link_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a case link returns "No Content" response
     Given new "DeleteCaseLink" request
     And request contains "link_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a case link returns "Not Found" response
     Given new "DeleteCaseLink" request
     And request contains "link_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a case view returns "Bad Request" response
     Given new "DeleteCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a case view returns "No Content" response
     Given new "DeleteCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a case view returns "Not Found" response
     Given new "DeleteCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a maintenance window returns "Bad Request" response
     Given new "DeleteMaintenanceWindow" request
     And request contains "maintenance_window_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a maintenance window returns "No Content" response
     Given new "DeleteMaintenanceWindow" request
     And request contains "maintenance_window_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a maintenance window returns "Not Found" response
     Given new "DeleteMaintenanceWindow" request
     And request contains "maintenance_window_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a notification rule returns "API error response" response
     Given new "DeleteProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -427,7 +427,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 API error response
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete a notification rule returns "No Content" response
     Given new "DeleteProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -435,7 +435,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete an automation rule returns "No Content" response
     Given new "DeleteCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -443,7 +443,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Delete an automation rule returns "Not Found" response
     Given new "DeleteCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -451,7 +451,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Delete case comment returns "Bad Request" response
     Given new "DeleteCaseComment" request
     And there is a valid "case" in the system
@@ -460,7 +460,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Delete case comment returns "No Content" response
     Given new "DeleteCaseComment" request
     And there is a valid "case" in the system
@@ -470,7 +470,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 204 No Content
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Delete case comment returns "Not Found" response
     Given new "DeleteCaseComment" request
     And there is a valid "case" in the system
@@ -479,7 +479,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Delete custom attribute from case returns "Not Found" response
     Given new "DeleteCaseCustomAttribute" request
     And there is a valid "case" in the system
@@ -488,7 +488,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Delete custom attribute from case returns "OK" response
     Given new "DeleteCaseCustomAttribute" request
     And there is a valid "case_type" in the system
@@ -499,7 +499,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Disable an automation rule returns "Bad Request" response
     Given new "DisableCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -507,7 +507,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Disable an automation rule returns "Not Found" response
     Given new "DisableCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -515,7 +515,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Disable an automation rule returns "OK" response
     Given new "DisableCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -523,7 +523,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Enable an automation rule returns "Bad Request" response
     Given new "EnableCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -531,7 +531,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Enable an automation rule returns "Not Found" response
     Given new "EnableCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -539,7 +539,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Enable an automation rule returns "OK" response
     Given new "EnableCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -547,67 +547,67 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Favorite a project returns "Bad Request" response
     Given new "FavoriteCaseProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Favorite a project returns "No Content" response
     Given new "FavoriteCaseProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Favorite a project returns "Not Found" response
     Given new "FavoriteCaseProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get a case view returns "Bad Request" response
     Given new "GetCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get a case view returns "Not Found" response
     Given new "GetCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get a case view returns "OK" response
     Given new "GetCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get all projects returns "Bad Request" response
     Given new "GetProjects" request
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get all projects returns "Not Found" response
     Given new "GetProjects" request
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get all projects returns "OK" response
     Given new "GetProjects" request
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get an automation rule returns "Bad Request" response
     Given new "GetCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -615,7 +615,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get an automation rule returns "Not Found" response
     Given new "GetCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -623,7 +623,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get an automation rule returns "OK" response
     Given new "GetCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -631,49 +631,49 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get case timeline returns "Bad Request" response
     Given new "ListCaseTimeline" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get case timeline returns "Not Found" response
     Given new "ListCaseTimeline" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get case timeline returns "OK" response
     Given new "ListCaseTimeline" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get notification rules returns "Bad Request" response
     Given new "GetProjectNotificationRules" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get notification rules returns "Not Found" response
     Given new "GetProjectNotificationRules" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get notification rules returns "OK" response
     Given new "GetProjectNotificationRules" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Get the details of a case returns "Bad Request" response
     Given new "GetCase" request
     And there is a valid "case" in the system
@@ -681,14 +681,14 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Get the details of a case returns "Not Found" response
     Given new "GetCase" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Get the details of a case returns "OK" response
     Given new "GetCase" request
     And there is a valid "case" in the system
@@ -696,28 +696,28 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get the details of a project returns "Bad Request" response
     Given new "GetProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get the details of a project returns "Not Found" response
     Given new "GetProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Get the details of a project returns "OK" response
     Given new "GetProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Link existing Jira issue to case returns "Bad Request" response
     Given new "LinkJiraIssueToCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -725,7 +725,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Link existing Jira issue to case returns "Conflict" response
     Given new "LinkJiraIssueToCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -733,7 +733,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 409 Conflict
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Link existing Jira issue to case returns "No Content" response
     Given new "LinkJiraIssueToCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -741,7 +741,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Link existing Jira issue to case returns "Not Found" response
     Given new "LinkJiraIssueToCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -749,28 +749,28 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List automation rules returns "Bad Request" response
     Given new "ListCaseAutomationRules" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List automation rules returns "Not Found" response
     Given new "ListCaseAutomationRules" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List automation rules returns "OK" response
     Given new "ListCaseAutomationRules" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case links returns "Bad Request" response
     Given new "ListCaseLinks" request
     And request contains "entity_type" parameter from "REPLACE.ME"
@@ -778,7 +778,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case links returns "Not Found" response
     Given new "ListCaseLinks" request
     And request contains "entity_type" parameter from "REPLACE.ME"
@@ -786,7 +786,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case links returns "OK" response
     Given new "ListCaseLinks" request
     And request contains "entity_type" parameter from "REPLACE.ME"
@@ -794,120 +794,120 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case views returns "Bad Request" response
     Given new "ListCaseViews" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case views returns "Not Found" response
     Given new "ListCaseViews" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case views returns "OK" response
     Given new "ListCaseViews" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case watchers returns "Bad Request" response
     Given new "ListCaseWatchers" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case watchers returns "Not Found" response
     Given new "ListCaseWatchers" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List case watchers returns "OK" response
     Given new "ListCaseWatchers" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List maintenance windows returns "Bad Request" response
     Given new "ListMaintenanceWindows" request
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List maintenance windows returns "Not Found" response
     Given new "ListMaintenanceWindows" request
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List maintenance windows returns "OK" response
     Given new "ListMaintenanceWindows" request
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List project favorites returns "Bad Request" response
     Given new "ListUserCaseProjectFavorites" request
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List project favorites returns "Not Found" response
     Given new "ListUserCaseProjectFavorites" request
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: List project favorites returns "OK" response
     Given new "ListUserCaseProjectFavorites" request
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove Jira issue link from case returns "Bad Request" response
     Given new "UnlinkJiraIssue" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove Jira issue link from case returns "No Content" response
     Given new "UnlinkJiraIssue" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove Jira issue link from case returns "Not Found" response
     Given new "UnlinkJiraIssue" request
     And request contains "case_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove a project returns "API error response" response
     Given new "DeleteProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 API error response
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove a project returns "No Content" response
     Given new "DeleteProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove insights from a case returns "Bad Request" response
     Given new "RemoveCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -915,7 +915,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove insights from a case returns "Not Found" response
     Given new "RemoveCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -923,7 +923,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Remove insights from a case returns "OK" response
     Given new "RemoveCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -931,25 +931,25 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Search cases returns "Bad Request" response
     Given new "SearchCases" request
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Search cases returns "Not Found" response
     Given new "SearchCases" request
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Search cases returns "OK" response
     Given new "SearchCases" request
     When the request is sent
     Then the response status is 200 OK
 
-  @replay-only @skip-validation @team:ddoghq/case-management @with-pagination
+  @replay-only @skip-validation @team:ddoghq/work-management @with-pagination
   Scenario: Search cases returns "OK" response with pagination
     Given new "SearchCases" request
     And request contains "page[size]" parameter with value 2
@@ -958,7 +958,7 @@ Feature: Case Management
     Then the response status is 200 OK
     And the response has 3 items
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Unarchive case returns "Bad Request" response
     Given new "UnarchiveCase" request
     And there is a valid "case" in the system
@@ -967,7 +967,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Unarchive case returns "Not Found" response
     Given new "UnarchiveCase" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -975,7 +975,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Unarchive case returns "OK" response
     Given new "UnarchiveCase" request
     And there is a valid "case" in the system
@@ -984,7 +984,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Unassign case returns "Bad Request" response
     Given new "UnassignCase" request
     And there is a valid "case" in the system
@@ -993,7 +993,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Unassign case returns "Not Found" response
     Given new "UnassignCase" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -1001,7 +1001,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Unassign case returns "OK" response
     Given new "UnassignCase" request
     And there is a valid "case" in the system
@@ -1010,28 +1010,28 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Unfavorite a project returns "Bad Request" response
     Given new "UnfavoriteCaseProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Unfavorite a project returns "No Content" response
     Given new "UnfavoriteCaseProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Unfavorite a project returns "Not Found" response
     Given new "UnfavoriteCaseProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Unwatch a case returns "Bad Request" response
     Given new "UnwatchCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1039,7 +1039,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Unwatch a case returns "No Content" response
     Given new "UnwatchCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1047,7 +1047,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Unwatch a case returns "Not Found" response
     Given new "UnwatchCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1055,7 +1055,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a case view returns "Bad Request" response
     Given new "UpdateCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
@@ -1063,7 +1063,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a case view returns "Not Found" response
     Given new "UpdateCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
@@ -1071,7 +1071,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a case view returns "OK" response
     Given new "UpdateCaseView" request
     And request contains "view_id" parameter from "REPLACE.ME"
@@ -1079,7 +1079,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a maintenance window returns "Bad Request" response
     Given new "UpdateMaintenanceWindow" request
     And request contains "maintenance_window_id" parameter from "REPLACE.ME"
@@ -1087,7 +1087,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a maintenance window returns "Not Found" response
     Given new "UpdateMaintenanceWindow" request
     And request contains "maintenance_window_id" parameter from "REPLACE.ME"
@@ -1095,7 +1095,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a maintenance window returns "OK" response
     Given new "UpdateMaintenanceWindow" request
     And request contains "maintenance_window_id" parameter from "REPLACE.ME"
@@ -1103,7 +1103,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a notification rule returns "Bad Request" response
     Given new "UpdateProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1112,7 +1112,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a notification rule returns "No Content" response
     Given new "UpdateProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1121,7 +1121,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 204 No Content
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update a notification rule returns "Not Found" response
     Given new "UpdateProjectNotificationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1130,7 +1130,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update a project returns "Bad Request" response
     Given new "UpdateProject" request
     And request contains "project_id" parameter with value "d4bbe1af-f36e-42f1-87c1-493ca35c320e"
@@ -1138,7 +1138,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update a project returns "Not Found" response
     Given new "UpdateProject" request
     And request contains "project_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -1146,7 +1146,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update a project returns "OK" response
     Given new "UpdateProject" request
     And request contains "project_id" parameter with value "d4bbe1af-f36e-42f1-87c1-493ca35c320e"
@@ -1156,7 +1156,7 @@ Feature: Case Management
     And the response "data" has field "id"
     And the response "data.attributes.name" is equal to "Updated Project Name {{ unique }}"
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update a project with a custom default work type returns "OK" response
     Given there is a valid "case_type" in the system
     And there is a valid "project" with a custom "case_type" in the system
@@ -1167,7 +1167,7 @@ Feature: Case Management
     Then the response status is 200 OK
     And the response "data.attributes.default_work_type_id" is equal to "{{ case_type.id }}"
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Update a project with pinned Jira integration template returns "OK" response
     Given new "UpdateProject" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1175,7 +1175,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update an automation rule returns "Bad Request" response
     Given new "UpdateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1184,7 +1184,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update an automation rule returns "Not Found" response
     Given new "UpdateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1193,7 +1193,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update an automation rule returns "OK" response
     Given new "UpdateCaseAutomationRule" request
     And request contains "project_id" parameter from "REPLACE.ME"
@@ -1202,7 +1202,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Update case attributes returns "Bad Request" response
     Given new "UpdateAttributes" request
     And there is a valid "case" in the system
@@ -1211,7 +1211,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case attributes returns "Not Found" response
     Given new "UpdateAttributes" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -1219,7 +1219,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case attributes returns "OK" response
     Given new "UpdateAttributes" request
     And there is a valid "case" in the system
@@ -1228,7 +1228,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case comment returns "Bad Request" response
     Given new "UpdateCaseComment" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1237,7 +1237,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case comment returns "Not Found" response
     Given new "UpdateCaseComment" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1246,7 +1246,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case comment returns "OK" response
     Given new "UpdateCaseComment" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1255,7 +1255,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Update case custom attribute returns "Bad Request" response
     Given new "UpdateCaseCustomAttribute" request
     And there is a valid "case_type" in the system
@@ -1267,7 +1267,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case custom attribute returns "Not Found" response
     Given new "UpdateCaseCustomAttribute" request
     And there is a valid "case" in the system
@@ -1277,7 +1277,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Update case custom attribute returns "OK" response
     Given new "UpdateCaseCustomAttribute" request
     And there is a valid "case_type" in the system
@@ -1289,7 +1289,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @team:ddoghq/case-management
+  @skip @team:ddoghq/work-management
   Scenario: Update case description returns "Bad Request" response
     Given new "UpdateCaseDescription" request
     And there is a valid "case" in the system
@@ -1298,7 +1298,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case description returns "Not Found" response
     Given new "UpdateCaseDescription" request
     And request contains "case_id" parameter with value "0198c6b0-2a0a-7bea-87ff-3876f119aebb"
@@ -1306,7 +1306,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case description returns "OK" response
     Given new "UpdateCaseDescription" request
     And there is a valid "case" in the system
@@ -1315,7 +1315,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case due date returns "Bad Request" response
     Given new "UpdateCaseDueDate" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1323,7 +1323,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case due date returns "Not Found" response
     Given new "UpdateCaseDueDate" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1331,7 +1331,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case due date returns "OK" response
     Given new "UpdateCaseDueDate" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1339,7 +1339,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case priority returns "Bad Request" response
     Given new "UpdatePriority" request
     And there is a valid "case" in the system
@@ -1348,7 +1348,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case priority returns "Not Found" response
     Given new "UpdatePriority" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -1356,7 +1356,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case priority returns "OK" response
     Given new "UpdatePriority" request
     And there is a valid "case" in the system
@@ -1366,7 +1366,7 @@ Feature: Case Management
     Then the response status is 200 OK
     And the response "data.attributes.priority" is equal to "P3"
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case project returns "Bad Request" response
     Given new "MoveCaseToProject" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1374,7 +1374,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case project returns "Not Found" response
     Given new "MoveCaseToProject" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1382,7 +1382,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case project returns "OK" response
     Given new "MoveCaseToProject" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1390,7 +1390,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case resolved reason returns "Bad Request" response
     Given new "UpdateCaseResolvedReason" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1398,7 +1398,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case resolved reason returns "Not Found" response
     Given new "UpdateCaseResolvedReason" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1406,7 +1406,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Update case resolved reason returns "OK" response
     Given new "UpdateCaseResolvedReason" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1414,7 +1414,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case status returns "Bad Request" response
     Given new "UpdateStatus" request
     And there is a valid "case" in the system
@@ -1423,7 +1423,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case status returns "Not Found" response
     Given new "UpdateStatus" request
     And request contains "case_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
@@ -1431,7 +1431,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case status returns "OK" response
     Given new "UpdateStatus" request
     And there is a valid "case" in the system
@@ -1441,7 +1441,7 @@ Feature: Case Management
     Then the response status is 200 OK
     And the response "data.attributes.status" is equal to "IN_PROGRESS"
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case title returns "Bad Request" response
     Given new "UpdateCaseTitle" request
     And there is a valid "case" in the system
@@ -1450,7 +1450,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case title returns "Not Found" response
     Given new "UpdateCaseTitle" request
     And request contains "case_id" parameter with value "0198c6b8-b08f-7c08-978a-d95217f2eeac"
@@ -1458,7 +1458,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
-  @team:ddoghq/case-management
+  @team:ddoghq/work-management
   Scenario: Update case title returns "OK" response
     Given new "UpdateCaseTitle" request
     And there is a valid "case" in the system
@@ -1467,7 +1467,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 200 OK
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Watch a case returns "Bad Request" response
     Given new "WatchCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1475,7 +1475,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Watch a case returns "Created" response
     Given new "WatchCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
@@ -1483,7 +1483,7 @@ Feature: Case Management
     When the request is sent
     Then the response status is 201 Created
 
-  @generated @skip @team:ddoghq/case-management
+  @generated @skip @team:ddoghq/work-management
   Scenario: Watch a case returns "Not Found" response
     Given new "WatchCase" request
     And request contains "case_id" parameter from "REPLACE.ME"
