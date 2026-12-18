@@ -205052,6 +205052,10 @@ paths:
       summary: Get the details of an error tracking issue
       tags:
         - Error Tracking
+      x-permission:
+        operator: AND
+        permissions:
+          - error_tracking_read
   /api/v2/error-tracking/issues/{issue_id}/assignee:
     delete:
       description: Remove the assignee of an issue by `issue_id`.
@@ -205082,6 +205086,13 @@ paths:
       summary: Remove the assignee of an issue
       tags:
         - Error Tracking
+      x-permission:
+        operator: AND
+        permissions:
+          - error_tracking_read
+          - error_tracking_write
+          - cases_read
+          - cases_write
     put:
       description: Update the assignee of an issue by `issue_id`.
       operationId: UpdateIssueAssignee
@@ -205139,6 +205150,13 @@ paths:
       summary: Update the assignee of an issue
       tags:
         - Error Tracking
+      x-permission:
+        operator: AND
+        permissions:
+          - error_tracking_read
+          - error_tracking_write
+          - cases_read
+          - cases_write
   /api/v2/error-tracking/issues/{issue_id}/impact:
     get:
       description: |-
@@ -205377,6 +205395,11 @@ paths:
       summary: Update the state of an issue
       tags:
         - Error Tracking
+      x-permission:
+        operator: AND
+        permissions:
+          - error_tracking_read
+          - error_tracking_write
   /api/v2/error-tracking/issues/{issue_id}/team_owners:
     post:
       description: |-
