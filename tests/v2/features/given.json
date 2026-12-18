@@ -1654,6 +1654,18 @@
     "tag": "RUM Operations"
   },
   {
+    "key": "rum_operation_strong_link_b",
+    "operationId": "CreateRUMOperationStrongLink",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"strong_links\", \"attributes\": {\"operation_id\": \"{{ rum_operation.data.id }}\", \"feature_id\": \"bdd-b-{{ unique_lower_alnum }}\", \"status\": \"DRAFT\", \"tags\": []}}}"
+      }
+    ],
+    "step": "there is a valid \"rum_operation_strong_link_b\" in the system",
+    "tag": "RUM Operations"
+  },
+  {
     "key": "create_scorecard_rule",
     "operationId": "CreateScorecardRule",
     "parameters": [
