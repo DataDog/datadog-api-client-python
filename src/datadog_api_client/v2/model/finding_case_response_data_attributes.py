@@ -11,6 +11,7 @@ from datadog_api_client.model_utils import (
     datetime,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -52,6 +53,7 @@ class FindingCaseResponseDataAttributes(ModelNormal):
             "status_name": (str,),
             "title": (str,),
             "type": (str,),
+            "type_id": (UUID,),
         }
 
     attribute_map = {
@@ -75,6 +77,7 @@ class FindingCaseResponseDataAttributes(ModelNormal):
         "status_name": "status_name",
         "title": "title",
         "type": "type",
+        "type_id": "type_id",
     }
 
     def __init__(
@@ -99,6 +102,7 @@ class FindingCaseResponseDataAttributes(ModelNormal):
         status_name: Union[str, UnsetType] = unset,
         title: Union[str, UnsetType] = unset,
         type: Union[str, UnsetType] = unset,
+        type_id: Union[UUID, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -163,6 +167,9 @@ class FindingCaseResponseDataAttributes(ModelNormal):
 
         :param type: Type of the case. For security cases, this is always "SECURITY".
         :type type: str, optional
+
+        :param type_id: Unique identifier of the Work Management work item type.
+        :type type_id: UUID, optional
         """
         if archived_at is not unset:
             kwargs["archived_at"] = archived_at
@@ -204,4 +211,6 @@ class FindingCaseResponseDataAttributes(ModelNormal):
             kwargs["title"] = title
         if type is not unset:
             kwargs["type"] = type
+        if type_id is not unset:
+            kwargs["type_id"] = type_id
         super().__init__(kwargs)

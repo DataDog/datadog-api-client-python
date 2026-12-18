@@ -30,9 +30,9 @@ class CaseManagementProject(ModelNormal):
 
     def __init__(self_, data: CaseManagementProjectData, **kwargs):
         """
-        Case management project.
+        Work Management project.
 
-        :param data: Data object representing a case management project.
+        :param data: Data object representing a Work Management project.
         :type data: CaseManagementProjectData
         """
         super().__init__(kwargs)
