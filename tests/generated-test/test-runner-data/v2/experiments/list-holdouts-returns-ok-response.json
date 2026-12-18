@@ -1,0 +1,18 @@
+{
+  "api": "Experiments",
+  "expected_status": 200,
+  "feature": "Experiments",
+  "id": "v2/Experiments/List holdouts returns \"OK\" response",
+  "operation_id": "ListHoldouts",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/experiments/holdouts"
+  },
+  "scenario": "List holdouts returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

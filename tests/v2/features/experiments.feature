@@ -64,6 +64,52 @@ Feature: Experiments
     Then the response status is 204 The exposure SQL model was archived. Archiving an already-archived model succeeds and leaves the original archive time in place.
 
   @generated @skip @team:ddoghq/experimentation
+  Scenario: Attach a holdout to an experiment returns "Invalid membership change, malformed ID, or invalid request body. For a managed holdout on a started experiment, the detail is `Holdouts can only be added or removed from draft experiments.`" response
+    Given new "AttachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "experiment-holdouts"}}
+    When the request is sent
+    Then the response status is 400 Invalid membership change, malformed ID, or invalid request body. For a managed holdout on a started experiment, the detail is `Holdouts can only be added or removed from draft experiments.`
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Attach a holdout to an experiment returns "Request body sent with a media type other than `application/json` or `application/vnd.api+json`." response
+    Given new "AttachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "experiment-holdouts"}}
+    When the request is sent
+    Then the response status is 415 Request body sent with a media type other than `application/json` or `application/vnd.api+json`.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Attach a holdout to an experiment returns "The experiment or holdout was not found." response
+    Given new "AttachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "experiment-holdouts"}}
+    When the request is sent
+    Then the response status is 404 The experiment or holdout was not found.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Attach a holdout to an experiment returns "The holdout is already attached or conflicts with the current experiment configuration." response
+    Given new "AttachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "experiment-holdouts"}}
+    When the request is sent
+    Then the response status is 409 The holdout is already attached or conflicts with the current experiment configuration.
+
+  @team:ddoghq/experimentation
+  Scenario: Attach a holdout to an experiment returns "The holdout was attached." response
+    Given there is a valid "feature_flag" in the system
+    And there is a valid "environment" in the system
+    And there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "configured_experiment" in the system
+    And there is a valid "holdout" in the system
+    And new "AttachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "configured_experiment.data.id"
+    And body with value {"data": {"id": "{{ holdout.data.id }}", "type": "experiment-holdouts"}}
+    When the request is sent
+    Then the response status is 204 The holdout was attached.
+
+  @generated @skip @team:ddoghq/experimentation
   Scenario: Cancel experiment returns "Malformed experiment ID, malformed request body, or a missing/blank reason." response
     Given new "CancelExperiment" request
     And request contains "experiment_id" parameter from "REPLACE.ME"
@@ -97,6 +143,37 @@ Feature: Experiments
     Then the response status is 204 The experiment was canceled and unlinked from its feature flag allocations.
 
   @generated @skip @team:ddoghq/experimentation
+  Scenario: Cancel holdout run returns "Malformed holdout ID (not a valid UUID)." response
+    Given new "CancelHoldoutRun" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Malformed holdout ID (not a valid UUID).
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Cancel holdout run returns "The analysis run was canceled." response
+    Given new "CancelHoldoutRun" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 The analysis run was canceled.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Cancel holdout run returns "The holdout or analysis run does not exist." response
+    Given new "CancelHoldoutRun" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 The holdout or analysis run does not exist.
+
+  @team:ddoghq/experimentation
+  Scenario: Cancel holdout run returns "The latest run has already ended, a newly triggered run is still starting, or the current state does not permit cancellation." response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "CancelHoldoutRun" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    When the request is sent
+    Then the response status is 409 The latest run has already ended, a newly triggered run is still starting, or the current state does not permit cancellation.
+
+  @generated @skip @team:ddoghq/experimentation
   Scenario: Conclude experiment returns "Malformed experiment ID, malformed request body, or a missing decision_variant_key." response
     Given new "ConcludeExperiment" request
     And request contains "experiment_id" parameter from "REPLACE.ME"
@@ -127,6 +204,47 @@ Feature: Experiments
     And body with value {"data": {"attributes": {"decision_variant_key": "treatment"}, "type": "conclude-experiment-request"}}
     When the request is sent
     Then the response status is 204 The experiment was concluded and the winning variant was rolled out to its linked feature flag allocation.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Create a holdout returns "A global holdout overlaps the requested window for this subject type, or an external holdout key collides with an existing record." response
+    Given new "CreateHoldout" request
+    And body with value {"data": {"attributes": {"analysis_end": "2027-03-01T00:00:00Z", "analysis_start": "2027-02-01T00:00:00Z", "decision_metrics": [{"is_primary": true, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "experiment_inclusion_end": "2027-02-01T00:00:00Z", "experiment_inclusion_start": "2027-01-01T00:00:00Z", "holdout_type": "SELECTIVE", "uses_datadog_feature_flags": true, "name": "Checkout holdout", "subject_type_id": "35e3a1ae-1ded-461c-b389-80e1acf78af9", "traffic_allocation": 0.05}, "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 409 A global holdout overlaps the requested window for this subject type, or an external holdout key collides with an existing record.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Create a holdout returns "A referenced subject type, metric, exposure SQL model, or experiment was not found." response
+    Given new "CreateHoldout" request
+    And body with value {"data": {"attributes": {"analysis_end": "2027-03-01T00:00:00Z", "analysis_start": "2027-02-01T00:00:00Z", "decision_metrics": [{"is_primary": true, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "experiment_inclusion_end": "2027-02-01T00:00:00Z", "experiment_inclusion_start": "2027-01-01T00:00:00Z", "holdout_type": "SELECTIVE", "uses_datadog_feature_flags": true, "name": "Checkout holdout", "subject_type_id": "35e3a1ae-1ded-461c-b389-80e1acf78af9", "traffic_allocation": 0.05}, "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 404 A referenced subject type, metric, exposure SQL model, or experiment was not found.
+
+  @team:ddoghq/experimentation
+  Scenario: Create a holdout returns "Created" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And new "CreateHoldout" request
+    And body with value {"data": {"attributes": {"analysis_end": "{{ timeISO('now + 14d') }}", "analysis_start": "{{ timeISO('now + 7d') }}", "decision_metrics": [{"is_primary": true, "metric_id": "{{ experiment_metric.data.id }}"}], "experiment_inclusion_end": "{{ timeISO('now + 7d') }}", "experiment_inclusion_start": "{{ timeISO('now + 1d') }}", "holdout_type": "SELECTIVE", "uses_datadog_feature_flags": true, "name": "holdout-{{ unique_hash }}", "subject_type_id": "{{ experiment_subject_type.data.id }}", "traffic_allocation": 0.05}, "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.type" is equal to "holdouts"
+    And the response "data.attributes.uses_datadog_feature_flags" is equal to true
+    And the response "data.attributes.holdout_type" is equal to "SELECTIVE"
+    And the response "data.attributes.state" is equal to "PENDING"
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Create a holdout returns "Malformed body, client-supplied ID, or validation failure." response
+    Given new "CreateHoldout" request
+    And body with value {"data": {"attributes": {"analysis_end": "2027-03-01T00:00:00Z", "analysis_start": "2027-02-01T00:00:00Z", "decision_metrics": [{"is_primary": true, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "experiment_inclusion_end": "2027-02-01T00:00:00Z", "experiment_inclusion_start": "2027-01-01T00:00:00Z", "holdout_type": "SELECTIVE", "uses_datadog_feature_flags": true, "name": "Checkout holdout", "subject_type_id": "35e3a1ae-1ded-461c-b389-80e1acf78af9", "traffic_allocation": 0.05}, "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 400 Malformed body, client-supplied ID, or validation failure.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Create a holdout returns "Request body sent with a media type other than `application/json` or `application/vnd.api+json`." response
+    Given new "CreateHoldout" request
+    And body with value {"data": {"attributes": {"analysis_end": "2027-03-01T00:00:00Z", "analysis_start": "2027-02-01T00:00:00Z", "decision_metrics": [{"is_primary": true, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "experiment_inclusion_end": "2027-02-01T00:00:00Z", "experiment_inclusion_start": "2027-01-01T00:00:00Z", "holdout_type": "SELECTIVE", "uses_datadog_feature_flags": true, "name": "Checkout holdout", "subject_type_id": "35e3a1ae-1ded-461c-b389-80e1acf78af9", "traffic_allocation": 0.05}, "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 415 Request body sent with a media type other than `application/json` or `application/vnd.api+json`.
 
   @team:ddoghq/experimentation
   Scenario: Create bandit returns "Created" response
@@ -440,6 +558,37 @@ Feature: Experiments
     Then the response status is 400 Malformed body, or validation failure on name, product_analytics_attribute, or warehouse_column_names.
 
   @generated @skip @team:ddoghq/experimentation
+  Scenario: Delete a holdout returns "Malformed holdout ID (not a valid UUID)." response
+    Given new "DeleteHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Malformed holdout ID (not a valid UUID).
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Delete a holdout returns "No holdout with this ID exists for the organization." response
+    Given new "DeleteHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Delete a holdout returns "The holdout cannot be deleted due to active traffic, dependency, or approval guards." response
+    Given new "DeleteHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 The holdout cannot be deleted due to active traffic, dependency, or approval guards.
+
+  @team:ddoghq/experimentation
+  Scenario: Delete a holdout returns "The holdout was deleted." response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "DeleteHoldout" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    When the request is sent
+    Then the response status is 204 The holdout was deleted.
+
+  @generated @skip @team:ddoghq/experimentation
   Scenario: Delete bandit returns "Malformed bandit ID (not a valid UUID)." response
     Given operation "DeleteBandit" enabled
     And new "DeleteBandit" request
@@ -662,6 +811,79 @@ Feature: Experiments
     And request contains "subject_type_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 The subject type was deleted.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Detach a holdout from an experiment returns "Invalid membership change or malformed ID. For a managed holdout on a started experiment, the detail is `Holdouts can only be added or removed from draft experiments.`" response
+    Given new "DetachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Invalid membership change or malformed ID. For a managed holdout on a started experiment, the detail is `Holdouts can only be added or removed from draft experiments.`
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Detach a holdout from an experiment returns "The detach conflicts with the current experiment configuration." response
+    Given new "DetachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 The detach conflicts with the current experiment configuration.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Detach a holdout from an experiment returns "The experiment, holdout, or named membership was not found." response
+    Given new "DetachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 The experiment, holdout, or named membership was not found.
+
+  @team:ddoghq/experimentation
+  Scenario: Detach a holdout from an experiment returns "The holdout was detached." response
+    Given there is a valid "feature_flag" in the system
+    And there is a valid "environment" in the system
+    And there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "configured_experiment" in the system
+    And there is a valid "holdout_with_experiment" in the system
+    And new "DetachExperimentHoldout" request
+    And request contains "experiment_id" parameter from "configured_experiment.data.id"
+    And request contains "holdout_id" parameter from "holdout_with_experiment.data.id"
+    When the request is sent
+    Then the response status is 204 The holdout was detached.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get a holdout returns "Malformed holdout ID or invalid `include` parameter." response
+    Given new "GetHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Malformed holdout ID or invalid `include` parameter.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get a holdout returns "No holdout with this ID exists for the organization." response
+    Given new "GetHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization.
+
+  @team:ddoghq/experimentation
+  Scenario: Get a holdout returns "OK" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "GetHoldout" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    And request contains "include" parameter with value "configuration"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "holdout.data.id"
+    And the response "data.attributes.uses_datadog_feature_flags" is equal to true
+    And the response "data.attributes" has field "configuration"
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get a holdout returns "The primary analysis is unavailable or its decision group has bindings without a primary metric." response
+    Given new "GetHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 The primary analysis is unavailable or its decision group has bindings without a primary metric.
 
   @generated @skip @team:ddoghq/experimentation
   Scenario: Get bandit results returns "Malformed bandit ID (not a valid UUID), or filter[from] or filter[to] isn't an RFC3339 timestamp, or filter[from] isn't before filter[to]." response
@@ -932,6 +1154,74 @@ Feature: Experiments
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/experimentation
+  Scenario: Get holdout analysis plan returns "Malformed holdout ID (not a valid UUID)." response
+    Given new "GetHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Malformed holdout ID (not a valid UUID).
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get holdout analysis plan returns "No holdout with this ID exists for the organization." response
+    Given new "GetHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization.
+
+  @team:ddoghq/experimentation
+  Scenario: Get holdout analysis plan returns "OK" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "GetHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "holdout.data.id"
+    And the response "data.type" is equal to "analysis-plans"
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get holdout analysis plan returns "The primary analysis is unavailable." response
+    Given new "GetHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 The primary analysis is unavailable.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get holdout results returns "Missing, repeated, or invalid `phase`, or a malformed holdout ID." response
+    Given new "GetHoldoutResults" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And request contains "phase" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Missing, repeated, or invalid `phase`, or a malformed holdout ID.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get holdout results returns "OK" response
+    Given new "GetHoldoutResults" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And request contains "phase" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @team:ddoghq/experimentation
+  Scenario: Get holdout results returns "The holdout does not exist or the requested phase has no successful results yet." response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "GetHoldoutResults" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    And request contains "phase" parameter with value "primary"
+    When the request is sent
+    Then the response status is 404 The holdout does not exist or the requested phase has no successful results yet.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Get holdout results returns "The requested analysis phase is unavailable." response
+    Given new "GetHoldoutResults" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And request contains "phase" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 The requested analysis phase is unavailable.
+
+  @generated @skip @team:ddoghq/experimentation
   Scenario: Get metric SQL model returns "Malformed metric SQL model ID (not a valid UUID), or unknown include value." response
     Given new "GetMetricSQLModel" request
     And request contains "metric_sql_model_id" parameter from "REPLACE.ME"
@@ -1149,6 +1439,52 @@ Feature: Experiments
     Given new "ListExposureSQLModels" request
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List holdout experiments returns "Malformed holdout ID or invalid pagination parameter." response
+    Given new "ListHoldoutExperiments" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Malformed holdout ID or invalid pagination parameter.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List holdout experiments returns "No holdout with this ID exists for the organization." response
+    Given new "ListHoldoutExperiments" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization.
+
+  @team:ddoghq/experimentation
+  Scenario: List holdout experiments returns "OK" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "ListHoldoutExperiments" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "meta.page.total" is equal to 0
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List holdouts returns "Invalid query parameter or pagination value." response
+    Given new "ListHoldouts" request
+    When the request is sent
+    Then the response status is 400 Invalid query parameter or pagination value.
+
+  @team:ddoghq/experimentation
+  Scenario: List holdouts returns "OK" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "ListHoldouts" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List holdouts returns "The experiment specified by `eligible_for_experiment_id` does not exist for the organization." response
+    Given new "ListHoldouts" request
+    When the request is sent
+    Then the response status is 404 The experiment specified by `eligible_for_experiment_id` does not exist for the organization.
 
   @generated @skip @team:ddoghq/experimentation
   Scenario: List metric SQL models returns "Invalid query parameter: bad page[offset]/page[limit], unknown sort field, or unknown include value." response
@@ -1409,6 +1745,37 @@ Feature: Experiments
     When the request is sent
     Then the response status is 404 No experiment with this ID exists for the organization.
 
+  @team:ddoghq/experimentation
+  Scenario: Refresh holdout results returns "A refresh is already queued or running, or the current holdout state does not permit a refresh." response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "RefreshHoldoutResults" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    When the request is sent
+    Then the response status is 409 A refresh is already queued or running, or the current holdout state does not permit a refresh.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Refresh holdout results returns "Accepted" response
+    Given new "RefreshHoldoutResults" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 202 Accepted
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Refresh holdout results returns "Invalid holdout ID or `full_refresh` value." response
+    Given new "RefreshHoldoutResults" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Invalid holdout ID or `full_refresh` value.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Refresh holdout results returns "No holdout with this ID exists for the organization." response
+    Given new "RefreshHoldoutResults" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization.
+
   @generated @skip @team:ddoghq/experimentation
   Scenario: Replace experiment protocol returns "Invalid request or protocol settings." response
     Given new "ReplaceExperimentProtocol" request
@@ -1657,6 +2024,52 @@ Feature: Experiments
     Then the response status is 204 The exposure SQL model was unarchived. Unarchiving a model that is not archived succeeds and changes nothing.
 
   @generated @skip @team:ddoghq/experimentation
+  Scenario: Update a holdout returns "Malformed holdout ID, mismatched body ID, null or unknown field, or validation failure." response
+    Given new "UpdateHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"additional_metric_groups": [{"metrics": [{"guardrail_cutoff": 0.05, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "name": "Guardrail metrics"}], "decision_metrics": [{"is_primary": true, "metric_id": "b1a2c3d4-0000-0000-0000-000000000000"}], "name": "Updated checkout holdout", "split_by_properties": [{"column_name": "column name", "column_type": "varchar"}]}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 400 Malformed holdout ID, mismatched body ID, null or unknown field, or validation failure.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update a holdout returns "No holdout with this ID exists for the organization, or a referenced metric was not found." response
+    Given new "UpdateHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"additional_metric_groups": [{"metrics": [{"guardrail_cutoff": 0.05, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "name": "Guardrail metrics"}], "decision_metrics": [{"is_primary": true, "metric_id": "b1a2c3d4-0000-0000-0000-000000000000"}], "name": "Updated checkout holdout", "split_by_properties": [{"column_name": "column name", "column_type": "varchar"}]}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization, or a referenced metric was not found.
+
+  @team:ddoghq/experimentation
+  Scenario: Update a holdout returns "OK" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "UpdateHoldout" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    And body with value {"data": {"attributes": {"name": "holdout-{{ unique_hash }}-updated"}, "id": "{{ holdout.data.id }}", "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "holdout.data.id"
+    And the response "data.attributes.name" is equal to "holdout-{{ unique_hash }}-updated"
+    And the response "meta.needs_pipeline_refresh" is equal to false
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update a holdout returns "Request body sent with a media type other than `application/json` or `application/vnd.api+json`." response
+    Given new "UpdateHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"additional_metric_groups": [{"metrics": [{"guardrail_cutoff": 0.05, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "name": "Guardrail metrics"}], "decision_metrics": [{"is_primary": true, "metric_id": "b1a2c3d4-0000-0000-0000-000000000000"}], "name": "Updated checkout holdout", "split_by_properties": [{"column_name": "column name", "column_type": "varchar"}]}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 415 Request body sent with a media type other than `application/json` or `application/vnd.api+json`.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update a holdout returns "The update conflicts with the current holdout state." response
+    Given new "UpdateHoldout" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"additional_metric_groups": [{"metrics": [{"guardrail_cutoff": 0.05, "metric_id": "c7e18c21-9fd4-4634-8282-028cacc45f0b"}], "name": "Guardrail metrics"}], "decision_metrics": [{"is_primary": true, "metric_id": "b1a2c3d4-0000-0000-0000-000000000000"}], "name": "Updated checkout holdout", "split_by_properties": [{"column_name": "column name", "column_type": "varchar"}]}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "holdouts"}}
+    When the request is sent
+    Then the response status is 409 The update conflicts with the current holdout state.
+
+  @generated @skip @team:ddoghq/experimentation
   Scenario: Update bandit returns "Malformed bandit ID, or an invalid request body: a malformed, unknown, read-only, or wrongly `null` attribute, invalid variants or prior, `data.id` not matching the path, or a referenced record that doesn't exist for the organization. May return several errors." response
     Given operation "PatchBandit" enabled
     And new "PatchBandit" request
@@ -1749,6 +2162,53 @@ Feature: Experiments
     And body with value {"data": {"attributes": {"bayesian_prior": {"degrees_of_freedom": null, "standard_deviation": 0.05}, "confidence_interval_method": "Bayesian", "confidence_level": 0.95, "cuped_lookback_period_days": 30, "experiment_auto_end_days": 0, "experiment_min_duration": 0, "experiment_min_sample_size": 0, "is_cuped_enabled": true, "is_multiple_testing_correction_enabled": false, "preferential_bonferroni_primary_metric_weight": 0.5, "target_duration_days": 14}, "id": "550e8400-e29b-41d4-a716-446655440000", "type": "analysis-plans"}}
     When the request is sent
     Then the response status is 409 The requested change conflicts with settings locked by the experiment protocol.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update experiment holdout evaluation order returns "Invalid order. Supply a non-empty list of distinct UUIDs for the complete managed selective set." response
+    Given new "UpdateExperimentHoldoutOrder" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"holdout_ids": ["f1f2f3f4-0000-0000-0000-000000000000", "f2f3f4f5-0000-0000-0000-000000000000"]}, "type": "experiment-holdout-orders"}}
+    When the request is sent
+    Then the response status is 400 Invalid order. Supply a non-empty list of distinct UUIDs for the complete managed selective set.
+
+  @team:ddoghq/experimentation
+  Scenario: Update experiment holdout evaluation order returns "OK" response
+    Given there is a valid "feature_flag" in the system
+    And there is a valid "environment" in the system
+    And there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "configured_experiment" in the system
+    And there is a valid "holdout_with_experiment" in the system
+    And new "UpdateExperimentHoldoutOrder" request
+    And request contains "experiment_id" parameter from "configured_experiment.data.id"
+    And body with value {"data": {"attributes": {"holdout_ids": ["{{ holdout_with_experiment.data.id }}"]}, "type": "experiment-holdout-orders"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].type" is equal to "experiment-holdouts"
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update experiment holdout evaluation order returns "Request body sent with a media type other than `application/json` or `application/vnd.api+json`." response
+    Given new "UpdateExperimentHoldoutOrder" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"holdout_ids": ["f1f2f3f4-0000-0000-0000-000000000000", "f2f3f4f5-0000-0000-0000-000000000000"]}, "type": "experiment-holdout-orders"}}
+    When the request is sent
+    Then the response status is 415 Request body sent with a media type other than `application/json` or `application/vnd.api+json`.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update experiment holdout evaluation order returns "The experiment or a referenced holdout was not found." response
+    Given new "UpdateExperimentHoldoutOrder" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"holdout_ids": ["f1f2f3f4-0000-0000-0000-000000000000", "f2f3f4f5-0000-0000-0000-000000000000"]}, "type": "experiment-holdout-orders"}}
+    When the request is sent
+    Then the response status is 404 The experiment or a referenced holdout was not found.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update experiment holdout evaluation order returns "The requested order conflicts with the current experiment state or membership set." response
+    Given new "UpdateExperimentHoldoutOrder" request
+    And request contains "experiment_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"holdout_ids": ["f1f2f3f4-0000-0000-0000-000000000000", "f2f3f4f5-0000-0000-0000-000000000000"]}, "type": "experiment-holdout-orders"}}
+    When the request is sent
+    Then the response status is 409 The requested order conflicts with the current experiment state or membership set.
 
   @generated @skip @team:ddoghq/experimentation
   Scenario: Update experiment metric group returns "Bad Request" response
@@ -1881,6 +2341,51 @@ Feature: Experiments
     And body with value {"data": {"attributes": {"date_partition_column": null, "experiment_column": "experiment_id", "name": "Exposure events", "properties": [{"column_name": "country", "column_type": "STRING", "description": null, "name": "country"}], "sql": "SELECT user_id, experiment_id, variant, exposed_at, country FROM analytics.exposures", "subject_types": [{"column_name": "user_id", "subject_type_id": "550e8400-e29b-41d4-a716-446655440010"}], "timestamp_column": "exposed_at", "variant_column": "variant"}, "type": "exposure-sql-models"}}
     When the request is sent
     Then the response status is 409 The write collided with an existing record for the organization.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update holdout analysis plan returns "A required analysis phase is unavailable." response
+    Given new "UpdateHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"bayesian_prior": {"degrees_of_freedom": null, "standard_deviation": 0.05}, "confidence_interval_method": "Bayesian", "confidence_level": 0.95, "is_cuped_enabled": true, "is_multiple_testing_correction_enabled": false, "preferential_bonferroni_primary_metric_weight": 0.5}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "analysis-plans"}}
+    When the request is sent
+    Then the response status is 409 A required analysis phase is unavailable.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update holdout analysis plan returns "Invalid setting, empty patch, or request body ID mismatch (`data.id` must match `holdout_id`)." response
+    Given new "UpdateHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"bayesian_prior": {"degrees_of_freedom": null, "standard_deviation": 0.05}, "confidence_interval_method": "Bayesian", "confidence_level": 0.95, "is_cuped_enabled": true, "is_multiple_testing_correction_enabled": false, "preferential_bonferroni_primary_metric_weight": 0.5}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "analysis-plans"}}
+    When the request is sent
+    Then the response status is 400 Invalid setting, empty patch, or request body ID mismatch (`data.id` must match `holdout_id`).
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update holdout analysis plan returns "No holdout with this ID exists for the organization." response
+    Given new "UpdateHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"bayesian_prior": {"degrees_of_freedom": null, "standard_deviation": 0.05}, "confidence_interval_method": "Bayesian", "confidence_level": 0.95, "is_cuped_enabled": true, "is_multiple_testing_correction_enabled": false, "preferential_bonferroni_primary_metric_weight": 0.5}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "analysis-plans"}}
+    When the request is sent
+    Then the response status is 404 No holdout with this ID exists for the organization.
+
+  @team:ddoghq/experimentation
+  Scenario: Update holdout analysis plan returns "OK" response
+    Given there is a valid "experiment_subject_type" in the system
+    And there is a valid "experiment_metric" in the system
+    And there is a valid "holdout" in the system
+    And new "UpdateHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "holdout.data.id"
+    And body with value {"data": {"attributes": {"confidence_level": 0.9, "is_cuped_enabled": true}, "id": "{{ holdout.data.id }}", "type": "analysis-plans"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "holdout.data.id"
+    And the response "data.attributes.confidence_level" is equal to 0.9
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: Update holdout analysis plan returns "Request body sent with a media type other than `application/json` or `application/vnd.api+json`." response
+    Given new "UpdateHoldoutAnalysisPlan" request
+    And request contains "holdout_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"bayesian_prior": {"degrees_of_freedom": null, "standard_deviation": 0.05}, "confidence_interval_method": "Bayesian", "confidence_level": 0.95, "is_cuped_enabled": true, "is_multiple_testing_correction_enabled": false, "preferential_bonferroni_primary_metric_weight": 0.5}, "id": "f1f2f3f4-0000-0000-0000-000000000000", "type": "analysis-plans"}}
+    When the request is sent
+    Then the response status is 415 Request body sent with a media type other than `application/json` or `application/vnd.api+json`.
 
   @generated @skip @team:ddoghq/experimentation
   Scenario: Update metric SQL model returns "Malformed ID or body, validation failure, or the SQL was rejected by the warehouse validator." response

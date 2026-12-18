@@ -47,6 +47,7 @@ class ExperimentsExperimentHoldoutV2DTODataAttributes(ModelNormal):
             "name": (str,),
             "state": (ExperimentsExperimentHoldoutV2DTODataAttributesState,),
             "traffic_allocation": (float,),
+            "uses_datadog_feature_flags": (bool,),
         }
 
     attribute_map = {
@@ -57,6 +58,7 @@ class ExperimentsExperimentHoldoutV2DTODataAttributes(ModelNormal):
         "name": "name",
         "state": "state",
         "traffic_allocation": "traffic_allocation",
+        "uses_datadog_feature_flags": "uses_datadog_feature_flags",
     }
 
     def __init__(
@@ -68,6 +70,7 @@ class ExperimentsExperimentHoldoutV2DTODataAttributes(ModelNormal):
         name: Union[str, UnsetType] = unset,
         state: Union[ExperimentsExperimentHoldoutV2DTODataAttributesState, UnsetType] = unset,
         traffic_allocation: Union[float, UnsetType] = unset,
+        uses_datadog_feature_flags: Union[bool, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -82,7 +85,7 @@ class ExperimentsExperimentHoldoutV2DTODataAttributes(ModelNormal):
         :param key: Key of the holdout.
         :type key: str, optional
 
-        :param kind: Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+        :param kind: Deprecated: use ``uses_datadog_feature_flags`` instead. Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them. **Deprecated**.
         :type kind: ExperimentsExperimentHoldoutV2DTODataAttributesKind, optional
 
         :param name: Display name of the holdout.
@@ -93,6 +96,9 @@ class ExperimentsExperimentHoldoutV2DTODataAttributes(ModelNormal):
 
         :param traffic_allocation: Share of subjects the holdout holds back, from 0 to 1.
         :type traffic_allocation: float, optional
+
+        :param uses_datadog_feature_flags: Whether Datadog serves this holdout through its feature flags. When false, your flagging system serves the holdout and Datadog analyzes its exposures.
+        :type uses_datadog_feature_flags: bool, optional
         """
         if evaluation_order is not unset:
             kwargs["evaluation_order"] = evaluation_order
@@ -108,4 +114,6 @@ class ExperimentsExperimentHoldoutV2DTODataAttributes(ModelNormal):
             kwargs["state"] = state
         if traffic_allocation is not unset:
             kwargs["traffic_allocation"] = traffic_allocation
+        if uses_datadog_feature_flags is not unset:
+            kwargs["uses_datadog_feature_flags"] = uses_datadog_feature_flags
         super().__init__(kwargs)

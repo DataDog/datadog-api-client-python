@@ -1,0 +1,47 @@
+{
+  "api": "Experiments",
+  "expected_status": 201,
+  "feature": "Experiments",
+  "id": "v2/Experiments/Create a holdout returns \"Created\" response",
+  "operation_id": "CreateHoldout",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ExperimentsCreateHoldoutV2Request",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "analysis_end": "{{ timeISO('now + 14d') }}",
+            "analysis_start": "{{ timeISO('now + 7d') }}",
+            "decision_metrics": [
+              {
+                "is_primary": true,
+                "metric_id": "{{ experiment_metric.data.id }}"
+              }
+            ],
+            "experiment_inclusion_end": "{{ timeISO('now + 7d') }}",
+            "experiment_inclusion_start": "{{ timeISO('now + 1d') }}",
+            "holdout_type": "SELECTIVE",
+            "name": "holdout-{{ unique_hash }}",
+            "subject_type_id": "{{ experiment_subject_type.data.id }}",
+            "traffic_allocation": 0.05,
+            "uses_datadog_feature_flags": true
+          },
+          "type": "holdouts"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/experiments/holdouts"
+  },
+  "scenario": "Create a holdout returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

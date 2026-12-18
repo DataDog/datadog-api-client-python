@@ -37,6 +37,31 @@ from datadog_api_client.v2.model.experiments_create_exposure_sql_model_v2_reques
 from datadog_api_client.v2.model.experiments_update_exposure_sql_model_v2_response import (
     ExperimentsUpdateExposureSQLModelV2Response,
 )
+from datadog_api_client.v2.model.experiments_holdout_v2_dto_array import ExperimentsHoldoutV2DTOArray
+from datadog_api_client.v2.model.experiments_holdout_filter_status import ExperimentsHoldoutFilterStatus
+from datadog_api_client.v2.model.experiments_holdout_filter_type import ExperimentsHoldoutFilterType
+from datadog_api_client.v2.model.experiments_holdout_v2_dto import ExperimentsHoldoutV2DTO
+from datadog_api_client.v2.model.experiments_create_holdout_v2_request import ExperimentsCreateHoldoutV2Request
+from datadog_api_client.v2.model.experiments_holdout_include import ExperimentsHoldoutInclude
+from datadog_api_client.v2.model.experiments_holdout_v2_mutation_response import ExperimentsHoldoutV2MutationResponse
+from datadog_api_client.v2.model.experiments_update_holdout_v2_request import ExperimentsUpdateHoldoutV2Request
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_response import (
+    ExperimentsHoldoutAnalysisPlanV2Response,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_mutation_response import (
+    ExperimentsHoldoutAnalysisPlanV2MutationResponse,
+)
+from datadog_api_client.v2.model.experiments_holdout_analysis_plan_v2_request import (
+    ExperimentsHoldoutAnalysisPlanV2Request,
+)
+from datadog_api_client.v2.model.experiments_covered_experiment_v2_dto_array import (
+    ExperimentsCoveredExperimentV2DTOArray,
+)
+from datadog_api_client.v2.model.experiments_holdout_variant_results_v2_dto_array import (
+    ExperimentsHoldoutVariantResultsV2DTOArray,
+)
+from datadog_api_client.v2.model.experiments_holdout_results_phase import ExperimentsHoldoutResultsPhase
+from datadog_api_client.v2.model.experiments_holdout_results_refresh_v2_dto import ExperimentsHoldoutResultsRefreshV2DTO
 from datadog_api_client.v2.model.experiments_metric_collection_v2_dto_array import ExperimentsMetricCollectionV2DTOArray
 from datadog_api_client.v2.model.experiments_metric_collection_v2_dto import ExperimentsMetricCollectionV2DTO
 from datadog_api_client.v2.model.experiments_create_metric_collection_v2_request import (
@@ -94,6 +119,12 @@ from datadog_api_client.v2.model.experiments_conclude_experiment_v2_request impo
 from datadog_api_client.v2.model.experiments_experiment_diagnostics_v2_dto import ExperimentsExperimentDiagnosticsV2DTO
 from datadog_api_client.v2.model.experiments_experiment_holdout_v2_dto_array import (
     ExperimentsExperimentHoldoutV2DTOArray,
+)
+from datadog_api_client.v2.model.experiments_attach_experiment_holdout_v2_request import (
+    ExperimentsAttachExperimentHoldoutV2Request,
+)
+from datadog_api_client.v2.model.experiments_update_experiment_holdout_order_v2_request import (
+    ExperimentsUpdateExperimentHoldoutOrderV2Request,
 )
 from datadog_api_client.v2.model.experiments_experiment_metric_group_v2_dto_array import (
     ExperimentsExperimentMetricGroupV2DTOArray,
@@ -176,6 +207,32 @@ class ExperimentsApi:
             api_client=api_client,
         )
 
+        self._attach_experiment_holdout_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/{experiment_id}/holdouts",
+                "operation_id": "attach_experiment_holdout",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "experiment_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "experiment_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ExperimentsAttachExperimentHoldoutV2Request,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["*/*"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._cancel_experiment_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -199,6 +256,29 @@ class ExperimentsApi:
                 },
             },
             headers_map={"accept": ["*/*"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._cancel_holdout_run_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}/runs/cancel",
+                "operation_id": "cancel_holdout_run",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
             api_client=api_client,
         )
 
@@ -356,6 +436,26 @@ class ExperimentsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (ExperimentsCreateExposureSQLModelV2Request,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_holdout_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutV2DTO,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts",
+                "operation_id": "create_holdout",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (ExperimentsCreateHoldoutV2Request,),
                     "location": "body",
                 },
             },
@@ -546,6 +646,29 @@ class ExperimentsApi:
             api_client=api_client,
         )
 
+        self._delete_holdout_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}",
+                "operation_id": "delete_holdout",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_metric_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -606,6 +729,35 @@ class ExperimentsApi:
                     "required": True,
                     "openapi_types": (UUID,),
                     "attribute": "subject_type_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._detach_experiment_holdout_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/{experiment_id}/holdouts/{holdout_id}",
+                "operation_id": "detach_experiment_holdout",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "experiment_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "experiment_id",
+                    "location": "path",
+                },
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
                     "location": "path",
                 },
             },
@@ -863,6 +1015,86 @@ class ExperimentsApi:
                     "attribute": "include",
                     "location": "query",
                     "collection_format": "multi",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_holdout_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutV2DTO,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}",
+                "operation_id": "get_holdout",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (ExperimentsHoldoutInclude,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_holdout_analysis_plan_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutAnalysisPlanV2Response,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan",
+                "operation_id": "get_holdout_analysis_plan",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_holdout_results_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutVariantResultsV2DTOArray,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}/results",
+                "operation_id": "get_holdout_results",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+                "phase": {
+                    "required": True,
+                    "openapi_types": (ExperimentsHoldoutResultsPhase,),
+                    "attribute": "phase",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -1305,6 +1537,119 @@ class ExperimentsApi:
             api_client=api_client,
         )
 
+        self._list_holdout_experiments_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsCoveredExperimentV2DTOArray,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}/experiments",
+                "operation_id": "list_holdout_experiments",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+                "page_offset": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[offset]",
+                    "location": "query",
+                },
+                "page_limit": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[limit]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_holdouts_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutV2DTOArray,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts",
+                "operation_id": "list_holdouts",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "page_offset": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[offset]",
+                    "location": "query",
+                },
+                "page_limit": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[limit]",
+                    "location": "query",
+                },
+                "search": {
+                    "validation": {
+                        "max_length": 1024,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "search",
+                    "location": "query",
+                },
+                "status": {
+                    "openapi_types": ([ExperimentsHoldoutFilterStatus],),
+                    "attribute": "status",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "uses_datadog_feature_flags": {
+                    "openapi_types": (bool,),
+                    "attribute": "uses_datadog_feature_flags",
+                    "location": "query",
+                },
+                "type": {
+                    "openapi_types": ([ExperimentsHoldoutFilterType],),
+                    "attribute": "type",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "subject_type_id": {
+                    "openapi_types": ([UUID],),
+                    "attribute": "subject_type_id",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
+                "eligible_for_experiment_id": {
+                    "openapi_types": (UUID,),
+                    "attribute": "eligible_for_experiment_id",
+                    "location": "query",
+                },
+                "sort": {
+                    "openapi_types": (str,),
+                    "attribute": "sort",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_metric_collections_endpoint = _Endpoint(
             settings={
                 "response_type": (ExperimentsMetricCollectionV2DTOArray,),
@@ -1699,6 +2044,34 @@ class ExperimentsApi:
             api_client=api_client,
         )
 
+        self._refresh_holdout_results_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutResultsRefreshV2DTO,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}/results/refresh",
+                "operation_id": "refresh_holdout_results",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+                "full_refresh": {
+                    "openapi_types": (bool,),
+                    "attribute": "full_refresh",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._replace_experiment_protocol_endpoint = _Endpoint(
             settings={
                 "response_type": (ExperimentsPublicProtocolResponse,),
@@ -1899,6 +2272,32 @@ class ExperimentsApi:
             api_client=api_client,
         )
 
+        self._update_experiment_holdout_order_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsExperimentHoldoutV2DTOArray,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/{experiment_id}/holdouts",
+                "operation_id": "update_experiment_holdout_order",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "experiment_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "experiment_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ExperimentsUpdateExperimentHoldoutOrderV2Request,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_experiment_metric_group_endpoint = _Endpoint(
             settings={
                 "response_type": (ExperimentsExperimentMetricGroupMutationV2,),
@@ -1956,6 +2355,58 @@ class ExperimentsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (ExperimentsCreateExposureSQLModelV2Request,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_holdout_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutV2MutationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}",
+                "operation_id": "update_holdout",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ExperimentsUpdateHoldoutV2Request,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_holdout_analysis_plan_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsHoldoutAnalysisPlanV2MutationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan",
+                "operation_id": "update_holdout_analysis_plan",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "holdout_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "holdout_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ExperimentsHoldoutAnalysisPlanV2Request,),
                     "location": "body",
                 },
             },
@@ -2082,6 +2533,28 @@ class ExperimentsApi:
 
         return self._archive_exposure_sql_model_endpoint.call_with_http_info(**kwargs)
 
+    def attach_experiment_holdout(
+        self,
+        experiment_id: UUID,
+        body: ExperimentsAttachExperimentHoldoutV2Request,
+    ) -> None:
+        """Attach a holdout to an experiment.
+
+        Attach the eligible holdout identified by ``data.id`` to the experiment. Global coverage is computed, not explicitly attached.
+
+        :param experiment_id: The UUID of the experiment.
+        :type experiment_id: UUID
+        :param body: Holdout resource identifier to attach.
+        :type body: ExperimentsAttachExperimentHoldoutV2Request
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["experiment_id"] = experiment_id
+
+        kwargs["body"] = body
+
+        return self._attach_experiment_holdout_endpoint.call_with_http_info(**kwargs)
+
     def cancel_experiment(
         self,
         experiment_id: UUID,
@@ -2108,6 +2581,23 @@ class ExperimentsApi:
         kwargs["body"] = body
 
         return self._cancel_experiment_endpoint.call_with_http_info(**kwargs)
+
+    def cancel_holdout_run(
+        self,
+        holdout_id: UUID,
+    ) -> None:
+        """Cancel holdout run.
+
+        Cancel the latest analysis run for the holdout's current phase without changing traffic or membership. A temporary pipeline outage returns ``503``. Read the current state before retrying: a later request can target a different run.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        return self._cancel_holdout_run_endpoint.call_with_http_info(**kwargs)
 
     def conclude_experiment(
         self,
@@ -2236,6 +2726,38 @@ class ExperimentsApi:
         kwargs["body"] = body
 
         return self._create_exposure_sql_model_endpoint.call_with_http_info(**kwargs)
+
+    def create_holdout(
+        self,
+        body: ExperimentsCreateHoldoutV2Request,
+    ) -> ExperimentsHoldoutV2DTO:
+        """Create a holdout.
+
+        Create a holdout. ``uses_datadog_feature_flags`` defaults to ``true`` : Datadog serves the holdout through a
+        Datadog feature flag. Supply ``holdout_type`` ( ``GLOBAL`` or ``SELECTIVE`` ). The inclusion window cannot start in
+        the past. Set ``uses_datadog_feature_flags`` to ``false`` when your flagging system serves traffic and Datadog
+        only analyzes the exposures. Omit ``holdout_type`` ; supply ``key`` , ``exposure_sql_model_id`` , and
+        ``status_quo_weight`` (greater than 0 and less than 1). An external holdout can describe a historical window.
+        Warehouse-backed analysis requires external analysis to be enabled for the organization.
+
+        Supply ``name`` , ``subject_type_id`` , ``traffic_allocation`` , ``experiment_inclusion_start`` ,
+        ``experiment_inclusion_end`` , ``analysis_start`` , and ``analysis_end``. Inclusion must end at or before analysis
+        starts. Each window must have a positive duration. Use ``covered_experiment_ids`` to seed selective or
+        external holdouts. Global coverage is computed.
+
+        Use ``decision_metrics`` entries with ``metric_id`` and ``is_primary`` ; exactly one metric must be primary.
+        ``split_by_properties`` entries use ``column_name`` , optional ``name`` , and ``column_type`` when the column is unknown.
+        Omit split properties or supply an empty list for warehouse-backed holdouts.
+        Optional ``analysis_plan`` accepts the settings of the holdout analysis-plan resource. Creation is not idempotent.
+
+        :param body: Holdout creation payload.
+        :type body: ExperimentsCreateHoldoutV2Request
+        :rtype: ExperimentsHoldoutV2DTO
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_holdout_endpoint.call_with_http_info(**kwargs)
 
     def create_metric(
         self,
@@ -2381,6 +2903,23 @@ class ExperimentsApi:
 
         return self._delete_experiment_protocol_endpoint.call_with_http_info(**kwargs)
 
+    def delete_holdout(
+        self,
+        holdout_id: UUID,
+    ) -> None:
+        """Delete a holdout.
+
+        Delete the holdout and its analysis experiments, not the experiments it covered. Traffic and approval guards still apply.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        return self._delete_holdout_endpoint.call_with_http_info(**kwargs)
+
     def delete_metric(
         self,
         metric_id: UUID,
@@ -2431,6 +2970,28 @@ class ExperimentsApi:
         kwargs["subject_type_id"] = subject_type_id
 
         return self._delete_subject_type_endpoint.call_with_http_info(**kwargs)
+
+    def detach_experiment_holdout(
+        self,
+        experiment_id: UUID,
+        holdout_id: UUID,
+    ) -> None:
+        """Detach a holdout from an experiment.
+
+        Remove the named membership, including a draft global opt-out. Does not delete the holdout.
+
+        :param experiment_id: The UUID of the experiment.
+        :type experiment_id: UUID
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["experiment_id"] = experiment_id
+
+        kwargs["holdout_id"] = holdout_id
+
+        return self._detach_experiment_holdout_endpoint.call_with_http_info(**kwargs)
 
     def get_bandit(
         self,
@@ -2635,6 +3196,75 @@ class ExperimentsApi:
             kwargs["include"] = include
 
         return self._get_exposure_sql_model_endpoint.call_with_http_info(**kwargs)
+
+    def get_holdout(
+        self,
+        holdout_id: UUID,
+        *,
+        include: Union[ExperimentsHoldoutInclude, UnsetType] = unset,
+    ) -> ExperimentsHoldoutV2DTO:
+        """Get a holdout.
+
+        Read the holdout identity, whether Datadog feature flags serve it, coverage type, current state, and inclusion
+        and analysis windows.
+        To read or change analysis settings and results, use the holdout analysis plan and phase results endpoints.
+        With ``include=configuration`` , send ``data.attributes.configuration`` unchanged as PATCH ``data.attributes``.
+        It contains ``decision_metrics`` (omitted when none exist), ``additional_metric_groups`` , and ``split_by_properties``.
+        It does not contain the analysis plan. For an external holdout only, the include also returns the create-only
+        ``data.attributes.status_quo_weight`` outside ``configuration``. Without the include, both attributes are omitted.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :param include: Include writable configuration. Requires view access to the primary analysis and its configured metrics.
+        :type include: ExperimentsHoldoutInclude, optional
+        :rtype: ExperimentsHoldoutV2DTO
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._get_holdout_endpoint.call_with_http_info(**kwargs)
+
+    def get_holdout_analysis_plan(
+        self,
+        holdout_id: UUID,
+    ) -> ExperimentsHoldoutAnalysisPlanV2Response:
+        """Get holdout analysis plan.
+
+        Read effective analysis settings, including inherited defaults, from the primary phase. The ``analysis-plans`` resource ID is the holdout ID. Send its attributes to PATCH on this route, not to the holdout record. Writing inherited values back makes them explicit.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :rtype: ExperimentsHoldoutAnalysisPlanV2Response
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        return self._get_holdout_analysis_plan_endpoint.call_with_http_info(**kwargs)
+
+    def get_holdout_results(
+        self,
+        holdout_id: UUID,
+        phase: ExperimentsHoldoutResultsPhase,
+    ) -> ExperimentsHoldoutVariantResultsV2DTOArray:
+        """Get holdout results.
+
+        Return per-variant results from the latest successful run for the requested holdout phase, not necessarily the current phase. The metric result and freshness formats match experiments. Backing experiment IDs are omitted. The caller must be able to read the holdout, the selected phase, and the metrics in the results.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :param phase: Holdout analysis phase ( ``preliminary`` or ``primary`` ). Specify exactly one value; there is no default.
+        :type phase: ExperimentsHoldoutResultsPhase
+        :rtype: ExperimentsHoldoutVariantResultsV2DTOArray
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        kwargs["phase"] = phase
+
+        return self._get_holdout_results_endpoint.call_with_http_info(**kwargs)
 
     def get_metric(
         self,
@@ -3060,6 +3690,103 @@ class ExperimentsApi:
 
         return self._list_exposure_sql_models_endpoint.call_with_http_info(**kwargs)
 
+    def list_holdout_experiments(
+        self,
+        holdout_id: UUID,
+        *,
+        page_offset: Union[int, UnsetType] = unset,
+        page_limit: Union[int, UnsetType] = unset,
+    ) -> ExperimentsCoveredExperimentV2DTOArray:
+        """List holdout experiments.
+
+        List the IDs and names of visible covered experiments, without metric results. Access checks apply before pagination and totals. A known archived holdout or one with no visible coverage returns an empty page.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :param page_offset: Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+        :type page_offset: int, optional
+        :param page_limit: Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50.
+        :type page_limit: int, optional
+        :rtype: ExperimentsCoveredExperimentV2DTOArray
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        if page_offset is not unset:
+            kwargs["page_offset"] = page_offset
+
+        if page_limit is not unset:
+            kwargs["page_limit"] = page_limit
+
+        return self._list_holdout_experiments_endpoint.call_with_http_info(**kwargs)
+
+    def list_holdouts(
+        self,
+        *,
+        page_offset: Union[int, UnsetType] = unset,
+        page_limit: Union[int, UnsetType] = unset,
+        search: Union[str, UnsetType] = unset,
+        status: Union[List[ExperimentsHoldoutFilterStatus], UnsetType] = unset,
+        uses_datadog_feature_flags: Union[bool, UnsetType] = unset,
+        type: Union[List[ExperimentsHoldoutFilterType], UnsetType] = unset,
+        subject_type_id: Union[List[UUID], UnsetType] = unset,
+        eligible_for_experiment_id: Union[UUID, UnsetType] = unset,
+        sort: Union[str, UnsetType] = unset,
+    ) -> ExperimentsHoldoutV2DTOArray:
+        """List holdouts.
+
+        List non-archived holdouts that the caller can view. Access checks apply before pagination, so ``meta.page.total`` counts only visible matches. Pass filters as top-level query parameters, not as ``filter[...]`` parameters. Repeat a multi-value filter to match any of its values.
+
+        :param page_offset: Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+        :type page_offset: int, optional
+        :param page_limit: Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50. The response includes ``meta.page`` (with ``total`` ) and pagination links.
+        :type page_limit: int, optional
+        :param search: Match a substring of the holdout name, ignoring case.
+        :type search: str, optional
+        :param status: Filter by holdout lifecycle status. Repeat this parameter to match any supplied status.
+        :type status: [ExperimentsHoldoutFilterStatus], optional
+        :param uses_datadog_feature_flags: Filter by whether Datadog serves the holdout through its feature flags ( ``true`` for Datadog-served holdouts, ``false`` for holdouts served by your own flagging system).
+        :type uses_datadog_feature_flags: bool, optional
+        :param type: Filter managed holdouts by coverage type ( ``GLOBAL`` or ``SELECTIVE`` ). Repeat this parameter to match any supplied type.
+        :type type: [ExperimentsHoldoutFilterType], optional
+        :param subject_type_id: Filter by subject type UUID. Repeat this parameter to match any supplied subject type.
+        :type subject_type_id: [UUID], optional
+        :param eligible_for_experiment_id: Return holdouts eligible for this experiment UUID. Requires view access to the experiment.
+        :type eligible_for_experiment_id: UUID, optional
+        :param sort: Sort by one of ``name`` , ``state`` , ``subject_type`` , ``timeframe`` , ``type`` , or ``traffic_allocation``. Prefix the field with ``-`` for descending order.
+        :type sort: str, optional
+        :rtype: ExperimentsHoldoutV2DTOArray
+        """
+        kwargs: Dict[str, Any] = {}
+        if page_offset is not unset:
+            kwargs["page_offset"] = page_offset
+
+        if page_limit is not unset:
+            kwargs["page_limit"] = page_limit
+
+        if search is not unset:
+            kwargs["search"] = search
+
+        if status is not unset:
+            kwargs["status"] = status
+
+        if uses_datadog_feature_flags is not unset:
+            kwargs["uses_datadog_feature_flags"] = uses_datadog_feature_flags
+
+        if type is not unset:
+            kwargs["type"] = type
+
+        if subject_type_id is not unset:
+            kwargs["subject_type_id"] = subject_type_id
+
+        if eligible_for_experiment_id is not unset:
+            kwargs["eligible_for_experiment_id"] = eligible_for_experiment_id
+
+        if sort is not unset:
+            kwargs["sort"] = sort
+
+        return self._list_holdouts_endpoint.call_with_http_info(**kwargs)
+
     def list_metric_collections(
         self,
         *,
@@ -3478,6 +4205,30 @@ class ExperimentsApi:
 
         return self._refresh_experiment_results_for_org_endpoint.call_with_http_info(**kwargs)
 
+    def refresh_holdout_results(
+        self,
+        holdout_id: UUID,
+        *,
+        full_refresh: Union[bool, UnsetType] = unset,
+    ) -> ExperimentsHoldoutResultsRefreshV2DTO:
+        """Refresh holdout results.
+
+        Queue an analysis run for the holdout's current phase. Requires holdout edit access. Acceptance ( ``202`` ) does not mean results are ready. A duplicate run or state conflict returns ``409``. The organization concurrency limit returns ``429``. A temporary pipeline outage or workflow timeout returns ``503``. An unexpected failure returns ``500``.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :param full_refresh: Set to ``true`` to request a full rebuild. Otherwise request an incremental refresh.
+        :type full_refresh: bool, optional
+        :rtype: ExperimentsHoldoutResultsRefreshV2DTO
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        if full_refresh is not unset:
+            kwargs["full_refresh"] = full_refresh
+
+        return self._refresh_holdout_results_endpoint.call_with_http_info(**kwargs)
+
     def replace_experiment_protocol(
         self,
         protocol_id: UUID,
@@ -3643,6 +4394,28 @@ class ExperimentsApi:
 
         return self._update_experiment_analysis_plan_attributes_endpoint.call_with_http_info(**kwargs)
 
+    def update_experiment_holdout_order(
+        self,
+        experiment_id: UUID,
+        body: ExperimentsUpdateExperimentHoldoutOrderV2Request,
+    ) -> ExperimentsExperimentHoldoutV2DTOArray:
+        """Update experiment holdout evaluation order.
+
+        Set the holdout evaluation order on a draft experiment. Supply every active managed selective holdout once in ``data.attributes.holdout_ids`` on an ``experiment-holdout-orders`` resource without attaching or detaching holdouts. The caller needs view and edit access to the experiment and edit access to the affected holdouts. Returns visible memberships in their actual evaluation positions without renumbering after filtering.
+
+        :param experiment_id: The UUID of the experiment.
+        :type experiment_id: UUID
+        :param body: Ordered list of managed selective holdout UUIDs.
+        :type body: ExperimentsUpdateExperimentHoldoutOrderV2Request
+        :rtype: ExperimentsExperimentHoldoutV2DTOArray
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["experiment_id"] = experiment_id
+
+        kwargs["body"] = body
+
+        return self._update_experiment_holdout_order_endpoint.call_with_http_info(**kwargs)
+
     def update_experiment_metric_group(
         self,
         experiment_id: UUID,
@@ -3697,6 +4470,70 @@ class ExperimentsApi:
         kwargs["body"] = body
 
         return self._update_exposure_sql_model_endpoint.call_with_http_info(**kwargs)
+
+    def update_holdout(
+        self,
+        holdout_id: UUID,
+        body: ExperimentsUpdateHoldoutV2Request,
+    ) -> ExperimentsHoldoutV2MutationResponse:
+        """Update a holdout.
+
+        Change ``name`` , ``decision_metrics`` , ``additional_metric_groups`` , or ``split_by_properties`` atomically.
+        Omitted values do not change. A supplied list replaces its contents. Metrics and split properties use the
+        same entries as create. ``data.id`` must match ``holdout_id``. Use the analysis-plan resource
+        to change statistical settings.
+
+        A successful ``200`` includes ``meta.needs_pipeline_refresh``. If true, POST to ``meta.refresh_endpoint``
+        after the edits. PATCH does not start a run. A name-only change neither requests a run nor clears a refresh
+        needed by an earlier edit. A server error can mean the change was saved. Use GET before you retry the write.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :param body: Holdout update payload.
+        :type body: ExperimentsUpdateHoldoutV2Request
+        :rtype: ExperimentsHoldoutV2MutationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        kwargs["body"] = body
+
+        return self._update_holdout_endpoint.call_with_http_info(**kwargs)
+
+    def update_holdout_analysis_plan(
+        self,
+        holdout_id: UUID,
+        body: ExperimentsHoldoutAnalysisPlanV2Request,
+    ) -> ExperimentsHoldoutAnalysisPlanV2MutationResponse:
+        """Update holdout analysis plan.
+
+        Update both phases in one transaction. Send at least one setting as ``data.attributes`` of an ``analysis-plans``
+        resource. Omitted settings do not change. The same settings are accepted in ``analysis_plan`` on holdout creation:
+
+        * ``confidence_interval_method`` : ``Sequential`` , ``FixedSample`` , ``Bayesian`` , or ``SequentialFixedHybrid``.
+        * ``confidence_level`` : greater than 0.5 and less than 1.
+        * ``is_cuped_enabled`` and ``is_multiple_testing_correction_enabled`` : set to ``true`` or ``false``.
+        * ``preferential_bonferroni_primary_metric_weight`` : greater than 0 and less than 1.
+        * ``bayesian_prior`` : an object with positive ``standard_deviation``. Omit ``degrees_of_freedom`` or set it to null
+          for a normal prior; supply a value from 3 through 50 for a Student's t prior.
+
+        Neither ``futility_config`` nor ``count_distinct_strategy`` is exposed by the holdout plan.
+        On ``200`` , ``meta.needs_pipeline_refresh`` indicates whether this edit needs a pipeline run.
+        If true, POST to ``meta.refresh_endpoint`` after the edits. The operation does not start the run.
+        A server error can mean the change was saved. Use GET before you retry the write.
+
+        :param holdout_id: The UUID of the holdout.
+        :type holdout_id: UUID
+        :param body: Holdout analysis plan update payload.
+        :type body: ExperimentsHoldoutAnalysisPlanV2Request
+        :rtype: ExperimentsHoldoutAnalysisPlanV2MutationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["holdout_id"] = holdout_id
+
+        kwargs["body"] = body
+
+        return self._update_holdout_analysis_plan_endpoint.call_with_http_info(**kwargs)
 
     def update_metric(
         self,

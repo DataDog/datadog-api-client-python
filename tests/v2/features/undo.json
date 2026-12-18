@@ -290,6 +290,12 @@
       "type": "idempotent"
     }
   },
+  "AttachExperimentHoldout": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "AttachJiraIssue": {
     "tag": "Security Monitoring",
     "undo": {
@@ -480,6 +486,12 @@
   },
   "CancelHistoricalJob": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "CancelHoldoutRun": {
+    "tag": "Experiments",
     "undo": {
       "type": "idempotent"
     }
@@ -1896,6 +1908,19 @@
       "parameters": [
         {
           "name": "metric_name",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateHoldout": {
+    "tag": "Experiments",
+    "undo": {
+      "operationId": "DeleteHoldout",
+      "parameters": [
+        {
+          "name": "holdout_id",
           "source": "data.id"
         }
       ],
@@ -4605,6 +4630,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteHoldout": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteIgnoredInferredJourney": {
     "tag": "DEM",
     "undo": {
@@ -5556,6 +5587,12 @@
   },
   "DetachCase": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DetachExperimentHoldout": {
+    "tag": "Experiments",
     "undo": {
       "type": "idempotent"
     }
@@ -6866,6 +6903,24 @@
   },
   "GetHistoricalMetricsConfiguration": {
     "tag": "Metrics",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetHoldout": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetHoldoutAnalysisPlan": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetHoldoutResults": {
+    "tag": "Experiments",
     "undo": {
       "type": "safe"
     }
@@ -9333,6 +9388,18 @@
       "type": "safe"
     }
   },
+  "ListHoldoutExperiments": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListHoldouts": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListIdentityProviderUsers": {
     "tag": "Identity Providers",
     "undo": {
@@ -11071,6 +11138,12 @@
       "type": "unsafe"
     }
   },
+  "RefreshHoldoutResults": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "RegisterAppKey": {
     "tag": "Action Connection",
     "undo": {
@@ -12271,6 +12344,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateExperimentHoldoutOrder": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateExperimentMetricGroup": {
     "tag": "Experiments",
     "undo": {
@@ -12417,6 +12496,18 @@
   },
   "UpdateGovernanceNotificationSettings": {
     "tag": "Governance Console",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateHoldout": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateHoldoutAnalysisPlan": {
+    "tag": "Experiments",
     "undo": {
       "type": "idempotent"
     }
