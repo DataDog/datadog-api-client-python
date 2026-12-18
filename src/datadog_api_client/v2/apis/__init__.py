@@ -93,6 +93,7 @@ from datadog_api_client.v2.api.logs_custom_destinations_api import LogsCustomDes
 from datadog_api_client.v2.api.logs_metrics_api import LogsMetricsApi
 from datadog_api_client.v2.api.logs_restriction_queries_api import LogsRestrictionQueriesApi
 from datadog_api_client.v2.api.metrics_api import MetricsApi
+from datadog_api_client.v2.api.metrics_filtering_api import MetricsFilteringApi
 from datadog_api_client.v2.api.microsoft_teams_integration_api import MicrosoftTeamsIntegrationApi
 from datadog_api_client.v2.api.model_lab_api_api import ModelLabAPIApi
 from datadog_api_client.v2.api.monitors_api import MonitorsApi
@@ -270,6 +271,7 @@ __all__ = [
     "LogsMetricsApi",
     "LogsRestrictionQueriesApi",
     "MetricsApi",
+    "MetricsFilteringApi",
     "MicrosoftTeamsIntegrationApi",
     "ModelLabAPIApi",
     "MonitorsApi",
