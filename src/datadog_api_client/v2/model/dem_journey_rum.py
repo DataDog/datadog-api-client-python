@@ -44,9 +44,9 @@ class DemJourneyRum(ModelNormal):
         **kwargs,
     ):
         """
-        The RUM definition for a DEM journey.
+        The saved RUM definition for a journey. ``rum_steps`` contains the ordered start and stop boundaries of the parent journey. ``variants`` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
 
-        :param filter: An optional RUM query filter applied to the entire journey.
+        :param filter: An optional RUM query filter applied to the parent journey and all of its variants.
         :type filter: str, optional
 
         :param rum_steps: List of RUM journey steps.

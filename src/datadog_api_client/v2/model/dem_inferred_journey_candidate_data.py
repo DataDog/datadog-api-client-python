@@ -42,7 +42,7 @@ class DemInferredJourneyCandidateData(ModelNormal):
         """
         Data object for an inferred journey candidate.
 
-        :param attributes: Attributes of an inferred journey candidate.
+        :param attributes: Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
         :type attributes: DemInferredJourneyCandidateAttributes
 
         :param id: The unique identifier of the inferred journey.

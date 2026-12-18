@@ -40,7 +40,7 @@ class DemInferredJourneyIgnoredData(ModelNormal):
         """
         Data object for an ignored inferred journey.
 
-        :param attributes: Attributes of an ignored inferred journey.
+        :param attributes: Attributes of an inferred journey that the current user dismissed. A dismissal applies only to the current user, not to the whole team.
         :type attributes: DemInferredJourneyIgnoredAttributes
 
         :param id: The unique identifier of the ignored inferred journey.

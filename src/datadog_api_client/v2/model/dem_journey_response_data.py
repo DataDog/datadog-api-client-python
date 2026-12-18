@@ -38,7 +38,7 @@ class DemJourneyResponseData(ModelNormal):
         """
         Data object in a DEM journey response.
 
-        :param attributes: Attributes returned in a DEM journey response.
+        :param attributes: Attributes returned in a DEM journey response. The saved RUM boundaries, global filter, and nested variants are in ``journey_rum``. ``test_suite`` contains the active Synthetic test suite associated with the journey. This field is omitted when no active suite is found or when the association can't be retrieved, so its absence doesn't confirm that the journey has no associated test suite.
         :type attributes: DemJourneyResponseAttributes
 
         :param id: The unique identifier of the DEM journey.
