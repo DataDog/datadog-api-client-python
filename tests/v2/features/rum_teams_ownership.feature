@@ -29,6 +29,7 @@ Feature: RUM Teams Ownership
     And body with value {"atomic:operations": [{"op": "add", "data": {"type": "teams_ownership_mappings", "attributes": {"team_handle": "team-rum", "view_name": "/checkout-{{ unique_lower_alnum }}", "service": "web-checkout-{{ unique_lower_alnum }}", "match_type": "exact"}}}]}
     When the request is sent
     Then the response status is 200 OK
+    And the response "atomic:results" has length 1
     And the response "atomic:results[0].data.type" is equal to "teams_ownership_mappings"
     And the response "atomic:results[0].data.attributes.team_handle" is equal to "team-rum"
     And the response "atomic:results[0].data.attributes.match_type" is equal to "exact"
