@@ -5555,6 +5555,20 @@ from datadog_api_client.v2.model.flaky_tests_search_request_data_type import Fla
 from datadog_api_client.v2.model.flaky_tests_search_response import FlakyTestsSearchResponse
 from datadog_api_client.v2.model.flaky_tests_search_response_meta import FlakyTestsSearchResponseMeta
 from datadog_api_client.v2.model.flaky_tests_search_sort import FlakyTestsSearchSort
+from datadog_api_client.v2.model.fleet_access_scope import FleetAccessScope
+from datadog_api_client.v2.model.fleet_access_scope_attributes import FleetAccessScopeAttributes
+from datadog_api_client.v2.model.fleet_access_scope_create_attributes import FleetAccessScopeCreateAttributes
+from datadog_api_client.v2.model.fleet_access_scope_create_data import FleetAccessScopeCreateData
+from datadog_api_client.v2.model.fleet_access_scope_create_request import FleetAccessScopeCreateRequest
+from datadog_api_client.v2.model.fleet_access_scope_features import FleetAccessScopeFeatures
+from datadog_api_client.v2.model.fleet_access_scope_response import FleetAccessScopeResponse
+from datadog_api_client.v2.model.fleet_access_scope_type import FleetAccessScopeType
+from datadog_api_client.v2.model.fleet_access_scope_update_attributes import FleetAccessScopeUpdateAttributes
+from datadog_api_client.v2.model.fleet_access_scope_update_data import FleetAccessScopeUpdateData
+from datadog_api_client.v2.model.fleet_access_scope_update_request import FleetAccessScopeUpdateRequest
+from datadog_api_client.v2.model.fleet_access_scopes_response import FleetAccessScopesResponse
+from datadog_api_client.v2.model.fleet_access_scopes_response_meta import FleetAccessScopesResponseMeta
+from datadog_api_client.v2.model.fleet_access_scopes_response_meta_page import FleetAccessScopesResponseMetaPage
 from datadog_api_client.v2.model.fleet_agent_attributes_tags_items import FleetAgentAttributesTagsItems
 from datadog_api_client.v2.model.fleet_agent_configuration_files_v2 import FleetAgentConfigurationFilesV2
 from datadog_api_client.v2.model.fleet_agent_detail_v2 import FleetAgentDetailV2
@@ -19965,6 +19979,20 @@ __all__ = [
     "FlakyTestsSearchResponse",
     "FlakyTestsSearchResponseMeta",
     "FlakyTestsSearchSort",
+    "FleetAccessScope",
+    "FleetAccessScopeAttributes",
+    "FleetAccessScopeCreateAttributes",
+    "FleetAccessScopeCreateData",
+    "FleetAccessScopeCreateRequest",
+    "FleetAccessScopeFeatures",
+    "FleetAccessScopeResponse",
+    "FleetAccessScopeType",
+    "FleetAccessScopeUpdateAttributes",
+    "FleetAccessScopeUpdateData",
+    "FleetAccessScopeUpdateRequest",
+    "FleetAccessScopesResponse",
+    "FleetAccessScopesResponseMeta",
+    "FleetAccessScopesResponseMetaPage",
     "FleetAgentAttributesTagsItems",
     "FleetAgentConfigurationFilesV2",
     "FleetAgentDetailV2",

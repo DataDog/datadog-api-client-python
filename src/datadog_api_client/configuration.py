@@ -256,15 +256,20 @@ class Configuration:
         # Keep track of unstable operations
         self.unstable_operations = _UnstableOperations(
             {
+                "v2.create_fleet_access_scope_v2": False,
                 "v2.create_fleet_config_policy_v2": False,
                 "v2.create_fleet_schedule": False,
+                "v2.delete_fleet_access_scope_v2": False,
                 "v2.delete_fleet_config_policy_v2": False,
                 "v2.delete_fleet_schedule": False,
+                "v2.get_fleet_access_scope_v2": False,
                 "v2.get_fleet_config_policy_v2": False,
+                "v2.list_fleet_access_scopes_v2": False,
                 "v2.list_fleet_agent_tracers": False,
                 "v2.list_fleet_config_policies_v2": False,
                 "v2.list_fleet_tracers": False,
                 "v2.trigger_fleet_schedule": False,
+                "v2.update_fleet_access_scope_v2": False,
                 "v2.update_fleet_config_policy_v2": False,
                 "v2.update_fleet_schedule": False,
                 "v2.evaluate_ai_guard_request": False,
