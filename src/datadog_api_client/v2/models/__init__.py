@@ -2151,6 +2151,12 @@ from datadog_api_client.v2.model.cloud_workload_security_agent_policy_data impor
 from datadog_api_client.v2.model.cloud_workload_security_agent_policy_response import (
     CloudWorkloadSecurityAgentPolicyResponse,
 )
+from datadog_api_client.v2.model.cloud_workload_security_agent_policy_rule_status import (
+    CloudWorkloadSecurityAgentPolicyRuleStatus,
+)
+from datadog_api_client.v2.model.cloud_workload_security_agent_policy_rule_status_update import (
+    CloudWorkloadSecurityAgentPolicyRuleStatusUpdate,
+)
 from datadog_api_client.v2.model.cloud_workload_security_agent_policy_type import CloudWorkloadSecurityAgentPolicyType
 from datadog_api_client.v2.model.cloud_workload_security_agent_policy_update_attributes import (
     CloudWorkloadSecurityAgentPolicyUpdateAttributes,
@@ -17851,6 +17857,8 @@ __all__ = [
     "CloudWorkloadSecurityAgentPolicyCreateRequest",
     "CloudWorkloadSecurityAgentPolicyData",
     "CloudWorkloadSecurityAgentPolicyResponse",
+    "CloudWorkloadSecurityAgentPolicyRuleStatus",
+    "CloudWorkloadSecurityAgentPolicyRuleStatusUpdate",
     "CloudWorkloadSecurityAgentPolicyType",
     "CloudWorkloadSecurityAgentPolicyUpdateAttributes",
     "CloudWorkloadSecurityAgentPolicyUpdateData",

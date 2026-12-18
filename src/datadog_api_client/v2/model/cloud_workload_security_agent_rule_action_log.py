@@ -29,6 +29,8 @@ class CloudWorkloadSecurityAgentRuleActionLog(ModelNormal):
     def __init__(self_, level: Union[str, UnsetType] = unset, message: Union[str, UnsetType] = unset, **kwargs):
         """
         The log action applied when the rule is triggered.
+        It is not a valid action on its own: the action must also set ``kill`` , ``set`` , ``hash`` , ``coredump`` , or
+        ``network_filter``.
 
         :param level: The level of the log action.
         :type level: str, optional

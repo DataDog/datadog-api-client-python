@@ -41,10 +41,10 @@ class CloudWorkloadSecurityAgentRuleActionNetworkFilter(ModelNormal):
         :param filter: The filter expression of the network filter action.
         :type filter: str, optional
 
-        :param policy: The policy of the network filter action.
+        :param policy: The policy of the network filter action: ``drop`` or ``allow``.
         :type policy: str, optional
 
-        :param scope: The scope of the network filter action.
+        :param scope: The scope of the network filter action: ``process`` or ``cgroup``.
         :type scope: str, optional
         """
         if filter is not unset:

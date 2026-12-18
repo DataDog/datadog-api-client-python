@@ -21,6 +21,18 @@ if TYPE_CHECKING:
 
 
 class CloudWorkloadSecurityAgentRuleUpdateAttributes(ModelNormal):
+    validations = {
+        "description": {
+            "max_length": 1000,
+        },
+        "expression": {
+            "max_length": 4096,
+        },
+        "group_id": {
+            "max_length": 255,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.cloud_workload_security_agent_rule_action import (
@@ -33,7 +45,9 @@ class CloudWorkloadSecurityAgentRuleUpdateAttributes(ModelNormal):
             "description": (str,),
             "disabled": ([str],),
             "enabled": (bool,),
+            "every": (int,),
             "expression": (str,),
+            "group_id": (str,),
             "monitoring": ([str],),
             "policy_id": (str,),
             "product_tags": ([str],),
@@ -46,7 +60,9 @@ class CloudWorkloadSecurityAgentRuleUpdateAttributes(ModelNormal):
         "description": "description",
         "disabled": "disabled",
         "enabled": "enabled",
+        "every": "every",
         "expression": "expression",
+        "group_id": "group_id",
         "monitoring": "monitoring",
         "policy_id": "policy_id",
         "product_tags": "product_tags",
@@ -60,7 +76,9 @@ class CloudWorkloadSecurityAgentRuleUpdateAttributes(ModelNormal):
         description: Union[str, UnsetType] = unset,
         disabled: Union[List[str], UnsetType] = unset,
         enabled: Union[bool, UnsetType] = unset,
+        every: Union[int, UnsetType] = unset,
         expression: Union[str, UnsetType] = unset,
+        group_id: Union[str, UnsetType] = unset,
         monitoring: Union[List[str], UnsetType] = unset,
         policy_id: Union[str, UnsetType] = unset,
         product_tags: Union[List[str], UnsetType] = unset,
@@ -76,22 +94,28 @@ class CloudWorkloadSecurityAgentRuleUpdateAttributes(ModelNormal):
         :param agent_version: Constrain the rule to specific versions of the Datadog Agent
         :type agent_version: str, optional
 
-        :param description: The description of the Agent rule
+        :param description: The description of the Agent rule, at most 1000 characters long
         :type description: str, optional
 
-        :param disabled: The disabled policies that the rule belongs to
+        :param disabled: The disabled policies that the rule belongs to. Cannot be combined with ``policy_id``.
         :type disabled: [str], optional
 
         :param enabled: Whether the Agent rule is enabled
         :type enabled: bool, optional
 
-        :param expression: The SECL expression of the Agent rule
+        :param every: The rate limiting duration of the Agent rule, in nanoseconds.
+        :type every: int, optional
+
+        :param expression: The SECL expression of the Agent rule, at most 4096 characters long
         :type expression: str, optional
 
-        :param monitoring: The monitoring policies that the rule belongs to
+        :param group_id: The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+        :type group_id: str, optional
+
+        :param monitoring: The monitoring policies that the rule belongs to. Cannot be combined with ``policy_id``.
         :type monitoring: [str], optional
 
-        :param policy_id: The ID of the policy where the Agent rule is saved
+        :param policy_id: The ID of the policy where the Agent rule is saved. Cannot be combined with ``monitoring`` or ``disabled``.
         :type policy_id: str, optional
 
         :param product_tags: The list of product tags associated with the rule
@@ -110,8 +134,12 @@ class CloudWorkloadSecurityAgentRuleUpdateAttributes(ModelNormal):
             kwargs["disabled"] = disabled
         if enabled is not unset:
             kwargs["enabled"] = enabled
+        if every is not unset:
+            kwargs["every"] = every
         if expression is not unset:
             kwargs["expression"] = expression
+        if group_id is not unset:
+            kwargs["group_id"] = group_id
         if monitoring is not unset:
             kwargs["monitoring"] = monitoring
         if policy_id is not unset:

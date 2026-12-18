@@ -61,7 +61,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
             "silent": (bool,),
             "update_author_uu_id": (str,),
             "update_date": (int,),
-            "updated_at": (int,),
             "updater": (CloudWorkloadSecurityAgentRuleUpdaterAttributes,),
             "version": (int,),
         }
@@ -88,7 +87,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         "silent": "silent",
         "update_author_uu_id": "updateAuthorUuId",
         "update_date": "updateDate",
-        "updated_at": "updatedAt",
         "updater": "updater",
         "version": "version",
     }
@@ -116,7 +114,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         silent: Union[bool, UnsetType] = unset,
         update_author_uu_id: Union[str, UnsetType] = unset,
         update_date: Union[int, UnsetType] = unset,
-        updated_at: Union[int, UnsetType] = unset,
         updater: Union[CloudWorkloadSecurityAgentRuleUpdaterAttributes, UnsetType] = unset,
         version: Union[int, UnsetType] = unset,
         **kwargs,
@@ -127,7 +124,7 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         :param actions: The array of actions the rule can perform if triggered
         :type actions: [CloudWorkloadSecurityAgentRuleAction], none_type, optional
 
-        :param agent_constraint: The version of the Agent
+        :param agent_constraint: The version of the Agent. Only returned by the deprecated ``/api/v2/security_monitoring/cloud_workload_security/agent_rules`` endpoints.
         :type agent_constraint: str, optional
 
         :param agent_version: The version constraint of the Datadog Agent the rule applies to
@@ -136,7 +133,7 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         :param category: The category of the Agent rule
         :type category: str, optional
 
-        :param creation_author_uu_id: The ID of the user who created the rule
+        :param creation_author_uu_id: The ID of the user who created the rule. Only returned by the deprecated ``/api/v2/security_monitoring/cloud_workload_security/agent_rules`` endpoints.
         :type creation_author_uu_id: str, optional
 
         :param creation_date: When the Agent rule was created, timestamp in milliseconds
@@ -181,19 +178,16 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
         :param silent: Whether the rule is silent.
         :type silent: bool, optional
 
-        :param update_author_uu_id: The ID of the user who updated the rule
+        :param update_author_uu_id: The ID of the user who updated the rule. Only returned by the deprecated ``/api/v2/security_monitoring/cloud_workload_security/agent_rules`` endpoints.
         :type update_author_uu_id: str, optional
 
         :param update_date: Timestamp in milliseconds when the Agent rule was last updated
         :type update_date: int, optional
 
-        :param updated_at: When the Agent rule was last updated, timestamp in milliseconds
-        :type updated_at: int, optional
-
         :param updater: The attributes of the user who last updated the Agent rule
         :type updater: CloudWorkloadSecurityAgentRuleUpdaterAttributes, optional
 
-        :param version: The version of the Agent rule
+        :param version: The version of the Agent rule. Only returned by the deprecated ``/api/v2/security_monitoring/cloud_workload_security/agent_rules`` endpoints.
         :type version: int, optional
         """
         if actions is not unset:
@@ -238,8 +232,6 @@ class CloudWorkloadSecurityAgentRuleAttributes(ModelNormal):
             kwargs["update_author_uu_id"] = update_author_uu_id
         if update_date is not unset:
             kwargs["update_date"] = update_date
-        if updated_at is not unset:
-            kwargs["updated_at"] = updated_at
         if updater is not unset:
             kwargs["updater"] = updater
         if version is not unset:

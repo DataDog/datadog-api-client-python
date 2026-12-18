@@ -47,7 +47,7 @@ class CloudWorkloadSecurityAgentRuleKill(ModelNormal):
         :param disable_executable_disarmer: Whether the automatic executable safeguard of the kill action is disabled.
         :type disable_executable_disarmer: bool, optional
 
-        :param scope: The scope of the kill action.
+        :param scope: The scope of the kill action: ``process`` , ``container`` , or ``cgroup``.
         :type scope: str, optional
 
         :param signal: Supported signals for the kill system call

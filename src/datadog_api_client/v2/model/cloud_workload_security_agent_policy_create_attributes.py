@@ -17,6 +17,7 @@ class CloudWorkloadSecurityAgentPolicyCreateAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
+            "clones": (str,),
             "description": (str,),
             "enabled": (bool,),
             "host_tags": ([str],),
@@ -25,6 +26,7 @@ class CloudWorkloadSecurityAgentPolicyCreateAttributes(ModelNormal):
         }
 
     attribute_map = {
+        "clones": "clones",
         "description": "description",
         "enabled": "enabled",
         "host_tags": "hostTags",
@@ -35,6 +37,7 @@ class CloudWorkloadSecurityAgentPolicyCreateAttributes(ModelNormal):
     def __init__(
         self_,
         name: str,
+        clones: Union[str, UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
         enabled: Union[bool, UnsetType] = unset,
         host_tags: Union[List[str], UnsetType] = unset,
@@ -44,21 +47,31 @@ class CloudWorkloadSecurityAgentPolicyCreateAttributes(ModelNormal):
         """
         Create a new Cloud Workload Security Agent policy
 
+        :param clones: The ID of a custom policy to copy. The new policy starts with the rules of that policy and, unless
+            ``hostTags`` or ``hostTagsLists`` is set, its host tags.
+            Datadog-managed policies cannot be cloned.
+        :type clones: str, optional
+
         :param description: The description of the policy
         :type description: str, optional
 
-        :param enabled: Whether the policy is enabled
+        :param enabled: Whether the policy is enabled. Defaults to ``true``. A policy created with ``clones`` is always created disabled.
         :type enabled: bool, optional
 
-        :param host_tags: The host tags defining where this policy is deployed
+        :param host_tags: The host tags defining where this policy is deployed.
+            Deprecated: use ``hostTagsLists`` instead. ``hostTags`` and ``hostTagsLists`` cannot both be set. **Deprecated**.
         :type host_tags: [str], optional
 
-        :param host_tags_lists: The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+        :param host_tags_lists: The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+            are linked with OR.
+            ``hostTags`` and ``hostTagsLists`` cannot both be set.
         :type host_tags_lists: [[str]], optional
 
-        :param name: The name of the policy
+        :param name: The name of the policy. It must be unique: a name already used by another policy returns a ``400`` error.
         :type name: str
         """
+        if clones is not unset:
+            kwargs["clones"] = clones
         if description is not unset:
             kwargs["description"] = description
         if enabled is not unset:
