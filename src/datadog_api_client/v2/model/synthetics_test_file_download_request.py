@@ -29,9 +29,11 @@ class SyntheticsTestFileDownloadRequest(ModelNormal):
 
     def __init__(self_, bucket_key: str, **kwargs):
         """
-        Request body for getting a presigned download URL for a test file.
+        Request body for getting a presigned download URL for a file uploaded to a Synthetic test.
 
-        :param bucket_key: The bucket key referencing the file to download.
+        :param bucket_key: The existing bucket key of a file uploaded to a Synthetic test. Copy it unchanged from the test configuration.
+            The key must belong to the test identified by ``public_id``. Filenames and browser-run screenshot keys
+            are not valid.
         :type bucket_key: str
         """
         super().__init__(kwargs)

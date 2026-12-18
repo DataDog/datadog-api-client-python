@@ -26,7 +26,7 @@ class SyntheticsTestFileDownloadResponse(ModelNormal):
 
     def __init__(self_, url: Union[str, UnsetType] = unset, **kwargs):
         """
-        Response containing a presigned URL for downloading a test file.
+        Response containing a presigned URL for downloading a file uploaded to a Synthetic test.
 
         :param url: A presigned URL to download the file. The URL expires after a short period.
         :type url: str, optional
