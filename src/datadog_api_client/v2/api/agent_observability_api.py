@@ -15,6 +15,7 @@ from datadog_api_client.model_utils import (
     file_type,
     UnsetType,
     unset,
+    UUID,
 )
 from datadog_api_client.v2.model.llm_obs_annotated_interactions_by_trace_response import (
     LLMObsAnnotatedInteractionsByTraceResponse,
@@ -45,6 +46,11 @@ from datadog_api_client.v2.model.llm_obs_annotation_queue_label_schema_response 
 from datadog_api_client.v2.model.llm_obs_annotation_queue_label_schema_update_request import (
     LLMObsAnnotationQueueLabelSchemaUpdateRequest,
 )
+from datadog_api_client.v2.model.llm_obs_custom_pricing_catalog_response import LLMObsCustomPricingCatalogResponse
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rules_response import LLMObsCustomPricingRulesResponse
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_response import LLMObsCustomPricingRuleResponse
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_create_request import LLMObsCustomPricingRuleCreateRequest
+from datadog_api_client.v2.model.llm_obs_custom_pricing_rule_update_request import LLMObsCustomPricingRuleUpdateRequest
 from datadog_api_client.v2.model.llm_obs_custom_eval_config_list_response import LLMObsCustomEvalConfigListResponse
 from datadog_api_client.v2.model.llm_obs_custom_eval_config_response import LLMObsCustomEvalConfigResponse
 from datadog_api_client.v2.model.llm_obs_custom_eval_config_update_request import LLMObsCustomEvalConfigUpdateRequest
@@ -255,6 +261,26 @@ class AgentObservabilityApi:
                 "body": {
                     "required": True,
                     "openapi_types": (LLMObsAnnotationQueueInteractionsRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_llm_obs_custom_pricing_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (LLMObsCustomPricingRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/llm-obs/v1/custom-pricing/rules",
+                "operation_id": "create_llm_obs_custom_pricing_rule",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (LLMObsCustomPricingRuleCreateRequest,),
                     "location": "body",
                 },
             },
@@ -553,6 +579,29 @@ class AgentObservabilityApi:
                     "required": True,
                     "openapi_types": (str,),
                     "attribute": "eval_name",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_llm_obs_custom_pricing_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}",
+                "operation_id": "delete_llm_obs_custom_pricing_rule",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "rule_id",
                     "location": "path",
                 },
             },
@@ -1064,6 +1113,62 @@ class AgentObservabilityApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/llm-obs/v1/evaluators/custom",
                 "operation_id": "list_llm_obs_custom_eval_configs",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_llm_obs_custom_pricing_catalog_endpoint = _Endpoint(
+            settings={
+                "response_type": (LLMObsCustomPricingCatalogResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/llm-obs/v1/custom-pricing/catalog",
+                "operation_id": "list_llm_obs_custom_pricing_catalog",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "provider_id": {
+                    "openapi_types": (str,),
+                    "attribute": "provider_id",
+                    "location": "query",
+                },
+                "model_id": {
+                    "openapi_types": (str,),
+                    "attribute": "model_id",
+                    "location": "query",
+                },
+                "page_cursor": {
+                    "openapi_types": (str,),
+                    "attribute": "page[cursor]",
+                    "location": "query",
+                },
+                "page_limit": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[limit]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_llm_obs_custom_pricing_rules_endpoint = _Endpoint(
+            settings={
+                "response_type": (LLMObsCustomPricingRulesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/llm-obs/v1/custom-pricing/rules",
+                "operation_id": "list_llm_obs_custom_pricing_rules",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -1957,6 +2062,32 @@ class AgentObservabilityApi:
             api_client=api_client,
         )
 
+        self._update_llm_obs_custom_pricing_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (LLMObsCustomPricingRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}",
+                "operation_id": "update_llm_obs_custom_pricing_rule",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (LLMObsCustomPricingRuleUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_llm_obs_dataset_endpoint = _Endpoint(
             settings={
                 "response_type": (LLMObsDatasetResponse,),
@@ -2359,6 +2490,38 @@ class AgentObservabilityApi:
 
         return self._create_llm_obs_annotation_queue_interactions_endpoint.call_with_http_info(**kwargs)
 
+    def create_llm_obs_custom_pricing_rule(
+        self,
+        body: LLMObsCustomPricingRuleCreateRequest,
+    ) -> LLMObsCustomPricingRuleResponse:
+        """Create a custom pricing rule.
+
+        Create a custom pricing rule. The required fields depend on ``rule_type`` :
+
+        * ``multiplier_for_model`` : ``provider_id`` , ``model_id`` , and ``multiplier``.
+        * ``multiplier_for_provider`` : ``provider_id`` and ``multiplier``. ``model_id`` must not be set.
+        * ``custom_catalog_rates`` : ``provider_id`` , ``model_id`` , and at least one rate or tier.
+        * ``custom_model`` : ``provider_id`` , ``model_id`` , ``non_cached_input_mtok`` , and ``output_mtok``.
+
+        Provider and model IDs are stored lowercase and match catalog IDs regardless of case.
+        Catalog rules must name a provider or model in the public pricing catalog. An organization
+        can have one rule per provider, model, and service tier, one ``multiplier_for_provider`` rule
+        per provider, and at most 500 rules. Request bodies are limited to 64 KiB.
+
+        The response can include ``warnings``. For example, a ``custom_model`` rule whose model the
+        catalog already prices under another ID replaces that price, and a ``custom_catalog_rates``
+        rule that sets base input or output rates without ``extra_tiers`` on a model with public
+        long-context tiers also applies those rates to long-context spans.
+
+        :param body: Custom pricing rule to create.
+        :type body: LLMObsCustomPricingRuleCreateRequest
+        :rtype: LLMObsCustomPricingRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_llm_obs_custom_pricing_rule_endpoint.call_with_http_info(**kwargs)
+
     def create_llm_obs_dataset(
         self,
         project_id: str,
@@ -2617,6 +2780,25 @@ class AgentObservabilityApi:
         kwargs["eval_name"] = eval_name
 
         return self._delete_llm_obs_custom_eval_config_endpoint.call_with_http_info(**kwargs)
+
+    def delete_llm_obs_custom_pricing_rule(
+        self,
+        rule_id: UUID,
+    ) -> None:
+        """Delete a custom pricing rule.
+
+        Delete a custom pricing rule. After the rule is deleted, spans are priced at the next matching rule or
+        the public rate.
+
+        :param rule_id: The ID of the custom pricing rule. An ID that is not a UUID returns ``404`` ,
+            the same as a rule that does not exist.
+        :type rule_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        return self._delete_llm_obs_custom_pricing_rule_endpoint.call_with_http_info(**kwargs)
 
     def delete_llm_obs_dataset_records(
         self,
@@ -3070,6 +3252,67 @@ class AgentObservabilityApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._list_llm_obs_custom_eval_configs_endpoint.call_with_http_info(**kwargs)
+
+    def list_llm_obs_custom_pricing_catalog(
+        self,
+        *,
+        provider_id: Union[str, UnsetType] = unset,
+        model_id: Union[str, UnsetType] = unset,
+        page_cursor: Union[str, UnsetType] = unset,
+        page_limit: Union[int, UnsetType] = unset,
+    ) -> LLMObsCustomPricingCatalogResponse:
+        """Search the custom pricing catalog.
+
+        Search the public pricing catalog for models that a custom pricing rule can name, joined
+        with the organization's rules. Each model includes its public pricing tiers, the
+        organization's ``custom_catalog_rates`` or ``multiplier_for_model`` rule for it ( ``model_rule`` ),
+        and the organization's ``multiplier_for_provider`` rule for its provider ( ``provider_rule`` ).
+
+        Set ``provider_id`` , ``model_id`` , or both to search. ``model_id`` is a fuzzy query, and
+        ``provider_id`` scopes the search to that provider. With neither set, the whole catalog is
+        listed. Results are paginated with ``page[cursor]`` and ``page[limit]``.
+
+        :param provider_id: Provider to search, such as ``openai``.
+        :type provider_id: str, optional
+        :param model_id: Model to search for. Uses fuzzy matching against catalog model IDs.
+        :type model_id: str, optional
+        :param page_cursor: Cursor from ``meta.after`` of the previous page. A malformed cursor returns ``400``.
+        :type page_cursor: str, optional
+        :param page_limit: Maximum number of models to return. Values above 100 are capped at 100.
+            If not set, a search returns 25 models, and a request with neither ``provider_id``
+            nor ``model_id`` returns the whole catalog in one page.
+        :type page_limit: int, optional
+        :rtype: LLMObsCustomPricingCatalogResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if provider_id is not unset:
+            kwargs["provider_id"] = provider_id
+
+        if model_id is not unset:
+            kwargs["model_id"] = model_id
+
+        if page_cursor is not unset:
+            kwargs["page_cursor"] = page_cursor
+
+        if page_limit is not unset:
+            kwargs["page_limit"] = page_limit
+
+        return self._list_llm_obs_custom_pricing_catalog_endpoint.call_with_http_info(**kwargs)
+
+    def list_llm_obs_custom_pricing_rules(
+        self,
+    ) -> LLMObsCustomPricingRulesResponse:
+        """List custom pricing rules.
+
+        List the organization's custom pricing rules. Custom pricing rules replace or scale the
+        public model rates that Agent Observability uses to estimate span costs. Each rule includes
+        its ``status`` : ``unmatched`` rules name a provider or model that is no longer in the public
+        pricing catalog, so no span resolves to them.
+
+        :rtype: LLMObsCustomPricingRulesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_llm_obs_custom_pricing_rules_endpoint.call_with_http_info(**kwargs)
 
     def list_llm_obs_dataset_records(
         self,
@@ -3873,6 +4116,32 @@ class AgentObservabilityApi:
         kwargs["body"] = body
 
         return self._update_llm_obs_custom_eval_config_endpoint.call_with_http_info(**kwargs)
+
+    def update_llm_obs_custom_pricing_rule(
+        self,
+        rule_id: UUID,
+        body: LLMObsCustomPricingRuleUpdateRequest,
+    ) -> LLMObsCustomPricingRuleResponse:
+        """Update a custom pricing rule.
+
+        Update a custom pricing rule with a JSON merge patch: a field left out keeps its value, and
+        ``null`` clears it. The merged rule is validated the same way as on create.
+        ``rule_type`` , ``provider_id`` , ``model_id`` , and ``service_tier`` can't change. To change them,
+        delete the rule and create a new one. Request bodies are limited to 64 KiB.
+
+        :param rule_id: The ID of the custom pricing rule. An ID that is not a UUID returns ``404`` ,
+            the same as a rule that does not exist.
+        :type rule_id: UUID
+        :param body: Fields to change on the custom pricing rule.
+        :type body: LLMObsCustomPricingRuleUpdateRequest
+        :rtype: LLMObsCustomPricingRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        kwargs["body"] = body
+
+        return self._update_llm_obs_custom_pricing_rule_endpoint.call_with_http_info(**kwargs)
 
     def update_llm_obs_dataset(
         self,
