@@ -12868,8 +12868,7 @@
       "parameters": [
         {
           "name": "app_id",
-          "origin": "path",
-          "source": "app_id"
+          "source": "data.id"
         }
       ],
       "type": "unsafe"

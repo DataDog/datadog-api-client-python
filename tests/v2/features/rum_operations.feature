@@ -160,6 +160,18 @@ Feature: RUM Operations
     Then the response status is 200 OK
     And the response "data[0].attributes.feature_id" is equal to "{{ rum_operation_strong_link.data.attributes.feature_id }}"
 
+  @team:ddoghq/rum-backend @with-pagination
+  Scenario: List RUM operation links returns "OK" response with pagination
+    Given there is a valid "rum_operation" in the system
+    And there is a valid "rum_operation_strong_link" in the system
+    And there is a valid "rum_operation_strong_link_b" in the system
+    And new "ListRUMOperationStrongLinks" request
+    And request contains "operation_id" parameter from "rum_operation.data.id"
+    And request contains "page[limit]" parameter with value 1
+    When the request with pagination is sent
+    Then the response status is 200 OK
+    And the response has 2 items
+
   @skip-go @skip-java @skip-python @team:ddoghq/rum-backend
   Scenario: Search RUM operations returns "Bad Request" response
     Given new "ListRUMOperations" request
@@ -175,6 +187,17 @@ Feature: RUM Operations
     When the request is sent
     Then the response status is 200 OK
     And the response "data[0].id" is equal to "{{ rum_operation.data.id }}"
+
+  @team:ddoghq/rum-backend @with-pagination
+  Scenario: Search RUM operations returns "OK" response with pagination
+    Given there is a valid "rum_operation" in the system
+    And there is a valid "rum_operation_b" in the system
+    And new "ListRUMOperations" request
+    And request contains "query" parameter with value "{{ unique_lower_alnum }}"
+    And request contains "page[limit]" parameter with value 1
+    When the request with pagination is sent
+    Then the response status is 200 OK
+    And the response has 2 items
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Update a RUM operation link returns "Bad Request" response
