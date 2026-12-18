@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import collections
 from typing import Any, Dict, Union
-import warnings
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
@@ -164,29 +163,6 @@ class CSMThreatsApi:
             api_client=api_client,
         )
 
-        self._get_cloud_workload_security_agent_rule_endpoint = _Endpoint(
-            settings={
-                "response_type": (CloudWorkloadSecurityAgentRuleResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/security_monitoring/cloud_workload_security/agent_rules/{agent_rule_id}",
-                "operation_id": "get_cloud_workload_security_agent_rule",
-                "http_method": "GET",
-                "version": "v2",
-            },
-            params_map={
-                "agent_rule_id": {
-                    "required": True,
-                    "openapi_types": (str,),
-                    "attribute": "agent_rule_id",
-                    "location": "path",
-                },
-            },
-            headers_map={
-                "accept": ["application/json"],
-            },
-            api_client=api_client,
-        )
-
         self._get_csm_threats_agent_policy_endpoint = _Endpoint(
             settings={
                 "response_type": (CloudWorkloadSecurityAgentPolicyResponse,),
@@ -232,22 +208,6 @@ class CSMThreatsApi:
                     "location": "query",
                 },
             },
-            headers_map={
-                "accept": ["application/json"],
-            },
-            api_client=api_client,
-        )
-
-        self._list_cloud_workload_security_agent_rules_endpoint = _Endpoint(
-            settings={
-                "response_type": (CloudWorkloadSecurityAgentRulesListResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/security_monitoring/cloud_workload_security/agent_rules",
-                "operation_id": "list_cloud_workload_security_agent_rules",
-                "http_method": "GET",
-                "version": "v2",
-            },
-            params_map={},
             headers_map={
                 "accept": ["application/json"],
             },
@@ -472,27 +432,6 @@ class CSMThreatsApi:
         kwargs: Dict[str, Any] = {}
         return self._download_csm_threats_policy_endpoint.call_with_http_info(**kwargs)
 
-    def get_cloud_workload_security_agent_rule(
-        self,
-        agent_rule_id: str,
-    ) -> CloudWorkloadSecurityAgentRuleResponse:
-        """Get a Workload Protection agent rule (US1-FED). **Deprecated**.
-
-        **Note** : This endpoint is deprecated. Use `Get a Workload Protection agent rule <https://docs.datadoghq.com/api/latest/csm-threats/#get-a-workload-protection-agent-rule>`_
-        instead, on all sites including US1-FED.
-
-        Get the details of a specific agent rule.
-
-        :param agent_rule_id: The ID of the Agent rule
-        :type agent_rule_id: str
-        :rtype: CloudWorkloadSecurityAgentRuleResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        kwargs["agent_rule_id"] = agent_rule_id
-
-        warnings.warn("get_cloud_workload_security_agent_rule is deprecated", DeprecationWarning, stacklevel=2)
-        return self._get_cloud_workload_security_agent_rule_endpoint.call_with_http_info(**kwargs)
-
     def get_csm_threats_agent_policy(
         self,
         policy_id: str,
@@ -533,22 +472,6 @@ class CSMThreatsApi:
             kwargs["policy_id"] = policy_id
 
         return self._get_csm_threats_agent_rule_endpoint.call_with_http_info(**kwargs)
-
-    def list_cloud_workload_security_agent_rules(
-        self,
-    ) -> CloudWorkloadSecurityAgentRulesListResponse:
-        """Get all Workload Protection agent rules (US1-FED). **Deprecated**.
-
-        **Note** : This endpoint is deprecated. Use `Get all Workload Protection agent rules <https://docs.datadoghq.com/api/latest/csm-threats/#get-all-workload-protection-agent-rules>`_
-        instead, on all sites including US1-FED.
-
-        Get the list of agent rules.
-
-        :rtype: CloudWorkloadSecurityAgentRulesListResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        warnings.warn("list_cloud_workload_security_agent_rules is deprecated", DeprecationWarning, stacklevel=2)
-        return self._list_cloud_workload_security_agent_rules_endpoint.call_with_http_info(**kwargs)
 
     def list_csm_threats_agent_policies(
         self,
