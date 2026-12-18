@@ -1,0 +1,54 @@
+{
+  "api": "Monitors",
+  "expected_status": 200,
+  "feature": "Monitors",
+  "id": "v1/Monitors/Create an APM metric monitor returns \"OK\" response",
+  "operation_id": "CreateMonitor",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "Monitor",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "message": "APM metric alert triggered",
+        "name": "{{ unique }}",
+        "options": {
+          "thresholds": {
+            "critical": 0.5
+          },
+          "variables": [
+            {
+              "data_source": "apm_metrics",
+              "group_by": [
+                "operation_name"
+              ],
+              "name": "query1",
+              "operation_mode": "union",
+              "query_filter": "env:prod",
+              "service": "web-store",
+              "span_kind": "server",
+              "stat": "latency_p95"
+            }
+          ]
+        },
+        "query": "formula(\"query1\").rollup(\"avg\").last(\"5m\") > 0.5",
+        "tags": [
+          "test:{{ unique_lower_alnum }}",
+          "env:ci"
+        ],
+        "type": "apm-metric alert"
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v1/monitor"
+  },
+  "scenario": "Create an APM metric monitor returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v1"
+}

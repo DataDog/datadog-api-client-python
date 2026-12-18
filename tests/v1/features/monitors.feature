@@ -250,6 +250,18 @@ Feature: Monitors
     And the response "assets[0].url" is equal to "/notebooks/12345"
 
   @team:ddoghq/monitor-app
+  Scenario: Create an APM metric monitor returns "OK" response
+    Given new "CreateMonitor" request
+    And body with value {"name": "{{ unique }}", "type": "apm-metric alert", "query": "formula(\"query1\").rollup(\"avg\").last(\"5m\") > 0.5", "message": "APM metric alert triggered", "tags": ["test:{{ unique_lower_alnum }}", "env:ci"], "options": {"thresholds": {"critical": 0.5}, "variables": [{"name": "query1", "data_source": "apm_metrics", "stat": "latency_p95", "service": "web-store", "span_kind": "server", "operation_mode": "union", "group_by": ["operation_name"], "query_filter": "env:prod"}]}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "name" is equal to "{{ unique }}"
+    And the response "type" is equal to "apm-metric alert"
+    And the response "options.variables[0].stat" is equal to "latency_p95"
+    And the response "options.variables[0].data_source" is equal to "apm_metrics"
+    And the response "options.variables[0].operation_mode" is equal to "union"
+
+  @team:ddoghq/monitor-app
   Scenario: Create an Error Tracking monitor returns "OK" response
     Given new "CreateMonitor" request
     And body from file "monitor_error_tracking_alert_payload.json"

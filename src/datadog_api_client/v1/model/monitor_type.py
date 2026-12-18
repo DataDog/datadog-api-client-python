@@ -16,7 +16,7 @@ class MonitorType(ModelSimple):
     """
     The type of the monitor. For more information about `type`, see the [monitor options](https://docs.datadoghq.com/monitors/guide/monitor_api_options/) docs.
 
-    :param value: Must be one of ["composite", "event alert", "log alert", "metric alert", "process alert", "query alert", "rum alert", "service check", "synthetics alert", "trace-analytics alert", "slo alert", "event-v2 alert", "audit alert", "ci-pipelines alert", "ci-tests alert", "error-tracking alert", "database-monitoring alert", "network-performance alert", "cost alert", "data-quality alert", "network-path alert", "data-jobs alert", "llm-observability alert"].
+    :param value: Must be one of ["composite", "event alert", "log alert", "metric alert", "process alert", "query alert", "rum alert", "service check", "synthetics alert", "trace-analytics alert", "slo alert", "event-v2 alert", "audit alert", "ci-pipelines alert", "ci-tests alert", "error-tracking alert", "database-monitoring alert", "network-performance alert", "cost alert", "data-quality alert", "network-path alert", "data-jobs alert", "llm-observability alert", "apm-metric alert"].
     :type value: str
     """
 
@@ -44,6 +44,7 @@ class MonitorType(ModelSimple):
         "network-path alert",
         "data-jobs alert",
         "llm-observability alert",
+        "apm-metric alert",
     }
     COMPOSITE: ClassVar["MonitorType"]
     EVENT_ALERT: ClassVar["MonitorType"]
@@ -68,6 +69,7 @@ class MonitorType(ModelSimple):
     NETWORK_PATH_ALERT: ClassVar["MonitorType"]
     DATA_JOBS_ALERT: ClassVar["MonitorType"]
     LLM_OBSERVABILITY_ALERT: ClassVar["MonitorType"]
+    APM_METRIC_ALERT: ClassVar["MonitorType"]
 
     @cached_property
     def openapi_types(_):
@@ -99,3 +101,4 @@ MonitorType.DATA_QUALITY_ALERT = MonitorType("data-quality alert")
 MonitorType.NETWORK_PATH_ALERT = MonitorType("network-path alert")
 MonitorType.DATA_JOBS_ALERT = MonitorType("data-jobs alert")
 MonitorType.LLM_OBSERVABILITY_ALERT = MonitorType("llm-observability alert")
+MonitorType.APM_METRIC_ALERT = MonitorType("apm-metric alert")
