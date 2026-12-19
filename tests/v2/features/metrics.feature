@@ -229,6 +229,22 @@ Feature: Metrics
     Then the response status is 204 No Content
 
   @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Disable percentile aggregations returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And new "DeleteMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Disable percentile aggregations returns "No Content" response
+    Given a valid "appKeyAuth" key in the system
+    And new "DeleteMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/metrics-experience
   Scenario: Enable historical metrics ingestion returns "Bad Request" response
     Given a valid "appKeyAuth" key in the system
     And new "CreateHistoricalMetricsConfiguration" request
@@ -398,6 +414,30 @@ Feature: Metrics
     And there is a valid "tag_indexing_rule" in the system
     And new "GetTagIndexingRule" request
     And request contains "id" parameter from "tag_indexing_rule.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Get percentile aggregations returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And new "GetMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Get percentile aggregations returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And new "GetMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Get percentile aggregations returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And new "GetMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
@@ -1315,5 +1355,32 @@ Feature: Metrics
     And new "UpdateTagIndexingRule" request
     And request contains "id" parameter from "tag_indexing_rule_exclude_mode.data.id"
     And body with value {"data": {"attributes": {"exclude_tags_mode": true, "ignored_metric_name_matches": [], "metric_name_matches": ["dd.test.*"], "name": "my-indexing-rule", "options": {"data": {"dynamic_tags": {"exclude_not_queried_window_seconds": 7200, "exclude_not_used_in_assets": true}, "manage_preexisting_metrics": true, "override_previous_rules": false}, "version": 1}, "tags": ["env", "service"]}, "type": "tag_indexing_rules"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update percentile aggregations returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And new "UpdateMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true}, "type": "percentile_aggregations"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update percentile aggregations returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And new "UpdateMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true}, "type": "percentile_aggregations"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update percentile aggregations returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And new "UpdateMetricPercentileAggregations" request
+    And request contains "metric_name" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"enabled": true}, "type": "percentile_aggregations"}}
     When the request is sent
     Then the response status is 200 OK

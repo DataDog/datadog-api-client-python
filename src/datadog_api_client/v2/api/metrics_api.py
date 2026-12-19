@@ -53,6 +53,8 @@ from datadog_api_client.v2.model.metric_suggested_tags_and_aggregations_response
 from datadog_api_client.v2.model.metric_all_tags_response import MetricAllTagsResponse
 from datadog_api_client.v2.model.metric_assets_response import MetricAssetsResponse
 from datadog_api_client.v2.model.metric_estimate_response import MetricEstimateResponse
+from datadog_api_client.v2.model.metric_percentile_aggregation_response import MetricPercentileAggregationResponse
+from datadog_api_client.v2.model.metric_percentile_aggregation_request import MetricPercentileAggregationRequest
 from datadog_api_client.v2.model.metric_tag_cardinalities_response import MetricTagCardinalitiesResponse
 from datadog_api_client.v2.model.tag_indexing_rule_exemption_response import TagIndexingRuleExemptionResponse
 from datadog_api_client.v2.model.tag_indexing_rule_exemption_create_request import TagIndexingRuleExemptionCreateRequest
@@ -272,6 +274,29 @@ class MetricsApi:
             api_client=api_client,
         )
 
+        self._delete_metric_percentile_aggregations_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth"],
+                "endpoint_path": "/api/v2/metrics/{metric_name}/percentile-aggregations",
+                "operation_id": "delete_metric_percentile_aggregations",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "metric_name": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "metric_name",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_tag_aggregation_rule_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -457,6 +482,29 @@ class MetricsApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/metrics/historical-metrics-configurations/{metric_name}",
                 "operation_id": "get_historical_metrics_configuration",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "metric_name": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "metric_name",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_metric_percentile_aggregations_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricPercentileAggregationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth"],
+                "endpoint_path": "/api/v2/metrics/{metric_name}/percentile-aggregations",
+                "operation_id": "get_metric_percentile_aggregations",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -1144,6 +1192,32 @@ class MetricsApi:
             api_client=api_client,
         )
 
+        self._update_metric_percentile_aggregations_endpoint = _Endpoint(
+            settings={
+                "response_type": (MetricPercentileAggregationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth"],
+                "endpoint_path": "/api/v2/metrics/{metric_name}/percentile-aggregations",
+                "operation_id": "update_metric_percentile_aggregations",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "metric_name": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "metric_name",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (MetricPercentileAggregationRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_tag_aggregation_rule_endpoint = _Endpoint(
             settings={
                 "response_type": (MetricTagAggregationRuleMutationResponse,),
@@ -1418,6 +1492,38 @@ class MetricsApi:
 
         return self._delete_historical_metrics_configuration_endpoint.call_with_http_info(**kwargs)
 
+    def delete_metric_percentile_aggregations(
+        self,
+        metric_name: str,
+    ) -> None:
+        """Disable percentile aggregations.
+
+        Disable percentile aggregations for one metric without deleting the metric or its tag
+        configuration. Existing tag keys, allow-list or deny-list mode, and tag indexing rule
+        ownership are preserved. A tag configuration is not required or created.
+
+        Returns ``204 No Content`` with an empty response body when disabling succeeds, when
+        percentiles are already disabled, when the metric or its distribution aggregation
+        configuration is missing or deleted, or when the metric is no longer a distribution metric.
+        Unlike PUT with ``enabled: false`` , DELETE treats a non-distribution metric as a successful
+        no-op. Derived and other ineligible distribution metrics are still rejected with ``400 Bad Request`` ;
+        other failures are not treated as successful cleanup.
+
+        Subsequent GET requests are eventually consistent and can temporarily contain the previous setting.
+        Errors use an ``errors`` array of strings.
+        Requires either the ``metric_percentiles_write`` or ``metric_tags_write`` permission.
+        Grant ``metric_percentiles_write`` alone for least-privilege percentile management
+        without metric tag write access.
+
+        :param metric_name: The name of the metric.
+        :type metric_name: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["metric_name"] = metric_name
+
+        return self._delete_metric_percentile_aggregations_endpoint.call_with_http_info(**kwargs)
+
     def delete_tag_aggregation_rule(
         self,
         id: str,
@@ -1592,6 +1698,33 @@ class MetricsApi:
         kwargs["metric_name"] = metric_name
 
         return self._get_historical_metrics_configuration_endpoint.call_with_http_info(**kwargs)
+
+    def get_metric_percentile_aggregations(
+        self,
+        metric_name: str,
+    ) -> MetricPercentileAggregationResponse:
+        """Get percentile aggregations.
+
+        Get the percentile aggregation setting for one distribution metric.
+        A tag configuration is not required. A distribution metric with disabled percentile
+        aggregations returns ``200 OK`` with ``enabled: false`` , not ``404 Not Found``.
+
+        Returns ``404 Not Found`` if the metric or its distribution aggregation configuration is
+        missing or deleted, or if the metric is no longer a distribution metric.
+        Reads are eventually consistent: after a PUT or DELETE, this response can temporarily
+        contain the previous setting.
+
+        Errors use an ``errors`` array of strings.
+        Requires the ``metrics_read`` permission.
+
+        :param metric_name: The name of the metric.
+        :type metric_name: str
+        :rtype: MetricPercentileAggregationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["metric_name"] = metric_name
+
+        return self._get_metric_percentile_aggregations_endpoint.call_with_http_info(**kwargs)
 
     def get_metric_tag_cardinality_details(
         self,
@@ -2516,6 +2649,43 @@ class MetricsApi:
         kwargs["body"] = body
 
         return self._update_derived_metric_endpoint.call_with_http_info(**kwargs)
+
+    def update_metric_percentile_aggregations(
+        self,
+        metric_name: str,
+        body: MetricPercentileAggregationRequest,
+    ) -> MetricPercentileAggregationResponse:
+        """Update percentile aggregations.
+
+        Enable or disable percentile aggregations for one existing distribution metric.
+        Set the required ``enabled`` attribute to ``true`` to enable them or ``false`` to disable them.
+        A tag configuration is not required or created. Existing tag keys, allow-list or deny-list
+        mode, and tag indexing rule ownership are preserved.
+
+        Standard and integration distribution metrics are supported. Non-distribution metrics,
+        derived metrics, and other metrics ineligible for percentile configuration are rejected
+        with ``400 Bad Request``.
+        A missing metric or distribution aggregation configuration returns ``404 Not Found``.
+        These checks also apply when ``enabled`` is ``false`` ; use DELETE for idempotent cleanup.
+
+        A successful response contains the committed setting. Subsequent GET requests are
+        eventually consistent and can temporarily contain the previous setting.
+        Errors use an ``errors`` array of strings.
+        Requires either the ``metric_percentiles_write`` or ``metric_tags_write`` permission.
+        Grant ``metric_percentiles_write`` alone for least-privilege percentile management
+        without metric tag write access.
+
+        :param metric_name: The name of the metric.
+        :type metric_name: str
+        :type body: MetricPercentileAggregationRequest
+        :rtype: MetricPercentileAggregationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["metric_name"] = metric_name
+
+        kwargs["body"] = body
+
+        return self._update_metric_percentile_aggregations_endpoint.call_with_http_info(**kwargs)
 
     def update_tag_aggregation_rule(
         self,
