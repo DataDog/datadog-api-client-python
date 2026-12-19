@@ -59,7 +59,9 @@ class LogsGroupBy(ModelNormal):
         """
         A group by rule
 
-        :param facet: The name of the facet to use (required)
+        :param facet: The name of the facet to use (required).
+            Grouping by a facet with very long values, such as full log messages, can fail with
+            "group by key too large". Group by a shorter attribute instead.
         :type facet: str
 
         :param histogram: Used to perform a histogram computation (only for measure facets).
@@ -70,7 +72,10 @@ class LogsGroupBy(ModelNormal):
             If grouping by multiple facets, the product of limits must not exceed 10000.
         :type limit: int, optional
 
-        :param missing: The value to use for logs that don't have the facet used to group by
+        :param missing: The value to use for logs that don't have the facet used to group by.
+            Logs that lack the facet are left out of the results unless this is set.
+            With several group-by entries, only logs that carry every facet without a ``missing`` value are counted,
+            so a combined grouping can come back empty.
         :type missing: LogsGroupByMissing, optional
 
         :param sort: A sort rule
