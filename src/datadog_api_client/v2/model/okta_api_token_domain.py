@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class OktaAPITokenDomain(ModelComposed):
     def __init__(self, **kwargs):
         """
-        The ``OktaAPIToken`` ``domain``.
+        `Locate the domain <https://developer.okta.com/docs/guides/find-your-domain/main/>`_ associated with your Okta organization (e.g., ``example.okta.com`` )
 
         :param key: Top-level JSON key to extract from the secret string. Omit this field to use the entire secret string.
         :type key: str, optional

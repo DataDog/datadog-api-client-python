@@ -49,10 +49,10 @@ class OktaAPIToken(ModelNormal):
         """
         The definition of the ``OktaAPIToken`` object.
 
-        :param api_token: The ``OktaAPIToken`` ``api_token``.
+        :param api_token: Your `Okta API token <https://developer.okta.com/docs/guides/create-an-api-token/main/>`_. Note: don't provide the ``SSWS`` prefix.
         :type api_token: OktaAPITokenApiToken
 
-        :param domain: The ``OktaAPIToken`` ``domain``.
+        :param domain: `Locate the domain <https://developer.okta.com/docs/guides/find-your-domain/main/>`_ associated with your Okta organization (e.g., ``example.okta.com`` )
         :type domain: OktaAPITokenDomain
 
         :param type: The definition of the ``OktaAPIToken`` object.
