@@ -8316,6 +8316,21 @@ from datadog_api_client.v2.model.metric_notebook_type import MetricNotebookType
 from datadog_api_client.v2.model.metric_origin import MetricOrigin
 from datadog_api_client.v2.model.metric_pagination_meta import MetricPaginationMeta
 from datadog_api_client.v2.model.metric_payload import MetricPayload
+from datadog_api_client.v2.model.metric_percentile_aggregation_request import MetricPercentileAggregationRequest
+from datadog_api_client.v2.model.metric_percentile_aggregation_request_attributes import (
+    MetricPercentileAggregationRequestAttributes,
+)
+from datadog_api_client.v2.model.metric_percentile_aggregation_request_data import (
+    MetricPercentileAggregationRequestData,
+)
+from datadog_api_client.v2.model.metric_percentile_aggregation_response import MetricPercentileAggregationResponse
+from datadog_api_client.v2.model.metric_percentile_aggregation_response_attributes import (
+    MetricPercentileAggregationResponseAttributes,
+)
+from datadog_api_client.v2.model.metric_percentile_aggregation_response_data import (
+    MetricPercentileAggregationResponseData,
+)
+from datadog_api_client.v2.model.metric_percentile_aggregation_type import MetricPercentileAggregationType
 from datadog_api_client.v2.model.metric_point import MetricPoint
 from datadog_api_client.v2.model.metric_relationships import MetricRelationships
 from datadog_api_client.v2.model.metric_resource import MetricResource
@@ -22040,6 +22055,13 @@ __all__ = [
     "MetricOrigin",
     "MetricPaginationMeta",
     "MetricPayload",
+    "MetricPercentileAggregationRequest",
+    "MetricPercentileAggregationRequestAttributes",
+    "MetricPercentileAggregationRequestData",
+    "MetricPercentileAggregationResponse",
+    "MetricPercentileAggregationResponseAttributes",
+    "MetricPercentileAggregationResponseData",
+    "MetricPercentileAggregationType",
     "MetricPoint",
     "MetricRelationships",
     "MetricResource",
