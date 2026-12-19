@@ -10174,6 +10174,20 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-database-source-mssql-engine-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with database source mssql engine returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-database-source-multiple-queries-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with database source multiple queries returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-destination-secret-key-returns-ok-response.json",
       "scenario": "Validate an observability pipeline with destination secret key returns \"OK\" response",
       "version": "v2"

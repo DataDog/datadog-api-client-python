@@ -1,0 +1,88 @@
+{
+  "api": "ObservabilityPipelines",
+  "expected_status": 200,
+  "feature": "Observability Pipelines",
+  "id": "v2/Observability Pipelines/Validate an observability pipeline with database source mssql engine returns \"OK\" response",
+  "operation_id": "ValidatePipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ObservabilityPipelineSpec",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "config": {
+              "destinations": [
+                {
+                  "id": "datadog-logs-destination",
+                  "inputs": [
+                    "my-processor-group"
+                  ],
+                  "type": "datadog_logs"
+                }
+              ],
+              "processor_groups": [
+                {
+                  "enabled": true,
+                  "id": "my-processor-group",
+                  "include": "service:my-service",
+                  "inputs": [
+                    "database-source"
+                  ],
+                  "processors": [
+                    {
+                      "enabled": true,
+                      "id": "filter-processor",
+                      "include": "service:my-service",
+                      "type": "filter"
+                    }
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "engine": {
+                    "auth": {
+                      "credential": {
+                        "azure_credential_kind": "managed_identity"
+                      },
+                      "strategy": "entra_id"
+                    },
+                    "connection_string_key": "SOURCE_DATABASE_CONNECTION_STRING",
+                    "type": "mssql"
+                  },
+                  "id": "database-source",
+                  "queries": [
+                    {
+                      "execution": {
+                        "mode": "batch"
+                      },
+                      "file_path": "queries/recent_orders.sql",
+                      "name": "recent-orders",
+                      "schedule": "0 2 * * *"
+                    }
+                  ],
+                  "type": "database"
+                }
+              ]
+            },
+            "name": "Pipeline with Database Source MSSQL"
+          },
+          "type": "pipelines"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/obs-pipelines/pipelines/validate"
+  },
+  "scenario": "Validate an observability pipeline with database source mssql engine returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
