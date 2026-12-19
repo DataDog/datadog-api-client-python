@@ -134,6 +134,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.observability_pipeline_crowd_strike_fdr_source import (
         ObservabilityPipelineCrowdStrikeFdrSource,
     )
+    from datadog_api_client.v2.model.observability_pipeline_database_source import ObservabilityPipelineDatabaseSource
     from datadog_api_client.v2.model.observability_pipeline_fluent_bit_source import (
         ObservabilityPipelineFluentBitSource,
     )
@@ -257,6 +258,7 @@ class ObservabilityPipelineConfig(ModelNormal):
                 ObservabilityPipelineAmazonDataFirehoseSource,
                 ObservabilityPipelineAmazonS3Source,
                 ObservabilityPipelineCrowdStrikeFdrSource,
+                ObservabilityPipelineDatabaseSource,
                 ObservabilityPipelineFluentBitSource,
                 ObservabilityPipelineFluentdSource,
                 ObservabilityPipelineGooglePubSubSource,
