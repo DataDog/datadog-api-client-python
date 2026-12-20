@@ -6877,6 +6877,13 @@
     {
       "feature": "Feature Flags",
       "feature_file": "../../v2/features/feature_flags.feature",
+      "file": "v2/feature-flags/export-feature-flag-change-history-returns-ok-response.json",
+      "scenario": "Export feature flag change history returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/features/feature_flags.feature",
       "file": "v2/feature-flags/get-a-feature-flag-returns-ok-response.json",
       "scenario": "Get a feature flag returns \"OK\" response",
       "version": "v2"
