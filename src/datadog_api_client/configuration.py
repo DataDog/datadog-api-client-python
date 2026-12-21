@@ -267,7 +267,6 @@ class Configuration:
                 "v2.trigger_fleet_schedule": False,
                 "v2.update_fleet_config_policy_v2": False,
                 "v2.update_fleet_schedule": False,
-                "v2.evaluate_ai_guard_request": False,
                 "v2.create_annotation": False,
                 "v2.delete_annotation": False,
                 "v2.get_page_annotations": False,

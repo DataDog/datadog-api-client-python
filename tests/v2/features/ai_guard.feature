@@ -7,7 +7,6 @@ Feature: AI Guard
     Given a valid "apiKeyAuth" key in the system
     And a valid "appKeyAuth" key in the system
     And an instance of "AIGuard" API
-    And operation "EvaluateAIGuardRequest" enabled
     And new "EvaluateAIGuardRequest" request
 
   @team:ddoghq/k9-ai-guard
