@@ -1,0 +1,35 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 400,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/List notebook folders returns \"Bad Request\" response",
+  "operation_id": "ListFolders",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "sort",
+        "required": false,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "unknown_field"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders"
+  },
+  "scenario": "List notebook folders returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

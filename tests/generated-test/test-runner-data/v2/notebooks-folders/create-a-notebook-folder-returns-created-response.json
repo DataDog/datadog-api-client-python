@@ -1,0 +1,34 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 201,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Create a notebook folder returns \"Created\" response",
+  "operation_id": "CreateFolder",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "FolderCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "description": "Created by the API BDD suite",
+            "name": "nbk-876-bdd-create-{{ unique }}"
+          },
+          "type": "folders"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/folders"
+  },
+  "scenario": "Create a notebook folder returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

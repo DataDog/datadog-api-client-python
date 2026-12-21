@@ -1,0 +1,48 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 200,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Move an item into a notebook folder returns \"OK\" response",
+  "operation_id": "AddFolderItemParent",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "FolderItemParentAddRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "id": "{{ folder.data.id }}",
+          "type": "folders"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "item",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "folder:{{ destination_folder.data.id }}"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders/items/{item}/relationships/parent"
+  },
+  "scenario": "Move an item into a notebook folder returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

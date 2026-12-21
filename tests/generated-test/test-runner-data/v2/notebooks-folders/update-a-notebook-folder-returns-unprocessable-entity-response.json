@@ -1,0 +1,51 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 422,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Update a notebook folder returns \"Unprocessable Entity\" response",
+  "operation_id": "UpdateFolder",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "FolderUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "description": "Mismatched ID"
+          },
+          "id": "{{ destination_folder.data.id }}",
+          "type": "folders"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "folder_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "folder.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders/{folder_id}"
+  },
+  "scenario": "Update a notebook folder returns \"Unprocessable Entity\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

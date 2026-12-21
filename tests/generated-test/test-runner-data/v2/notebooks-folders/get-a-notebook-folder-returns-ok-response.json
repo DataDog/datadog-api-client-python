@@ -1,0 +1,51 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 200,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Get a notebook folder returns \"OK\" response",
+  "operation_id": "GetFolder",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "folder_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "folder.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "include",
+        "required": false,
+        "schema": {
+          "format": null,
+          "ref": "FolderInclude",
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "items"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders/{folder_id}"
+  },
+  "scenario": "Get a notebook folder returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

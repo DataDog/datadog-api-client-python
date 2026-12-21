@@ -1,0 +1,54 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 200,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Detach initial folder contents returns empty linkage",
+  "operation_id": "RemoveFolderItems",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "FolderItemsRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": [
+          {
+            "id": "{{ destination_folder.data.id }}",
+            "type": "folders"
+          },
+          {
+            "id": "{{ notebook.data.id }}",
+            "type": "notebooks"
+          }
+        ]
+      }
+    },
+    "content_type": "application/json",
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "folder_id",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "folder_with_initial_contents.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders/{folder_id}/relationships/items"
+  },
+  "scenario": "Detach initial folder contents returns empty linkage",
+  "schema_version": 1,
+  "version": "v2"
+}
