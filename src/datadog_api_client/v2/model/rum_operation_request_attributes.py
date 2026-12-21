@@ -32,6 +32,7 @@ class RUMOperationRequestAttributes(ModelNormal):
             "feature_ids": ([str],),
             "journey_rum": (RUMOperationJourneyRUM,),
             "name": (str,),
+            "paused": (bool,),
             "tags": ([str],),
         }
 
@@ -43,6 +44,7 @@ class RUMOperationRequestAttributes(ModelNormal):
         "feature_ids": "feature_ids",
         "journey_rum": "journey_rum",
         "name": "name",
+        "paused": "paused",
         "tags": "tags",
     }
 
@@ -56,6 +58,7 @@ class RUMOperationRequestAttributes(ModelNormal):
         description: Union[str, none_type, UnsetType] = unset,
         display_name: Union[str, UnsetType] = unset,
         feature_ids: Union[List[str], UnsetType] = unset,
+        paused: Union[bool, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -82,6 +85,10 @@ class RUMOperationRequestAttributes(ModelNormal):
         :param name: The unique name of the RUM operation. Must not contain spaces.
         :type name: str
 
+        :param paused: When true, the operation's configuration is kept but no operation steps are produced.
+            On update, omitting this field keeps the current value.
+        :type paused: bool, optional
+
         :param tags: A list of tags associated with the RUM operation.
         :type tags: [str]
         """
@@ -95,6 +102,8 @@ class RUMOperationRequestAttributes(ModelNormal):
             kwargs["display_name"] = display_name
         if feature_ids is not unset:
             kwargs["feature_ids"] = feature_ids
+        if paused is not unset:
+            kwargs["paused"] = paused
         super().__init__(kwargs)
 
         self_.journey_rum = journey_rum

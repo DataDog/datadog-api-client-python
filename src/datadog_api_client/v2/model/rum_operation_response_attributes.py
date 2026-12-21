@@ -38,6 +38,7 @@ class RUMOperationResponseAttributes(ModelNormal):
             "journey_rum": (RUMOperationJourneyRUM,),
             "name": (str,),
             "org_id": (int,),
+            "paused": (bool,),
             "tags": ([str], none_type),
             "updated_at": (datetime, none_type),
             "updated_by": (RUMOperationUser,),
@@ -54,6 +55,7 @@ class RUMOperationResponseAttributes(ModelNormal):
         "journey_rum": "journey_rum",
         "name": "name",
         "org_id": "org_id",
+        "paused": "paused",
         "tags": "tags",
         "updated_at": "updated_at",
         "updated_by": "updated_by",
@@ -77,6 +79,7 @@ class RUMOperationResponseAttributes(ModelNormal):
         display_name: Union[str, UnsetType] = unset,
         feature_ids: Union[List[str], none_type, UnsetType] = unset,
         org_id: Union[int, UnsetType] = unset,
+        paused: Union[bool, UnsetType] = unset,
         updated_at: Union[datetime, none_type, UnsetType] = unset,
         updated_by: Union[RUMOperationUser, none_type, UnsetType] = unset,
         **kwargs,
@@ -114,6 +117,9 @@ class RUMOperationResponseAttributes(ModelNormal):
         :param org_id: The ID of the organization the RUM operation belongs to.
         :type org_id: int, optional
 
+        :param paused: When true, the operation's configuration is kept but no operation steps are produced.
+        :type paused: bool, optional
+
         :param tags: A list of tags associated with the RUM operation.
         :type tags: [str], none_type
 
@@ -139,6 +145,8 @@ class RUMOperationResponseAttributes(ModelNormal):
             kwargs["feature_ids"] = feature_ids
         if org_id is not unset:
             kwargs["org_id"] = org_id
+        if paused is not unset:
+            kwargs["paused"] = paused
         if updated_at is not unset:
             kwargs["updated_at"] = updated_at
         if updated_by is not unset:
