@@ -17,26 +17,35 @@ class GpuBenchmarkLatencyStats(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
+            "mean": (float,),
             "p50": (float,),
             "p90": (float,),
             "p99": (float,),
+            "std": (float,),
         }
 
     attribute_map = {
+        "mean": "mean",
         "p50": "p50",
         "p90": "p90",
         "p99": "p99",
+        "std": "std",
     }
 
     def __init__(
         self_,
+        mean: Union[float, UnsetType] = unset,
         p50: Union[float, UnsetType] = unset,
         p90: Union[float, UnsetType] = unset,
         p99: Union[float, UnsetType] = unset,
+        std: Union[float, UnsetType] = unset,
         **kwargs,
     ):
         """
-        Percentiles of a latency, in milliseconds.
+        Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
+
+        :param mean: Mean.
+        :type mean: float, optional
 
         :param p50: Median.
         :type p50: float, optional
@@ -46,11 +55,18 @@ class GpuBenchmarkLatencyStats(ModelNormal):
 
         :param p99: 99th percentile.
         :type p99: float, optional
+
+        :param std: Standard deviation.
+        :type std: float, optional
         """
+        if mean is not unset:
+            kwargs["mean"] = mean
         if p50 is not unset:
             kwargs["p50"] = p50
         if p90 is not unset:
             kwargs["p90"] = p90
         if p99 is not unset:
             kwargs["p99"] = p99
+        if std is not unset:
+            kwargs["std"] = std
         super().__init__(kwargs)

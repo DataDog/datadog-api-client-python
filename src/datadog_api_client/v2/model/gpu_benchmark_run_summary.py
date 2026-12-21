@@ -30,6 +30,7 @@ class GpuBenchmarkRunSummary(ModelNormal):
             "output_token_throughput": (float,),
             "request_throughput": (float,),
             "sessions": (GpuBenchmarkSessionSummary,),
+            "successful_request_count": (int,),
             "total_token_throughput": (float,),
             "ttft_ms": (GpuBenchmarkLatencyStats,),
         }
@@ -40,6 +41,7 @@ class GpuBenchmarkRunSummary(ModelNormal):
         "output_token_throughput": "output_token_throughput",
         "request_throughput": "request_throughput",
         "sessions": "sessions",
+        "successful_request_count": "successful_request_count",
         "total_token_throughput": "total_token_throughput",
         "ttft_ms": "ttft_ms",
     }
@@ -53,6 +55,7 @@ class GpuBenchmarkRunSummary(ModelNormal):
         ttft_ms: GpuBenchmarkLatencyStats,
         good_request_fraction: Union[float, UnsetType] = unset,
         sessions: Union[GpuBenchmarkSessionSummary, UnsetType] = unset,
+        successful_request_count: Union[int, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -61,7 +64,7 @@ class GpuBenchmarkRunSummary(ModelNormal):
         :param good_request_fraction: Share of requests within the targets, from 0 to 1. Only set when the run has targets.
         :type good_request_fraction: float, optional
 
-        :param itl_ms: Percentiles of a latency, in milliseconds.
+        :param itl_ms: Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
         :type itl_ms: GpuBenchmarkLatencyStats
 
         :param output_token_throughput: Output tokens per second, across all requests.
@@ -77,16 +80,21 @@ class GpuBenchmarkRunSummary(ModelNormal):
             rate.
         :type sessions: GpuBenchmarkSessionSummary, optional
 
+        :param successful_request_count: Number of requests that succeeded, the samples behind the latency means and standard deviations.
+        :type successful_request_count: int, optional
+
         :param total_token_throughput: Input and output tokens per second, across all requests.
         :type total_token_throughput: float
 
-        :param ttft_ms: Percentiles of a latency, in milliseconds.
+        :param ttft_ms: Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
         :type ttft_ms: GpuBenchmarkLatencyStats
         """
         if good_request_fraction is not unset:
             kwargs["good_request_fraction"] = good_request_fraction
         if sessions is not unset:
             kwargs["sessions"] = sessions
+        if successful_request_count is not unset:
+            kwargs["successful_request_count"] = successful_request_count
         super().__init__(kwargs)
 
         self_.itl_ms = itl_ms
