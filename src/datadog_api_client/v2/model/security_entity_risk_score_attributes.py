@@ -50,6 +50,7 @@ class SecurityEntityRiskScoreAttributes(ModelNormal):
             "last_detected": (int,),
             "resolved_entity_id": (str,),
             "resolved_entity_name": (str,),
+            "resource_i_ds": ([str],),
             "risk_score": (float,),
             "risk_score_evolution": (float,),
             "severity": (SecurityEntityRiskScoreAttributesSeverity,),
@@ -76,6 +77,7 @@ class SecurityEntityRiskScoreAttributes(ModelNormal):
         "last_detected": "lastDetected",
         "resolved_entity_id": "resolvedEntityID",
         "resolved_entity_name": "resolvedEntityName",
+        "resource_i_ds": "resourceIDs",
         "risk_score": "riskScore",
         "risk_score_evolution": "riskScoreEvolution",
         "severity": "severity",
@@ -107,6 +109,7 @@ class SecurityEntityRiskScoreAttributes(ModelNormal):
         identity_attributes: Union[SecurityEntityIdentityAttributes, UnsetType] = unset,
         resolved_entity_id: Union[str, UnsetType] = unset,
         resolved_entity_name: Union[str, UnsetType] = unset,
+        resource_i_ds: Union[List[str], UnsetType] = unset,
         top_contributor_names: Union[List[str], UnsetType] = unset,
         top_contributor_scores: Union[List[float], UnsetType] = unset,
         **kwargs,
@@ -169,6 +172,9 @@ class SecurityEntityRiskScoreAttributes(ModelNormal):
         :param resolved_entity_name: Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
         :type resolved_entity_name: str, optional
 
+        :param resource_i_ds: Identifiers of the cloud resources tied to the entity, collected from its security signals and from its misconfiguration and identity-risk findings. Omitted when the entity has no linked resources.
+        :type resource_i_ds: [str], optional
+
         :param risk_score: Current risk score for the entity.
         :type risk_score: float
 
@@ -205,6 +211,8 @@ class SecurityEntityRiskScoreAttributes(ModelNormal):
             kwargs["resolved_entity_id"] = resolved_entity_id
         if resolved_entity_name is not unset:
             kwargs["resolved_entity_name"] = resolved_entity_name
+        if resource_i_ds is not unset:
+            kwargs["resource_i_ds"] = resource_i_ds
         if top_contributor_names is not unset:
             kwargs["top_contributor_names"] = top_contributor_names
         if top_contributor_scores is not unset:
