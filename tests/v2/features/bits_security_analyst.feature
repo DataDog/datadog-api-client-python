@@ -45,8 +45,7 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Count Bits Security Analyst investigations returns "Bad Request" response
-    Given operation "CountSecurityAgentInvestigations" enabled
-    And new "CountSecurityAgentInvestigations" request
+    Given new "CountSecurityAgentInvestigations" request
     And request contains "field" parameter with value "verdict"
     And request contains "filter[from]" parameter with value "not-a-time"
     When the request is sent
@@ -56,8 +55,7 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Count Bits Security Analyst investigations returns "OK" response
-    Given operation "CountSecurityAgentInvestigations" enabled
-    And new "CountSecurityAgentInvestigations" request
+    Given new "CountSecurityAgentInvestigations" request
     And request contains "field" parameter with value "verdict"
     When the request is sent
     Then the response status is 200 OK
@@ -66,8 +64,7 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Create a Bits Security Analyst investigation returns "Bad Request" response
-    Given operation "CreateSecurityAgentInvestigation" enabled
-    And new "CreateSecurityAgentInvestigation" request
+    Given new "CreateSecurityAgentInvestigation" request
     And body with value {"data": {"type": "investigations", "attributes": {"signal_id": ""}}}
     When the request is sent
     Then the response status is 400 Bad Request
@@ -76,32 +73,28 @@ Feature: Bits Security Analyst
 
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Create a Bits Security Analyst investigation returns "Conflict" response
-    Given operation "CreateSecurityAgentInvestigation" enabled
-    And new "CreateSecurityAgentInvestigation" request
+    Given new "CreateSecurityAgentInvestigation" request
     And body with value {"data": {"attributes": {"rerun": false, "signal_id": "AQAAAaGNHjq4XzqcIQAAAABBWm8xY0wybUFBQmNYSjl1QUFBQUFBQUE"}, "type": "investigations"}}
     When the request is sent
     Then the response status is 409 Conflict
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Create a Bits Security Analyst investigation returns "Not Found" response
-    Given operation "CreateSecurityAgentInvestigation" enabled
-    And new "CreateSecurityAgentInvestigation" request
+    Given new "CreateSecurityAgentInvestigation" request
     And body with value {"data": {"type": "investigations", "attributes": {"signal_id": "AQAAAaGNHjq4AAAAAAAAAABBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE"}}}
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Create a Bits Security Analyst investigation returns "OK" response
-    Given operation "CreateSecurityAgentInvestigation" enabled
-    And new "CreateSecurityAgentInvestigation" request
+    Given new "CreateSecurityAgentInvestigation" request
     And body with value {"data": {"attributes": {"rerun": false, "signal_id": "AQAAAaGNHjq4XzqcIQAAAABBWm8xY0wybUFBQmNYSjl1QUFBQUFBQUE"}, "type": "investigations"}}
     When the request is sent
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Create a Bits Security Analyst investigation returns "Unprocessable Entity" response
-    Given operation "CreateSecurityAgentInvestigation" enabled
-    And new "CreateSecurityAgentInvestigation" request
+    Given new "CreateSecurityAgentInvestigation" request
     And body with value {"data": {"attributes": {"rerun": false, "signal_id": "AQAAAaGNHjq4XzqcIQAAAABBWm8xY0wybUFBQmNYSjl1QUFBQUFBQUE"}, "type": "investigations"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
@@ -216,8 +209,7 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Bad Request" response
-    Given operation "GetSecurityAgentInvestigation" enabled
-    And new "GetSecurityAgentInvestigation" request
+    Given new "GetSecurityAgentInvestigation" request
     And request contains "investigation_id" parameter with value "not-a-uuid"
     When the request is sent
     Then the response status is 400 Bad Request
@@ -225,16 +217,14 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "Not Found" response
-    Given operation "GetSecurityAgentInvestigation" enabled
-    And new "GetSecurityAgentInvestigation" request
+    Given new "GetSecurityAgentInvestigation" request
     And request contains "investigation_id" parameter with value "00000000-0000-4000-8000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/k9-bits-ai
   Scenario: Get a Bits Security Analyst investigation returns "OK" response
-    Given operation "GetSecurityAgentInvestigation" enabled
-    And new "GetSecurityAgentInvestigation" request
+    Given new "GetSecurityAgentInvestigation" request
     And request contains "investigation_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
@@ -322,8 +312,7 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: List Bits Security Analyst investigations returns "Bad Request" response
-    Given operation "ListSecurityAgentInvestigations" enabled
-    And new "ListSecurityAgentInvestigations" request
+    Given new "ListSecurityAgentInvestigations" request
     And request contains "filter[signal_id]" parameter with value "first-signal,second-signal"
     When the request is sent
     Then the response status is 400 Bad Request
@@ -331,8 +320,7 @@ Feature: Bits Security Analyst
 
   @skip @team:ddoghq/k9-bits-ai
   Scenario: List Bits Security Analyst investigations returns "OK" response
-    Given operation "ListSecurityAgentInvestigations" enabled
-    And new "ListSecurityAgentInvestigations" request
+    Given new "ListSecurityAgentInvestigations" request
     And request contains "page[size]" parameter with value 1
     When the request is sent
     Then the response status is 200 OK
