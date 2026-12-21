@@ -39,7 +39,6 @@ body = AggregatedWaterfallRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["query_aggregated_waterfall"] = True
 with ApiClient(configuration) as api_client:
     api_instance = RUMInsightsApi(api_client)
     response = api_instance.query_aggregated_waterfall(body=body)

@@ -932,8 +932,6 @@ class Configuration:
                 "v2.create_rum_config": False,
                 "v2.get_rum_config": False,
                 "v2.update_rum_config": False,
-                "v2.query_aggregated_long_tasks": False,
-                "v2.query_aggregated_waterfall": False,
                 "v2.create_scorecard_outcomes_batch": False,
                 "v2.get_entity_risk_contributors": False,
                 "v2.get_entity_risk_score": False,

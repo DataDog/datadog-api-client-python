@@ -1,6 +1,6 @@
 {
   "api": "RUMInsights",
-  "expected_status": 201,
+  "expected_status": 200,
   "feature": "RUM Insights",
   "id": "v2/RUM Insights/Query aggregated waterfall returns \"Successful response\" response",
   "operation_id": "QueryAggregatedWaterfall",
