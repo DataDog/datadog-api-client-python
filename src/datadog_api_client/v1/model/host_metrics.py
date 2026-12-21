@@ -8,6 +8,7 @@ from typing import Union
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
     unset,
     UnsetType,
 )
@@ -17,9 +18,9 @@ class HostMetrics(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
-            "cpu": (float,),
-            "iowait": (float,),
-            "load": (float,),
+            "cpu": (float, none_type),
+            "iowait": (float, none_type),
+            "load": (float, none_type),
         }
 
     attribute_map = {
@@ -30,22 +31,22 @@ class HostMetrics(ModelNormal):
 
     def __init__(
         self_,
-        cpu: Union[float, UnsetType] = unset,
-        iowait: Union[float, UnsetType] = unset,
-        load: Union[float, UnsetType] = unset,
+        cpu: Union[float, none_type, UnsetType] = unset,
+        iowait: Union[float, none_type, UnsetType] = unset,
+        load: Union[float, none_type, UnsetType] = unset,
         **kwargs,
     ):
         """
         Host Metrics collected.
 
         :param cpu: The percent of CPU used (everything but idle).
-        :type cpu: float, optional
+        :type cpu: float, none_type, optional
 
         :param iowait: The percent of CPU spent waiting on the IO (not reported for all platforms).
-        :type iowait: float, optional
+        :type iowait: float, none_type, optional
 
         :param load: The system load over the last 15 minutes.
-        :type load: float, optional
+        :type load: float, none_type, optional
         """
         if cpu is not unset:
             kwargs["cpu"] = cpu
