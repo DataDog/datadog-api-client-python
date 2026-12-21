@@ -610,6 +610,7 @@ Feature: Incidents
   Scenario: Delete global incident handle returns "Bad Request" response
     Given operation "DeleteGlobalIncidentHandle" enabled
     And new "DeleteGlobalIncidentHandle" request
+    And request contains "incident_handle_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -617,8 +618,17 @@ Feature: Incidents
   Scenario: Delete global incident handle returns "No Content" response
     Given operation "DeleteGlobalIncidentHandle" enabled
     And new "DeleteGlobalIncidentHandle" request
+    And request contains "incident_handle_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete global incident handle returns "Not Found" response
+    Given operation "DeleteGlobalIncidentHandle" enabled
+    And new "DeleteGlobalIncidentHandle" request
+    And request contains "incident_handle_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @skip @team:ddoghq/incident-app
   Scenario: Delete incident attachment returns "Bad Request" response

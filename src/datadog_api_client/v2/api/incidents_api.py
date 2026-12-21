@@ -696,12 +696,19 @@ class IncidentsApi:
             settings={
                 "response_type": None,
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/incidents/config/global/incident-handles",
+                "endpoint_path": "/api/v2/incidents/config/global/incident-handles/{incident_handle_id}",
                 "operation_id": "delete_global_incident_handle",
                 "http_method": "DELETE",
                 "version": "v2",
             },
-            params_map={},
+            params_map={
+                "incident_handle_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "incident_handle_id",
+                    "location": "path",
+                },
+            },
             headers_map={
                 "accept": ["*/*"],
             },
@@ -3084,14 +3091,19 @@ class IncidentsApi:
 
     def delete_global_incident_handle(
         self,
+        incident_handle_id: UUID,
     ) -> None:
         """Delete global incident handle.
 
         Delete a global incident handle.
 
+        :param incident_handle_id: The ID of the incident handle.
+        :type incident_handle_id: UUID
         :rtype: None
         """
         kwargs: Dict[str, Any] = {}
+        kwargs["incident_handle_id"] = incident_handle_id
+
         return self._delete_global_incident_handle_endpoint.call_with_http_info(**kwargs)
 
     def delete_incident(
