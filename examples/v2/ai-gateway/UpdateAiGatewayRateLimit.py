@@ -21,6 +21,10 @@ body = AiGatewayRateLimitUpdateRequest(
             cost_microcents_per_minute=None,
             input_tokens_per_minute=None,
             mode=AiGatewayRateLimitMode.ALERT,
+            monitor_tags=[
+                "team:ml-platform",
+                "env:prod",
+            ],
             output_tokens_per_minute=None,
             requests_per_minute=None,
             tags=None,

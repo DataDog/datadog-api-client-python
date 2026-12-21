@@ -626,6 +626,7 @@ from datadog_api_client.v2.model.ai_gateway_models_by_canonical_list_response im
 )
 from datadog_api_client.v2.model.ai_gateway_models_by_canonical_resource import AiGatewayModelsByCanonicalResource
 from datadog_api_client.v2.model.ai_gateway_models_by_canonical_type import AiGatewayModelsByCanonicalType
+from datadog_api_client.v2.model.ai_gateway_monitor_status import AiGatewayMonitorStatus
 from datadog_api_client.v2.model.ai_gateway_nullable_max_reasoning_level import AiGatewayNullableMaxReasoningLevel
 from datadog_api_client.v2.model.ai_gateway_nullable_routing_rule_tier_ordering import (
     AiGatewayNullableRoutingRuleTierOrdering,
@@ -16832,6 +16833,7 @@ __all__ = [
     "AiGatewayModelsByCanonicalListResponse",
     "AiGatewayModelsByCanonicalResource",
     "AiGatewayModelsByCanonicalType",
+    "AiGatewayMonitorStatus",
     "AiGatewayNullableMaxReasoningLevel",
     "AiGatewayNullableRoutingRuleTierOrdering",
     "AiGatewayPolicyAttributes",
