@@ -292,7 +292,7 @@ class MetricsApi:
     ) -> MetricSearchResponse:
         """Search metrics. **Deprecated**.
 
-        **Note** : This endpoint is deprecated. Use ``/api/v2/metrics`` instead.
+        **Note** : This endpoint is deprecated. Use ``/api/v2/metrics`` with ``filter[metrics.id]`` instead.
 
         Search for metrics from the last 24 hours in Datadog.
 
