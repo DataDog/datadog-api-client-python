@@ -8,6 +8,7 @@ from typing import List, Union, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
     unset,
     UnsetType,
 )
@@ -16,6 +17,9 @@ from datadog_api_client.model_utils import (
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_acl import (
         ObservabilityPipelineGoogleCloudStorageDestinationAcl,
+    )
+    from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_archive_search import (
+        ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch,
     )
     from datadog_api_client.v2.model.observability_pipeline_gcp_auth import ObservabilityPipelineGcpAuth
     from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
@@ -52,6 +56,9 @@ class ObservabilityPipelineGoogleCloudStorageDestination(ModelNormal):
         from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_acl import (
             ObservabilityPipelineGoogleCloudStorageDestinationAcl,
         )
+        from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_archive_search import (
+            ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch,
+        )
         from datadog_api_client.v2.model.observability_pipeline_gcp_auth import ObservabilityPipelineGcpAuth
         from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
         from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_compression import (
@@ -67,6 +74,7 @@ class ObservabilityPipelineGoogleCloudStorageDestination(ModelNormal):
 
         return {
             "acl": (ObservabilityPipelineGoogleCloudStorageDestinationAcl,),
+            "archive_search": (ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch,),
             "auth": (ObservabilityPipelineGcpAuth,),
             "bucket": (str,),
             "buffer": (ObservabilityPipelineBufferOptions,),
@@ -81,6 +89,7 @@ class ObservabilityPipelineGoogleCloudStorageDestination(ModelNormal):
 
     attribute_map = {
         "acl": "acl",
+        "archive_search": "archive_search",
         "auth": "auth",
         "bucket": "bucket",
         "buffer": "buffer",
@@ -101,6 +110,9 @@ class ObservabilityPipelineGoogleCloudStorageDestination(ModelNormal):
         storage_class: ObservabilityPipelineGoogleCloudStorageDestinationStorageClass,
         type: ObservabilityPipelineGoogleCloudStorageDestinationType,
         acl: Union[ObservabilityPipelineGoogleCloudStorageDestinationAcl, UnsetType] = unset,
+        archive_search: Union[
+            ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch, none_type, UnsetType
+        ] = unset,
         auth: Union[ObservabilityPipelineGcpAuth, UnsetType] = unset,
         buffer: Union[
             ObservabilityPipelineBufferOptions,
@@ -127,6 +139,12 @@ class ObservabilityPipelineGoogleCloudStorageDestination(ModelNormal):
 
         :param acl: Access control list setting for objects written to the bucket.
         :type acl: ObservabilityPipelineGoogleCloudStorageDestinationAcl, optional
+
+        :param archive_search: Archive Search settings for this Google Cloud Storage destination.
+            The object and its fields are optional and accept null.
+            The API matches field names case-insensitively and can return the names as submitted.
+            Use the documented spelling with generated clients.
+        :type archive_search: ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch, none_type, optional
 
         :param auth: Google Cloud credentials used to authenticate with Google Cloud Storage.
         :type auth: ObservabilityPipelineGcpAuth, optional
@@ -161,6 +179,8 @@ class ObservabilityPipelineGoogleCloudStorageDestination(ModelNormal):
         """
         if acl is not unset:
             kwargs["acl"] = acl
+        if archive_search is not unset:
+            kwargs["archive_search"] = archive_search
         if auth is not unset:
             kwargs["auth"] = auth
         if buffer is not unset:

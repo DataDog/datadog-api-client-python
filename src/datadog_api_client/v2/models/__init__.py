@@ -1502,6 +1502,7 @@ from datadog_api_client.v2.model.azure_scan_options_input_update_data_attributes
 )
 from datadog_api_client.v2.model.azure_scan_options_input_update_data_type import AzureScanOptionsInputUpdateDataType
 from datadog_api_client.v2.model.azure_storage_destination import AzureStorageDestination
+from datadog_api_client.v2.model.azure_storage_destination_archive_search import AzureStorageDestinationArchiveSearch
 from datadog_api_client.v2.model.azure_storage_destination_type import AzureStorageDestinationType
 from datadog_api_client.v2.model.azure_tenant import AzureTenant
 from datadog_api_client.v2.model.azure_tenant_type import AzureTenantType
@@ -8988,6 +8989,9 @@ from datadog_api_client.v2.model.observability_pipeline_amazon_open_search_desti
 from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination import (
     ObservabilityPipelineAmazonS3Destination,
 )
+from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination_archive_search import (
+    ObservabilityPipelineAmazonS3DestinationArchiveSearch,
+)
 from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination_compression import (
     ObservabilityPipelineAmazonS3DestinationCompression,
 )
@@ -9435,6 +9439,9 @@ from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_des
 )
 from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_acl import (
     ObservabilityPipelineGoogleCloudStorageDestinationAcl,
+)
+from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_archive_search import (
+    ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch,
 )
 from datadog_api_client.v2.model.observability_pipeline_google_cloud_storage_destination_compression import (
     ObservabilityPipelineGoogleCloudStorageDestinationCompression,
@@ -17410,6 +17417,7 @@ __all__ = [
     "AzureScanOptionsInputUpdateDataAttributes",
     "AzureScanOptionsInputUpdateDataType",
     "AzureStorageDestination",
+    "AzureStorageDestinationArchiveSearch",
     "AzureStorageDestinationType",
     "AzureTenant",
     "AzureTenantType",
@@ -22470,6 +22478,7 @@ __all__ = [
     "ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy",
     "ObservabilityPipelineAmazonOpenSearchDestinationType",
     "ObservabilityPipelineAmazonS3Destination",
+    "ObservabilityPipelineAmazonS3DestinationArchiveSearch",
     "ObservabilityPipelineAmazonS3DestinationCompression",
     "ObservabilityPipelineAmazonS3DestinationCompressionGzip",
     "ObservabilityPipelineAmazonS3DestinationCompressionGzipType",
@@ -22632,6 +22641,7 @@ __all__ = [
     "ObservabilityPipelineGoogleChronicleDestinationType",
     "ObservabilityPipelineGoogleCloudStorageDestination",
     "ObservabilityPipelineGoogleCloudStorageDestinationAcl",
+    "ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch",
     "ObservabilityPipelineGoogleCloudStorageDestinationCompression",
     "ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip",
     "ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzipType",

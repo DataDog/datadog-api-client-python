@@ -79,6 +79,12 @@ class ObservabilityPipelineConfigDestinationItem(ModelComposed):
         :param username_key: Name of the environment variable or secret that holds the username (used when `auth_strategy` is `basic`).
         :type username_key: str, optional
 
+        :param archive_search: Archive Search settings for this Amazon S3 destination.
+            The object and its fields are optional and accept null.
+            The API matches field names case-insensitively and can return the names as submitted.
+            Use the documented spelling with generated clients.
+        :type archive_search: ObservabilityPipelineAmazonS3DestinationArchiveSearch, none_type, optional
+
         :param bucket: S3 bucket name.
         :type bucket: str
 

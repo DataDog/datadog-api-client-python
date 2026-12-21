@@ -8,12 +8,16 @@ from typing import List, Union, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
     unset,
     UnsetType,
 )
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.azure_storage_destination_archive_search import (
+        AzureStorageDestinationArchiveSearch,
+    )
     from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
     from datadog_api_client.v2.model.observability_pipeline_azure_storage_destination_compression import (
         ObservabilityPipelineAzureStorageDestinationCompression,
@@ -39,6 +43,9 @@ if TYPE_CHECKING:
 class AzureStorageDestination(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.azure_storage_destination_archive_search import (
+            AzureStorageDestinationArchiveSearch,
+        )
         from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
         from datadog_api_client.v2.model.observability_pipeline_azure_storage_destination_compression import (
             ObservabilityPipelineAzureStorageDestinationCompression,
@@ -46,6 +53,7 @@ class AzureStorageDestination(ModelNormal):
         from datadog_api_client.v2.model.azure_storage_destination_type import AzureStorageDestinationType
 
         return {
+            "archive_search": (AzureStorageDestinationArchiveSearch,),
             "blob_prefix": (str,),
             "buffer": (ObservabilityPipelineBufferOptions,),
             "compression": (ObservabilityPipelineAzureStorageDestinationCompression,),
@@ -57,6 +65,7 @@ class AzureStorageDestination(ModelNormal):
         }
 
     attribute_map = {
+        "archive_search": "archive_search",
         "blob_prefix": "blob_prefix",
         "buffer": "buffer",
         "compression": "compression",
@@ -73,6 +82,7 @@ class AzureStorageDestination(ModelNormal):
         id: str,
         inputs: List[str],
         type: AzureStorageDestinationType,
+        archive_search: Union[AzureStorageDestinationArchiveSearch, none_type, UnsetType] = unset,
         blob_prefix: Union[str, UnsetType] = unset,
         buffer: Union[
             ObservabilityPipelineBufferOptions,
@@ -94,6 +104,12 @@ class AzureStorageDestination(ModelNormal):
         The ``azure_storage`` destination forwards logs to an Azure Blob Storage container.
 
         **Supported pipeline types:** logs
+
+        :param archive_search: Archive Search settings for this Azure Blob Storage destination.
+            The object and its fields are optional and accept null.
+            The API matches field names case-insensitively and can return the names as submitted.
+            Use the documented spelling with generated clients.
+        :type archive_search: AzureStorageDestinationArchiveSearch, none_type, optional
 
         :param blob_prefix: Optional prefix for blobs written to the container.
         :type blob_prefix: str, optional
@@ -120,6 +136,8 @@ class AzureStorageDestination(ModelNormal):
         :param type: The destination type. The value should always be ``azure_storage``.
         :type type: AzureStorageDestinationType
         """
+        if archive_search is not unset:
+            kwargs["archive_search"] = archive_search
         if blob_prefix is not unset:
             kwargs["blob_prefix"] = blob_prefix
         if buffer is not unset:

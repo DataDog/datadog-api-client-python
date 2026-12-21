@@ -8,12 +8,16 @@ from typing import List, Union, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
     unset,
     UnsetType,
 )
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination_archive_search import (
+        ObservabilityPipelineAmazonS3DestinationArchiveSearch,
+    )
     from datadog_api_client.v2.model.observability_pipeline_aws_auth import ObservabilityPipelineAwsAuth
     from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
     from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination_compression import (
@@ -49,6 +53,9 @@ if TYPE_CHECKING:
 class ObservabilityPipelineAmazonS3Destination(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination_archive_search import (
+            ObservabilityPipelineAmazonS3DestinationArchiveSearch,
+        )
         from datadog_api_client.v2.model.observability_pipeline_aws_auth import ObservabilityPipelineAwsAuth
         from datadog_api_client.v2.model.observability_pipeline_buffer_options import ObservabilityPipelineBufferOptions
         from datadog_api_client.v2.model.observability_pipeline_amazon_s3_destination_compression import (
@@ -66,6 +73,7 @@ class ObservabilityPipelineAmazonS3Destination(ModelNormal):
         )
 
         return {
+            "archive_search": (ObservabilityPipelineAmazonS3DestinationArchiveSearch,),
             "auth": (ObservabilityPipelineAwsAuth,),
             "bucket": (str,),
             "buffer": (ObservabilityPipelineBufferOptions,),
@@ -82,6 +90,7 @@ class ObservabilityPipelineAmazonS3Destination(ModelNormal):
         }
 
     attribute_map = {
+        "archive_search": "archive_search",
         "auth": "auth",
         "bucket": "bucket",
         "buffer": "buffer",
@@ -105,6 +114,7 @@ class ObservabilityPipelineAmazonS3Destination(ModelNormal):
         region: str,
         storage_class: ObservabilityPipelineAmazonS3DestinationStorageClass,
         type: ObservabilityPipelineAmazonS3DestinationType,
+        archive_search: Union[ObservabilityPipelineAmazonS3DestinationArchiveSearch, none_type, UnsetType] = unset,
         auth: Union[ObservabilityPipelineAwsAuth, UnsetType] = unset,
         buffer: Union[
             ObservabilityPipelineBufferOptions,
@@ -129,6 +139,12 @@ class ObservabilityPipelineAmazonS3Destination(ModelNormal):
         The ``amazon_s3`` destination sends your logs in Datadog-rehydratable format to an Amazon S3 bucket for archiving.
 
         **Supported pipeline types:** logs
+
+        :param archive_search: Archive Search settings for this Amazon S3 destination.
+            The object and its fields are optional and accept null.
+            The API matches field names case-insensitively and can return the names as submitted.
+            Use the documented spelling with generated clients.
+        :type archive_search: ObservabilityPipelineAmazonS3DestinationArchiveSearch, none_type, optional
 
         :param auth: AWS authentication credentials used for accessing AWS services such as S3.
             If omitted, the system’s default credentials are used (for example, the IAM role and environment variables).
@@ -172,6 +188,8 @@ class ObservabilityPipelineAmazonS3Destination(ModelNormal):
         :param type: The destination type. Always ``amazon_s3``.
         :type type: ObservabilityPipelineAmazonS3DestinationType
         """
+        if archive_search is not unset:
+            kwargs["archive_search"] = archive_search
         if auth is not unset:
             kwargs["auth"] = auth
         if buffer is not unset:

@@ -248,7 +248,9 @@ class ObservabilityPipelinesApi:
     ) -> ObservabilityPipeline:
         """Update a pipeline.
 
-        Update a pipeline.
+        Update a pipeline. The submitted configuration replaces the existing configuration.
+        To retain a destination's Archive Search settings, include its existing ``archive_search`` values.
+        Omitting ``archive_search`` removes those settings from that destination.
 
         :param pipeline_id: The ID of the pipeline to update.
         :type pipeline_id: str

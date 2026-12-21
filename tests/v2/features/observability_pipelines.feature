@@ -260,6 +260,14 @@ Feature: Observability Pipelines
     And the response "errors" has length 0
 
   @team:ddoghq/observability-pipelines
+  Scenario: Validate an observability pipeline with Archive Search destinations returns "OK" response
+    Given new "ValidatePipeline" request
+    And body with value {"data": {"type": "pipelines", "attributes": {"name": "Pipeline with Archive Search destinations", "config": {"pipeline_type": "logs", "sources": [{"id": "logs-source", "type": "datadog_agent"}], "destinations": [{"id": "amazon_s3-archive", "inputs": ["logs-source"], "type": "amazon_s3", "archive_search": {"enabled": false, "account_id": "123456789012", "role_name": "", "reconciledArchiveRecordId": "test-archive-s3"}, "bucket": "test-archive", "region": "us-east-1", "storage_class": "STANDARD", "key_prefix": "logs/"}, {"id": "google_cloud_storage-archive", "inputs": ["logs-source"], "type": "google_cloud_storage", "archive_search": {"client_email": "test-archive@example.com", "project_id": null}, "bucket": "test-archive", "storage_class": "STANDARD"}, {"id": "azure_storage-archive", "inputs": ["logs-source"], "type": "azure_storage", "archive_search": {"enabled": true, "tenant_id": "test-tenant", "client_id": "test-client", "storage_account": "teststorage"}, "container_name": "test-archive"}]}}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "errors" has length 0
+
+  @team:ddoghq/observability-pipelines
   Scenario: Validate an observability pipeline with ClickHouse destination arrow_stream format returns "OK" response
     Given new "ValidatePipeline" request
     And body with value {"data": {"attributes": {"config": {"destinations": [{"id": "clickhouse-destination", "inputs": ["my-processor-group"], "type": "clickhouse", "table": "application_logs", "database": "my_database", "format": "arrow_stream", "batch_encoding": {"codec": "arrow_stream", "allow_nullable_fields": false}, "compression": "gzip", "auth": {"strategy": "basic", "username_key": "CLICKHOUSE_USERNAME", "password_key": "CLICKHOUSE_PASSWORD"}, "batch": {"max_events": 1000, "timeout_secs": 1}}], "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["datadog-agent-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "status:error", "type": "filter"}]}], "sources": [{"id": "datadog-agent-source", "type": "datadog_agent"}]}, "name": "Pipeline with ClickHouse Destination Arrow Stream"}, "type": "pipelines"}}

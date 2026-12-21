@@ -10027,6 +10027,13 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-archive-search-destinations-returns-ok-response.json",
+      "scenario": "Validate an observability pipeline with Archive Search destinations returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-an-observability-pipeline-with-clickhouse-destination-arrow-stream-format-returns-ok-response.json",
       "scenario": "Validate an observability pipeline with ClickHouse destination arrow_stream format returns \"OK\" response",
       "version": "v2"
