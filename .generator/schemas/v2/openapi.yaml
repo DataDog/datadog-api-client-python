@@ -294667,9 +294667,6 @@ paths:
         operator: OR
         permissions:
           - security_monitoring_signals_read
-      x-unstable: |-
-        **Note**: This endpoint is in preview and is subject to change.
-        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
     post:
       description: |-
         Start a Bits Security Analyst investigation of a signal, or get its investigation if it already has one.
@@ -294751,7 +294748,6 @@ paths:
 
             - `org_not_activated`: The organization hasn't activated Bits Security Analyst, or is a demo organization,
               where investigations can't be started.
-            - `preview_not_enabled`: The organization doesn't have access to this API in preview.
         "404":
           content:
             application/json:
@@ -294797,9 +294793,6 @@ paths:
         permissions:
           - security_monitoring_signals_read
           - security_monitoring_signals_write
-      x-unstable: |-
-        **Note**: This endpoint is in preview and is subject to change.
-        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
   /api/v2/security_monitoring/security_agent/investigations/count:
     get:
       description: |-
@@ -294866,9 +294859,6 @@ paths:
         operator: OR
         permissions:
           - security_monitoring_signals_read
-      x-unstable: |-
-        **Note**: This endpoint is in preview and is subject to change.
-        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
   /api/v2/security_monitoring/security_agent/investigations/{investigation_id}:
     get:
       description: |-
@@ -295011,9 +295001,6 @@ paths:
         operator: OR
         permissions:
           - security_monitoring_signals_read
-      x-unstable: |-
-        **Note**: This endpoint is in preview and is subject to change.
-        To request access, contact [Datadog support](https://docs.datadoghq.com/help/) or your Customer Success Manager.
   /api/v2/security_monitoring/security_agent/outreach_policy:
     get:
       description: |-
