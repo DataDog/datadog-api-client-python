@@ -111,10 +111,10 @@ class RestrictionPoliciesApi:
         """Delete a restriction policy.
 
         Deletes the restriction policy associated with a specified resource.
-        For AI Gateway provider, route, capture override, and budget policies, requires ``ai_gateway_config_write`` and standard restriction-policy authorization.
-        Deleting a provider, route, capture override, or budget policy restores normal unrestricted defaults.
+        For AI Gateway provider, route, capture override, budget, and rate limit policies, requires ``ai_gateway_config_write`` and standard restriction-policy authorization.
+        Deleting a provider, route, capture override, budget, or rate limit policy restores normal unrestricted defaults.
 
-        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``feature-flag-environment`` , ``network-path-config``.
+        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``ai-gateway-rate-limit`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``feature-flag-environment`` , ``network-path-config``.
         :type resource_id: str
         :rtype: None
         """
@@ -130,9 +130,9 @@ class RestrictionPoliciesApi:
         """Get a restriction policy.
 
         Retrieves the restriction policy associated with a specified resource.
-        For AI Gateway provider, route, capture override, and budget policies, requires ``ai_gateway_config_read``.
+        For AI Gateway provider, route, capture override, budget, and rate limit policies, requires ``ai_gateway_config_read``.
 
-        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``feature-flag-environment`` , ``network-path-config``.
+        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``ai-gateway-rate-limit`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``feature-flag-environment`` , ``network-path-config``.
         :type resource_id: str
         :rtype: RestrictionPolicyResponse
         """
@@ -160,6 +160,7 @@ class RestrictionPoliciesApi:
         * AI Gateway Routes: ``ai-gateway-route``
         * AI Gateway Capture Overrides: ``ai-gateway-capture-override``
         * AI Gateway Budgets: ``ai-gateway-budget``
+        * AI Gateway Rate Limits: ``ai-gateway-rate-limit``
         * Dashboards: ``dashboard``
         * Integration Services: ``integration-service``
         * Integration Webhooks: ``integration-webhook``
@@ -191,14 +192,16 @@ class RestrictionPoliciesApi:
         * Network Path Configs: ``network-path-config``
 
         AI Gateway provider policies control configuration and inherited model/catalog/pricing visibility. Route policies control route configuration and identifying nested references.
+        Rate limit policies use the rate limit UUID as the resource ID. Viewers can read the rate limit and its counters.
+        Editors can also update or archive it. Rate limits apply to matching inference traffic regardless of management access.
         Capture override policies control who can view and edit override configuration. Hidden overrides remain effective for traffic.
         Budget policies control management visibility and mutations, including inherited current-period and instance actions.
         Hidden budgets still limit requests and contribute to complete organization spend. Archiving retains their restriction policies.
-        The editor relation includes View. Providers, routes, capture overrides, and budgets have no Run relation; restriction policies don't affect inference.
-        Reading provider, route, capture override, or budget policies requires ``ai_gateway_config_read``. Updating or deleting them requires
+        The editor relation includes View. Providers, routes, capture overrides, budgets, and rate limits have no Run relation; restriction policies don't affect inference.
+        Reading provider, route, capture override, budget, or rate limit policies requires ``ai_gateway_config_read``. Updating or deleting them requires
         ``ai_gateway_config_write`` and follows standard restriction-policy authorization, including
         administrator recovery and self-lockout checks.
-        Providers, routes, capture overrides, and budgets without a restriction policy retain the normal unrestricted defaults.
+        Providers, routes, capture overrides, budgets, and rate limits without a restriction policy retain the normal unrestricted defaults.
 
         **Supported relations for resources**
 
@@ -214,6 +217,8 @@ class RestrictionPoliciesApi:
            * - AI Gateway Capture Overrides
              - ``viewer`` , ``editor``
            * - AI Gateway Budgets
+             - ``viewer`` , ``editor``
+           * - AI Gateway Rate Limits
              - ``viewer`` , ``editor``
            * - Dashboards
              - ``viewer`` , ``editor``
@@ -275,7 +280,7 @@ class RestrictionPoliciesApi:
              - ``viewer`` , ``editor``
 
 
-        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``feature-flag-environment`` , ``network-path-config``.
+        :param resource_id: Identifier, formatted as ``type:id``. Supported types: ``ai-gateway-provider`` , ``ai-gateway-route`` , ``ai-gateway-capture-override`` , ``ai-gateway-budget`` , ``ai-gateway-rate-limit`` , ``dashboard`` , ``integration-service`` , ``integration-webhook`` , ``notebook`` , ``powerpack`` , ``reference-table`` , ``security-rule`` , ``slo`` , ``synthetics-global-variable`` , ``synthetics-test`` , ``synthetics-private-location`` , ``monitor`` , ``workflow`` , ``app-builder-app`` , ``connection`` , ``connection-group`` , ``rum-application`` , ``cross-org-connection`` , ``spreadsheet`` , ``on-call-schedule`` , ``on-call-escalation-policy`` , ``on-call-team-routing-rules`` , ``logs-pipeline`` , ``case-management-project`` , ``monitor-notification-rule`` , ``status-page`` , ``feature-flag`` , ``feature-flag-environment`` , ``network-path-config``.
         :type resource_id: str
         :param body: Restriction policy payload
         :type body: RestrictionPolicyUpdateRequest
