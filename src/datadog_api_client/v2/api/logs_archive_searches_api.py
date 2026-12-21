@@ -178,6 +178,9 @@ class LogsArchiveSearchesApi:
         After the search completes, use the `Get an Archive Search <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>`_
         endpoint to retrieve the final ``bytes_scanned`` and ``events_scanned`` totals, which report the actual data scanned.
 
+        The request returns ``412 Precondition Failed`` when the organization has reached the maximum number of running
+        Archive Searches, or when the requested rehydration tier is not available for it.
+
         :type body: ArchiveSearchCreateRequest
         :rtype: ArchiveSearchResponse
         """
