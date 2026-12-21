@@ -1879,7 +1879,12 @@
     "tag": "Incidents",
     "undo": {
       "operationId": "DeleteGlobalIncidentHandle",
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "incident_handle_id",
+          "source": "data.id"
+        }
+      ],
       "type": "unsafe"
     }
   },
