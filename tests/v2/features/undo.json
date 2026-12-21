@@ -18,12 +18,6 @@
       "type": "idempotent"
     }
   },
-  "ActivateIntegration": {
-    "tag": "Security Monitoring",
-    "undo": {
-      "type": "idempotent"
-    }
-  },
   "AddCaseInsights": {
     "tag": "Case Management",
     "undo": {
@@ -3953,12 +3947,6 @@
     }
   },
   "DeactivateContentPack": {
-    "tag": "Security Monitoring",
-    "undo": {
-      "type": "idempotent"
-    }
-  },
-  "DeactivateIntegration": {
     "tag": "Security Monitoring",
     "undo": {
       "type": "idempotent"
