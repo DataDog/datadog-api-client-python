@@ -1,0 +1,48 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 200,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Update an item's parent folder returns \"OK\" response",
+  "operation_id": "UpdateFolderItemParent",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "FolderItemParentRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "id": "{{ target_folder.data.id }}",
+          "type": "folders"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "item",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "folder:{{ destination_folder.data.id }}"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders/items/{item}/relationships/parent"
+  },
+  "scenario": "Update an item's parent folder returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

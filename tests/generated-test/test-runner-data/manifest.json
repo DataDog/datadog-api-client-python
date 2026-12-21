@@ -9857,6 +9857,118 @@
       "version": "v2"
     },
     {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/add-items-to-a-notebook-folder-returns-ok-response.json",
+      "scenario": "Add items to a notebook folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/create-a-notebook-folder-returns-created-response.json",
+      "scenario": "Create a notebook folder returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/detach-initial-folder-contents-returns-empty-linkage.json",
+      "scenario": "Detach initial folder contents returns empty linkage",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/delete-a-notebook-folder-returns-no-content-response.json",
+      "scenario": "Delete a notebook folder returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/delete-a-notebook-folder-returns-conflict-response.json",
+      "scenario": "Delete a notebook folder returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/get-a-notebook-folder-returns-ok-response.json",
+      "scenario": "Get a notebook folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/list-items-in-a-notebook-folder-returns-ok-response.json",
+      "scenario": "List items in a notebook folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/list-notebook-folders-returns-ok-response.json",
+      "scenario": "List notebook folders returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/list-notebook-folders-returns-bad-request-response.json",
+      "scenario": "List notebook folders returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/move-an-item-into-a-notebook-folder-returns-ok-response.json",
+      "scenario": "Move an item into a notebook folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/update-an-item-s-parent-folder-returns-ok-response.json",
+      "scenario": "Update an item's parent folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/detach-an-item-from-its-parent-folder-returns-ok-response.json",
+      "scenario": "Detach an item from its parent folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/remove-items-from-a-notebook-folder-returns-ok-response.json",
+      "scenario": "Remove items from a notebook folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/update-a-notebook-folder-returns-ok-response.json",
+      "scenario": "Update a notebook folder returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/update-a-notebook-folder-returns-unprocessable-entity-response.json",
+      "scenario": "Update a notebook folder returns \"Unprocessable Entity\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Notebooks Folders",
+      "feature_file": "../../v2/features/notebooks_folders.feature",
+      "file": "v2/notebooks-folders/detach-an-item-from-its-parent-folder-returns-bad-request-response.json",
+      "scenario": "Detach an item from its parent folder returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/create-a-new-pipeline-returns-bad-request-response.json",

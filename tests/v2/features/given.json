@@ -756,6 +756,22 @@
     "tag": "Fleet Automation"
   },
   {
+    "key": "folder_membership",
+    "operationId": "AddFolderItems",
+    "parameters": [
+      {
+        "name": "folder_id",
+        "source": "folder.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": [{\"type\": \"folders\", \"id\": \"{{ destination_folder.data.id }}\"}]}"
+      }
+    ],
+    "step": "the \"folder\" contains the \"destination_folder\"",
+    "tag": "Notebooks Folders"
+  },
+  {
     "key": "form",
     "operationId": "CreateForm",
     "parameters": [
@@ -2462,5 +2478,53 @@
     ],
     "step": "there is a valid \"telemetry_quota\" in the system",
     "tag": "Governance Console"
+  },
+  {
+    "key": "folder",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"nbk-876-bdd-parent-{{ unique }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"folder\" in the system",
+    "tag": "Notebooks Folders"
+  },
+  {
+    "key": "destination_folder",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"nbk-876-bdd-child-{{ unique }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"destination_folder\" in the system",
+    "tag": "Notebooks Folders"
+  },
+  {
+    "key": "target_folder",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"nbk-876-bdd-target-{{ unique }}\"}}}"
+      }
+    ],
+    "step": "there is a valid \"target_folder\" in the system",
+    "tag": "Notebooks Folders"
+  },
+  {
+    "key": "folder_with_initial_contents",
+    "operationId": "CreateFolder",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"folders\", \"attributes\": {\"name\": \"nbk-876-bdd-with-items-{{ unique }}\", \"description\": \"Created by the API BDD suite\"}, \"relationships\": {\"items\": {\"data\": [{\"type\": \"folders\", \"id\": \"{{ destination_folder.data.id }}\"}, {\"type\": \"notebooks\", \"id\": \"{{ notebook.data.id }}\"}]}}}}"
+      }
+    ],
+    "step": "there is a valid \"folder_with_initial_contents\" in the system",
+    "tag": "Notebooks Folders"
   }
 ]

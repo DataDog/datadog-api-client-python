@@ -1,0 +1,35 @@
+{
+  "api": "NotebooksFolders",
+  "expected_status": 400,
+  "feature": "Notebooks Folders",
+  "id": "v2/Notebooks Folders/Detach an item from its parent folder returns \"Bad Request\" response",
+  "operation_id": "RemoveFolderItemParent",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "item",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "folder:not-a-uuid"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/folders/items/{item}/relationships/parent"
+  },
+  "scenario": "Detach an item from its parent folder returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
