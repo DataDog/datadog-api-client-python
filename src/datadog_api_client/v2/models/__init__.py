@@ -7104,6 +7104,19 @@ from datadog_api_client.v2.model.issue_impact_users import IssueImpactUsers
 from datadog_api_client.v2.model.issue_impact_view import IssueImpactView
 from datadog_api_client.v2.model.issue_impact_view_counts import IssueImpactViewCounts
 from datadog_api_client.v2.model.issue_impact_views import IssueImpactViews
+from datadog_api_client.v2.model.issue_impacted_account import IssueImpactedAccount
+from datadog_api_client.v2.model.issue_impacted_accounts import IssueImpactedAccounts
+from datadog_api_client.v2.model.issue_impacted_accounts_attributes import IssueImpactedAccountsAttributes
+from datadog_api_client.v2.model.issue_impacted_accounts_response import IssueImpactedAccountsResponse
+from datadog_api_client.v2.model.issue_impacted_accounts_type import IssueImpactedAccountsType
+from datadog_api_client.v2.model.issue_impacted_meta import IssueImpactedMeta
+from datadog_api_client.v2.model.issue_impacted_meta_page import IssueImpactedMetaPage
+from datadog_api_client.v2.model.issue_impacted_segment import IssueImpactedSegment
+from datadog_api_client.v2.model.issue_impacted_user import IssueImpactedUser
+from datadog_api_client.v2.model.issue_impacted_users import IssueImpactedUsers
+from datadog_api_client.v2.model.issue_impacted_users_attributes import IssueImpactedUsersAttributes
+from datadog_api_client.v2.model.issue_impacted_users_response import IssueImpactedUsersResponse
+from datadog_api_client.v2.model.issue_impacted_users_type import IssueImpactedUsersType
 from datadog_api_client.v2.model.issue_included import IssueIncluded
 from datadog_api_client.v2.model.issue_language import IssueLanguage
 from datadog_api_client.v2.model.issue_lifecycle_event_reference import IssueLifecycleEventReference
@@ -21143,6 +21156,19 @@ __all__ = [
     "IssueImpactView",
     "IssueImpactViewCounts",
     "IssueImpactViews",
+    "IssueImpactedAccount",
+    "IssueImpactedAccounts",
+    "IssueImpactedAccountsAttributes",
+    "IssueImpactedAccountsResponse",
+    "IssueImpactedAccountsType",
+    "IssueImpactedMeta",
+    "IssueImpactedMetaPage",
+    "IssueImpactedSegment",
+    "IssueImpactedUser",
+    "IssueImpactedUsers",
+    "IssueImpactedUsersAttributes",
+    "IssueImpactedUsersResponse",
+    "IssueImpactedUsersType",
     "IssueIncluded",
     "IssueLanguage",
     "IssueLifecycleEventReference",
