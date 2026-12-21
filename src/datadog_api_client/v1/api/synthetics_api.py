@@ -1440,7 +1440,14 @@ class SyntheticsApi:
         """Patch a Synthetic test.
 
         Update and return a saved Synthetic test using JSON Patch.
-        Use API field names in patch paths.
+        Send a ``data`` array of operations. Each operation requires ``op`` and
+        ``path``. Use ``add`` , ``remove`` , ``replace`` , or ``test``.
+
+        In patch paths, use field names exactly as they appear in the API JSON,
+        even when the SDK uses a different name. For example, use
+        ``/options/tick_every`` for the run interval, even if the SDK exposes it
+        as ``tickEvery``. Use ``/config/configVariables`` for a Synthetic API test's
+        variables.
 
         To pause or resume scheduled runs without changing other fields, use the
         Pause or start a test endpoint. To change the run interval and resume
