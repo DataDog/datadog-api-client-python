@@ -13,6 +13,11 @@ from datadog_api_client.v2.model.attach_linear_issue_request_data_attributes imp
 from datadog_api_client.v2.model.attach_linear_issue_request_data_relationships import (
     AttachLinearIssueRequestDataRelationships,
 )
+from datadog_api_client.v2.model.case_management_integration_template import CaseManagementIntegrationTemplate
+from datadog_api_client.v2.model.case_management_integration_template_data import CaseManagementIntegrationTemplateData
+from datadog_api_client.v2.model.case_management_integration_template_data_type import (
+    CaseManagementIntegrationTemplateDataType,
+)
 from datadog_api_client.v2.model.case_management_project import CaseManagementProject
 from datadog_api_client.v2.model.case_management_project_data import CaseManagementProjectData
 from datadog_api_client.v2.model.case_management_project_data_type import CaseManagementProjectDataType
@@ -34,6 +39,12 @@ body = AttachLinearIssueRequest(
                         type=FindingDataType.FINDINGS,
                     ),
                 ],
+            ),
+            integration_template=CaseManagementIntegrationTemplate(
+                data=CaseManagementIntegrationTemplateData(
+                    id="3f2a1b0c-8d7e-4f6a-9b5c-2d1e0f9a8b7c",
+                    type=CaseManagementIntegrationTemplateDataType.INTEGRATION_TEMPLATES,
+                ),
             ),
             project=CaseManagementProject(
                 data=CaseManagementProjectData(

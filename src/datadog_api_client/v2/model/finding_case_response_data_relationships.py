@@ -52,7 +52,7 @@ class FindingCaseResponseDataRelationships(ModelNormal):
         :param modified_by: Relationship to user.
         :type modified_by: RelationshipToUser, optional
 
-        :param project: Case management project.
+        :param project: Work Management project.
         :type project: CaseManagementProject, optional
         """
         if created_by is not unset:

@@ -10,6 +10,7 @@ from datadog_api_client.model_utils import (
     cached_property,
     unset,
     UnsetType,
+    UUID,
 )
 
 
@@ -18,6 +19,10 @@ if TYPE_CHECKING:
 
 
 class CreateLinearIssueRequestDataAttributes(ModelNormal):
+    validations = {
+        "due_date": {},
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.case_priority import CasePriority
@@ -25,29 +30,35 @@ class CreateLinearIssueRequestDataAttributes(ModelNormal):
         return {
             "assignee_id": (str,),
             "description": (str,),
+            "due_date": (str,),
             "label_ids": ([str],),
             "linear_project_id": (str,),
             "priority": (CasePriority,),
             "title": (str,),
+            "type_id": (UUID,),
         }
 
     attribute_map = {
         "assignee_id": "assignee_id",
         "description": "description",
+        "due_date": "due_date",
         "label_ids": "label_ids",
         "linear_project_id": "linear_project_id",
         "priority": "priority",
         "title": "title",
+        "type_id": "type_id",
     }
 
     def __init__(
         self_,
         assignee_id: Union[str, UnsetType] = unset,
         description: Union[str, UnsetType] = unset,
+        due_date: Union[str, UnsetType] = unset,
         label_ids: Union[List[str], UnsetType] = unset,
         linear_project_id: Union[str, UnsetType] = unset,
         priority: Union[CasePriority, UnsetType] = unset,
         title: Union[str, UnsetType] = unset,
+        type_id: Union[UUID, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -58,6 +69,9 @@ class CreateLinearIssueRequestDataAttributes(ModelNormal):
 
         :param description: Description of the Linear issue. If not provided, the description will be automatically generated.
         :type description: str, optional
+
+        :param due_date: Due date of the case backing the Linear issue, in ``YYYY-MM-DD`` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one.
+        :type due_date: str, optional
 
         :param label_ids: Linear label IDs to set on the created issue.
         :type label_ids: [str], optional
@@ -70,11 +84,16 @@ class CreateLinearIssueRequestDataAttributes(ModelNormal):
 
         :param title: Title of the Linear issue. If not provided, the title will be automatically generated.
         :type title: str, optional
+
+        :param type_id: Unique identifier of the Work Management work item type of the case backing the Linear issue. If not provided, the work item type is Security case type ( ``00000000-0000-0000-0000-000000000003`` ).
+        :type type_id: UUID, optional
         """
         if assignee_id is not unset:
             kwargs["assignee_id"] = assignee_id
         if description is not unset:
             kwargs["description"] = description
+        if due_date is not unset:
+            kwargs["due_date"] = due_date
         if label_ids is not unset:
             kwargs["label_ids"] = label_ids
         if linear_project_id is not unset:
@@ -83,4 +102,6 @@ class CreateLinearIssueRequestDataAttributes(ModelNormal):
             kwargs["priority"] = priority
         if title is not unset:
             kwargs["title"] = title
+        if type_id is not unset:
+            kwargs["type_id"] = type_id
         super().__init__(kwargs)

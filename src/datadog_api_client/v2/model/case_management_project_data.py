@@ -32,9 +32,9 @@ class CaseManagementProjectData(ModelNormal):
 
     def __init__(self_, id: str, type: CaseManagementProjectDataType, **kwargs):
         """
-        Data object representing a case management project.
+        Data object representing a Work Management project.
 
-        :param id: Unique identifier of the case management project.
+        :param id: Unique identifier of the Work Management project.
         :type id: str
 
         :param type: Projects resource type.

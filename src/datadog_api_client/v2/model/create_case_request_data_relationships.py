@@ -3,11 +3,13 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    unset,
+    UnsetType,
 )
 
 
@@ -32,17 +34,18 @@ class CreateCaseRequestDataRelationships(ModelNormal):
         "project": "project",
     }
 
-    def __init__(self_, findings: Findings, project: CaseManagementProject, **kwargs):
+    def __init__(self_, findings: Findings, project: Union[CaseManagementProject, UnsetType] = unset, **kwargs):
         """
         Relationships of the case to create.
 
         :param findings: A list of security findings.
         :type findings: Findings
 
-        :param project: Case management project.
-        :type project: CaseManagementProject
+        :param project: Work Management project.
+        :type project: CaseManagementProject, optional
         """
+        if project is not unset:
+            kwargs["project"] = project
         super().__init__(kwargs)
 
         self_.findings = findings
-        self_.project = project
