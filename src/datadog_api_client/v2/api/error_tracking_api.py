@@ -22,6 +22,8 @@ from datadog_api_client.v2.model.get_issue_include_query_parameter_item import G
 from datadog_api_client.v2.model.issue_sample_bias import IssueSampleBias
 from datadog_api_client.v2.model.issue_update_assignee_request import IssueUpdateAssigneeRequest
 from datadog_api_client.v2.model.issue_impact_response import IssueImpactResponse
+from datadog_api_client.v2.model.issue_impacted_accounts_response import IssueImpactedAccountsResponse
+from datadog_api_client.v2.model.issue_impacted_users_response import IssueImpactedUsersResponse
 from datadog_api_client.v2.model.issue_snooze_request import IssueSnoozeRequest
 from datadog_api_client.v2.model.issue_update_state_request import IssueUpdateStateRequest
 from datadog_api_client.v2.model.issue_add_team_owner_request import IssueAddTeamOwnerRequest
@@ -118,6 +120,156 @@ class ErrorTrackingApi:
                     "attribute": "filter[source]",
                     "location": "query",
                     "collection_format": "csv",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_error_tracking_issue_impacted_accounts_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueImpactedAccountsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/impact/accounts",
+                "operation_id": "get_error_tracking_issue_impacted_accounts",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "filter_from": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[from]",
+                    "location": "query",
+                },
+                "filter_to": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[to]",
+                    "location": "query",
+                },
+                "filter_query": {
+                    "validation": {
+                        "max_length": 4096,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "filter[query]",
+                    "location": "query",
+                },
+                "filter_segment_ids": {
+                    "validation": {
+                        "max_items": 10,
+                    },
+                    "openapi_types": ([str],),
+                    "attribute": "filter[segment_ids]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "filter_segment_names": {
+                    "validation": {
+                        "max_items": 10,
+                    },
+                    "openapi_types": ([str],),
+                    "attribute": "filter[segment_names]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "filter_segment_only": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[segment_only]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 10000,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_error_tracking_issue_impacted_users_endpoint = _Endpoint(
+            settings={
+                "response_type": (IssueImpactedUsersResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/error-tracking/issues/{issue_id}/impact/users",
+                "operation_id": "get_error_tracking_issue_impacted_users",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "issue_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "issue_id",
+                    "location": "path",
+                },
+                "filter_from": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[from]",
+                    "location": "query",
+                },
+                "filter_to": {
+                    "required": True,
+                    "openapi_types": (int,),
+                    "attribute": "filter[to]",
+                    "location": "query",
+                },
+                "filter_query": {
+                    "validation": {
+                        "max_length": 4096,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "filter[query]",
+                    "location": "query",
+                },
+                "filter_segment_ids": {
+                    "validation": {
+                        "max_items": 10,
+                    },
+                    "openapi_types": ([str],),
+                    "attribute": "filter[segment_ids]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "filter_segment_names": {
+                    "validation": {
+                        "max_items": 10,
+                    },
+                    "openapi_types": ([str],),
+                    "attribute": "filter[segment_names]",
+                    "location": "query",
+                    "collection_format": "csv",
+                },
+                "filter_segment_only": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[segment_only]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 10000,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -434,6 +586,150 @@ class ErrorTrackingApi:
             kwargs["filter_source"] = filter_source
 
         return self._get_error_tracking_ingestion_summary_endpoint.call_with_http_info(**kwargs)
+
+    def get_error_tracking_issue_impacted_accounts(
+        self,
+        issue_id: str,
+        filter_from: int,
+        filter_to: int,
+        *,
+        filter_query: Union[str, UnsetType] = unset,
+        filter_segment_ids: Union[List[str], UnsetType] = unset,
+        filter_segment_names: Union[List[str], UnsetType] = unset,
+        filter_segment_only: Union[bool, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> IssueImpactedAccountsResponse:
+        """Get the accounts affected by an issue.
+
+        Get the accounts affected by an issue over a time window, most errors first, and the impact on the requested
+        Product Analytics account segments.
+        Returns 400 for a missing or invalid time window, or an invalid filter or ``page[size]``. Returns 403 if the
+        caller lacks the ``error_tracking_read`` or ``rum_apps_read`` permission, or does not have access to the issue's
+        data. Returns 404 if the issue doesn't exist.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param filter_from: Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+            seconds: ``filter[from]`` is rounded down to the second. Must be in an earlier second than ``filter[to]`` ,
+            otherwise the request returns 400.
+        :type filter_from: int
+        :param filter_to: End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+            seconds: ``filter[to]`` is rounded down to the second. To include the issue's latest error, use its ``last_seen``
+            plus 1000.
+        :type filter_to: int
+        :param filter_query: Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+            balanced.
+        :type filter_query: str, optional
+        :param filter_segment_ids: Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+            ``filter[segment_names]``. Segments that aren't enabled in the organization for the requested entity are
+            ignored.
+        :type filter_segment_ids: [str], optional
+        :param filter_segment_names: Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+            segments in total with ``filter[segment_ids]``.
+        :type filter_segment_names: [str], optional
+        :param filter_segment_only: Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+            no entries are listed.
+        :type filter_segment_only: bool, optional
+        :param page_size: Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+            see ``accounts`` and ``users`` in the response.
+        :type page_size: int, optional
+        :rtype: IssueImpactedAccountsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["filter_from"] = filter_from
+
+        kwargs["filter_to"] = filter_to
+
+        if filter_query is not unset:
+            kwargs["filter_query"] = filter_query
+
+        if filter_segment_ids is not unset:
+            kwargs["filter_segment_ids"] = filter_segment_ids
+
+        if filter_segment_names is not unset:
+            kwargs["filter_segment_names"] = filter_segment_names
+
+        if filter_segment_only is not unset:
+            kwargs["filter_segment_only"] = filter_segment_only
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._get_error_tracking_issue_impacted_accounts_endpoint.call_with_http_info(**kwargs)
+
+    def get_error_tracking_issue_impacted_users(
+        self,
+        issue_id: str,
+        filter_from: int,
+        filter_to: int,
+        *,
+        filter_query: Union[str, UnsetType] = unset,
+        filter_segment_ids: Union[List[str], UnsetType] = unset,
+        filter_segment_names: Union[List[str], UnsetType] = unset,
+        filter_segment_only: Union[bool, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> IssueImpactedUsersResponse:
+        """Get the users affected by an issue.
+
+        Get the users affected by an issue over a time window, most errors first, and the impact on the requested
+        Product Analytics user segments.
+        Returns 400 for a missing or invalid time window, or an invalid filter or ``page[size]``. Returns 403 if the
+        caller lacks the ``error_tracking_read`` or ``rum_apps_read`` permission, or does not have access to the issue's
+        data. Returns 404 if the issue doesn't exist.
+
+        :param issue_id: The identifier of the issue.
+        :type issue_id: str
+        :param filter_from: Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+            seconds: ``filter[from]`` is rounded down to the second. Must be in an earlier second than ``filter[to]`` ,
+            otherwise the request returns 400.
+        :type filter_from: int
+        :param filter_to: End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+            seconds: ``filter[to]`` is rounded down to the second. To include the issue's latest error, use its ``last_seen``
+            plus 1000.
+        :type filter_to: int
+        :param filter_query: Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+            balanced.
+        :type filter_query: str, optional
+        :param filter_segment_ids: Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+            ``filter[segment_names]``. Segments that aren't enabled in the organization for the requested entity are
+            ignored.
+        :type filter_segment_ids: [str], optional
+        :param filter_segment_names: Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+            segments in total with ``filter[segment_ids]``.
+        :type filter_segment_names: [str], optional
+        :param filter_segment_only: Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+            no entries are listed.
+        :type filter_segment_only: bool, optional
+        :param page_size: Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+            see ``accounts`` and ``users`` in the response.
+        :type page_size: int, optional
+        :rtype: IssueImpactedUsersResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["issue_id"] = issue_id
+
+        kwargs["filter_from"] = filter_from
+
+        kwargs["filter_to"] = filter_to
+
+        if filter_query is not unset:
+            kwargs["filter_query"] = filter_query
+
+        if filter_segment_ids is not unset:
+            kwargs["filter_segment_ids"] = filter_segment_ids
+
+        if filter_segment_names is not unset:
+            kwargs["filter_segment_names"] = filter_segment_names
+
+        if filter_segment_only is not unset:
+            kwargs["filter_segment_only"] = filter_segment_only
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._get_error_tracking_issue_impacted_users_endpoint.call_with_http_info(**kwargs)
 
     def get_issue(
         self,
