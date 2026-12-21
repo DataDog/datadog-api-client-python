@@ -9251,6 +9251,34 @@ from datadog_api_client.v2.model.observability_pipeline_custom_processor_type im
 )
 from datadog_api_client.v2.model.observability_pipeline_data import ObservabilityPipelineData
 from datadog_api_client.v2.model.observability_pipeline_data_attributes import ObservabilityPipelineDataAttributes
+from datadog_api_client.v2.model.observability_pipeline_database_source import ObservabilityPipelineDatabaseSource
+from datadog_api_client.v2.model.observability_pipeline_database_source_engine import (
+    ObservabilityPipelineDatabaseSourceEngine,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_engine_auth import (
+    ObservabilityPipelineDatabaseSourceEngineAuth,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_engine_auth_credential import (
+    ObservabilityPipelineDatabaseSourceEngineAuthCredential,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_engine_auth_strategy import (
+    ObservabilityPipelineDatabaseSourceEngineAuthStrategy,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_engine_type import (
+    ObservabilityPipelineDatabaseSourceEngineType,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_query import (
+    ObservabilityPipelineDatabaseSourceQuery,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_query_execution import (
+    ObservabilityPipelineDatabaseSourceQueryExecution,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_query_execution_mode import (
+    ObservabilityPipelineDatabaseSourceQueryExecutionMode,
+)
+from datadog_api_client.v2.model.observability_pipeline_database_source_type import (
+    ObservabilityPipelineDatabaseSourceType,
+)
 from datadog_api_client.v2.model.observability_pipeline_databricks_zerobus_destination import (
     ObservabilityPipelineDatabricksZerobusDestination,
 )
@@ -22565,6 +22593,16 @@ __all__ = [
     "ObservabilityPipelineCustomProcessorType",
     "ObservabilityPipelineData",
     "ObservabilityPipelineDataAttributes",
+    "ObservabilityPipelineDatabaseSource",
+    "ObservabilityPipelineDatabaseSourceEngine",
+    "ObservabilityPipelineDatabaseSourceEngineAuth",
+    "ObservabilityPipelineDatabaseSourceEngineAuthCredential",
+    "ObservabilityPipelineDatabaseSourceEngineAuthStrategy",
+    "ObservabilityPipelineDatabaseSourceEngineType",
+    "ObservabilityPipelineDatabaseSourceQuery",
+    "ObservabilityPipelineDatabaseSourceQueryExecution",
+    "ObservabilityPipelineDatabaseSourceQueryExecutionMode",
+    "ObservabilityPipelineDatabaseSourceType",
     "ObservabilityPipelineDatabricksZerobusDestination",
     "ObservabilityPipelineDatabricksZerobusDestinationAuth",
     "ObservabilityPipelineDatabricksZerobusDestinationType",

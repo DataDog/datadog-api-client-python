@@ -438,6 +438,22 @@ Feature: Observability Pipelines
     And the response "errors" has length 0
 
   @team:ddoghq/observability-pipelines
+  Scenario: Validate an observability pipeline with database source mssql engine returns "OK" response
+    Given new "ValidatePipeline" request
+    And body with value {"data": {"attributes": {"config": {"destinations": [{"id": "datadog-logs-destination", "inputs": ["my-processor-group"], "type": "datadog_logs"}], "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["database-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "service:my-service", "type": "filter"}]}], "sources": [{"id": "database-source", "type": "database", "engine": {"type": "mssql", "connection_string_key": "SOURCE_DATABASE_CONNECTION_STRING", "auth": {"strategy": "entra_id", "credential": {"azure_credential_kind": "managed_identity"}}}, "queries": [{"name": "recent-orders", "file_path": "queries/recent_orders.sql", "execution": {"mode": "batch"}, "schedule": "0 2 * * *"}]}]}, "name": "Pipeline with Database Source MSSQL"}, "type": "pipelines"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "errors" has length 0
+
+  @team:ddoghq/observability-pipelines
+  Scenario: Validate an observability pipeline with database source multiple queries returns "OK" response
+    Given new "ValidatePipeline" request
+    And body with value {"data": {"attributes": {"config": {"destinations": [{"id": "datadog-logs-destination", "inputs": ["my-processor-group"], "type": "datadog_logs"}], "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["database-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "service:my-service", "type": "filter"}]}], "sources": [{"id": "database-source", "type": "database", "engine": {"type": "mysql"}, "max_connections": 2, "queries": [{"name": "orders-snapshot", "file_path": "queries/orders_snapshot.sql", "execution": {"mode": "batch"}, "schedule": "0 0 * * 0"}, {"name": "new-orders", "file_path": "queries/new_orders.sql", "execution": {"mode": "incremental", "column": "order_id", "start_value": "0"}, "schedule": "*/30 * * * *"}]}]}, "name": "Pipeline with Database Source Multiple Queries"}, "type": "pipelines"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "errors" has length 0
+
+  @team:ddoghq/observability-pipelines
   Scenario: Validate an observability pipeline with destination secret key returns "OK" response
     Given new "ValidatePipeline" request
     And body with value {"data": {"attributes": {"config": {"destinations": [{"id": "sumo-logic-destination", "inputs": ["my-processor-group"], "type": "sumo_logic", "endpoint_url_key": "SUMO_LOGIC_ENDPOINT_URL"}], "processor_groups": [{"enabled": true, "id": "my-processor-group", "include": "service:my-service", "inputs": ["datadog-agent-source"], "processors": [{"enabled": true, "id": "filter-processor", "include": "status:error", "type": "filter"}]}], "sources": [{"id": "datadog-agent-source", "type": "datadog_agent"}]}, "name": "Pipeline with Secret Key"}, "type": "pipelines"}}

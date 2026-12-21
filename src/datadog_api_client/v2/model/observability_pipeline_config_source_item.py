@@ -65,6 +65,15 @@ class ObservabilityPipelineConfigSourceItem(ModelComposed):
         :param visibility_timeout_secs: Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
         :type visibility_timeout_secs: int, optional
 
+        :param engine: The database to connect to.
+        :type engine: ObservabilityPipelineDatabaseSourceEngine
+
+        :param max_connections: Size of the connection pool shared by all queries. Defaults to the number of queries, up to 50. Requires Worker version 2.27 or later.
+        :type max_connections: int, optional
+
+        :param queries: The queries to run. Query names must be unique within the source. More than one query requires Worker version 2.27 or later.
+        :type queries: [ObservabilityPipelineDatabaseSourceQuery]
+
         :param decoding: The decoding format used to interpret incoming logs.
         :type decoding: ObservabilityPipelineDecoding
 
@@ -172,6 +181,9 @@ class ObservabilityPipelineConfigSourceItem(ModelComposed):
         from datadog_api_client.v2.model.observability_pipeline_crowd_strike_fdr_source import (
             ObservabilityPipelineCrowdStrikeFdrSource,
         )
+        from datadog_api_client.v2.model.observability_pipeline_database_source import (
+            ObservabilityPipelineDatabaseSource,
+        )
         from datadog_api_client.v2.model.observability_pipeline_fluent_bit_source import (
             ObservabilityPipelineFluentBitSource,
         )
@@ -217,6 +229,7 @@ class ObservabilityPipelineConfigSourceItem(ModelComposed):
                 ObservabilityPipelineAmazonDataFirehoseSource,
                 ObservabilityPipelineAmazonS3Source,
                 ObservabilityPipelineCrowdStrikeFdrSource,
+                ObservabilityPipelineDatabaseSource,
                 ObservabilityPipelineFluentBitSource,
                 ObservabilityPipelineFluentdSource,
                 ObservabilityPipelineGooglePubSubSource,
