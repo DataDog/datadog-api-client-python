@@ -51,6 +51,8 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         from datadog_api_client.v2.model.ai_gateway_rate_limit_window_limit import AiGatewayRateLimitWindowLimit
 
         return {
+            "can_query_matching_traffic": (bool,),
+            "can_query_window_usage": (bool,),
             "cost_microcents_per_minute": (int, none_type),
             "created_at": (datetime,),
             "created_by": (str,),
@@ -75,6 +77,8 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         }
 
     attribute_map = {
+        "can_query_matching_traffic": "can_query_matching_traffic",
+        "can_query_window_usage": "can_query_window_usage",
         "cost_microcents_per_minute": "cost_microcents_per_minute",
         "created_at": "created_at",
         "created_by": "created_by",
@@ -112,6 +116,8 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         template_split_dims: List[str],
         updated_at: datetime,
         updated_by: str,
+        can_query_matching_traffic: Union[bool, UnsetType] = unset,
+        can_query_window_usage: Union[bool, UnsetType] = unset,
         cost_microcents_per_minute: Union[int, none_type, UnsetType] = unset,
         input_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         monitor_id: Union[int, none_type, UnsetType] = unset,
@@ -125,6 +131,12 @@ class AiGatewayRateLimitAttributes(ModelNormal):
     ):
         """
         Attributes of an AI Gateway rate limit.
+
+        :param can_query_matching_traffic: Whether the caller can explore matching traffic without exposing protected provider or model references.
+        :type can_query_matching_traffic: bool, optional
+
+        :param can_query_window_usage: Whether the caller can query usage time series for this rate limit's rolling window, including values split by dimension.
+        :type can_query_window_usage: bool, optional
 
         :param cost_microcents_per_minute: Maximum priced spend per rolling minute, in microcents of 1e-8 USD each, shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit cost.
         :type cost_microcents_per_minute: int, none_type, optional
@@ -189,6 +201,10 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         :param window_limits: Limits over rolling windows longer than a minute. Each limit counts the rule's matching traffic, or each counter of a template rate limit, over its window. Per-minute limits are in the ``*_per_minute`` fields. This list is empty when the rule has no window limits.
         :type window_limits: [AiGatewayRateLimitWindowLimit], optional
         """
+        if can_query_matching_traffic is not unset:
+            kwargs["can_query_matching_traffic"] = can_query_matching_traffic
+        if can_query_window_usage is not unset:
+            kwargs["can_query_window_usage"] = can_query_window_usage
         if cost_microcents_per_minute is not unset:
             kwargs["cost_microcents_per_minute"] = cost_microcents_per_minute
         if input_tokens_per_minute is not unset:
