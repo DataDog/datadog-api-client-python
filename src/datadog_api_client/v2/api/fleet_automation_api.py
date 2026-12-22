@@ -10,12 +10,17 @@ from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
     UnsetType,
     unset,
+    UUID,
 )
 from datadog_api_client.v2.model.fleet_tracers_response import FleetTracersResponse
 from datadog_api_client.v2.model.fleet_schedule_response import FleetScheduleResponse
 from datadog_api_client.v2.model.fleet_schedule_create_request import FleetScheduleCreateRequest
 from datadog_api_client.v2.model.fleet_schedule_patch_request import FleetSchedulePatchRequest
 from datadog_api_client.v2.model.fleet_deployment_response import FleetDeploymentResponse
+from datadog_api_client.v2.model.fleet_access_scopes_response import FleetAccessScopesResponse
+from datadog_api_client.v2.model.fleet_access_scope_response import FleetAccessScopeResponse
+from datadog_api_client.v2.model.fleet_access_scope_create_request import FleetAccessScopeCreateRequest
+from datadog_api_client.v2.model.fleet_access_scope_update_request import FleetAccessScopeUpdateRequest
 from datadog_api_client.v2.model.fleet_agent_versions_v2_response import FleetAgentVersionsV2Response
 from datadog_api_client.v2.model.fleet_agents_v2_response import FleetAgentsV2Response
 from datadog_api_client.v2.model.fleet_agent_detail_v2_response import FleetAgentDetailV2Response
@@ -84,6 +89,26 @@ class FleetAutomationApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._create_fleet_access_scope_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetAccessScopeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/access_scopes",
+                "operation_id": "create_fleet_access_scope_v2",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (FleetAccessScopeCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -167,6 +192,29 @@ class FleetAutomationApi:
             api_client=api_client,
         )
 
+        self._delete_fleet_access_scope_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/access_scopes/{id}",
+                "operation_id": "delete_fleet_access_scope_v2",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_fleet_config_policy_v2_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -209,6 +257,29 @@ class FleetAutomationApi:
             },
             headers_map={
                 "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_fleet_access_scope_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetAccessScopeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/access_scopes/{id}",
+                "operation_id": "get_fleet_access_scope_v2",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
             },
             api_client=api_client,
         )
@@ -303,6 +374,40 @@ class FleetAutomationApi:
                     "openapi_types": (str,),
                     "attribute": "id",
                     "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_fleet_access_scopes_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetAccessScopesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/access_scopes",
+                "operation_id": "list_fleet_access_scopes_v2",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page_number",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 100,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page_size",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -583,6 +688,32 @@ class FleetAutomationApi:
             api_client=api_client,
         )
 
+        self._update_fleet_access_scope_v2_endpoint = _Endpoint(
+            settings={
+                "response_type": (FleetAccessScopeResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/fleet/access_scopes/{id}",
+                "operation_id": "update_fleet_access_scope_v2",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (FleetAccessScopeUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_fleet_config_policy_v2_endpoint = _Endpoint(
             settings={
                 "response_type": (FleetConfigPolicyV2WriteResponse,),
@@ -661,6 +792,29 @@ class FleetAutomationApi:
         kwargs["deployment_id"] = deployment_id
 
         return self._cancel_fleet_deployment_v2_endpoint.call_with_http_info(**kwargs)
+
+    def create_fleet_access_scope_v2(
+        self,
+        body: FleetAccessScopeCreateRequest,
+    ) -> FleetAccessScopeResponse:
+        """Create an access scope.
+
+        Create an access scope from a fleet query and the deployment types it governs.
+        At least one of ``features.upgrade`` or ``features.configure`` must be ``true``. An empty
+        ``query`` matches every Agent. The server generates the scope ID.
+
+        This endpoint does not give anyone access to the scope. To grant access to users,
+        roles, or teams, use
+        `Update a restriction policy <https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy>`_
+        on ``fleet-scope:<id>``.
+
+        :type body: FleetAccessScopeCreateRequest
+        :rtype: FleetAccessScopeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_fleet_access_scope_v2_endpoint.call_with_http_info(**kwargs)
 
     def create_fleet_config_policy_v2(
         self,
@@ -773,6 +927,24 @@ class FleetAutomationApi:
 
         return self._create_fleet_schedule_endpoint.call_with_http_info(**kwargs)
 
+    def delete_fleet_access_scope_v2(
+        self,
+        id: UUID,
+    ) -> None:
+        """Delete an access scope.
+
+        Delete an access scope. Its restriction policy on ``fleet-scope:<id>`` , which defines who
+        has access to the scope, is deleted as well.
+
+        :param id: The access scope ID.
+        :type id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._delete_fleet_access_scope_v2_endpoint.call_with_http_info(**kwargs)
+
     def delete_fleet_config_policy_v2(
         self,
         id: str,
@@ -817,6 +989,26 @@ class FleetAutomationApi:
         kwargs["id"] = id
 
         return self._delete_fleet_schedule_endpoint.call_with_http_info(**kwargs)
+
+    def get_fleet_access_scope_v2(
+        self,
+        id: UUID,
+    ) -> FleetAccessScopeResponse:
+        """Get an access scope.
+
+        Retrieve an access scope by its ID. The users, roles, and teams that have access to it
+        are defined in its restriction policy. See
+        `Get a restriction policy <https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy>`_
+        with ``fleet-scope:<id>``.
+
+        :param id: The access scope ID.
+        :type id: UUID
+        :rtype: FleetAccessScopeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._get_fleet_access_scope_v2_endpoint.call_with_http_info(**kwargs)
 
     def get_fleet_agent_detail_v2(
         self,
@@ -900,6 +1092,39 @@ class FleetAutomationApi:
         kwargs["id"] = id
 
         return self._get_fleet_schedule_v2_endpoint.call_with_http_info(**kwargs)
+
+    def list_fleet_access_scopes_v2(
+        self,
+        *,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> FleetAccessScopesResponse:
+        """List access scopes.
+
+        Retrieve the access scopes of your organization. An access scope defines a group of
+        Agents and collectors, matched by a fleet query, and the deployment types (upgrades,
+        configurations) it governs.
+
+        This API only defines the scope. The users, roles, and teams that have access to a scope
+        are defined in its restriction policy, on the resource ``fleet-scope:<id>``. See
+        `Get a restriction policy <https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy>`_.
+
+        Use ``page_number`` and ``page_size`` to paginate.
+
+        :param page_number: Page index, starting at 0.
+        :type page_number: int, optional
+        :param page_size: Number of access scopes per page.
+        :type page_size: int, optional
+        :rtype: FleetAccessScopesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._list_fleet_access_scopes_v2_endpoint.call_with_http_info(**kwargs)
 
     def list_fleet_agents_v2(
         self,
@@ -1175,6 +1400,33 @@ class FleetAutomationApi:
         kwargs["id"] = id
 
         return self._trigger_fleet_schedule_endpoint.call_with_http_info(**kwargs)
+
+    def update_fleet_access_scope_v2(
+        self,
+        id: UUID,
+        body: FleetAccessScopeUpdateRequest,
+    ) -> FleetAccessScopeResponse:
+        """Update an access scope.
+
+        Partially update an access scope. Only the attributes you send change, including each
+        boolean in ``features``. The rest keep their current value. If you include ``data.id`` , it
+        must match the ID in the path. The scope must keep at least one feature enabled.
+
+        To change which users, roles, or teams have access to the scope, use
+        `Update a restriction policy <https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy>`_
+        on ``fleet-scope:<id>``.
+
+        :param id: The access scope ID.
+        :type id: UUID
+        :type body: FleetAccessScopeUpdateRequest
+        :rtype: FleetAccessScopeResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["body"] = body
+
+        return self._update_fleet_access_scope_v2_endpoint.call_with_http_info(**kwargs)
 
     def update_fleet_config_policy_v2(
         self,
