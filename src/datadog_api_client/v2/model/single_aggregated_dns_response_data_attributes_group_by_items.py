@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import List, Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -18,7 +18,7 @@ class SingleAggregatedDnsResponseDataAttributesGroupByItems(ModelNormal):
     def openapi_types(_):
         return {
             "key": (str,),
-            "value": (str,),
+            "value": ([str],),
         }
 
     attribute_map = {
@@ -26,15 +26,15 @@ class SingleAggregatedDnsResponseDataAttributesGroupByItems(ModelNormal):
         "value": "value",
     }
 
-    def __init__(self_, key: Union[str, UnsetType] = unset, value: Union[str, UnsetType] = unset, **kwargs):
+    def __init__(self_, key: Union[str, UnsetType] = unset, value: Union[List[str], UnsetType] = unset, **kwargs):
         """
         Attributes associated with a group by
 
         :param key: The group by key.
         :type key: str, optional
 
-        :param value: The group by value.
-        :type value: str, optional
+        :param value: The values for the group by key.
+        :type value: [str], optional
         """
         if key is not unset:
             kwargs["key"] = key
