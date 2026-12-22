@@ -14,9 +14,9 @@ from typing import ClassVar
 
 class TicketCreationTarget(ModelSimple):
     """
-    The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management.
+    The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. `linear` is not available on the Government sites (US1-FED and US2-FED).
 
-    :param value: Must be one of ["jira", "case_management", "linear"].
+    :param value: Must be one of ["jira", "case_management", "linear", "servicenow"].
     :type value: str
     """
 
@@ -24,10 +24,12 @@ class TicketCreationTarget(ModelSimple):
         "jira",
         "case_management",
         "linear",
+        "servicenow",
     }
     JIRA: ClassVar["TicketCreationTarget"]
     CASE_MANAGEMENT: ClassVar["TicketCreationTarget"]
     LINEAR: ClassVar["TicketCreationTarget"]
+    SERVICENOW: ClassVar["TicketCreationTarget"]
 
     @cached_property
     def openapi_types(_):
@@ -39,3 +41,4 @@ class TicketCreationTarget(ModelSimple):
 TicketCreationTarget.JIRA = TicketCreationTarget("jira")
 TicketCreationTarget.CASE_MANAGEMENT = TicketCreationTarget("case_management")
 TicketCreationTarget.LINEAR = TicketCreationTarget("linear")
+TicketCreationTarget.SERVICENOW = TicketCreationTarget("servicenow")

@@ -56,7 +56,7 @@ class TicketCreationRuleAttributesCreate(ModelNormal):
         """
         Attributes for creating or updating a ticket creation rule.
 
-        :param action: The action to take when the ticket creation rule matches a finding.
+        :param action: The action to take when the ticket creation rule matches a finding. The action needs a ``project_id`` , an ``integration_template_id`` , or both.
         :type action: TicketCreationRuleAction
 
         :param enabled: Whether the ticket creation rule is enabled. If it is omitted, the API saves it as ``false`` and the rule doesn't apply.

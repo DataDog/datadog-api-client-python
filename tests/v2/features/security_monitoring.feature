@@ -1160,7 +1160,7 @@ Feature: Security Monitoring
   Scenario: Create a ticket creation rule returns "Bad Request" response
     Given operation "CreateSecurityFindingsAutomationTicketCreationRule" enabled
     And new "CreateSecurityFindingsAutomationTicketCreationRule" request
-    And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "ticket_creation_rules"}}
+    And body with value {"data": {"type": "ticket_creation_rules", "attributes": {"name": "Auto-create Jira tickets for critical findings", "enabled": true, "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}, "action": {"project_id": "11111111-1111-1111-1111-111111111111", "integration_template_id": "33333333-3333-3333-3333-333333333333", "target": "jira", "assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100}}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1179,7 +1179,7 @@ Feature: Security Monitoring
   Scenario: Create a ticket creation rule returns "Unprocessable Entity" response
     Given operation "CreateSecurityFindingsAutomationTicketCreationRule" enabled
     And new "CreateSecurityFindingsAutomationTicketCreationRule" request
-    And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "type": "ticket_creation_rules"}}
+    And body with value {"data": {"type": "ticket_creation_rules", "attributes": {"name": "Auto-create Jira tickets for critical findings", "enabled": true, "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}, "action": {"project_id": "11111111-1111-1111-1111-111111111111", "integration_template_id": "33333333-3333-3333-3333-333333333333", "target": "jira", "assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100}}}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
@@ -4646,7 +4646,7 @@ Feature: Security Monitoring
     Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
     And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules", "attributes": {"name": "Auto-create Jira tickets for critical findings", "enabled": true, "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}, "action": {"project_id": "11111111-1111-1111-1111-111111111111", "integration_template_id": "33333333-3333-3333-3333-333333333333", "target": "jira", "assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100}}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -4655,7 +4655,7 @@ Feature: Security Monitoring
     Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
     And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules", "attributes": {"name": "Auto-create Jira tickets for critical findings", "enabled": true, "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}, "action": {"project_id": "11111111-1111-1111-1111-111111111111", "integration_template_id": "33333333-3333-3333-3333-333333333333", "target": "jira", "assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100}}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -4676,7 +4676,7 @@ Feature: Security Monitoring
     Given operation "UpdateSecurityFindingsAutomationTicketCreationRule" enabled
     And new "UpdateSecurityFindingsAutomationTicketCreationRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules", "attributes": {"name": "Auto-create Jira tickets for critical findings", "enabled": true, "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}, "action": {"project_id": "11111111-1111-1111-1111-111111111111", "integration_template_id": "33333333-3333-3333-3333-333333333333", "target": "jira", "assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100}}}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
