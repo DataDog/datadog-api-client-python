@@ -39,13 +39,18 @@ class SecurityMonitoringSignalListRequestFilter(ModelNormal):
         """
         Search filters for listing security signals.
 
-        :param _from: The minimum timestamp for requested security signals.
+        :param _from: The minimum timestamp for requested security signals, as an ISO 8601 timestamp.
+            Over raw HTTP, a Unix timestamp in milliseconds or a relative time such as ``now-1h``
+            is also accepted. Defaults to 15 minutes ago.
         :type _from: datetime, optional
 
-        :param query: Search query for listing security signals.
+        :param query: Search query for listing security signals, in the Signals Explorer search syntax.
+            For example, ``status:high @workflow.triage.state:open`` , or ``ai_guard_rule:true`` for
+            signals from AI Guard detection rules. Defaults to ``*``.
         :type query: str, optional
 
-        :param to: The maximum timestamp for requested security signals.
+        :param to: The maximum timestamp for requested security signals, in the same format as
+            ``from``. Defaults to the current time.
         :type to: datetime, optional
         """
         if _from is not unset:
