@@ -349,6 +349,15 @@ Feature: Metrics
     Then the response status is 200 Success
     And the response "data[0].type" is equal to "manage_tags"
 
+  @team:ddoghq/metrics-experience
+  Scenario: Get a list of metrics with is_custom filter returns "Success" response
+    Given a valid "appKeyAuth" key in the system
+    And new "ListTagConfigurations" request
+    And request contains "filter[is_custom]" parameter with value true
+    And request contains "page[size]" parameter with value 1
+    When the request is sent
+    Then the response status is 200 Success
+
   @generated @skip @team:ddoghq/metrics-experience
   Scenario: Get a tag indexing rule exemption returns "Bad Request" response
     Given a valid "appKeyAuth" key in the system

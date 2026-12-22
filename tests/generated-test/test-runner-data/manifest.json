@@ -9005,6 +9005,13 @@
     {
       "feature": "Metrics",
       "feature_file": "../../v2/features/metrics.feature",
+      "file": "v2/metrics/get-a-list-of-metrics-with-is-custom-filter-returns-success-response.json",
+      "scenario": "Get a list of metrics with is_custom filter returns \"Success\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Metrics",
+      "feature_file": "../../v2/features/metrics.feature",
       "file": "v2/metrics/get-a-tag-indexing-rule-returns-bad-request-response.json",
       "scenario": "Get a tag indexing rule returns \"Bad Request\" response",
       "version": "v2"

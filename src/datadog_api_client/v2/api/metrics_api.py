@@ -750,6 +750,11 @@ class MetricsApi:
                     "attribute": "filter[is_configurable]",
                     "location": "query",
                 },
+                "filter_is_custom": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[is_custom]",
+                    "location": "query",
+                },
                 "filter_tags_configured": {
                     "openapi_types": (str,),
                     "attribute": "filter[tags_configured]",
@@ -1818,6 +1823,7 @@ class MetricsApi:
         *,
         filter_configured: Union[bool, UnsetType] = unset,
         filter_is_configurable: Union[bool, UnsetType] = unset,
+        filter_is_custom: Union[bool, UnsetType] = unset,
         filter_tags_configured: Union[str, UnsetType] = unset,
         filter_metric_type: Union[MetricTagConfigurationMetricTypeCategory, UnsetType] = unset,
         filter_include_percentiles: Union[bool, UnsetType] = unset,
@@ -1890,6 +1896,8 @@ class MetricsApi:
         :type filter_configured: bool, optional
         :param filter_is_configurable: Only return metrics that are eligible ( ``true`` ) or ineligible ( ``false`` ) for configuration with Metrics Without Limits.
         :type filter_is_configurable: bool, optional
+        :param filter_is_custom: Only return custom metrics ( ``true`` ) or standard metrics ( ``false`` ).
+        :type filter_is_custom: bool, optional
         :param filter_tags_configured: Only return metrics that have the given tag key(s) in their Metrics Without Limits configuration (included or excluded).
         :type filter_tags_configured: str, optional
         :param filter_metric_type: Only return metrics of the given metric type. If omitted, metrics of all types are returned.
@@ -1945,6 +1953,9 @@ class MetricsApi:
         if filter_is_configurable is not unset:
             kwargs["filter_is_configurable"] = filter_is_configurable
 
+        if filter_is_custom is not unset:
+            kwargs["filter_is_custom"] = filter_is_custom
+
         if filter_tags_configured is not unset:
             kwargs["filter_tags_configured"] = filter_tags_configured
 
@@ -1994,6 +2005,7 @@ class MetricsApi:
         *,
         filter_configured: Union[bool, UnsetType] = unset,
         filter_is_configurable: Union[bool, UnsetType] = unset,
+        filter_is_custom: Union[bool, UnsetType] = unset,
         filter_tags_configured: Union[str, UnsetType] = unset,
         filter_metric_type: Union[MetricTagConfigurationMetricTypeCategory, UnsetType] = unset,
         filter_include_percentiles: Union[bool, UnsetType] = unset,
@@ -2017,6 +2029,8 @@ class MetricsApi:
         :type filter_configured: bool, optional
         :param filter_is_configurable: Only return metrics that are eligible ( ``true`` ) or ineligible ( ``false`` ) for configuration with Metrics Without Limits.
         :type filter_is_configurable: bool, optional
+        :param filter_is_custom: Only return custom metrics ( ``true`` ) or standard metrics ( ``false`` ).
+        :type filter_is_custom: bool, optional
         :param filter_tags_configured: Only return metrics that have the given tag key(s) in their Metrics Without Limits configuration (included or excluded).
         :type filter_tags_configured: str, optional
         :param filter_metric_type: Only return metrics of the given metric type. If omitted, metrics of all types are returned.
@@ -2073,6 +2087,9 @@ class MetricsApi:
 
         if filter_is_configurable is not unset:
             kwargs["filter_is_configurable"] = filter_is_configurable
+
+        if filter_is_custom is not unset:
+            kwargs["filter_is_custom"] = filter_is_custom
 
         if filter_tags_configured is not unset:
             kwargs["filter_tags_configured"] = filter_tags_configured
