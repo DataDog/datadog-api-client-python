@@ -15,6 +15,8 @@ from typing import ClassVar
 class LogsSort(ModelSimple):
     """
     Sort parameters when querying logs.
+        The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+        so one page may not reach the end of the time range.
 
     :param value: Must be one of ["timestamp", "-timestamp"].
     :type value: str
