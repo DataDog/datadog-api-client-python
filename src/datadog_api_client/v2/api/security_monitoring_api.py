@@ -196,9 +196,6 @@ from datadog_api_client.v2.model.security_monitoring_integration_credentials_val
 from datadog_api_client.v2.model.security_monitoring_integration_config_update_request import (
     SecurityMonitoringIntegrationConfigUpdateRequest,
 )
-from datadog_api_client.v2.model.security_monitoring_integration_activate_request import (
-    SecurityMonitoringIntegrationActivateRequest,
-)
 from datadog_api_client.v2.model.notification_rule_preview_response import NotificationRulePreviewResponse
 from datadog_api_client.v2.model.security_filters_response import SecurityFiltersResponse
 from datadog_api_client.v2.model.security_filter_response import SecurityFilterResponse
@@ -423,31 +420,6 @@ class SecurityMonitoringApi:
             headers_map={
                 "accept": ["*/*"],
             },
-            api_client=api_client,
-        )
-
-        self._activate_integration_endpoint = _Endpoint(
-            settings={
-                "response_type": (SecurityMonitoringIntegrationConfigResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/security_monitoring/configuration/integration_config/{integration_type}/activate",
-                "operation_id": "activate_integration",
-                "http_method": "POST",
-                "version": "v2",
-            },
-            params_map={
-                "integration_type": {
-                    "required": True,
-                    "openapi_types": (str,),
-                    "attribute": "integration_type",
-                    "location": "path",
-                },
-                "body": {
-                    "openapi_types": (SecurityMonitoringIntegrationActivateRequest,),
-                    "location": "body",
-                },
-            },
-            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -1423,29 +1395,6 @@ class SecurityMonitoringApi:
             },
             headers_map={
                 "accept": ["*/*"],
-            },
-            api_client=api_client,
-        )
-
-        self._deactivate_integration_endpoint = _Endpoint(
-            settings={
-                "response_type": (SecurityMonitoringIntegrationConfigResponse,),
-                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
-                "endpoint_path": "/api/v2/security_monitoring/configuration/integration_config/{integration_type}/deactivate",
-                "operation_id": "deactivate_integration",
-                "http_method": "POST",
-                "version": "v2",
-            },
-            params_map={
-                "integration_type": {
-                    "required": True,
-                    "openapi_types": (str,),
-                    "attribute": "integration_type",
-                    "location": "path",
-                },
-            },
-            headers_map={
-                "accept": ["application/json"],
             },
             api_client=api_client,
         )
@@ -5985,32 +5934,6 @@ class SecurityMonitoringApi:
 
         return self._activate_content_pack_endpoint.call_with_http_info(**kwargs)
 
-    def activate_integration(
-        self,
-        integration_type: str,
-        *,
-        body: Union[SecurityMonitoringIntegrationActivateRequest, UnsetType] = unset,
-    ) -> SecurityMonitoringIntegrationConfigResponse:
-        """Activate an entity context sync integration.
-
-        Activate an entity context sync integration for a source type that does not require manually
-        supplied credentials (for example, Entra ID). If an integration of this type already exists,
-        it is returned (re-enabling it first if it was disabled) instead of creating a duplicate.
-
-        :param integration_type: The integration type to activate (for example, ``entra_id`` ).
-        :type integration_type: str
-        :param body: Optional configuration overrides for the integration to activate.
-        :type body: SecurityMonitoringIntegrationActivateRequest, optional
-        :rtype: SecurityMonitoringIntegrationConfigResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        kwargs["integration_type"] = integration_type
-
-        if body is not unset:
-            kwargs["body"] = body
-
-        return self._activate_integration_endpoint.call_with_http_info(**kwargs)
-
     def attach_case(
         self,
         case_id: str,
@@ -6965,23 +6888,6 @@ class SecurityMonitoringApi:
         kwargs["content_pack_id"] = content_pack_id
 
         return self._deactivate_content_pack_endpoint.call_with_http_info(**kwargs)
-
-    def deactivate_integration(
-        self,
-        integration_type: str,
-    ) -> SecurityMonitoringIntegrationConfigResponse:
-        """Deactivate an entity context sync integration.
-
-        Deactivate all active entity context sync integrations of the given source type (for example, Entra ID).
-
-        :param integration_type: The integration type to deactivate (for example, ``entra_id`` ).
-        :type integration_type: str
-        :rtype: SecurityMonitoringIntegrationConfigResponse
-        """
-        kwargs: Dict[str, Any] = {}
-        kwargs["integration_type"] = integration_type
-
-        return self._deactivate_integration_endpoint.call_with_http_info(**kwargs)
 
     def delete_custom_framework(
         self,

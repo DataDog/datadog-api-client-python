@@ -10,33 +10,6 @@ Feature: Security Monitoring
     And an instance of "SecurityMonitoring" API
 
   @generated @skip @team:ddoghq/cloud-siem
-  Scenario: Activate an entity context sync integration returns "Bad Request" response
-    Given operation "ActivateIntegration" enabled
-    And new "ActivateIntegration" request
-    And request contains "integration_type" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"domain": "default", "name": "My Entra ID Integration", "settings": {"setting1": "value1"}}, "type": "activate_entra_id_request"}}
-    When the request is sent
-    Then the response status is 400 Bad Request
-
-  @generated @skip @team:ddoghq/cloud-siem
-  Scenario: Activate an entity context sync integration returns "Not Found" response
-    Given operation "ActivateIntegration" enabled
-    And new "ActivateIntegration" request
-    And request contains "integration_type" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"domain": "default", "name": "My Entra ID Integration", "settings": {"setting1": "value1"}}, "type": "activate_entra_id_request"}}
-    When the request is sent
-    Then the response status is 404 Not Found
-
-  @generated @skip @team:ddoghq/cloud-siem
-  Scenario: Activate an entity context sync integration returns "OK" response
-    Given operation "ActivateIntegration" enabled
-    And new "ActivateIntegration" request
-    And request contains "integration_type" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"domain": "default", "name": "My Entra ID Integration", "settings": {"setting1": "value1"}}, "type": "activate_entra_id_request"}}
-    When the request is sent
-    Then the response status is 200 OK
-
-  @generated @skip @team:ddoghq/cloud-siem
   Scenario: Activate content pack returns "Accepted" response
     Given operation "ActivateContentPack" enabled
     And new "ActivateContentPack" request
@@ -1310,22 +1283,6 @@ Feature: Security Monitoring
     And body with value {"data": {"attributes": {"indicator": "192.0.2.1", "triage_state": "reviewed"}, "type": "ioc_triage_state"}}
     When the request is sent
     Then the response status is 201 Created
-
-  @generated @skip @team:ddoghq/cloud-siem
-  Scenario: Deactivate an entity context sync integration returns "Not Found" response
-    Given operation "DeactivateIntegration" enabled
-    And new "DeactivateIntegration" request
-    And request contains "integration_type" parameter from "REPLACE.ME"
-    When the request is sent
-    Then the response status is 404 Not Found
-
-  @generated @skip @team:ddoghq/cloud-siem
-  Scenario: Deactivate an entity context sync integration returns "OK" response
-    Given operation "DeactivateIntegration" enabled
-    And new "DeactivateIntegration" request
-    And request contains "integration_type" parameter from "REPLACE.ME"
-    When the request is sent
-    Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/cloud-siem
   Scenario: Deactivate content pack returns "Accepted" response

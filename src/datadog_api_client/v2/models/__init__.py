@@ -13358,18 +13358,6 @@ from datadog_api_client.v2.model.security_monitoring_google_workspace_integratio
 from datadog_api_client.v2.model.security_monitoring_google_workspace_integration_credentials_validate_attributes import (
     SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes,
 )
-from datadog_api_client.v2.model.security_monitoring_integration_activate_attributes import (
-    SecurityMonitoringIntegrationActivateAttributes,
-)
-from datadog_api_client.v2.model.security_monitoring_integration_activate_data import (
-    SecurityMonitoringIntegrationActivateData,
-)
-from datadog_api_client.v2.model.security_monitoring_integration_activate_request import (
-    SecurityMonitoringIntegrationActivateRequest,
-)
-from datadog_api_client.v2.model.security_monitoring_integration_activate_resource_type import (
-    SecurityMonitoringIntegrationActivateResourceType,
-)
 from datadog_api_client.v2.model.security_monitoring_integration_config_attributes import (
     SecurityMonitoringIntegrationConfigAttributes,
 )
@@ -25075,10 +25063,6 @@ __all__ = [
     "SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes",
     "SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes",
     "SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes",
-    "SecurityMonitoringIntegrationActivateAttributes",
-    "SecurityMonitoringIntegrationActivateData",
-    "SecurityMonitoringIntegrationActivateRequest",
-    "SecurityMonitoringIntegrationActivateResourceType",
     "SecurityMonitoringIntegrationConfigAttributes",
     "SecurityMonitoringIntegrationConfigCreateAttributes",
     "SecurityMonitoringIntegrationConfigCreateData",
