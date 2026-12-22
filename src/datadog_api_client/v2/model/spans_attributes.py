@@ -57,6 +57,7 @@ class SpansAttributes(ModelNormal):
             "env": (str,),
             "host": (str,),
             "ingestion_reason": (str,),
+            "operation_name": (str,),
             "parent_id": (str,),
             "resource_hash": (str,),
             "resource_name": (str,),
@@ -65,6 +66,7 @@ class SpansAttributes(ModelNormal):
             "single_span": (bool,),
             "span_id": (str,),
             "start_timestamp": (datetime,),
+            "status": (str,),
             "tags": ([str],),
             "trace_id": (str,),
             "type": (str,),
@@ -77,6 +79,7 @@ class SpansAttributes(ModelNormal):
         "env": "env",
         "host": "host",
         "ingestion_reason": "ingestion_reason",
+        "operation_name": "operation_name",
         "parent_id": "parent_id",
         "resource_hash": "resource_hash",
         "resource_name": "resource_name",
@@ -85,6 +88,7 @@ class SpansAttributes(ModelNormal):
         "single_span": "single_span",
         "span_id": "span_id",
         "start_timestamp": "start_timestamp",
+        "status": "status",
         "tags": "tags",
         "trace_id": "trace_id",
         "type": "type",
@@ -98,6 +102,7 @@ class SpansAttributes(ModelNormal):
         env: Union[str, UnsetType] = unset,
         host: Union[str, UnsetType] = unset,
         ingestion_reason: Union[str, UnsetType] = unset,
+        operation_name: Union[str, UnsetType] = unset,
         parent_id: Union[str, UnsetType] = unset,
         resource_hash: Union[str, UnsetType] = unset,
         resource_name: Union[str, UnsetType] = unset,
@@ -106,6 +111,7 @@ class SpansAttributes(ModelNormal):
         single_span: Union[bool, UnsetType] = unset,
         span_id: Union[str, UnsetType] = unset,
         start_timestamp: Union[datetime, UnsetType] = unset,
+        status: Union[str, UnsetType] = unset,
         tags: Union[List[str], UnsetType] = unset,
         trace_id: Union[str, UnsetType] = unset,
         type: Union[str, UnsetType] = unset,
@@ -134,6 +140,9 @@ class SpansAttributes(ModelNormal):
         :param ingestion_reason: The reason why the span was ingested.
         :type ingestion_reason: str, optional
 
+        :param operation_name: The operation name of the span.
+        :type operation_name: str, optional
+
         :param parent_id: Id of the span that's parent of this span.
         :type parent_id: str, optional
 
@@ -160,6 +169,9 @@ class SpansAttributes(ModelNormal):
         :param start_timestamp: Start timestamp of your span.
         :type start_timestamp: datetime, optional
 
+        :param status: The status of the span ( ``ok`` or ``error`` ).
+        :type status: str, optional
+
         :param tags: Array of tags associated with your span.
         :type tags: [str], optional
 
@@ -182,6 +194,8 @@ class SpansAttributes(ModelNormal):
             kwargs["host"] = host
         if ingestion_reason is not unset:
             kwargs["ingestion_reason"] = ingestion_reason
+        if operation_name is not unset:
+            kwargs["operation_name"] = operation_name
         if parent_id is not unset:
             kwargs["parent_id"] = parent_id
         if resource_hash is not unset:
@@ -198,6 +212,8 @@ class SpansAttributes(ModelNormal):
             kwargs["span_id"] = span_id
         if start_timestamp is not unset:
             kwargs["start_timestamp"] = start_timestamp
+        if status is not unset:
+            kwargs["status"] = status
         if tags is not unset:
             kwargs["tags"] = tags
         if trace_id is not unset:
