@@ -12,28 +12,28 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
-    from datadog_api_client.v2.model.jira_account_data import JiraAccountData
+    from datadog_api_client.v2.model.jira_account_reference import JiraAccountReference
 
 
 class JiraAccountRelationship(ModelNormal):
     @cached_property
     def openapi_types(_):
-        from datadog_api_client.v2.model.jira_account_data import JiraAccountData
+        from datadog_api_client.v2.model.jira_account_reference import JiraAccountReference
 
         return {
-            "data": (JiraAccountData,),
+            "data": (JiraAccountReference,),
         }
 
     attribute_map = {
         "data": "data",
     }
 
-    def __init__(self_, data: JiraAccountData, **kwargs):
+    def __init__(self_, data: JiraAccountReference, **kwargs):
         """
         Relationship to a Jira account
 
-        :param data: Data object for a Jira account
-        :type data: JiraAccountData
+        :param data: Reference to a Jira account resource
+        :type data: JiraAccountReference
         """
         super().__init__(kwargs)
 
