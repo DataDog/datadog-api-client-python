@@ -40,18 +40,21 @@ class CaseInsight(ModelNormal):
 
         :param ref: The path of the resource in Datadog (for example, ``/security/signals?event=<signal_id>`` ,
             ``/error-tracking/issue/<issue_id>`` , or ``/monitors/<monitor_id>`` ), or an absolute URL
-            for ``EXTERNAL_URL`` insights.
+            for ``EXTERNAL_URL`` insights (for example, ``https://github.com/<owner>/<repo>/pull/<number>`` ).
         :type ref: str
 
         :param resource_id: The ID of the resource in its own product, for example a security signal ID, an Error Tracking issue UUID
             (required to be a UUID for ``ERROR_TRACKING`` ), or a monitor ID.
             For ``EXTERNAL_URL`` or ``DD_DEFAULT`` insights without a separate product ID, pass the URL or path from ``ref``.
+            For GitHub pull requests ( ``EXTERNAL_URL`` ), use the canonical PR URL
+            ( ``https://github.com/<owner>/<repo>/pull/<number>`` , without trailing slashes, ``/files`` , query parameters,
+            or fragments) so PR enrichment and status sync match the work item.
             When removing an insight, use its stored ``resource_id``.
             Products that link their resources back to the work item find it through this ID, and ``type`` + ``resource_id``
             identify the insight for deduplication and removal.
         :type resource_id: str
 
-        :param type: The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use ``DD_DEFAULT`` for general Datadog resource links. ``SCM_URL`` and ``RUM_RECOMMENDATION`` are deprecated and retained for compatibility with existing work items.
+        :param type: The type of resource linked to the work item as contextual evidence. Each type corresponds to a Datadog product signal (for example, a security finding, a monitor alert, or an incident) or an external link. Use ``EXTERNAL_URL`` for GitHub pull requests and other external links, and ``DD_DEFAULT`` for general Datadog resource links. ``SCM_URL`` and ``RUM_RECOMMENDATION`` are deprecated and retained for compatibility with existing work items.
         :type type: CaseInsightType
         """
         super().__init__(kwargs)
