@@ -29,7 +29,7 @@ Feature: Error Tracking
     And the response "data.attributes" has field "tracked_errors"
     And the response "data.attributes" has field "skipped_errors"
 
-  @skip @team:ddoghq/error-tracking
+  @team:ddoghq/error-tracking
   Scenario: Get the accounts affected by an issue returns "Bad Request" response
     Given operation "GetErrorTrackingIssueImpactedAccounts" enabled
     And new "GetErrorTrackingIssueImpactedAccounts" request
@@ -40,7 +40,7 @@ Feature: Error Tracking
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/error-tracking
+  @team:ddoghq/error-tracking
   Scenario: Get the accounts affected by an issue returns "Not Found" response
     Given operation "GetErrorTrackingIssueImpactedAccounts" enabled
     And new "GetErrorTrackingIssueImpactedAccounts" request
@@ -50,7 +50,7 @@ Feature: Error Tracking
     When the request is sent
     Then the response status is 404 Not Found
 
-  @replay-only @skip @team:ddoghq/error-tracking
+  @replay-only @team:ddoghq/error-tracking
   Scenario: Get the accounts affected by an issue returns "OK" response
     Given operation "GetErrorTrackingIssueImpactedAccounts" enabled
     And new "GetErrorTrackingIssueImpactedAccounts" request
@@ -58,7 +58,6 @@ Feature: Error Tracking
     And request contains "issue_id" parameter from "issue.id"
     And request contains "filter[from]" parameter with value {{ timestamp("now - 15d") }}000
     And request contains "filter[to]" parameter with value {{ timestamp("now") }}000
-    And request contains "filter[segment_names]" parameter with value ["VIP Customers"]
     When the request is sent
     Then the response status is 200 OK
     And the response "data.id" is equal to "{{ issue.id }}"
@@ -157,7 +156,7 @@ Feature: Error Tracking
     And the response "data.type" is equal to "error_tracking_issue_impact"
     And the response "data.attributes" has field "error_counts"
 
-  @skip @team:ddoghq/error-tracking
+  @team:ddoghq/error-tracking
   Scenario: Get the users affected by an issue returns "Bad Request" response
     Given operation "GetErrorTrackingIssueImpactedUsers" enabled
     And new "GetErrorTrackingIssueImpactedUsers" request
@@ -168,7 +167,7 @@ Feature: Error Tracking
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/error-tracking
+  @team:ddoghq/error-tracking
   Scenario: Get the users affected by an issue returns "Not Found" response
     Given operation "GetErrorTrackingIssueImpactedUsers" enabled
     And new "GetErrorTrackingIssueImpactedUsers" request
@@ -178,7 +177,7 @@ Feature: Error Tracking
     When the request is sent
     Then the response status is 404 Not Found
 
-  @replay-only @skip @team:ddoghq/error-tracking
+  @replay-only @team:ddoghq/error-tracking
   Scenario: Get the users affected by an issue returns "OK" response
     Given operation "GetErrorTrackingIssueImpactedUsers" enabled
     And new "GetErrorTrackingIssueImpactedUsers" request
@@ -186,8 +185,6 @@ Feature: Error Tracking
     And request contains "issue_id" parameter from "issue.id"
     And request contains "filter[from]" parameter with value {{ timestamp("now - 15d") }}000
     And request contains "filter[to]" parameter with value {{ timestamp("now") }}000
-    And request contains "filter[segment_names]" parameter with value ["Power Users"]
-    And request contains "filter[segment_only]" parameter with value true
     When the request is sent
     Then the response status is 200 OK
     And the response "data.id" is equal to "{{ issue.id }}"

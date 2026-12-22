@@ -18,10 +18,6 @@ with ApiClient(configuration) as api_client:
         issue_id=ISSUE_ID,
         filter_from=1635333071000,
         filter_to=1636629071000,
-        filter_segment_names=[
-            "Power Users",
-        ],
-        filter_segment_only=True,
     )
 
     print(response)
