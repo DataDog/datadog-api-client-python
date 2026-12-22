@@ -44,7 +44,6 @@ body = ProductAnalyticsAnalyticsListRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["query_product_analytics_list"] = True
 with ApiClient(configuration) as api_client:
     api_instance = ProductAnalyticsApi(api_client)
     response = api_instance.query_product_analytics_list(body=body)
