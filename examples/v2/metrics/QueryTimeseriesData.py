@@ -34,7 +34,13 @@ body = TimeseriesFormulaQueryRequest(
                 [
                     MetricsTimeseriesQuery(
                         data_source=MetricsDataSource.METRICS,
+                        name="a",
                         query="avg:system.cpu.user{*} by {env}",
+                    ),
+                    MetricsTimeseriesQuery(
+                        data_source=MetricsDataSource.METRICS,
+                        name="b",
+                        query="avg:system.cpu.system{*} by {env}",
                     ),
                 ]
             ),

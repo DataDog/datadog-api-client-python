@@ -673,7 +673,7 @@ Feature: Metrics
   Scenario: Query scalar data across multiple products returns "Bad Request" response
     Given a valid "appKeyAuth" key in the system
     And new "QueryScalarData" request
-    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "queries": [{"aggregator": "avg", "data_source": "metrics", "query": "avg:system.cpu.user{*} by {env}"}], "to": 1568923200000}, "type": "scalar_request"}}
+    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "queries": [{"aggregator": "avg", "data_source": "metrics", "name": "a", "query": "avg:system.cpu.user{*} by {env}"}, {"aggregator": "avg", "data_source": "metrics", "name": "b", "query": "avg:system.cpu.system{*} by {env}"}], "to": 1568923200000}, "type": "scalar_request"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -681,7 +681,7 @@ Feature: Metrics
   Scenario: Query scalar data across multiple products returns "OK" response
     Given a valid "appKeyAuth" key in the system
     And new "QueryScalarData" request
-    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "queries": [{"aggregator": "avg", "data_source": "metrics", "query": "avg:system.cpu.user{*} by {env}"}], "to": 1568923200000}, "type": "scalar_request"}}
+    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "queries": [{"aggregator": "avg", "data_source": "metrics", "name": "a", "query": "avg:system.cpu.user{*} by {env}"}, {"aggregator": "avg", "data_source": "metrics", "name": "b", "query": "avg:system.cpu.system{*} by {env}"}], "to": 1568923200000}, "type": "scalar_request"}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -689,7 +689,7 @@ Feature: Metrics
   Scenario: Query timeseries data across multiple products returns "Bad Request" response
     Given a valid "appKeyAuth" key in the system
     And new "QueryTimeseriesData" request
-    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "interval": 5000, "queries": [{"data_source": "metrics", "query": "avg:system.cpu.user{*} by {env}"}], "to": 1568923200000}, "type": "timeseries_request"}}
+    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "interval": 5000, "queries": [{"data_source": "metrics", "name": "a", "query": "avg:system.cpu.user{*} by {env}"}, {"data_source": "metrics", "name": "b", "query": "avg:system.cpu.system{*} by {env}"}], "to": 1568923200000}, "type": "timeseries_request"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -697,7 +697,7 @@ Feature: Metrics
   Scenario: Query timeseries data across multiple products returns "OK" response
     Given a valid "appKeyAuth" key in the system
     And new "QueryTimeseriesData" request
-    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "interval": 5000, "queries": [{"data_source": "metrics", "query": "avg:system.cpu.user{*} by {env}"}], "to": 1568923200000}, "type": "timeseries_request"}}
+    And body with value {"data": {"attributes": {"formulas": [{"formula": "a+b", "limit": {"count": 10, "order": "desc"}}], "from": 1568899800000, "interval": 5000, "queries": [{"data_source": "metrics", "name": "a", "query": "avg:system.cpu.user{*} by {env}"}, {"data_source": "metrics", "name": "b", "query": "avg:system.cpu.system{*} by {env}"}], "to": 1568923200000}, "type": "timeseries_request"}}
     When the request is sent
     Then the response status is 200 OK
 
