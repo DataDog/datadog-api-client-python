@@ -171,7 +171,6 @@ Feature: Product Analytics
   @generated @skip @team:ddoghq/product-analytics-platform
   Scenario: List analytics events returns "Bad Request" response
     Given a valid "appKeyAuth" key in the system
-    And operation "QueryProductAnalyticsList" enabled
     And new "QueryProductAnalyticsList" request
     And body with value {"data": {"attributes": {"from": 1771232048460, "query": {"columns": ["@view.name"], "limit": 100, "query": {"data_source": "product_analytics", "search": {"query": "@type:view"}}}, "to": 1771836848262}, "type": "formula_analytics_extended_list_request"}}
     When the request is sent
@@ -180,7 +179,6 @@ Feature: Product Analytics
   @generated @skip @team:ddoghq/product-analytics-platform
   Scenario: List analytics events returns "OK" response
     Given a valid "appKeyAuth" key in the system
-    And operation "QueryProductAnalyticsList" enabled
     And new "QueryProductAnalyticsList" request
     And body with value {"data": {"attributes": {"from": 1771232048460, "query": {"columns": ["@view.name"], "limit": 100, "query": {"data_source": "product_analytics", "search": {"query": "@type:view"}}}, "to": 1771836848262}, "type": "formula_analytics_extended_list_request"}}
     When the request is sent

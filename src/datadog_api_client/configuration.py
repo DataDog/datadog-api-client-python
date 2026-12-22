@@ -885,7 +885,6 @@ class Configuration:
                 "v2.query_product_analytics_journey_list": False,
                 "v2.query_product_analytics_journey_scalar": False,
                 "v2.query_product_analytics_journey_timeseries": False,
-                "v2.query_product_analytics_list": False,
                 "v2.query_product_analytics_retention_grid": False,
                 "v2.query_product_analytics_retention_list": False,
                 "v2.query_product_analytics_retention_scalar": False,
