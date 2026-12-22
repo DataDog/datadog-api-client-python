@@ -28,6 +28,9 @@ class MonitorFormulaAndFunctionDataQualityModelConfiguration(ModelNormal):
             "inclusive_maximum": 365,
             "inclusive_minimum": 1,
         },
+        "model_instructions": {
+            "max_length": 2000,
+        },
     }
 
     @cached_property
@@ -46,6 +49,7 @@ class MonitorFormulaAndFunctionDataQualityModelConfiguration(ModelNormal):
             "min_lower_bound_size": (float,),
             "min_upper_bound_size": (float,),
             "model_bounds_override": (MonitorFormulaAndFunctionDataQualityModelBoundsOverride,),
+            "model_instructions": (str,),
         }
 
     attribute_map = {
@@ -55,6 +59,7 @@ class MonitorFormulaAndFunctionDataQualityModelConfiguration(ModelNormal):
         "min_lower_bound_size": "min_lower_bound_size",
         "min_upper_bound_size": "min_upper_bound_size",
         "model_bounds_override": "model_bounds_override",
+        "model_instructions": "model_instructions",
     }
 
     def __init__(
@@ -65,6 +70,7 @@ class MonitorFormulaAndFunctionDataQualityModelConfiguration(ModelNormal):
         min_lower_bound_size: Union[float, UnsetType] = unset,
         min_upper_bound_size: Union[float, UnsetType] = unset,
         model_bounds_override: Union[MonitorFormulaAndFunctionDataQualityModelBoundsOverride, UnsetType] = unset,
+        model_instructions: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -95,6 +101,11 @@ class MonitorFormulaAndFunctionDataQualityModelConfiguration(ModelNormal):
             the measure rises above the upper bound, ``LOWER_ONLY`` only when it falls below the
             lower bound. When unset, the monitor alerts on both.
         :type model_bounds_override: MonitorFormulaAndFunctionDataQualityModelBoundsOverride, optional
+
+        :param model_instructions: Monitor-specific context and instructions that tell the anomaly alert judge which
+            patterns or conditions should not trigger alerts. Values longer than
+            2,000 bytes are truncated on a UTF-8 character boundary.
+        :type model_instructions: str, optional
         """
         if auto_resolve_days is not unset:
             kwargs["auto_resolve_days"] = auto_resolve_days
@@ -108,4 +119,6 @@ class MonitorFormulaAndFunctionDataQualityModelConfiguration(ModelNormal):
             kwargs["min_upper_bound_size"] = min_upper_bound_size
         if model_bounds_override is not unset:
             kwargs["model_bounds_override"] = model_bounds_override
+        if model_instructions is not unset:
+            kwargs["model_instructions"] = model_instructions
         super().__init__(kwargs)
