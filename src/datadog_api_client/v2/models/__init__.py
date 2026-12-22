@@ -2417,6 +2417,57 @@ from datadog_api_client.v2.model.config_cat_sdk_key_update import ConfigCatSDKKe
 from datadog_api_client.v2.model.config_cat_sdk_key_update_api_password import ConfigCatSDKKeyUpdateApiPassword
 from datadog_api_client.v2.model.config_cat_sdk_key_update_api_username import ConfigCatSDKKeyUpdateApiUsername
 from datadog_api_client.v2.model.config_cat_sdk_key_update_sdk_key import ConfigCatSDKKeyUpdateSdkKey
+from datadog_api_client.v2.model.configuration_policies_response import ConfigurationPoliciesResponse
+from datadog_api_client.v2.model.configuration_policy_attributes import ConfigurationPolicyAttributes
+from datadog_api_client.v2.model.configuration_policy_channel import ConfigurationPolicyChannel
+from datadog_api_client.v2.model.configuration_policy_create_request import ConfigurationPolicyCreateRequest
+from datadog_api_client.v2.model.configuration_policy_create_request_data import ConfigurationPolicyCreateRequestData
+from datadog_api_client.v2.model.configuration_policy_data import ConfigurationPolicyData
+from datadog_api_client.v2.model.configuration_policy_policy_type import ConfigurationPolicyPolicyType
+from datadog_api_client.v2.model.configuration_policy_relationships import ConfigurationPolicyRelationships
+from datadog_api_client.v2.model.configuration_policy_request_attributes import ConfigurationPolicyRequestAttributes
+from datadog_api_client.v2.model.configuration_policy_request_relationships import (
+    ConfigurationPolicyRequestRelationships,
+)
+from datadog_api_client.v2.model.configuration_policy_response import ConfigurationPolicyResponse
+from datadog_api_client.v2.model.configuration_policy_scope import ConfigurationPolicyScope
+from datadog_api_client.v2.model.configuration_policy_type import ConfigurationPolicyType
+from datadog_api_client.v2.model.configuration_policy_update_request import ConfigurationPolicyUpdateRequest
+from datadog_api_client.v2.model.configuration_policy_update_request_data import ConfigurationPolicyUpdateRequestData
+from datadog_api_client.v2.model.configuration_policy_urgency import ConfigurationPolicyUrgency
+from datadog_api_client.v2.model.configuration_policy_validation_channel_type import (
+    ConfigurationPolicyValidationChannelType,
+)
+from datadog_api_client.v2.model.configuration_policy_validation_notification_rule import (
+    ConfigurationPolicyValidationNotificationRule,
+)
+from datadog_api_client.v2.model.configuration_policy_validation_request import ConfigurationPolicyValidationRequest
+from datadog_api_client.v2.model.configuration_policy_validation_request_attributes import (
+    ConfigurationPolicyValidationRequestAttributes,
+)
+from datadog_api_client.v2.model.configuration_policy_validation_request_data import (
+    ConfigurationPolicyValidationRequestData,
+)
+from datadog_api_client.v2.model.configuration_policy_validation_response import ConfigurationPolicyValidationResponse
+from datadog_api_client.v2.model.configuration_policy_validation_response_meta import (
+    ConfigurationPolicyValidationResponseMeta,
+)
+from datadog_api_client.v2.model.configuration_policy_validation_type import ConfigurationPolicyValidationType
+from datadog_api_client.v2.model.configuration_policy_violation_group_attributes import (
+    ConfigurationPolicyViolationGroupAttributes,
+)
+from datadog_api_client.v2.model.configuration_policy_violation_group_by import ConfigurationPolicyViolationGroupBy
+from datadog_api_client.v2.model.configuration_policy_violation_group_data import ConfigurationPolicyViolationGroupData
+from datadog_api_client.v2.model.configuration_policy_violation_group_type import ConfigurationPolicyViolationGroupType
+from datadog_api_client.v2.model.configuration_policy_violation_groups_response import (
+    ConfigurationPolicyViolationGroupsResponse,
+)
+from datadog_api_client.v2.model.configuration_policy_violation_groups_response_meta import (
+    ConfigurationPolicyViolationGroupsResponseMeta,
+)
+from datadog_api_client.v2.model.configuration_policy_violation_groups_response_meta_page import (
+    ConfigurationPolicyViolationGroupsResponseMetaPage,
+)
 from datadog_api_client.v2.model.configured_schedule import ConfiguredSchedule
 from datadog_api_client.v2.model.configured_schedule_target import ConfiguredScheduleTarget
 from datadog_api_client.v2.model.configured_schedule_target_attributes import ConfiguredScheduleTargetAttributes
@@ -16455,6 +16506,10 @@ from datadog_api_client.v2.model.user_authorized_client_relationships import Use
 from datadog_api_client.v2.model.user_authorized_client_response import UserAuthorizedClientResponse
 from datadog_api_client.v2.model.user_authorized_client_type import UserAuthorizedClientType
 from datadog_api_client.v2.model.user_authorized_clients_response import UserAuthorizedClientsResponse
+from datadog_api_client.v2.model.user_configuration_policies_response import UserConfigurationPoliciesResponse
+from datadog_api_client.v2.model.user_configuration_policy_attributes import UserConfigurationPolicyAttributes
+from datadog_api_client.v2.model.user_configuration_policy_data import UserConfigurationPolicyData
+from datadog_api_client.v2.model.user_configuration_policy_type import UserConfigurationPolicyType
 from datadog_api_client.v2.model.user_create_attributes import UserCreateAttributes
 from datadog_api_client.v2.model.user_create_data import UserCreateData
 from datadog_api_client.v2.model.user_create_request import UserCreateRequest
@@ -18374,6 +18429,37 @@ __all__ = [
     "ConfigCatSDKKeyUpdateApiPassword",
     "ConfigCatSDKKeyUpdateApiUsername",
     "ConfigCatSDKKeyUpdateSdkKey",
+    "ConfigurationPoliciesResponse",
+    "ConfigurationPolicyAttributes",
+    "ConfigurationPolicyChannel",
+    "ConfigurationPolicyCreateRequest",
+    "ConfigurationPolicyCreateRequestData",
+    "ConfigurationPolicyData",
+    "ConfigurationPolicyPolicyType",
+    "ConfigurationPolicyRelationships",
+    "ConfigurationPolicyRequestAttributes",
+    "ConfigurationPolicyRequestRelationships",
+    "ConfigurationPolicyResponse",
+    "ConfigurationPolicyScope",
+    "ConfigurationPolicyType",
+    "ConfigurationPolicyUpdateRequest",
+    "ConfigurationPolicyUpdateRequestData",
+    "ConfigurationPolicyUrgency",
+    "ConfigurationPolicyValidationChannelType",
+    "ConfigurationPolicyValidationNotificationRule",
+    "ConfigurationPolicyValidationRequest",
+    "ConfigurationPolicyValidationRequestAttributes",
+    "ConfigurationPolicyValidationRequestData",
+    "ConfigurationPolicyValidationResponse",
+    "ConfigurationPolicyValidationResponseMeta",
+    "ConfigurationPolicyValidationType",
+    "ConfigurationPolicyViolationGroupAttributes",
+    "ConfigurationPolicyViolationGroupBy",
+    "ConfigurationPolicyViolationGroupData",
+    "ConfigurationPolicyViolationGroupType",
+    "ConfigurationPolicyViolationGroupsResponse",
+    "ConfigurationPolicyViolationGroupsResponseMeta",
+    "ConfigurationPolicyViolationGroupsResponseMetaPage",
     "ConfiguredSchedule",
     "ConfiguredScheduleTarget",
     "ConfiguredScheduleTargetAttributes",
@@ -27244,6 +27330,10 @@ __all__ = [
     "UserAuthorizedClientResponse",
     "UserAuthorizedClientType",
     "UserAuthorizedClientsResponse",
+    "UserConfigurationPoliciesResponse",
+    "UserConfigurationPolicyAttributes",
+    "UserConfigurationPolicyData",
+    "UserConfigurationPolicyType",
     "UserCreateAttributes",
     "UserCreateData",
     "UserCreateRequest",
