@@ -1,0 +1,52 @@
+{
+  "api": "BitsSecurityAnalyst",
+  "expected_status": 404,
+  "feature": "Bits Security Analyst",
+  "id": "v2/Bits Security Analyst/Update a situational knowledge entry returns \"Not Found\" response",
+  "operation_id": "UpdateSecurityAgentSituationalKnowledge",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SecurityAgentSituationalKnowledgeUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "content": "Large S3 reads from role backup-runner are expected.",
+            "status": "disabled"
+          },
+          "id": "00000000-0000-0000-0000-000000000000",
+          "type": "situational_knowledge"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "knowledge_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "00000000-0000-0000-0000-000000000000"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+  },
+  "scenario": "Update a situational knowledge entry returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

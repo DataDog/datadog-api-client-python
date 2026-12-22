@@ -1,0 +1,35 @@
+{
+  "api": "BitsSecurityAnalyst",
+  "expected_status": 404,
+  "feature": "Bits Security Analyst",
+  "id": "v2/Bits Security Analyst/Delete a skill returns \"Not Found\" response",
+  "operation_id": "DeleteSecurityAgentSkill",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "knowledge_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "00000000-0000-0000-0000-000000000000"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+  },
+  "scenario": "Delete a skill returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

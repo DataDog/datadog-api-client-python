@@ -3774,6 +3774,237 @@
       "version": "v2"
     },
     {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/create-a-situational-knowledge-entry-returns-bad-request-response.json",
+      "scenario": "Create a situational knowledge entry returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/create-a-situational-knowledge-entry-returns-conflict-response.json",
+      "scenario": "Create a situational knowledge entry returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/create-a-situational-knowledge-entry-returns-created-response.json",
+      "scenario": "Create a situational knowledge entry returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/create-a-skill-returns-bad-request-response.json",
+      "scenario": "Create a skill returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/create-a-skill-returns-conflict-response.json",
+      "scenario": "Create a skill returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/create-a-skill-returns-created-response.json",
+      "scenario": "Create a skill returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/delete-a-situational-knowledge-entry-returns-bad-request-response.json",
+      "scenario": "Delete a situational knowledge entry returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/delete-a-situational-knowledge-entry-returns-no-content-response.json",
+      "scenario": "Delete a situational knowledge entry returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/delete-a-situational-knowledge-entry-returns-not-found-response.json",
+      "scenario": "Delete a situational knowledge entry returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/delete-a-skill-returns-bad-request-response.json",
+      "scenario": "Delete a skill returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/delete-a-skill-returns-no-content-response.json",
+      "scenario": "Delete a skill returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/delete-a-skill-returns-not-found-response.json",
+      "scenario": "Delete a skill returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/get-a-situational-knowledge-entry-returns-bad-request-response.json",
+      "scenario": "Get a situational knowledge entry returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/get-a-situational-knowledge-entry-returns-not-found-response.json",
+      "scenario": "Get a situational knowledge entry returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/get-a-situational-knowledge-entry-returns-ok-response.json",
+      "scenario": "Get a situational knowledge entry returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/get-a-skill-returns-bad-request-response.json",
+      "scenario": "Get a skill returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/get-a-skill-returns-not-found-response.json",
+      "scenario": "Get a skill returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/get-a-skill-returns-ok-response.json",
+      "scenario": "Get a skill returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/list-situational-knowledge-returns-bad-request-response.json",
+      "scenario": "List situational knowledge returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/list-situational-knowledge-returns-ok-response.json",
+      "scenario": "List situational knowledge returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/list-skills-returns-bad-request-response.json",
+      "scenario": "List skills returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-situational-knowledge-entry-returns-bad-request-response.json",
+      "scenario": "Update a situational knowledge entry returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-situational-knowledge-entry-returns-conflict-response.json",
+      "scenario": "Update a situational knowledge entry returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-situational-knowledge-entry-returns-not-found-response.json",
+      "scenario": "Update a situational knowledge entry returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-situational-knowledge-entry-returns-ok-response.json",
+      "scenario": "Update a situational knowledge entry returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-situational-knowledge-entry-returns-unprocessable-entity-response.json",
+      "scenario": "Update a situational knowledge entry returns \"Unprocessable Entity\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-skill-returns-bad-request-response.json",
+      "scenario": "Update a skill returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-skill-returns-conflict-response.json",
+      "scenario": "Update a skill returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-skill-returns-not-found-response.json",
+      "scenario": "Update a skill returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-skill-returns-ok-response.json",
+      "scenario": "Update a skill returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-a-skill-returns-unprocessable-entity-response.json",
+      "scenario": "Update a skill returns \"Unprocessable Entity\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-the-global-knowledge-returns-bad-request-response.json",
+      "scenario": "Update the global knowledge returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Bits Security Analyst",
+      "feature_file": "../../v2/features/bits_security_analyst.feature",
+      "file": "v2/bits-security-analyst/update-the-global-knowledge-returns-conflict-response.json",
+      "scenario": "Update the global knowledge returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Case Management",
       "feature_file": "../../v2/features/case_management.feature",
       "file": "v2/case-management/aggregate-cases-returns-bad-request-response.json",

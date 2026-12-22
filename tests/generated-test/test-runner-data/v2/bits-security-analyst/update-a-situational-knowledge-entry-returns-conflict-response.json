@@ -1,0 +1,56 @@
+{
+  "api": "BitsSecurityAnalyst",
+  "expected_status": 409,
+  "feature": "Bits Security Analyst",
+  "id": "v2/Bits Security Analyst/Update a situational knowledge entry returns \"Conflict\" response",
+  "operation_id": "UpdateSecurityAgentSituationalKnowledge",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SecurityAgentSituationalKnowledgeUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "content": "{{ other_situational_knowledge.data.attributes.content }}",
+            "status": "disabled",
+            "tags": [
+              "service:backup"
+            ],
+            "title": "{{ situational_knowledge.data.attributes.title }}"
+          },
+          "id": "{{ situational_knowledge.data.id }}",
+          "type": "situational_knowledge"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "knowledge_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "situational_knowledge.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+  },
+  "scenario": "Update a situational knowledge entry returns \"Conflict\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

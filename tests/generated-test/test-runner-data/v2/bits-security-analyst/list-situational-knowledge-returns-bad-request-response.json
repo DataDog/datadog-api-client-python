@@ -1,0 +1,35 @@
+{
+  "api": "BitsSecurityAnalyst",
+  "expected_status": 400,
+  "feature": "Bits Security Analyst",
+  "id": "v2/Bits Security Analyst/List situational knowledge returns \"Bad Request\" response",
+  "operation_id": "ListSecurityAgentSituationalKnowledge",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "query",
+        "name": "page[size]",
+        "required": false,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": 0
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/security_agent/situational_knowledge"
+  },
+  "scenario": "List situational knowledge returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -2423,18 +2423,6 @@
     "tag": "Bits Security Analyst"
   },
   {
-    "key": "situational_knowledge",
-    "operationId": "CreateSecurityAgentSituationalKnowledge",
-    "parameters": [
-      {
-        "name": "body",
-        "value": "{\n  \"data\": {\n    \"type\": \"situational_knowledge\",\n    \"attributes\": {\n      \"title\": \"{{ unique }}\",\n      \"content\": \"Nightly backups run from 01:00 to 03:00 UTC and cause high S3 read volume. {{ unique }}\",\n      \"tags\": [\"service:backup\"],\n      \"status\": \"disabled\"\n    }\n  }\n}"
-      }
-    ],
-    "step": "there is a valid \"situational_knowledge\" in the system",
-    "tag": "Bits Security Analyst"
-  },
-  {
     "key": "global_knowledge",
     "operationId": "UpdateSecurityAgentGlobalKnowledge",
     "parameters": [
@@ -2479,6 +2467,30 @@
     ],
     "step": "there is a valid \"telemetry_quota\" in the system",
     "tag": "Governance Console"
+  },
+  {
+    "key": "situational_knowledge",
+    "operationId": "CreateSecurityAgentSituationalKnowledge",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"situational_knowledge\",\n    \"attributes\": {\n      \"title\": \"{{ unique }}\",\n      \"content\": \"Nightly backups run from 01:00 to 03:00 UTC and cause high S3 read volume. {{ unique }}\",\n      \"tags\": [\"service:backup\"],\n      \"status\": \"disabled\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"situational_knowledge\" in the system",
+    "tag": "Bits Security Analyst"
+  },
+  {
+    "key": "other_situational_knowledge",
+    "operationId": "CreateSecurityAgentSituationalKnowledge",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"situational_knowledge\",\n    \"attributes\": {\n      \"title\": \"Other {{ unique }}\",\n      \"content\": \"Weekly restore drills read from the backup bucket on Sundays. {{ unique }}\",\n      \"tags\": [\"service:backup\"],\n      \"status\": \"disabled\"\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"other_situational_knowledge\" in the system",
+    "tag": "Bits Security Analyst"
   },
   {
     "key": "folder",
