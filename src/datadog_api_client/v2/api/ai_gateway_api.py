@@ -53,6 +53,7 @@ from datadog_api_client.v2.model.ai_gateway_provider_list_response import AiGate
 from datadog_api_client.v2.model.ai_gateway_provider_response import AiGatewayProviderResponse
 from datadog_api_client.v2.model.ai_gateway_provider_create_request import AiGatewayProviderCreateRequest
 from datadog_api_client.v2.model.ai_gateway_provider_update_request import AiGatewayProviderUpdateRequest
+from datadog_api_client.v2.model.ai_gateway_deletion_review_response import AiGatewayDeletionReviewResponse
 from datadog_api_client.v2.model.ai_gateway_model_catalog_entry_response import AiGatewayModelCatalogEntryResponse
 from datadog_api_client.v2.model.ai_gateway_model_update_request import AiGatewayModelUpdateRequest
 from datadog_api_client.v2.model.ai_gateway_model_pricing_response import AiGatewayModelPricingResponse
@@ -128,6 +129,76 @@ class AIGatewayApi:
                 },
             },
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._confirm_ai_gateway_provider_deletion_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/providers/{id}/deletion",
+                "operation_id": "confirm_ai_gateway_provider_deletion",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "version": {
+                    "required": True,
+                    "validation": {
+                        "min_length": 1,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "version",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._confirm_ai_gateway_routing_rule_deletion_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/routing-rules/deletion",
+                "operation_id": "confirm_ai_gateway_routing_rule_deletion",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "slug": {
+                    "required": True,
+                    "validation": {
+                        "max_length": 128,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "slug",
+                    "location": "query",
+                },
+                "version": {
+                    "required": True,
+                    "validation": {
+                        "min_length": 1,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "version",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
             api_client=api_client,
         )
 
@@ -1369,6 +1440,58 @@ class AIGatewayApi:
             api_client=api_client,
         )
 
+        self._preview_ai_gateway_provider_deletion_endpoint = _Endpoint(
+            settings={
+                "response_type": (AiGatewayDeletionReviewResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/providers/{id}/deletion",
+                "operation_id": "preview_ai_gateway_provider_deletion",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._preview_ai_gateway_routing_rule_deletion_endpoint = _Endpoint(
+            settings={
+                "response_type": (AiGatewayDeletionReviewResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/routing-rules/deletion",
+                "operation_id": "preview_ai_gateway_routing_rule_deletion",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "slug": {
+                    "required": True,
+                    "validation": {
+                        "max_length": 128,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "slug",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._reset_ai_gateway_budget_instance_spend_endpoint = _Endpoint(
             settings={
                 "response_type": (AiGatewayBudgetInstanceResponse,),
@@ -1777,6 +1900,50 @@ class AIGatewayApi:
 
         return self._bulk_create_ai_gateway_models_endpoint.call_with_http_info(**kwargs)
 
+    def confirm_ai_gateway_provider_deletion(
+        self,
+        id: int,
+        version: str,
+    ) -> None:
+        """Confirm deletion of an AI Gateway provider.
+
+        Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns ``deletion_review_changed`` , fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes ``meta.configuration_deleted=true`` , the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+
+        :param id: Provider ID.
+        :type id: int
+        :param version: Opaque review version returned by the preview operation. An unrecognized version returns HTTP 409.
+        :type version: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["version"] = version
+
+        return self._confirm_ai_gateway_provider_deletion_endpoint.call_with_http_info(**kwargs)
+
+    def confirm_ai_gateway_routing_rule_deletion(
+        self,
+        slug: str,
+        version: str,
+    ) -> None:
+        """Confirm deletion of an AI Gateway routing rule.
+
+        Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns ``deletion_review_changed`` , fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes ``meta.configuration_deleted=true`` , the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+
+        :param slug: Organization-unique routing rule slug.
+        :type slug: str
+        :param version: Opaque review version returned by the preview operation. An unrecognized version returns HTTP 409.
+        :type version: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["slug"] = slug
+
+        kwargs["version"] = version
+
+        return self._confirm_ai_gateway_routing_rule_deletion_endpoint.call_with_http_info(**kwargs)
+
     def create_ai_gateway_budget(
         self,
         body: AiGatewayBudgetCreateRequest,
@@ -2092,7 +2259,7 @@ class AIGatewayApi:
     ) -> None:
         """Delete an AI Gateway provider.
 
-        Requires ``ai_gateway_config_write`` and provider View/Edit. Models and pricing inherit provider access. Every affected route and policy membership requires the corresponding Edit permission; force=true never bypasses authorization. Providers used by routing rules return provider_in_use with HTTP 409. Each JSON:API error item's ``meta`` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable; visible route entries contain id, slug, and editable. Hidden dependencies are omitted from every collection and reported only by restricted_dependencies. A blocked response changes no configuration; an authorized editor must first remove the blocking references. Retry with force=true to confirm an authorized cascade that removes provider targets and deletes rules left without targets. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted.
+        Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has ``meta.blocked=true`` , use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has ``meta.configuration_deleted=true`` , refresh the configuration without retrying deletion.
 
         :param id: Provider ID.
         :type id: int
@@ -2133,7 +2300,7 @@ class AIGatewayApi:
     ) -> None:
         """Delete an AI Gateway routing rule.
 
-        Delete a route with ``ai_gateway_config_write`` and route View/Edit. Every affected route and policy membership requires the corresponding Edit permission. The force=true parameter confirms impact and never bypasses authorization. A denied or unavailable check changes no configuration. Visible dependencies include editable; hidden dependencies are omitted and reported only by restricted_dependencies. A blocked response means an authorized editor must first remove blocking references. Each JSON:API error item's ``meta`` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable. Route deletion entries contain rule, reason, and editable; update entries contain rule, removed_tiers, and editable. Each rule contains route_id, slug, tiers, created_at, and updated_at with hidden nested selections redacted. The removed_tiers array identifies original tier numbers removed entirely by the cascade. Already-authorized in-flight operations may finish. Referenced rules require force=true. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted. Restriction cleanup occurs only after confirmed deletion. Cleanup failure returns 500 with configuration_deleted=true and permissions_cleanup_failed=true; refresh instead of assuming the route still exists.
+        Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has ``meta.blocked=true`` , use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has ``meta.configuration_deleted=true`` , refresh the configuration without retrying deletion.
 
         :param slug: Organization-unique routing rule slug.
         :type slug: str
@@ -2760,6 +2927,40 @@ class AIGatewayApi:
         kwargs["body"] = body
 
         return self._override_ai_gateway_budget_instance_capacity_endpoint.call_with_http_info(**kwargs)
+
+    def preview_ai_gateway_provider_deletion(
+        self,
+        id: int,
+    ) -> AiGatewayDeletionReviewResponse:
+        """Preview deletion of an AI Gateway provider.
+
+        Read the complete visible impact and its review version. This operation makes no changes.
+
+        :param id: Provider ID.
+        :type id: int
+        :rtype: AiGatewayDeletionReviewResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._preview_ai_gateway_provider_deletion_endpoint.call_with_http_info(**kwargs)
+
+    def preview_ai_gateway_routing_rule_deletion(
+        self,
+        slug: str,
+    ) -> AiGatewayDeletionReviewResponse:
+        """Preview deletion of an AI Gateway routing rule.
+
+        Read the complete visible impact and its review version. This operation makes no changes.
+
+        :param slug: Organization-unique routing rule slug.
+        :type slug: str
+        :rtype: AiGatewayDeletionReviewResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["slug"] = slug
+
+        return self._preview_ai_gateway_routing_rule_deletion_endpoint.call_with_http_info(**kwargs)
 
     def reset_ai_gateway_budget_instance_spend(
         self,

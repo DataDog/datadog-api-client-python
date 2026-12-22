@@ -590,6 +590,18 @@
       "type": "unsafe"
     }
   },
+  "ConfirmAIGatewayProviderDeletion": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "ConfirmAIGatewayRoutingRuleDeletion": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "ConvertExistingSecurityMonitoringRule": {
     "tag": "Security Monitoring",
     "undo": {
@@ -11094,6 +11106,18 @@
     "tag": "CSM Ownership",
     "undo": {
       "type": "idempotent"
+    }
+  },
+  "PreviewAIGatewayProviderDeletion": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "PreviewAIGatewayRoutingRuleDeletion": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "safe"
     }
   },
   "PreviewAWSMetricNameFilter": {

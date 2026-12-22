@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
         AiGatewayRoutingRuleFallbackStatusCode,
     )
+    from datadog_api_client.v2.model.ai_gateway_routing_repair_reason import AiGatewayRoutingRepairReason
     from datadog_api_client.v2.model.ai_gateway_routing_rule_tier import AiGatewayRoutingRuleTier
 
 
@@ -33,6 +34,7 @@ class AiGatewayRoutingRuleAttributes(ModelNormal):
         from datadog_api_client.v2.model.ai_gateway_routing_rule_fallback_status_code import (
             AiGatewayRoutingRuleFallbackStatusCode,
         )
+        from datadog_api_client.v2.model.ai_gateway_routing_repair_reason import AiGatewayRoutingRepairReason
         from datadog_api_client.v2.model.ai_gateway_routing_rule_tier import AiGatewayRoutingRuleTier
 
         return {
@@ -40,6 +42,7 @@ class AiGatewayRoutingRuleAttributes(ModelNormal):
             "description": (str,),
             "display_name": (str,),
             "fallback_status_codes": ([AiGatewayRoutingRuleFallbackStatusCode],),
+            "repair_reason": (AiGatewayRoutingRepairReason,),
             "route_id": (int,),
             "tiers": ([AiGatewayRoutingRuleTier],),
             "updated_at": (datetime,),
@@ -50,6 +53,7 @@ class AiGatewayRoutingRuleAttributes(ModelNormal):
         "description": "description",
         "display_name": "display_name",
         "fallback_status_codes": "fallback_status_codes",
+        "repair_reason": "repair_reason",
         "route_id": "route_id",
         "tiers": "tiers",
         "updated_at": "updated_at",
@@ -64,6 +68,7 @@ class AiGatewayRoutingRuleAttributes(ModelNormal):
         description: Union[str, UnsetType] = unset,
         display_name: Union[str, UnsetType] = unset,
         fallback_status_codes: Union[List[AiGatewayRoutingRuleFallbackStatusCode], UnsetType] = unset,
+        repair_reason: Union[AiGatewayRoutingRepairReason, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -83,6 +88,9 @@ class AiGatewayRoutingRuleAttributes(ModelNormal):
             API omit it, which also means none.
         :type fallback_status_codes: [AiGatewayRoutingRuleFallbackStatusCode], optional
 
+        :param repair_reason: A route paused with ``decision_provider_removed`` needs a replacement decision provider. A route paused with ``unsupported_ordering`` needs a supported routing order. Saving a valid routing configuration resumes the route.
+        :type repair_reason: AiGatewayRoutingRepairReason, optional
+
         :param route_id: Stable numeric route identifier used by scoped policies and ``ai-gateway-route`` restriction policies.
         :type route_id: int
 
@@ -98,6 +106,8 @@ class AiGatewayRoutingRuleAttributes(ModelNormal):
             kwargs["display_name"] = display_name
         if fallback_status_codes is not unset:
             kwargs["fallback_status_codes"] = fallback_status_codes
+        if repair_reason is not unset:
+            kwargs["repair_reason"] = repair_reason
         super().__init__(kwargs)
 
         self_.created_at = created_at
