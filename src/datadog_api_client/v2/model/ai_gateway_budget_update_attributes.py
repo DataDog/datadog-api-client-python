@@ -8,6 +8,7 @@ from typing import List, Union, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
     unset,
     UnsetType,
 )
@@ -26,6 +27,9 @@ class AiGatewayBudgetUpdateAttributes(ModelNormal):
         },
         "expected_scope_updated_at": {
             "max_length": 64,
+        },
+        "monitor_tags": {
+            "max_items": 20,
         },
         "name": {
             "min_length": 1,
@@ -60,6 +64,7 @@ class AiGatewayBudgetUpdateAttributes(ModelNormal):
             "enabled": (bool,),
             "enforcement": (AiGatewayBudgetEnforcement,),
             "expected_scope_updated_at": (str,),
+            "monitor_tags": ([str], none_type),
             "name": (str,),
             "reason": (str,),
             "selector": ([AiGatewayBudgetSelectorEntry],),
@@ -76,6 +81,7 @@ class AiGatewayBudgetUpdateAttributes(ModelNormal):
         "enabled": "enabled",
         "enforcement": "enforcement",
         "expected_scope_updated_at": "expected_scope_updated_at",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "reason": "reason",
         "selector": "selector",
@@ -93,6 +99,7 @@ class AiGatewayBudgetUpdateAttributes(ModelNormal):
         enabled: Union[bool, UnsetType] = unset,
         enforcement: Union[AiGatewayBudgetEnforcement, UnsetType] = unset,
         expected_scope_updated_at: Union[str, UnsetType] = unset,
+        monitor_tags: Union[List[str], none_type, UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
         reason: Union[str, UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], UnsetType] = unset,
@@ -124,6 +131,9 @@ class AiGatewayBudgetUpdateAttributes(ModelNormal):
             attribute or sets ``track_existing`` to ``true`` , and the saved scope has changed since, the update returns 409.
             The check detects only scope changes whose timestamps differ at millisecond precision.
         :type expected_scope_updated_at: str, optional
+
+        :param monitor_tags: Replaces the tags added to the budget's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+        :type monitor_tags: [str], none_type, optional
 
         :param name: Human-readable resource name.
         :type name: str, optional
@@ -175,6 +185,8 @@ class AiGatewayBudgetUpdateAttributes(ModelNormal):
             kwargs["enforcement"] = enforcement
         if expected_scope_updated_at is not unset:
             kwargs["expected_scope_updated_at"] = expected_scope_updated_at
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if name is not unset:
             kwargs["name"] = name
         if reason is not unset:

@@ -28,6 +28,9 @@ class AiGatewayRateLimitUpdateAttributes(ModelNormal):
             "inclusive_maximum": 100000000000,
             "inclusive_minimum": 0,
         },
+        "monitor_tags": {
+            "max_items": 20,
+        },
         "output_tokens_per_minute": {
             "inclusive_maximum": 100000000000,
             "inclusive_minimum": 0,
@@ -51,6 +54,7 @@ class AiGatewayRateLimitUpdateAttributes(ModelNormal):
             "enabled": (bool,),
             "input_tokens_per_minute": (int, none_type),
             "mode": (AiGatewayRateLimitMode,),
+            "monitor_tags": ([str], none_type),
             "name": (str,),
             "output_tokens_per_minute": (int, none_type),
             "requests_per_minute": (int, none_type),
@@ -65,6 +69,7 @@ class AiGatewayRateLimitUpdateAttributes(ModelNormal):
         "enabled": "enabled",
         "input_tokens_per_minute": "input_tokens_per_minute",
         "mode": "mode",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "output_tokens_per_minute": "output_tokens_per_minute",
         "requests_per_minute": "requests_per_minute",
@@ -80,6 +85,7 @@ class AiGatewayRateLimitUpdateAttributes(ModelNormal):
         enabled: Union[bool, UnsetType] = unset,
         input_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         mode: Union[AiGatewayRateLimitMode, UnsetType] = unset,
+        monitor_tags: Union[List[str], none_type, UnsetType] = unset,
         name: Union[str, UnsetType] = unset,
         output_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         requests_per_minute: Union[int, none_type, UnsetType] = unset,
@@ -103,6 +109,9 @@ class AiGatewayRateLimitUpdateAttributes(ModelNormal):
 
         :param mode: Action taken when request rate exceeds the limit.
         :type mode: AiGatewayRateLimitMode, optional
+
+        :param monitor_tags: Replaces the tags added to the rate limit's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+        :type monitor_tags: [str], none_type, optional
 
         :param name: Rate limit name.
         :type name: str, optional
@@ -133,6 +142,8 @@ class AiGatewayRateLimitUpdateAttributes(ModelNormal):
             kwargs["input_tokens_per_minute"] = input_tokens_per_minute
         if mode is not unset:
             kwargs["mode"] = mode
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if name is not unset:
             kwargs["name"] = name
         if output_tokens_per_minute is not unset:

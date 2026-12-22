@@ -31,6 +31,9 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
         "capacity_microcents": {
             "inclusive_minimum": 1,
         },
+        "monitor_tags": {
+            "max_items": 20,
+        },
         "name": {
             "min_length": 1,
         },
@@ -52,6 +55,7 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
             "bindings": ([AiGatewayBudgetInitialBinding],),
             "capacity_microcents": (int,),
             "enforcement": (AiGatewayBudgetEnforcement,),
+            "monitor_tags": ([str],),
             "name": (str,),
             "selector": ([AiGatewayBudgetSelectorEntry],),
             "tags": (AiGatewayBudgetTags,),
@@ -66,6 +70,7 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
         "bindings": "bindings",
         "capacity_microcents": "capacity_microcents",
         "enforcement": "enforcement",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "selector": "selector",
         "tags": "tags",
@@ -83,6 +88,7 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
         name: str,
         window_policy: AiGatewayBudgetWindowPolicy,
         bindings: Union[List[AiGatewayBudgetInitialBinding], UnsetType] = unset,
+        monitor_tags: Union[List[str], UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], none_type, UnsetType] = unset,
         tags: Union[AiGatewayBudgetTags, UnsetType] = unset,
         team_id: Union[UUID, UnsetType] = unset,
@@ -104,6 +110,9 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
 
         :param enforcement: Action taken when spend exceeds the budget.
         :type enforcement: AiGatewayBudgetEnforcement
+
+        :param monitor_tags: Tags added to the Datadog monitor that alerts on this budget as ``key:value`` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys ``managed_by`` , ``rate_limit_id`` , ``budget_id`` , ``aigw_rl_revision`` and ``aigw_rl_msg`` are reserved.
+        :type monitor_tags: [str], optional
 
         :param name: Human-readable resource name.
         :type name: str
@@ -133,6 +142,8 @@ class AiGatewayBudgetCreateAttributes(ModelNormal):
         """
         if bindings is not unset:
             kwargs["bindings"] = bindings
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if selector is not unset:
             kwargs["selector"] = selector
         if tags is not unset:
