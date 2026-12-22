@@ -1,0 +1,45 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Update a user-defined signal grouping strategy returns \"OK\" response",
+  "operation_id": "UpdateSignalGroupingStrategy",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SignalGroupingStrategyUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "$openapi_transformer_template": "{\"data\": {\"attributes\": {\"description\": \"Groups security signals about the same user.\", \"name\": \"{{ unique }}\", \"spec\": {\"condition\": \"user\", \"key_parts\": [{\"name\": \"user\", \"source_attributes\": [\"@usr.id\"]}], \"related\": {\"lookback\": 86400, \"query\": \"*\"}, \"triggering\": {\"query\": \"@workflow.rule.type:log_detection\"}}, \"strategy_type\": \"user_defined\", \"version\": {{ signal_grouping_strategy.data.attributes.version }}}, \"id\": \"{{ signal_grouping_strategy.data.id }}\", \"type\": \"signal_grouping_strategies\"}}"
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "strategy_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "signal_grouping_strategy.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+  },
+  "scenario": "Update a user-defined signal grouping strategy returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -14441,6 +14441,58 @@ from datadog_api_client.v2.model.signal_entities_data import SignalEntitiesData
 from datadog_api_client.v2.model.signal_entities_response import SignalEntitiesResponse
 from datadog_api_client.v2.model.signal_entities_type import SignalEntitiesType
 from datadog_api_client.v2.model.signal_entity_identity import SignalEntityIdentity
+from datadog_api_client.v2.model.signal_grouping_json_object import SignalGroupingJSONObject
+from datadog_api_client.v2.model.signal_grouping_related_signals import SignalGroupingRelatedSignals
+from datadog_api_client.v2.model.signal_grouping_signal_selection import SignalGroupingSignalSelection
+from datadog_api_client.v2.model.signal_grouping_strategies_configuration_type import (
+    SignalGroupingStrategiesConfigurationType,
+)
+from datadog_api_client.v2.model.signal_grouping_strategies_type import SignalGroupingStrategiesType
+from datadog_api_client.v2.model.signal_grouping_strategy_attributes import SignalGroupingStrategyAttributes
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration import SignalGroupingStrategyConfiguration
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_attributes import (
+    SignalGroupingStrategyConfigurationAttributes,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_data import (
+    SignalGroupingStrategyConfigurationData,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_response import (
+    SignalGroupingStrategyConfigurationResponse,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_update_attributes import (
+    SignalGroupingStrategyConfigurationUpdateAttributes,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_update_data import (
+    SignalGroupingStrategyConfigurationUpdateData,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_update_request import (
+    SignalGroupingStrategyConfigurationUpdateRequest,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_create_attributes import (
+    SignalGroupingStrategyCreateAttributes,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_create_data import SignalGroupingStrategyCreateData
+from datadog_api_client.v2.model.signal_grouping_strategy_create_request import SignalGroupingStrategyCreateRequest
+from datadog_api_client.v2.model.signal_grouping_strategy_data import SignalGroupingStrategyData
+from datadog_api_client.v2.model.signal_grouping_strategy_definition import SignalGroupingStrategyDefinition
+from datadog_api_client.v2.model.signal_grouping_strategy_key_part import SignalGroupingStrategyKeyPart
+from datadog_api_client.v2.model.signal_grouping_strategy_links import SignalGroupingStrategyLinks
+from datadog_api_client.v2.model.signal_grouping_strategy_list_links import SignalGroupingStrategyListLinks
+from datadog_api_client.v2.model.signal_grouping_strategy_list_meta import SignalGroupingStrategyListMeta
+from datadog_api_client.v2.model.signal_grouping_strategy_list_page import SignalGroupingStrategyListPage
+from datadog_api_client.v2.model.signal_grouping_strategy_list_page_type import SignalGroupingStrategyListPageType
+from datadog_api_client.v2.model.signal_grouping_strategy_list_response import SignalGroupingStrategyListResponse
+from datadog_api_client.v2.model.signal_grouping_strategy_response import SignalGroupingStrategyResponse
+from datadog_api_client.v2.model.signal_grouping_strategy_sort import SignalGroupingStrategySort
+from datadog_api_client.v2.model.signal_grouping_strategy_spec import SignalGroupingStrategySpec
+from datadog_api_client.v2.model.signal_grouping_strategy_spec_key_part import SignalGroupingStrategySpecKeyPart
+from datadog_api_client.v2.model.signal_grouping_strategy_type import SignalGroupingStrategyType
+from datadog_api_client.v2.model.signal_grouping_strategy_update_attributes import (
+    SignalGroupingStrategyUpdateAttributes,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_update_data import SignalGroupingStrategyUpdateData
+from datadog_api_client.v2.model.signal_grouping_strategy_update_request import SignalGroupingStrategyUpdateRequest
+from datadog_api_client.v2.model.signal_grouping_user_defined_strategy_type import SignalGroupingUserDefinedStrategyType
 from datadog_api_client.v2.model.simple_monitor_user_template import SimpleMonitorUserTemplate
 from datadog_api_client.v2.model.single_aggregated_connection_response_array import (
     SingleAggregatedConnectionResponseArray,
@@ -25784,6 +25836,40 @@ __all__ = [
     "SignalEntitiesResponse",
     "SignalEntitiesType",
     "SignalEntityIdentity",
+    "SignalGroupingJSONObject",
+    "SignalGroupingRelatedSignals",
+    "SignalGroupingSignalSelection",
+    "SignalGroupingStrategiesConfigurationType",
+    "SignalGroupingStrategiesType",
+    "SignalGroupingStrategyAttributes",
+    "SignalGroupingStrategyConfiguration",
+    "SignalGroupingStrategyConfigurationAttributes",
+    "SignalGroupingStrategyConfigurationData",
+    "SignalGroupingStrategyConfigurationResponse",
+    "SignalGroupingStrategyConfigurationUpdateAttributes",
+    "SignalGroupingStrategyConfigurationUpdateData",
+    "SignalGroupingStrategyConfigurationUpdateRequest",
+    "SignalGroupingStrategyCreateAttributes",
+    "SignalGroupingStrategyCreateData",
+    "SignalGroupingStrategyCreateRequest",
+    "SignalGroupingStrategyData",
+    "SignalGroupingStrategyDefinition",
+    "SignalGroupingStrategyKeyPart",
+    "SignalGroupingStrategyLinks",
+    "SignalGroupingStrategyListLinks",
+    "SignalGroupingStrategyListMeta",
+    "SignalGroupingStrategyListPage",
+    "SignalGroupingStrategyListPageType",
+    "SignalGroupingStrategyListResponse",
+    "SignalGroupingStrategyResponse",
+    "SignalGroupingStrategySort",
+    "SignalGroupingStrategySpec",
+    "SignalGroupingStrategySpecKeyPart",
+    "SignalGroupingStrategyType",
+    "SignalGroupingStrategyUpdateAttributes",
+    "SignalGroupingStrategyUpdateData",
+    "SignalGroupingStrategyUpdateRequest",
+    "SignalGroupingUserDefinedStrategyType",
     "SimpleMonitorUserTemplate",
     "SingleAggregatedConnectionResponseArray",
     "SingleAggregatedConnectionResponseData",

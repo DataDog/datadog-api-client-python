@@ -3494,6 +3494,23 @@
       "type": "unsafe"
     }
   },
+  "CreateSignalGroupingStrategy": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "operationId": "DeleteSignalGroupingStrategy",
+      "parameters": [
+        {
+          "name": "strategy_id",
+          "source": "data.id"
+        },
+        {
+          "name": "version",
+          "source": "data.attributes.version"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateSignalNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
@@ -5383,6 +5400,18 @@
   },
   "DeleteServiceNowTemplate": {
     "tag": "ServiceNow Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSignalGroupingStrategy": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSignalGroupingStrategyConfiguration": {
+    "tag": "Security Monitoring",
     "undo": {
       "type": "idempotent"
     }
@@ -8019,6 +8048,18 @@
       "type": "safe"
     }
   },
+  "GetSignalGroupingStrategy": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSignalGroupingStrategyConfiguration": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSignalNotificationRule": {
     "tag": "Security Monitoring",
     "undo": {
@@ -10544,6 +10585,12 @@
   },
   "ListSharedDashboardsByDashboardId": {
     "tag": "Dashboard Sharing",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSignalGroupingStrategies": {
+    "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
     }
@@ -13385,6 +13432,40 @@
     "tag": "ServiceNow Integration",
     "undo": {
       "type": "idempotent"
+    }
+  },
+  "UpdateSignalGroupingStrategy": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "operationId": "DeleteSignalGroupingStrategy",
+      "parameters": [
+        {
+          "name": "strategy_id",
+          "source": "data.id"
+        },
+        {
+          "name": "version",
+          "source": "data.attributes.version"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "UpdateSignalGroupingStrategyConfiguration": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "operationId": "DeleteSignalGroupingStrategyConfiguration",
+      "parameters": [
+        {
+          "name": "strategy_id",
+          "source": "data.id"
+        },
+        {
+          "name": "version",
+          "source": "data.attributes.version"
+        }
+      ],
+      "type": "unsafe"
     }
   },
   "UpdateSnowflakeIntegrationAccount": {

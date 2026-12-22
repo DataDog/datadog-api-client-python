@@ -329,6 +329,18 @@ from datadog_api_client.v2.model.sample_log_generation_bulk_subscription_respons
 from datadog_api_client.v2.model.sample_log_generation_bulk_subscription_request import (
     SampleLogGenerationBulkSubscriptionRequest,
 )
+from datadog_api_client.v2.model.signal_grouping_strategy_list_response import SignalGroupingStrategyListResponse
+from datadog_api_client.v2.model.signal_grouping_strategy_type import SignalGroupingStrategyType
+from datadog_api_client.v2.model.signal_grouping_strategy_sort import SignalGroupingStrategySort
+from datadog_api_client.v2.model.signal_grouping_strategy_response import SignalGroupingStrategyResponse
+from datadog_api_client.v2.model.signal_grouping_strategy_create_request import SignalGroupingStrategyCreateRequest
+from datadog_api_client.v2.model.signal_grouping_strategy_update_request import SignalGroupingStrategyUpdateRequest
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_response import (
+    SignalGroupingStrategyConfigurationResponse,
+)
+from datadog_api_client.v2.model.signal_grouping_strategy_configuration_update_request import (
+    SignalGroupingStrategyConfigurationUpdateRequest,
+)
 from datadog_api_client.v2.model.security_monitoring_signals_list_response import SecurityMonitoringSignalsListResponse
 from datadog_api_client.v2.model.security_monitoring_signals_sort import SecurityMonitoringSignalsSort
 from datadog_api_client.v2.model.security_monitoring_signal import SecurityMonitoringSignal
@@ -1324,6 +1336,26 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._create_signal_grouping_strategy_endpoint = _Endpoint(
+            settings={
+                "response_type": (SignalGroupingStrategyResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies",
+                "operation_id": "create_signal_grouping_strategy",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SignalGroupingStrategyCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._create_signal_notification_rule_endpoint = _Endpoint(
             settings={
                 "response_type": (NotificationRuleResponse,),
@@ -1842,6 +1874,72 @@ class SecurityMonitoringApi:
                     "openapi_types": (str,),
                     "attribute": "suppression_id",
                     "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_signal_grouping_strategy_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}",
+                "operation_id": "delete_signal_grouping_strategy",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "strategy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "strategy_id",
+                    "location": "path",
+                },
+                "version": {
+                    "required": True,
+                    "validation": {
+                        "inclusive_maximum": 2147483647,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "version",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._delete_signal_grouping_strategy_configuration_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration",
+                "operation_id": "delete_signal_grouping_strategy_configuration",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "strategy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "strategy_id",
+                    "location": "path",
+                },
+                "version": {
+                    "required": True,
+                    "validation": {
+                        "inclusive_maximum": 2147483647,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "version",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -3162,6 +3260,52 @@ class SecurityMonitoringApi:
                     "openapi_types": (int,),
                     "attribute": "limit",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_signal_grouping_strategy_endpoint = _Endpoint(
+            settings={
+                "response_type": (SignalGroupingStrategyResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}",
+                "operation_id": "get_signal_grouping_strategy",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "strategy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "strategy_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_signal_grouping_strategy_configuration_endpoint = _Endpoint(
+            settings={
+                "response_type": (SignalGroupingStrategyConfigurationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration",
+                "operation_id": "get_signal_grouping_strategy_configuration",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "strategy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "strategy_id",
+                    "location": "path",
                 },
             },
             headers_map={
@@ -4513,6 +4657,76 @@ class SecurityMonitoringApi:
                 "page_number": {
                     "openapi_types": (int,),
                     "attribute": "page[number]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_signal_grouping_strategies_endpoint = _Endpoint(
+            settings={
+                "response_type": (SignalGroupingStrategyListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies",
+                "operation_id": "list_signal_grouping_strategies",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "page_number": {
+                    "validation": {
+                        "inclusive_maximum": 2147483647,
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 100,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+                "filter_name": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[name]",
+                    "location": "query",
+                },
+                "filter_strategy_type": {
+                    "openapi_types": (SignalGroupingStrategyType,),
+                    "attribute": "filter[strategy_type]",
+                    "location": "query",
+                },
+                "filter_query": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[query]",
+                    "location": "query",
+                },
+                "filter_id": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[id]",
+                    "location": "query",
+                },
+                "filter_updated_at_from": {
+                    "openapi_types": (datetime,),
+                    "attribute": "filter[updated_at][from]",
+                    "location": "query",
+                },
+                "filter_updated_at_to": {
+                    "openapi_types": (datetime,),
+                    "attribute": "filter[updated_at][to]",
+                    "location": "query",
+                },
+                "sort": {
+                    "openapi_types": (SignalGroupingStrategySort,),
+                    "attribute": "sort",
                     "location": "query",
                 },
             },
@@ -5883,6 +6097,58 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._update_signal_grouping_strategy_endpoint = _Endpoint(
+            settings={
+                "response_type": (SignalGroupingStrategyResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}",
+                "operation_id": "update_signal_grouping_strategy",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "strategy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "strategy_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SignalGroupingStrategyUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_signal_grouping_strategy_configuration_endpoint = _Endpoint(
+            settings={
+                "response_type": (SignalGroupingStrategyConfigurationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration",
+                "operation_id": "update_signal_grouping_strategy_configuration",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "strategy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "strategy_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SignalGroupingStrategyConfigurationUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._validate_security_monitoring_integration_config_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -6863,6 +7129,22 @@ class SecurityMonitoringApi:
 
         return self._create_service_now_tickets_endpoint.call_with_http_info(**kwargs)
 
+    def create_signal_grouping_strategy(
+        self,
+        body: SignalGroupingStrategyCreateRequest,
+    ) -> SignalGroupingStrategyResponse:
+        """Create a user-defined signal grouping strategy.
+
+        Create a user-defined signal grouping strategy. An organization can have up to 50 user-defined strategies. Returns a 400 ``strategy_limit_reached`` error above this limit, and a 403 ``feature_not_enabled`` error when user-defined strategies are not enabled for the organization. The API generates the strategy ID, and sending ``data.id`` returns a 403 error.
+
+        :type body: SignalGroupingStrategyCreateRequest
+        :rtype: SignalGroupingStrategyResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_signal_grouping_strategy_endpoint.call_with_http_info(**kwargs)
+
     def create_signal_notification_rule(
         self,
         body: CreateNotificationRuleParameters,
@@ -7327,6 +7609,50 @@ class SecurityMonitoringApi:
         kwargs["suppression_id"] = suppression_id
 
         return self._delete_security_monitoring_suppression_endpoint.call_with_http_info(**kwargs)
+
+    def delete_signal_grouping_strategy(
+        self,
+        strategy_id: str,
+        version: int,
+    ) -> None:
+        """Delete a user-defined signal grouping strategy.
+
+        Delete a user-defined signal grouping strategy. Returns a 400 ``operation_not_supported`` error for a system-defined strategy.
+
+        :param strategy_id: The identifier of the signal grouping strategy.
+        :type strategy_id: str
+        :param version: The current stored strategy version.
+        :type version: int
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["strategy_id"] = strategy_id
+
+        kwargs["version"] = version
+
+        return self._delete_signal_grouping_strategy_endpoint.call_with_http_info(**kwargs)
+
+    def delete_signal_grouping_strategy_configuration(
+        self,
+        strategy_id: str,
+        version: int,
+    ) -> None:
+        """Reset a signal grouping strategy configuration.
+
+        Delete the stored configuration of a signal grouping strategy, so it uses the default values again. Returns a 204 response when no configuration is stored. Only system-defined strategies have a configuration. For a user-defined strategy, set ``spec.related.lookback`` on the strategy instead.
+
+        :param strategy_id: The identifier of the signal grouping strategy.
+        :type strategy_id: str
+        :param version: The current stored configuration version.
+        :type version: int
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["strategy_id"] = strategy_id
+
+        kwargs["version"] = version
+
+        return self._delete_signal_grouping_strategy_configuration_endpoint.call_with_http_info(**kwargs)
 
     def delete_signal_notification_rule(
         self,
@@ -8495,6 +8821,40 @@ class SecurityMonitoringApi:
             kwargs["limit"] = limit
 
         return self._get_signal_entities_endpoint.call_with_http_info(**kwargs)
+
+    def get_signal_grouping_strategy(
+        self,
+        strategy_id: str,
+    ) -> SignalGroupingStrategyResponse:
+        """Get a signal grouping strategy.
+
+        Get a signal grouping strategy by its ID. Works for both system and user-defined strategies.
+
+        :param strategy_id: The identifier of the signal grouping strategy.
+        :type strategy_id: str
+        :rtype: SignalGroupingStrategyResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["strategy_id"] = strategy_id
+
+        return self._get_signal_grouping_strategy_endpoint.call_with_http_info(**kwargs)
+
+    def get_signal_grouping_strategy_configuration(
+        self,
+        strategy_id: str,
+    ) -> SignalGroupingStrategyConfigurationResponse:
+        """Get a signal grouping strategy configuration.
+
+        Get the configuration of a signal grouping strategy. When no configuration is stored, returns the default values with ``default`` set to ``true`` and no ``version``. Only system-defined strategies have a configuration. For a user-defined strategy, set ``spec.related.lookback`` on the strategy instead.
+
+        :param strategy_id: The identifier of the signal grouping strategy.
+        :type strategy_id: str
+        :rtype: SignalGroupingStrategyConfigurationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["strategy_id"] = strategy_id
+
+        return self._get_signal_grouping_strategy_configuration_endpoint.call_with_http_info(**kwargs)
 
     def get_signal_notification_rule(
         self,
@@ -10177,6 +10537,73 @@ class SecurityMonitoringApi:
             kwargs["page_number"] = page_number
 
         return self._list_security_monitoring_suppressions_endpoint.call_with_http_info(**kwargs)
+
+    def list_signal_grouping_strategies(
+        self,
+        *,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+        filter_name: Union[str, UnsetType] = unset,
+        filter_strategy_type: Union[SignalGroupingStrategyType, UnsetType] = unset,
+        filter_query: Union[str, UnsetType] = unset,
+        filter_id: Union[str, UnsetType] = unset,
+        filter_updated_at_from: Union[datetime, UnsetType] = unset,
+        filter_updated_at_to: Union[datetime, UnsetType] = unset,
+        sort: Union[SignalGroupingStrategySort, UnsetType] = unset,
+    ) -> SignalGroupingStrategyListResponse:
+        """List signal grouping strategies.
+
+        List the signal grouping strategies of the organization, both system and user-defined. Results are paginated and can be filtered and sorted.
+
+        :param page_number: Zero-indexed page to return. Defaults to 0.
+        :type page_number: int, optional
+        :param page_size: Strategies per page. Defaults to 25 and cannot exceed 100.
+        :type page_size: int, optional
+        :param filter_name: Case-insensitive substring to match against the strategy name.
+        :type filter_name: str, optional
+        :param filter_strategy_type: Return only strategies of this type.
+        :type filter_strategy_type: SignalGroupingStrategyType, optional
+        :param filter_query: Case-insensitive substring to match against the strategy name or description.
+        :type filter_query: str, optional
+        :param filter_id: Comma-separated strategy identifiers, up to 100. Sending more than 100 identifiers returns a 400 ``invalid_field`` error.
+        :type filter_id: str, optional
+        :param filter_updated_at_from: Return only strategies updated at or after this time, in RFC 3339 format.
+        :type filter_updated_at_from: datetime, optional
+        :param filter_updated_at_to: Return only strategies updated at or before this time, in RFC 3339 format. This time must not be earlier than ``filter[updated_at][from]``.
+        :type filter_updated_at_to: datetime, optional
+        :param sort: Field and direction used to sort strategies. A leading hyphen sorts in descending order.
+        :type sort: SignalGroupingStrategySort, optional
+        :rtype: SignalGroupingStrategyListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        if filter_name is not unset:
+            kwargs["filter_name"] = filter_name
+
+        if filter_strategy_type is not unset:
+            kwargs["filter_strategy_type"] = filter_strategy_type
+
+        if filter_query is not unset:
+            kwargs["filter_query"] = filter_query
+
+        if filter_id is not unset:
+            kwargs["filter_id"] = filter_id
+
+        if filter_updated_at_from is not unset:
+            kwargs["filter_updated_at_from"] = filter_updated_at_from
+
+        if filter_updated_at_to is not unset:
+            kwargs["filter_updated_at_to"] = filter_updated_at_to
+
+        if sort is not unset:
+            kwargs["sort"] = sort
+
+        return self._list_signal_grouping_strategies_endpoint.call_with_http_info(**kwargs)
 
     def list_static_analysis_codegen_rulesets(
         self,
@@ -11885,6 +12312,48 @@ class SecurityMonitoringApi:
         kwargs["body"] = body
 
         return self._update_security_monitoring_suppression_endpoint.call_with_http_info(**kwargs)
+
+    def update_signal_grouping_strategy(
+        self,
+        strategy_id: str,
+        body: SignalGroupingStrategyUpdateRequest,
+    ) -> SignalGroupingStrategyResponse:
+        """Update a user-defined signal grouping strategy.
+
+        Update a user-defined signal grouping strategy. Returns a 409 ``version_conflict`` error when ``version`` is not the stored version, a 400 ``operation_not_supported`` error for a system-defined strategy, and a 403 ``feature_not_enabled`` error when user-defined strategies are not enabled for the organization.
+
+        :param strategy_id: The identifier of the signal grouping strategy.
+        :type strategy_id: str
+        :type body: SignalGroupingStrategyUpdateRequest
+        :rtype: SignalGroupingStrategyResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["strategy_id"] = strategy_id
+
+        kwargs["body"] = body
+
+        return self._update_signal_grouping_strategy_endpoint.call_with_http_info(**kwargs)
+
+    def update_signal_grouping_strategy_configuration(
+        self,
+        strategy_id: str,
+        body: SignalGroupingStrategyConfigurationUpdateRequest,
+    ) -> SignalGroupingStrategyConfigurationResponse:
+        """Update a signal grouping strategy configuration.
+
+        Create or update the configuration of a signal grouping strategy. ``values`` must match the ``configuration_schema`` of the strategy. Only system-defined strategies have a configuration. For a user-defined strategy, set ``spec.related.lookback`` on the strategy instead.
+
+        :param strategy_id: The identifier of the signal grouping strategy.
+        :type strategy_id: str
+        :type body: SignalGroupingStrategyConfigurationUpdateRequest
+        :rtype: SignalGroupingStrategyConfigurationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["strategy_id"] = strategy_id
+
+        kwargs["body"] = body
+
+        return self._update_signal_grouping_strategy_configuration_endpoint.call_with_http_info(**kwargs)
 
     def validate_security_monitoring_integration_config(
         self,
