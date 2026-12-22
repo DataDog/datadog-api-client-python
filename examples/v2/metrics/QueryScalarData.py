@@ -35,7 +35,14 @@ body = ScalarFormulaQueryRequest(
                     MetricsScalarQuery(
                         aggregator=MetricsAggregator.AVG,
                         data_source=MetricsDataSource.METRICS,
+                        name="a",
                         query="avg:system.cpu.user{*} by {env}",
+                    ),
+                    MetricsScalarQuery(
+                        aggregator=MetricsAggregator.AVG,
+                        data_source=MetricsDataSource.METRICS,
+                        name="b",
+                        query="avg:system.cpu.system{*} by {env}",
                     ),
                 ]
             ),
