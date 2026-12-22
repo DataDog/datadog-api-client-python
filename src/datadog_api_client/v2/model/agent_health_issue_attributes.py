@@ -124,10 +124,10 @@ class AgentHealthIssueAttributes(ModelNormal):
         :param remediation: Remediation for the issue. Omitted when no remediation is available.
         :type remediation: AgentHealthRemediation, optional
 
-        :param resource_id: The identifier of the affected resource, interpreted according to ``resource_kind`` : hostname for ``host`` , DaemonSet UID for ``deployment`` (node Agent), cluster UUID for ``cluster`` , hostname of the host running the Cluster Agent for ``cluster_agent`` , or OpenTelemetry collector ID for ``otel``.
+        :param resource_id: The identifier of the affected resource, interpreted according to ``resource_kind`` : hostname for ``host`` , DaemonSet UID for ``deployment`` (node Agent), cluster UUID for ``cluster`` , hostname of the host running the Cluster Agent for ``cluster_agent`` , cluster UUID for ``ccr`` (a Cluster Checks Runner issue reported by the Datadog Operator), cluster UUID for ``operator`` (an issue on the Datadog Operator itself), or OpenTelemetry collector ID for ``otel``.
         :type resource_id: str
 
-        :param resource_kind: The kind of affected resource. The meaning of ``resource_id`` depends on this: hostname for ``host`` , DaemonSet UID for ``deployment`` (node Agent), cluster UUID for ``cluster`` , hostname of the host running the Cluster Agent for ``cluster_agent`` , or OpenTelemetry collector ID for ``otel``.
+        :param resource_kind: The kind of affected resource. The meaning of ``resource_id`` depends on this: hostname for ``host`` , DaemonSet UID for ``deployment`` (node Agent), cluster UUID for ``cluster`` , hostname of the host running the Cluster Agent for ``cluster_agent`` , cluster UUID for ``ccr`` (a Cluster Checks Runner issue reported by the Datadog Operator), cluster UUID for ``operator`` (an issue on the Datadog Operator itself), or OpenTelemetry collector ID for ``otel``.
         :type resource_kind: AgentHealthIssueResourceKind
 
         :param resource_type: The type of the affected resource. Omitted when empty.
