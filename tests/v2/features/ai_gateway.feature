@@ -1285,3 +1285,139 @@ Feature: AI Gateway
     And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway provider returns "Bad request." response
+    Given operation "PreviewAIGatewayProviderDeletion" enabled
+    And new "PreviewAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad request.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway provider returns "Deletion conflict." response
+    Given operation "PreviewAIGatewayProviderDeletion" enabled
+    And new "PreviewAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Deletion conflict.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway provider returns "OK" response
+    Given operation "PreviewAIGatewayProviderDeletion" enabled
+    And new "PreviewAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway provider returns "The selected resource was not found." response
+    Given operation "PreviewAIGatewayProviderDeletion" enabled
+    And new "PreviewAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 The selected resource was not found.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway provider returns "Bad request." response
+    Given operation "ConfirmAIGatewayProviderDeletion" enabled
+    And new "ConfirmAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad request.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway provider returns "Deletion conflict." response
+    Given operation "ConfirmAIGatewayProviderDeletion" enabled
+    And new "ConfirmAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Deletion conflict.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway provider returns "No Content" response
+    Given operation "ConfirmAIGatewayProviderDeletion" enabled
+    And new "ConfirmAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway provider returns "The selected resource was not found." response
+    Given operation "ConfirmAIGatewayProviderDeletion" enabled
+    And new "ConfirmAIGatewayProviderDeletion" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 The selected resource was not found.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway routing rule returns "Bad request." response
+    Given operation "PreviewAIGatewayRoutingRuleDeletion" enabled
+    And new "PreviewAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad request.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway routing rule returns "Deletion conflict." response
+    Given operation "PreviewAIGatewayRoutingRuleDeletion" enabled
+    And new "PreviewAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Deletion conflict.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway routing rule returns "OK" response
+    Given operation "PreviewAIGatewayRoutingRuleDeletion" enabled
+    And new "PreviewAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Preview deletion of an AI Gateway routing rule returns "The selected resource was not found." response
+    Given operation "PreviewAIGatewayRoutingRuleDeletion" enabled
+    And new "PreviewAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 The selected resource was not found.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway routing rule returns "Bad request." response
+    Given operation "ConfirmAIGatewayRoutingRuleDeletion" enabled
+    And new "ConfirmAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad request.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway routing rule returns "Deletion conflict." response
+    Given operation "ConfirmAIGatewayRoutingRuleDeletion" enabled
+    And new "ConfirmAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Deletion conflict.
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway routing rule returns "No Content" response
+    Given operation "ConfirmAIGatewayRoutingRuleDeletion" enabled
+    And new "ConfirmAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Confirm deletion of an AI Gateway routing rule returns "The selected resource was not found." response
+    Given operation "ConfirmAIGatewayRoutingRuleDeletion" enabled
+    And new "ConfirmAIGatewayRoutingRuleDeletion" request
+    And request contains "slug" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 The selected resource was not found.

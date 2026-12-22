@@ -20,6 +20,7 @@ class AiGatewayRoutingClassifier(ModelNormal):
             "confidence_threshold": (float,),
             "context": (str,),
             "model": (str,),
+            "needs_provider": (bool,),
             "provider": (str,),
         }
 
@@ -27,11 +28,18 @@ class AiGatewayRoutingClassifier(ModelNormal):
         "confidence_threshold": "confidence_threshold",
         "context": "context",
         "model": "model",
+        "needs_provider": "needs_provider",
         "provider": "provider",
     }
 
     def __init__(
-        self_, confidence_threshold: float, model: str, provider: str, context: Union[str, UnsetType] = unset, **kwargs
+        self_,
+        confidence_threshold: float,
+        model: str,
+        provider: str,
+        context: Union[str, UnsetType] = unset,
+        needs_provider: Union[bool, UnsetType] = unset,
+        **kwargs,
     ):
         """
         Saved classified-tier settings. Provider and model are empty when the caller cannot view the provider.
@@ -45,11 +53,16 @@ class AiGatewayRoutingClassifier(ModelNormal):
         :param model: Viewable decision model, or an empty string.
         :type model: str
 
+        :param needs_provider: The decision provider was deleted. An editor must select a replacement to resume this route.
+        :type needs_provider: bool, optional
+
         :param provider: Viewable decision-model provider slug, or an empty string.
         :type provider: str
         """
         if context is not unset:
             kwargs["context"] = context
+        if needs_provider is not unset:
+            kwargs["needs_provider"] = needs_provider
         super().__init__(kwargs)
 
         self_.confidence_threshold = confidence_threshold

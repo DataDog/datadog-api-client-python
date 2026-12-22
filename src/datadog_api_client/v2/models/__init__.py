@@ -508,6 +508,13 @@ from datadog_api_client.v2.model.ai_gateway_custom_provider_supported_operation 
     AiGatewayCustomProviderSupportedOperation,
 )
 from datadog_api_client.v2.model.ai_gateway_data_capture_mode import AiGatewayDataCaptureMode
+from datadog_api_client.v2.model.ai_gateway_deletion_effect import AiGatewayDeletionEffect
+from datadog_api_client.v2.model.ai_gateway_deletion_effect_action import AiGatewayDeletionEffectAction
+from datadog_api_client.v2.model.ai_gateway_deletion_effect_kind import AiGatewayDeletionEffectKind
+from datadog_api_client.v2.model.ai_gateway_deletion_review_attributes import AiGatewayDeletionReviewAttributes
+from datadog_api_client.v2.model.ai_gateway_deletion_review_data import AiGatewayDeletionReviewData
+from datadog_api_client.v2.model.ai_gateway_deletion_review_response import AiGatewayDeletionReviewResponse
+from datadog_api_client.v2.model.ai_gateway_deletion_review_type import AiGatewayDeletionReviewType
 from datadog_api_client.v2.model.ai_gateway_discovered_model_attributes import AiGatewayDiscoveredModelAttributes
 from datadog_api_client.v2.model.ai_gateway_discovered_model_list_response import AiGatewayDiscoveredModelListResponse
 from datadog_api_client.v2.model.ai_gateway_discovered_model_resource import AiGatewayDiscoveredModelResource
@@ -713,6 +720,7 @@ from datadog_api_client.v2.model.ai_gateway_restricted_details_meta import AiGat
 from datadog_api_client.v2.model.ai_gateway_routing_classifier import AiGatewayRoutingClassifier
 from datadog_api_client.v2.model.ai_gateway_routing_classifier_request import AiGatewayRoutingClassifierRequest
 from datadog_api_client.v2.model.ai_gateway_routing_reasoning_level import AiGatewayRoutingReasoningLevel
+from datadog_api_client.v2.model.ai_gateway_routing_repair_reason import AiGatewayRoutingRepairReason
 from datadog_api_client.v2.model.ai_gateway_routing_rule_attributes import AiGatewayRoutingRuleAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_attributes import AiGatewayRoutingRuleCreateAttributes
 from datadog_api_client.v2.model.ai_gateway_routing_rule_create_data import AiGatewayRoutingRuleCreateData
@@ -17073,6 +17081,13 @@ __all__ = [
     "AiGatewayCaptureUpdateRequestDataType",
     "AiGatewayCustomProviderSupportedOperation",
     "AiGatewayDataCaptureMode",
+    "AiGatewayDeletionEffect",
+    "AiGatewayDeletionEffectAction",
+    "AiGatewayDeletionEffectKind",
+    "AiGatewayDeletionReviewAttributes",
+    "AiGatewayDeletionReviewData",
+    "AiGatewayDeletionReviewResponse",
+    "AiGatewayDeletionReviewType",
     "AiGatewayDiscoveredModelAttributes",
     "AiGatewayDiscoveredModelListResponse",
     "AiGatewayDiscoveredModelResource",
@@ -17236,6 +17251,7 @@ __all__ = [
     "AiGatewayRoutingClassifier",
     "AiGatewayRoutingClassifierRequest",
     "AiGatewayRoutingReasoningLevel",
+    "AiGatewayRoutingRepairReason",
     "AiGatewayRoutingRuleAttributes",
     "AiGatewayRoutingRuleCreateAttributes",
     "AiGatewayRoutingRuleCreateData",
