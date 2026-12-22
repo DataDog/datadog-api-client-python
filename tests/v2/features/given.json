@@ -2362,18 +2362,6 @@
     "tag": "Cloud Authentication"
   },
   {
-    "key": "oidc_cloud_auth_provider",
-    "operationId": "CreateOIDCCloudAuthProvider",
-    "parameters": [
-      {
-        "name": "body",
-        "value": "{\"data\": {\"type\": \"custom_oidc_provider_config\", \"attributes\": {\"provider_name\": \"oidc-{{ unique_hash }}\", \"issuer_url\": \"https://oidc-{{ unique_hash }}.example.com\", \"discovery_type\": \"oidc_discovery\", \"audiences\": [\"sdk-test\"]}}}"
-      }
-    ],
-    "step": "there is a valid \"oidc_cloud_auth_provider\" in the system",
-    "tag": "Cloud Authentication"
-  },
-  {
     "key": "terraform_cloud_auth_persona_mapping",
     "operationId": "CreateTerraformCloudAuthPersonaMapping",
     "parameters": [
@@ -2526,5 +2514,17 @@
     ],
     "step": "there is a valid \"folder_with_initial_contents\" in the system",
     "tag": "Notebooks Folders"
+  },
+  {
+    "key": "oidc_cloud_auth_provider",
+    "operationId": "CreateOIDCCloudAuthProvider",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\"data\": {\"type\": \"custom_oidc_provider_config\", \"attributes\": {\"provider_name\": \"oidc-{{ unique_hash }}\", \"issuer_url\": \"https://example.com/oidc-{{ unique_hash }}\", \"discovery_type\": \"direct_jwks\", \"jwks_url\": \"https://www.googleapis.com/oauth2/v3/certs\", \"audiences\": [\"sdk-test\"]}}}"
+      }
+    ],
+    "step": "there is a valid \"oidc_cloud_auth_provider\" in the system",
+    "tag": "Cloud Authentication"
   }
 ]
