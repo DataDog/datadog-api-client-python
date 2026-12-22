@@ -952,3 +952,72 @@ Feature: Teams
     Then the response status is 200 OK
     And the response "data.attributes.slack.channel" is equal to "aaa-governance-ops"
     And the response "data.attributes.pagerduty.service_name" is equal to "Datadog-prod"
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: End a team remapping returns "Bad Request" response
+    Given operation "EndTeamRemapping" enabled
+    And new "EndTeamRemapping" request
+    And request contains "remapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: End a team remapping returns "Not Found" response
+    Given operation "EndTeamRemapping" enabled
+    And new "EndTeamRemapping" request
+    And request contains "remapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: End a team remapping returns "OK" response
+    Given operation "EndTeamRemapping" enabled
+    And new "EndTeamRemapping" request
+    And request contains "remapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: Get a team remapping returns "Bad Request" response
+    Given operation "GetTeamRemapping" enabled
+    And new "GetTeamRemapping" request
+    And request contains "remapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: Get a team remapping returns "Not Found" response
+    Given operation "GetTeamRemapping" enabled
+    And new "GetTeamRemapping" request
+    And request contains "remapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: Get a team remapping returns "OK" response
+    Given operation "GetTeamRemapping" enabled
+    And new "GetTeamRemapping" request
+    And request contains "remapping_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: List team remappings returns "Bad Request" response
+    Given operation "ListTeamRemappings" enabled
+    And new "ListTeamRemappings" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/teams-and-ownership
+  Scenario: List team remappings returns "OK" response
+    Given operation "ListTeamRemappings" enabled
+    And new "ListTeamRemappings" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/teams-and-ownership @with-pagination
+  Scenario: List team remappings returns "OK" response with pagination
+    Given operation "ListTeamRemappings" enabled
+    And new "ListTeamRemappings" request
+    When the request with pagination is sent
+    Then the response status is 200 OK

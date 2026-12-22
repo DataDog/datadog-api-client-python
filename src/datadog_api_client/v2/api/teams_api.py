@@ -14,6 +14,7 @@ from datadog_api_client.model_utils import (
     get_attribute_from_path,
     UnsetType,
     unset,
+    UUID,
 )
 from datadog_api_client.v2.model.teams_response import TeamsResponse
 from datadog_api_client.v2.model.list_teams_sort import ListTeamsSort
@@ -30,6 +31,11 @@ from datadog_api_client.v2.model.team_connection_delete_request import TeamConne
 from datadog_api_client.v2.model.team_connections_response import TeamConnectionsResponse
 from datadog_api_client.v2.model.team_connection import TeamConnection
 from datadog_api_client.v2.model.team_connection_create_request import TeamConnectionCreateRequest
+from datadog_api_client.v2.model.team_remappings_response import TeamRemappingsResponse
+from datadog_api_client.v2.model.team_remapping_status_filter import TeamRemappingStatusFilter
+from datadog_api_client.v2.model.team_remapping import TeamRemapping
+from datadog_api_client.v2.model.team_remapping_response import TeamRemappingResponse
+from datadog_api_client.v2.model.team_remapping_end_response import TeamRemappingEndResponse
 from datadog_api_client.v2.model.team_sync_response import TeamSyncResponse
 from datadog_api_client.v2.model.team_sync_attributes_source import TeamSyncAttributesSource
 from datadog_api_client.v2.model.team_sync_request import TeamSyncRequest
@@ -358,6 +364,29 @@ class TeamsApi:
             api_client=api_client,
         )
 
+        self._end_team_remapping_endpoint = _Endpoint(
+            settings={
+                "response_type": (TeamRemappingEndResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/team/remappings/{remapping_id}/end",
+                "operation_id": "end_team_remapping",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "remapping_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "remapping_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_team_endpoint = _Endpoint(
             settings={
                 "response_type": (TeamResponse,),
@@ -565,6 +594,29 @@ class TeamsApi:
                     "required": True,
                     "openapi_types": (str,),
                     "attribute": "team_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_team_remapping_endpoint = _Endpoint(
+            settings={
+                "response_type": (TeamRemappingResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/team/remappings/{remapping_id}",
+                "operation_id": "get_team_remapping",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "remapping_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "remapping_id",
                     "location": "path",
                 },
             },
@@ -797,6 +849,54 @@ class TeamsApi:
                 "page_size": {
                     "openapi_types": (int,),
                     "attribute": "page[size]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_team_remappings_endpoint = _Endpoint(
+            settings={
+                "response_type": (TeamRemappingsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/team/remappings",
+                "operation_id": "list_team_remappings",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_team_id": {
+                    "validation": {
+                        "max_length": 36,
+                        "min_length": 36,
+                    },
+                    "openapi_types": (UUID,),
+                    "attribute": "filter[team_id]",
+                    "location": "query",
+                },
+                "filter_status": {
+                    "openapi_types": (TeamRemappingStatusFilter,),
+                    "attribute": "filter[status]",
+                    "location": "query",
+                },
+                "page_limit": {
+                    "validation": {
+                        "inclusive_maximum": 100,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[limit]",
+                    "location": "query",
+                },
+                "page_offset": {
+                    "validation": {
+                        "inclusive_minimum": 0,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[offset]",
                     "location": "query",
                 },
             },
@@ -1322,6 +1422,35 @@ class TeamsApi:
 
         return self._delete_team_notification_rule_endpoint.call_with_http_info(**kwargs)
 
+    def end_team_remapping(
+        self,
+        remapping_id: UUID,
+    ) -> TeamRemappingEndResponse:
+        """End a team remapping.
+
+        End an active team handle remapping early, transitioning its status to ``ended`` with
+        ``ended_via`` set to ``manual``.
+
+        This operation is idempotent: calling it on a remapping that has already ended (whether
+        via ``expired`` , ``reverted`` , ``dest_deleted`` , or ``manual`` ) returns status 200 with the
+        existing ended remapping unchanged. Returns status 404 if the remapping does not exist
+        or is in an internal ``pending`` state.
+
+        In addition to ``teams_read`` at the route level, the caller must have edit permission on
+        the destination team; otherwise the request returns status 403.
+
+        The ``created_via`` and ``ended_via`` attributes are open-ended strings; new values may be
+        introduced over time and clients must accept unknown values.
+
+        :param remapping_id: UUID of the team remapping to end.
+        :type remapping_id: UUID
+        :rtype: TeamRemappingEndResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["remapping_id"] = remapping_id
+
+        return self._end_team_remapping_endpoint.call_with_http_info(**kwargs)
+
     def get_team(
         self,
         team_id: str,
@@ -1543,6 +1672,31 @@ class TeamsApi:
         kwargs["team_id"] = team_id
 
         return self._get_team_permission_settings_endpoint.call_with_http_info(**kwargs)
+
+    def get_team_remapping(
+        self,
+        remapping_id: UUID,
+    ) -> TeamRemappingResponse:
+        """Get a team remapping.
+
+        Get a single team handle remapping by UUID.
+
+        Returns both ``active`` and ``ended`` remappings. Internal ``pending`` remappings are never
+        exposed and return status 404.
+
+        Remappings can end automatically ( ``expired`` ), when the destination team reverts to the
+        source handle ( ``reverted`` ), when the destination team is deleted ( ``dest_deleted`` ), or
+        when ended early ( ``manual`` ). The ``created_via`` and ``ended_via`` attributes are open-ended
+        strings; clients must accept unknown values.
+
+        :param remapping_id: UUID of the team remapping.
+        :type remapping_id: UUID
+        :rtype: TeamRemappingResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["remapping_id"] = remapping_id
+
+        return self._get_team_remapping_endpoint.call_with_http_info(**kwargs)
 
     def get_team_sync(
         self,
@@ -2000,6 +2154,111 @@ class TeamsApi:
             "results_path": "data",
             "page_param": "page_number",
             "page_start": 0,
+            "endpoint": endpoint,
+            "kwargs": kwargs,
+        }
+        return endpoint.call_with_http_info_paginated(pagination)
+
+    def list_team_remappings(
+        self,
+        *,
+        filter_team_id: Union[UUID, UnsetType] = unset,
+        filter_status: Union[TeamRemappingStatusFilter, UnsetType] = unset,
+        page_limit: Union[int, UnsetType] = unset,
+        page_offset: Union[int, UnsetType] = unset,
+    ) -> TeamRemappingsResponse:
+        """List team remappings.
+
+        List team handle remappings in the organization.
+
+        Use ``filter[status]`` to return ``active`` (default), ``ended`` , or ``all`` remappings.
+        Internal ``pending`` remappings are never exposed; specifying ``filter[status]=pending`` ,
+        an unknown value, an empty value, or repeated ``filter[status]`` parameters returns status 400.
+        Use ``filter[team_id]`` to filter by destination team UUID ( ``dest_team_id`` ).
+
+        Remappings can end in several ways (recorded in ``ended_via`` ):
+
+        * ``expired`` : Ended automatically when ``expires_at`` was reached.
+        * ``reverted`` : The destination team changed its handle back to ``source_team_handle``.
+        * ``dest_deleted`` : The destination team was deleted.
+        * ``manual`` : Ended early via ``POST /api/v2/team/remappings/{remapping_id}/end``.
+
+        The ``created_via`` and ``ended_via`` attributes are open-ended strings; new values may be
+        introduced over time and clients must accept unknown values.
+
+        Use ``page[limit]`` and ``page[offset]`` for offset-limit pagination. Passing ``page[number]``
+        or ``page[size]`` (even alongside valid ``page[limit]`` or ``page[offset]`` parameters) returns
+        status 400. The total count of matching remappings is returned in ``meta.page.total``.
+
+        :param filter_team_id: Filter remappings by destination team UUID ( ``dest_team_id`` ). Must be a canonical 36-character UUID and specified at most once.
+        :type filter_team_id: UUID, optional
+        :param filter_status: Filter remappings by status ( ``active`` , ``ended`` , or ``all`` ). Defaults to ``active``. Must be specified at most once.
+        :type filter_status: TeamRemappingStatusFilter, optional
+        :param page_limit: Maximum number of team remappings to return per page. Defaults to 100 and maxes out at 100; values less than 1 or greater than 100 fall back to the default of 100.
+        :type page_limit: int, optional
+        :param page_offset: Zero-based offset of the first team remapping to return. Negative values become 0. Defaults to 0.
+        :type page_offset: int, optional
+        :rtype: TeamRemappingsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_team_id is not unset:
+            kwargs["filter_team_id"] = filter_team_id
+
+        if filter_status is not unset:
+            kwargs["filter_status"] = filter_status
+
+        if page_limit is not unset:
+            kwargs["page_limit"] = page_limit
+
+        if page_offset is not unset:
+            kwargs["page_offset"] = page_offset
+
+        return self._list_team_remappings_endpoint.call_with_http_info(**kwargs)
+
+    def list_team_remappings_with_pagination(
+        self,
+        *,
+        filter_team_id: Union[UUID, UnsetType] = unset,
+        filter_status: Union[TeamRemappingStatusFilter, UnsetType] = unset,
+        page_limit: Union[int, UnsetType] = unset,
+        page_offset: Union[int, UnsetType] = unset,
+    ) -> collections.abc.Iterable[TeamRemapping]:
+        """List team remappings.
+
+        Provide a paginated version of :meth:`list_team_remappings`, returning all items.
+
+        :param filter_team_id: Filter remappings by destination team UUID ( ``dest_team_id`` ). Must be a canonical 36-character UUID and specified at most once.
+        :type filter_team_id: UUID, optional
+        :param filter_status: Filter remappings by status ( ``active`` , ``ended`` , or ``all`` ). Defaults to ``active``. Must be specified at most once.
+        :type filter_status: TeamRemappingStatusFilter, optional
+        :param page_limit: Maximum number of team remappings to return per page. Defaults to 100 and maxes out at 100; values less than 1 or greater than 100 fall back to the default of 100.
+        :type page_limit: int, optional
+        :param page_offset: Zero-based offset of the first team remapping to return. Negative values become 0. Defaults to 0.
+        :type page_offset: int, optional
+
+        :return: A generator of paginated results.
+        :rtype: collections.abc.Iterable[TeamRemapping]
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_team_id is not unset:
+            kwargs["filter_team_id"] = filter_team_id
+
+        if filter_status is not unset:
+            kwargs["filter_status"] = filter_status
+
+        if page_limit is not unset:
+            kwargs["page_limit"] = page_limit
+
+        if page_offset is not unset:
+            kwargs["page_offset"] = page_offset
+
+        local_page_size = get_attribute_from_path(kwargs, "page_limit", 100)
+        endpoint = self._list_team_remappings_endpoint
+        set_attribute_from_path(kwargs, "page_limit", local_page_size, endpoint.params_map)
+        pagination = {
+            "limit_value": local_page_size,
+            "results_path": "data",
+            "page_offset_param": "page_offset",
             "endpoint": endpoint,
             "kwargs": kwargs,
         }

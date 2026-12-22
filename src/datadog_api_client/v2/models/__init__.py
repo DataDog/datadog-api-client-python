@@ -15413,6 +15413,19 @@ from datadog_api_client.v2.model.team_reference_attributes import TeamReferenceA
 from datadog_api_client.v2.model.team_reference_type import TeamReferenceType
 from datadog_api_client.v2.model.team_relationships import TeamRelationships
 from datadog_api_client.v2.model.team_relationships_links import TeamRelationshipsLinks
+from datadog_api_client.v2.model.team_remapping import TeamRemapping
+from datadog_api_client.v2.model.team_remapping_attributes import TeamRemappingAttributes
+from datadog_api_client.v2.model.team_remapping_end_response import TeamRemappingEndResponse
+from datadog_api_client.v2.model.team_remapping_response import TeamRemappingResponse
+from datadog_api_client.v2.model.team_remapping_response_links import TeamRemappingResponseLinks
+from datadog_api_client.v2.model.team_remapping_status import TeamRemappingStatus
+from datadog_api_client.v2.model.team_remapping_status_filter import TeamRemappingStatusFilter
+from datadog_api_client.v2.model.team_remapping_type import TeamRemappingType
+from datadog_api_client.v2.model.team_remappings_offset_page_type import TeamRemappingsOffsetPageType
+from datadog_api_client.v2.model.team_remappings_response import TeamRemappingsResponse
+from datadog_api_client.v2.model.team_remappings_response_links import TeamRemappingsResponseLinks
+from datadog_api_client.v2.model.team_remappings_response_meta import TeamRemappingsResponseMeta
+from datadog_api_client.v2.model.team_remappings_response_meta_page import TeamRemappingsResponseMetaPage
 from datadog_api_client.v2.model.team_response import TeamResponse
 from datadog_api_client.v2.model.team_routing_rules import TeamRoutingRules
 from datadog_api_client.v2.model.team_routing_rules_data import TeamRoutingRulesData
@@ -26456,6 +26469,19 @@ __all__ = [
     "TeamReferenceType",
     "TeamRelationships",
     "TeamRelationshipsLinks",
+    "TeamRemapping",
+    "TeamRemappingAttributes",
+    "TeamRemappingEndResponse",
+    "TeamRemappingResponse",
+    "TeamRemappingResponseLinks",
+    "TeamRemappingStatus",
+    "TeamRemappingStatusFilter",
+    "TeamRemappingType",
+    "TeamRemappingsOffsetPageType",
+    "TeamRemappingsResponse",
+    "TeamRemappingsResponseLinks",
+    "TeamRemappingsResponseMeta",
+    "TeamRemappingsResponseMetaPage",
     "TeamResponse",
     "TeamRoutingRules",
     "TeamRoutingRulesData",

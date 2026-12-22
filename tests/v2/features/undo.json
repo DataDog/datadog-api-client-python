@@ -5761,6 +5761,12 @@
       "type": "idempotent"
     }
   },
+  "EndTeamRemapping": {
+    "tag": "Teams",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "EscalateOnCallPage": {
     "tag": "On-Call Paging",
     "undo": {
@@ -8271,6 +8277,12 @@
       "type": "safe"
     }
   },
+  "GetTeamRemapping": {
+    "tag": "Teams",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetTeamSync": {
     "tag": "Teams",
     "undo": {
@@ -10723,6 +10735,12 @@
     }
   },
   "ListTeamHierarchyMembers": {
+    "tag": "Teams",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListTeamRemappings": {
     "tag": "Teams",
     "undo": {
       "type": "safe"
