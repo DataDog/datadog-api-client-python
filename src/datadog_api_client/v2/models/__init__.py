@@ -8331,6 +8331,43 @@ from datadog_api_client.v2.model.member_team_type import MemberTeamType
 from datadog_api_client.v2.model.metadata import Metadata
 from datadog_api_client.v2.model.metric import Metric
 from datadog_api_client.v2.model.metric_active_configuration_type import MetricActiveConfigurationType
+from datadog_api_client.v2.model.metric_agent_filtering_deployment_failure import MetricAgentFilteringDeploymentFailure
+from datadog_api_client.v2.model.metric_agent_filtering_entry import MetricAgentFilteringEntry
+from datadog_api_client.v2.model.metric_agent_filtering_entry_input import MetricAgentFilteringEntryInput
+from datadog_api_client.v2.model.metric_agent_filtering_entry_list_response import MetricAgentFilteringEntryListResponse
+from datadog_api_client.v2.model.metric_agent_filtering_entry_type import MetricAgentFilteringEntryType
+from datadog_api_client.v2.model.metric_agent_filtering_rule_create_attributes import (
+    MetricAgentFilteringRuleCreateAttributes,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_create_data import MetricAgentFilteringRuleCreateData
+from datadog_api_client.v2.model.metric_agent_filtering_rule_create_request import MetricAgentFilteringRuleCreateRequest
+from datadog_api_client.v2.model.metric_agent_filtering_rule_entry import MetricAgentFilteringRuleEntry
+from datadog_api_client.v2.model.metric_agent_filtering_rule_list_response import MetricAgentFilteringRuleListResponse
+from datadog_api_client.v2.model.metric_agent_filtering_rule_meta import MetricAgentFilteringRuleMeta
+from datadog_api_client.v2.model.metric_agent_filtering_rule_mutation_response import (
+    MetricAgentFilteringRuleMutationResponse,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_mutation_result import (
+    MetricAgentFilteringRuleMutationResult,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_replace_attributes import (
+    MetricAgentFilteringRuleReplaceAttributes,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_replace_data import MetricAgentFilteringRuleReplaceData
+from datadog_api_client.v2.model.metric_agent_filtering_rule_replace_request import (
+    MetricAgentFilteringRuleReplaceRequest,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_response import MetricAgentFilteringRuleResponse
+from datadog_api_client.v2.model.metric_agent_filtering_rule_summary import MetricAgentFilteringRuleSummary
+from datadog_api_client.v2.model.metric_agent_filtering_rule_summary_attributes import (
+    MetricAgentFilteringRuleSummaryAttributes,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_type import MetricAgentFilteringRuleType
+from datadog_api_client.v2.model.metric_agent_filtering_rule_update_attributes import (
+    MetricAgentFilteringRuleUpdateAttributes,
+)
+from datadog_api_client.v2.model.metric_agent_filtering_rule_update_data import MetricAgentFilteringRuleUpdateData
+from datadog_api_client.v2.model.metric_agent_filtering_rule_update_request import MetricAgentFilteringRuleUpdateRequest
 from datadog_api_client.v2.model.metric_all_tags import MetricAllTags
 from datadog_api_client.v2.model.metric_all_tags_attributes import MetricAllTagsAttributes
 from datadog_api_client.v2.model.metric_all_tags_response import MetricAllTagsResponse
@@ -8363,6 +8400,19 @@ from datadog_api_client.v2.model.metric_estimate_attributes import MetricEstimat
 from datadog_api_client.v2.model.metric_estimate_resource_type import MetricEstimateResourceType
 from datadog_api_client.v2.model.metric_estimate_response import MetricEstimateResponse
 from datadog_api_client.v2.model.metric_estimate_type import MetricEstimateType
+from datadog_api_client.v2.model.metric_filtering_entry_attributes import MetricFilteringEntryAttributes
+from datadog_api_client.v2.model.metric_filtering_entry_sort import MetricFilteringEntrySort
+from datadog_api_client.v2.model.metric_filtering_page_links import MetricFilteringPageLinks
+from datadog_api_client.v2.model.metric_filtering_page_meta import MetricFilteringPageMeta
+from datadog_api_client.v2.model.metric_filtering_pagination import MetricFilteringPagination
+from datadog_api_client.v2.model.metric_filtering_rule_entry_attributes import MetricFilteringRuleEntryAttributes
+from datadog_api_client.v2.model.metric_filtering_rule_links import MetricFilteringRuleLinks
+from datadog_api_client.v2.model.metric_filtering_rule_list_response import MetricFilteringRuleListResponse
+from datadog_api_client.v2.model.metric_filtering_rule_mutation_attributes import MetricFilteringRuleMutationAttributes
+from datadog_api_client.v2.model.metric_filtering_rule_sort import MetricFilteringRuleSort
+from datadog_api_client.v2.model.metric_filtering_rule_summary import MetricFilteringRuleSummary
+from datadog_api_client.v2.model.metric_filtering_rule_summary_attributes import MetricFilteringRuleSummaryAttributes
+from datadog_api_client.v2.model.metric_filtering_rule_type import MetricFilteringRuleType
 from datadog_api_client.v2.model.metric_ingested_indexed_volume import MetricIngestedIndexedVolume
 from datadog_api_client.v2.model.metric_ingested_indexed_volume_attributes import MetricIngestedIndexedVolumeAttributes
 from datadog_api_client.v2.model.metric_ingested_indexed_volume_type import MetricIngestedIndexedVolumeType
@@ -8389,6 +8439,48 @@ from datadog_api_client.v2.model.metric_resource import MetricResource
 from datadog_api_client.v2.model.metric_slo_asset import MetricSLOAsset
 from datadog_api_client.v2.model.metric_slo_type import MetricSLOType
 from datadog_api_client.v2.model.metric_series import MetricSeries
+from datadog_api_client.v2.model.metric_server_filtering_entry import MetricServerFilteringEntry
+from datadog_api_client.v2.model.metric_server_filtering_entry_input import MetricServerFilteringEntryInput
+from datadog_api_client.v2.model.metric_server_filtering_entry_list_response import (
+    MetricServerFilteringEntryListResponse,
+)
+from datadog_api_client.v2.model.metric_server_filtering_entry_type import MetricServerFilteringEntryType
+from datadog_api_client.v2.model.metric_server_filtering_rule_create_attributes import (
+    MetricServerFilteringRuleCreateAttributes,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_create_data import MetricServerFilteringRuleCreateData
+from datadog_api_client.v2.model.metric_server_filtering_rule_create_request import (
+    MetricServerFilteringRuleCreateRequest,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_entry import MetricServerFilteringRuleEntry
+from datadog_api_client.v2.model.metric_server_filtering_rule_list_response import MetricServerFilteringRuleListResponse
+from datadog_api_client.v2.model.metric_server_filtering_rule_meta import MetricServerFilteringRuleMeta
+from datadog_api_client.v2.model.metric_server_filtering_rule_mutation_response import (
+    MetricServerFilteringRuleMutationResponse,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_mutation_result import (
+    MetricServerFilteringRuleMutationResult,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_replace_attributes import (
+    MetricServerFilteringRuleReplaceAttributes,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_replace_data import MetricServerFilteringRuleReplaceData
+from datadog_api_client.v2.model.metric_server_filtering_rule_replace_request import (
+    MetricServerFilteringRuleReplaceRequest,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_response import MetricServerFilteringRuleResponse
+from datadog_api_client.v2.model.metric_server_filtering_rule_summary import MetricServerFilteringRuleSummary
+from datadog_api_client.v2.model.metric_server_filtering_rule_summary_attributes import (
+    MetricServerFilteringRuleSummaryAttributes,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_type import MetricServerFilteringRuleType
+from datadog_api_client.v2.model.metric_server_filtering_rule_update_attributes import (
+    MetricServerFilteringRuleUpdateAttributes,
+)
+from datadog_api_client.v2.model.metric_server_filtering_rule_update_data import MetricServerFilteringRuleUpdateData
+from datadog_api_client.v2.model.metric_server_filtering_rule_update_request import (
+    MetricServerFilteringRuleUpdateRequest,
+)
 from datadog_api_client.v2.model.metric_suggested_aggregations import MetricSuggestedAggregations
 from datadog_api_client.v2.model.metric_suggested_tags_and_aggregations import MetricSuggestedTagsAndAggregations
 from datadog_api_client.v2.model.metric_suggested_tags_and_aggregations_response import (
@@ -22262,6 +22354,29 @@ __all__ = [
     "Metadata",
     "Metric",
     "MetricActiveConfigurationType",
+    "MetricAgentFilteringDeploymentFailure",
+    "MetricAgentFilteringEntry",
+    "MetricAgentFilteringEntryInput",
+    "MetricAgentFilteringEntryListResponse",
+    "MetricAgentFilteringEntryType",
+    "MetricAgentFilteringRuleCreateAttributes",
+    "MetricAgentFilteringRuleCreateData",
+    "MetricAgentFilteringRuleCreateRequest",
+    "MetricAgentFilteringRuleEntry",
+    "MetricAgentFilteringRuleListResponse",
+    "MetricAgentFilteringRuleMeta",
+    "MetricAgentFilteringRuleMutationResponse",
+    "MetricAgentFilteringRuleMutationResult",
+    "MetricAgentFilteringRuleReplaceAttributes",
+    "MetricAgentFilteringRuleReplaceData",
+    "MetricAgentFilteringRuleReplaceRequest",
+    "MetricAgentFilteringRuleResponse",
+    "MetricAgentFilteringRuleSummary",
+    "MetricAgentFilteringRuleSummaryAttributes",
+    "MetricAgentFilteringRuleType",
+    "MetricAgentFilteringRuleUpdateAttributes",
+    "MetricAgentFilteringRuleUpdateData",
+    "MetricAgentFilteringRuleUpdateRequest",
     "MetricAllTags",
     "MetricAllTagsAttributes",
     "MetricAllTagsResponse",
@@ -22294,6 +22409,19 @@ __all__ = [
     "MetricEstimateResourceType",
     "MetricEstimateResponse",
     "MetricEstimateType",
+    "MetricFilteringEntryAttributes",
+    "MetricFilteringEntrySort",
+    "MetricFilteringPageLinks",
+    "MetricFilteringPageMeta",
+    "MetricFilteringPagination",
+    "MetricFilteringRuleEntryAttributes",
+    "MetricFilteringRuleLinks",
+    "MetricFilteringRuleListResponse",
+    "MetricFilteringRuleMutationAttributes",
+    "MetricFilteringRuleSort",
+    "MetricFilteringRuleSummary",
+    "MetricFilteringRuleSummaryAttributes",
+    "MetricFilteringRuleType",
     "MetricIngestedIndexedVolume",
     "MetricIngestedIndexedVolumeAttributes",
     "MetricIngestedIndexedVolumeType",
@@ -22320,6 +22448,28 @@ __all__ = [
     "MetricSLOAsset",
     "MetricSLOType",
     "MetricSeries",
+    "MetricServerFilteringEntry",
+    "MetricServerFilteringEntryInput",
+    "MetricServerFilteringEntryListResponse",
+    "MetricServerFilteringEntryType",
+    "MetricServerFilteringRuleCreateAttributes",
+    "MetricServerFilteringRuleCreateData",
+    "MetricServerFilteringRuleCreateRequest",
+    "MetricServerFilteringRuleEntry",
+    "MetricServerFilteringRuleListResponse",
+    "MetricServerFilteringRuleMeta",
+    "MetricServerFilteringRuleMutationResponse",
+    "MetricServerFilteringRuleMutationResult",
+    "MetricServerFilteringRuleReplaceAttributes",
+    "MetricServerFilteringRuleReplaceData",
+    "MetricServerFilteringRuleReplaceRequest",
+    "MetricServerFilteringRuleResponse",
+    "MetricServerFilteringRuleSummary",
+    "MetricServerFilteringRuleSummaryAttributes",
+    "MetricServerFilteringRuleType",
+    "MetricServerFilteringRuleUpdateAttributes",
+    "MetricServerFilteringRuleUpdateData",
+    "MetricServerFilteringRuleUpdateRequest",
     "MetricSuggestedAggregations",
     "MetricSuggestedTagsAndAggregations",
     "MetricSuggestedTagsAndAggregationsResponse",
