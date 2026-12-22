@@ -1,5 +1,18 @@
 [
   {
+    "key": "fleet_access_scope",
+    "operationId": "CreateFleetAccessScopeV2",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"access_scope\",\n    \"attributes\": {\n      \"description\": \"Test {{ unique }} scope\",\n      \"query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"features\": {\"upgrade\": true, \"configure\": false}\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"fleet_access_scope\" in the system",
+    "tag": "Fleet Automation"
+  },
+  {
     "key": "fleet_config_policy",
     "operationId": "CreateFleetConfigPolicyV2",
     "parameters": [
