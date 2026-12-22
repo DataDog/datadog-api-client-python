@@ -1,0 +1,35 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 404,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Get a signal grouping strategy returns \"Not Found\" response",
+  "operation_id": "GetSignalGroupingStrategy",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "strategy_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "00000000-0000-0000-0000-000000000000"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+  },
+  "scenario": "Get a signal grouping strategy returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

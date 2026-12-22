@@ -1,0 +1,53 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Update a signal grouping strategy configuration returns \"OK\" response",
+  "operation_id": "UpdateSignalGroupingStrategyConfiguration",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SignalGroupingStrategyConfigurationUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "values": {
+              "lookback": 86400
+            }
+          },
+          "id": "repeated_detection",
+          "type": "signal_grouping_strategies_configuration"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "strategy_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "repeated_detection"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+  },
+  "scenario": "Update a signal grouping strategy configuration returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

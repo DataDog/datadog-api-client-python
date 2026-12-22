@@ -1,0 +1,53 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 201,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Create a user-defined signal grouping strategy returns \"Created\" response",
+  "operation_id": "CreateSignalGroupingStrategy",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SignalGroupingStrategyCreateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "description": "Groups security signals about the same user.",
+            "name": "{{ unique }}",
+            "spec": {
+              "condition": "user",
+              "key_parts": [
+                {
+                  "name": "user",
+                  "source_attributes": [
+                    "@usr.id"
+                  ]
+                }
+              ],
+              "related": {
+                "lookback": 86400,
+                "query": "*"
+              },
+              "triggering": {
+                "query": "@workflow.rule.type:log_detection"
+              }
+            },
+            "strategy_type": "user_defined"
+          },
+          "type": "signal_grouping_strategies"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security_monitoring/signal_grouping/strategies"
+  },
+  "scenario": "Create a user-defined signal grouping strategy returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -1,0 +1,51 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 204,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/Reset a signal grouping strategy configuration returns \"No Content\" response",
+  "operation_id": "DeleteSignalGroupingStrategyConfiguration",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "strategy_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "repeated_detection"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "version",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "path": "signal_grouping_strategy_configuration.data.attributes.version",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+  },
+  "scenario": "Reset a signal grouping strategy configuration returns \"No Content\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

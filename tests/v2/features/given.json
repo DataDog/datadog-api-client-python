@@ -2469,6 +2469,34 @@
     "tag": "Governance Console"
   },
   {
+    "key": "signal_grouping_strategy",
+    "operationId": "CreateSignalGroupingStrategy",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"signal_grouping_strategies\",\n    \"attributes\": {\n      \"name\": \"{{ unique }}\",\n      \"description\": \"Groups security signals about the same user.\",\n      \"strategy_type\": \"user_defined\",\n      \"spec\": {\n        \"condition\": \"user\",\n        \"key_parts\": [{\"name\": \"user\", \"source_attributes\": [\"@usr.id\"]}],\n        \"related\": {\"lookback\": 86400, \"query\": \"*\"},\n        \"triggering\": {\"query\": \"@workflow.rule.type:log_detection\"}\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"signal_grouping_strategy\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
+    "key": "signal_grouping_strategy_configuration",
+    "operationId": "UpdateSignalGroupingStrategyConfiguration",
+    "parameters": [
+      {
+        "name": "strategy_id",
+        "value": "\"repeated_detection\""
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": {\"id\": \"repeated_detection\", \"type\": \"signal_grouping_strategies_configuration\", \"attributes\": {\"values\": {\"lookback\": 172800}}}}"
+      }
+    ],
+    "step": "there is a valid \"signal_grouping_strategy_configuration\" in the system",
+    "tag": "Security Monitoring"
+  },
+  {
     "key": "situational_knowledge",
     "operationId": "CreateSecurityAgentSituationalKnowledge",
     "parameters": [

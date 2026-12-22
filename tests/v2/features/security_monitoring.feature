@@ -1172,6 +1172,30 @@ Feature: Security Monitoring
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Create a user-defined signal grouping strategy returns "Bad Request" response
+    Given operation "CreateSignalGroupingStrategy" enabled
+    And new "CreateSignalGroupingStrategy" request
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "Same user", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined"}, "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Create a user-defined signal grouping strategy returns "Conflict" response
+    Given operation "CreateSignalGroupingStrategy" enabled
+    And new "CreateSignalGroupingStrategy" request
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "Same user", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined"}, "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @team:ddoghq/cloud-siem
+  Scenario: Create a user-defined signal grouping strategy returns "Created" response
+    Given operation "CreateSignalGroupingStrategy" enabled
+    And new "CreateSignalGroupingStrategy" request
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "{{ unique }}", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined"}, "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/cloud-siem
   Scenario: Create an entity context sync configuration returns "Bad Request" response
     Given operation "CreateSecurityMonitoringIntegrationConfig" enabled
     And new "CreateSecurityMonitoringIntegrationConfig" request
@@ -1587,6 +1611,43 @@ Feature: Security Monitoring
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 Successfully deleted the ticket creation rule
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Delete a user-defined signal grouping strategy returns "Bad Request" response
+    Given operation "DeleteSignalGroupingStrategy" enabled
+    And new "DeleteSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Delete a user-defined signal grouping strategy returns "Conflict" response
+    Given operation "DeleteSignalGroupingStrategy" enabled
+    And new "DeleteSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @team:ddoghq/cloud-siem
+  Scenario: Delete a user-defined signal grouping strategy returns "No Content" response
+    Given operation "DeleteSignalGroupingStrategy" enabled
+    And there is a valid "signal_grouping_strategy" in the system
+    And new "DeleteSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "signal_grouping_strategy.data.id"
+    And request contains "version" parameter from "signal_grouping_strategy.data.attributes.version"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Delete a user-defined signal grouping strategy returns "Not Found" response
+    Given operation "DeleteSignalGroupingStrategy" enabled
+    And new "DeleteSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @team:ddoghq/k9-automation
   Scenario: Delete a vulnerability-based notification rule returns "Not Found" response
@@ -2402,6 +2463,55 @@ Feature: Security Monitoring
     And request contains "rule_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 422 Unprocessable Entity
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a signal grouping strategy configuration returns "Bad Request" response
+    Given operation "GetSignalGroupingStrategyConfiguration" enabled
+    And new "GetSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a signal grouping strategy configuration returns "Not Found" response
+    Given operation "GetSignalGroupingStrategyConfiguration" enabled
+    And new "GetSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a signal grouping strategy configuration returns "OK" response
+    Given operation "GetSignalGroupingStrategyConfiguration" enabled
+    And new "GetSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter with value "repeated_detection"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a signal grouping strategy returns "Bad Request" response
+    Given operation "GetSignalGroupingStrategy" enabled
+    And new "GetSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a signal grouping strategy returns "Not Found" response
+    Given operation "GetSignalGroupingStrategy" enabled
+    And new "GetSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter with value "00000000-0000-0000-0000-000000000000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Get a signal grouping strategy returns "OK" response
+    Given operation "GetSignalGroupingStrategy" enabled
+    And there is a valid "signal_grouping_strategy" in the system
+    And new "GetSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "signal_grouping_strategy.data.id"
+    When the request is sent
+    Then the response status is 200 OK
 
   @replay-only @team:ddoghq/cloud-siem
   Scenario: Get a signal's details returns "Not Found" response
@@ -3368,6 +3478,20 @@ Feature: Security Monitoring
     And the response "meta.page" has field "after"
     And the response "links" has field "next"
 
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: List signal grouping strategies returns "Bad Request" response
+    Given operation "ListSignalGroupingStrategies" enabled
+    And new "ListSignalGroupingStrategies" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/cloud-siem
+  Scenario: List signal grouping strategies returns "OK" response
+    Given operation "ListSignalGroupingStrategies" enabled
+    And new "ListSignalGroupingStrategies" request
+    When the request is sent
+    Then the response status is 200 OK
+
   @team:ddoghq/k9-cloud-vm
   Scenario: List vulnerabilities returns "Bad request: Invalid pagination token." response
     Given operation "ListVulnerabilities" enabled
@@ -3797,6 +3921,43 @@ Feature: Security Monitoring
     And body with value {"data": [{"id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}]}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Reset a signal grouping strategy configuration returns "Bad Request" response
+    Given operation "DeleteSignalGroupingStrategyConfiguration" enabled
+    And new "DeleteSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Reset a signal grouping strategy configuration returns "Conflict" response
+    Given operation "DeleteSignalGroupingStrategyConfiguration" enabled
+    And new "DeleteSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @replay-only @team:ddoghq/cloud-siem
+  Scenario: Reset a signal grouping strategy configuration returns "No Content" response
+    Given operation "DeleteSignalGroupingStrategyConfiguration" enabled
+    And there is a valid "signal_grouping_strategy_configuration" in the system
+    And new "DeleteSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter with value "repeated_detection"
+    And request contains "version" parameter from "signal_grouping_strategy_configuration.data.attributes.version"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Reset a signal grouping strategy configuration returns "Not Found" response
+    Given operation "DeleteSignalGroupingStrategyConfiguration" enabled
+    And new "DeleteSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And request contains "version" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/cloud-siem
   Scenario: Restore a rule to a historical version returns "Bad Request" response
@@ -4525,6 +4686,44 @@ Feature: Security Monitoring
     Then the response status is 422 Unprocessable Entity
 
   @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Update a signal grouping strategy configuration returns "Bad Request" response
+    Given operation "UpdateSignalGroupingStrategyConfiguration" enabled
+    And new "UpdateSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "repeated_detection", "type": "signal_grouping_strategies_configuration", "attributes": {"values": {"lookback": 172800}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Update a signal grouping strategy configuration returns "Conflict" response
+    Given operation "UpdateSignalGroupingStrategyConfiguration" enabled
+    And new "UpdateSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "repeated_detection", "type": "signal_grouping_strategies_configuration", "attributes": {"values": {"lookback": 172800}}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Update a signal grouping strategy configuration returns "Not Found" response
+    Given operation "UpdateSignalGroupingStrategyConfiguration" enabled
+    And new "UpdateSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "repeated_detection", "type": "signal_grouping_strategies_configuration", "attributes": {"values": {"lookback": 172800}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @replay-only @team:ddoghq/cloud-siem
+  Scenario: Update a signal grouping strategy configuration returns "OK" response
+    Given operation "UpdateSignalGroupingStrategyConfiguration" enabled
+    And new "UpdateSignalGroupingStrategyConfiguration" request
+    And request contains "strategy_id" parameter with value "repeated_detection"
+    And body with value {"data": {"id": "repeated_detection", "type": "signal_grouping_strategies_configuration", "attributes": {"values": {"lookback": 86400}}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.values.lookback" is equal to 86400
+    And the response "data.attributes.version" is equal to 1
+
+  @generated @skip @team:ddoghq/cloud-siem
   Scenario: Update a suppression rule returns "Bad Request" response
     Given new "UpdateSecurityMonitoringSuppression" request
     And request contains "suppression_id" parameter from "REPLACE.ME"
@@ -4594,6 +4793,44 @@ Feature: Security Monitoring
     And body with value {"data": {"attributes": {"action": {"assignee_id": "22222222-2222-2222-2222-222222222222", "fields": {"labels": ["security"]}, "max_tickets_per_day": 100, "project_id": "11111111-1111-1111-1111-111111111111", "target": "jira"}, "enabled": true, "name": "Auto-create Jira tickets for critical findings", "rule": {"finding_types": ["misconfiguration"], "query": "env:prod team:platform"}}, "id": "00000000-0000-0000-0000-000000000000", "type": "ticket_creation_rules"}}
     When the request is sent
     Then the response status is 422 Unprocessable Entity
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Update a user-defined signal grouping strategy returns "Bad Request" response
+    Given operation "UpdateSignalGroupingStrategy" enabled
+    And new "UpdateSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "Same user", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined", "version": 1}, "id": "12345678-1234-1234-1234-123456789012", "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Update a user-defined signal grouping strategy returns "Conflict" response
+    Given operation "UpdateSignalGroupingStrategy" enabled
+    And new "UpdateSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "Same user", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined", "version": 1}, "id": "12345678-1234-1234-1234-123456789012", "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Update a user-defined signal grouping strategy returns "Not Found" response
+    Given operation "UpdateSignalGroupingStrategy" enabled
+    And new "UpdateSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "Same user", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined", "version": 1}, "id": "12345678-1234-1234-1234-123456789012", "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/cloud-siem
+  Scenario: Update a user-defined signal grouping strategy returns "OK" response
+    Given operation "UpdateSignalGroupingStrategy" enabled
+    And there is a valid "signal_grouping_strategy" in the system
+    And new "UpdateSignalGroupingStrategy" request
+    And request contains "strategy_id" parameter from "signal_grouping_strategy.data.id"
+    And body with value {"data": {"attributes": {"description": "Groups security signals about the same user.", "name": "{{ unique }}", "spec": {"condition": "user", "key_parts": [{"name": "user", "source_attributes": ["@usr.id"]}], "related": {"lookback": 86400, "query": "*"}, "triggering": {"query": "@workflow.rule.type:log_detection"}}, "strategy_type": "user_defined", "version": {{ signal_grouping_strategy.data.attributes.version }}}, "id": "{{ signal_grouping_strategy.data.id }}", "type": "signal_grouping_strategies"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.version" is equal to 2
 
   @generated @skip @team:ddoghq/cloud-siem
   Scenario: Update an entity context sync configuration returns "Bad Request" response

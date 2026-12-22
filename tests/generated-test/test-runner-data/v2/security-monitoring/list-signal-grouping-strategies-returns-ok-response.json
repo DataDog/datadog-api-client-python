@@ -1,0 +1,18 @@
+{
+  "api": "SecurityMonitoring",
+  "expected_status": 200,
+  "feature": "Security Monitoring",
+  "id": "v2/Security Monitoring/List signal grouping strategies returns \"OK\" response",
+  "operation_id": "ListSignalGroupingStrategies",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/security_monitoring/signal_grouping/strategies"
+  },
+  "scenario": "List signal grouping strategies returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -13128,6 +13128,13 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/create-a-user-defined-signal-grouping-strategy-returns-created-response.json",
+      "scenario": "Create a user-defined signal grouping strategy returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/create-an-inbox-rule-returns-successfully-created-the-inbox-rule-response.json",
       "scenario": "Create an inbox rule returns \"Successfully created the inbox rule\" response",
       "version": "v2"
@@ -13277,6 +13284,13 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/delete-a-ticket-creation-rule-returns-rule-successfully-deleted-response.json",
       "scenario": "Delete a ticket creation rule returns \"Rule successfully deleted.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/delete-a-user-defined-signal-grouping-strategy-returns-no-content-response.json",
+      "scenario": "Delete a user-defined signal grouping strategy returns \"No Content\" response",
       "version": "v2"
     },
     {
@@ -13592,6 +13606,27 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/get-a-severity-modifier-rule-returns-successfully-retrieved-the-severity-modifier-rule-response.json",
       "scenario": "Get a severity modifier rule returns \"Successfully retrieved the severity modifier rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-signal-grouping-strategy-configuration-returns-ok-response.json",
+      "scenario": "Get a signal grouping strategy configuration returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-signal-grouping-strategy-returns-not-found-response.json",
+      "scenario": "Get a signal grouping strategy returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/get-a-signal-grouping-strategy-returns-ok-response.json",
+      "scenario": "Get a signal grouping strategy returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -13975,6 +14010,13 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/list-signal-grouping-strategies-returns-ok-response.json",
+      "scenario": "List signal grouping strategies returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/list-vulnerabilities-returns-bad-request-invalid-pagination-token-response.json",
       "scenario": "List vulnerabilities returns \"Bad request: Invalid pagination token.\" response",
       "version": "v2"
@@ -14138,6 +14180,13 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/reorder-ticket-creation-rules-returns-successfully-reordered-the-ticket-creation-rules-response.json",
       "scenario": "Reorder ticket creation rules returns \"Successfully reordered the ticket creation rules\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/reset-a-signal-grouping-strategy-configuration-returns-no-content-response.json",
+      "scenario": "Reset a signal grouping strategy configuration returns \"No Content\" response",
       "version": "v2"
     },
     {
@@ -14388,6 +14437,13 @@
     {
       "feature": "Security Monitoring",
       "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/update-a-signal-grouping-strategy-configuration-returns-ok-response.json",
+      "scenario": "Update a signal grouping strategy configuration returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/update-a-suppression-rule-returns-ok-response.json",
       "scenario": "Update a suppression rule returns \"OK\" response",
       "version": "v2"
@@ -14397,6 +14453,13 @@
       "feature_file": "../../v2/features/security_monitoring.feature",
       "file": "v2/security-monitoring/update-a-ticket-creation-rule-returns-successfully-updated-the-ticket-creation-rule-response.json",
       "scenario": "Update a ticket creation rule returns \"Successfully updated the ticket creation rule\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/features/security_monitoring.feature",
+      "file": "v2/security-monitoring/update-a-user-defined-signal-grouping-strategy-returns-ok-response.json",
+      "scenario": "Update a user-defined signal grouping strategy returns \"OK\" response",
       "version": "v2"
     },
     {
