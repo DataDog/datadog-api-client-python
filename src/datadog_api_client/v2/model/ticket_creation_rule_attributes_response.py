@@ -70,7 +70,7 @@ class TicketCreationRuleAttributesResponse(ModelNormal):
         """
         Attributes of a ticket creation rule returned by the API.
 
-        :param action: The action to take when the ticket creation rule matches a finding.
+        :param action: The action to take when the ticket creation rule matches a finding. The action needs a ``project_id`` , an ``integration_template_id`` , or both.
         :type action: TicketCreationRuleActionResponse
 
         :param created_at: The Unix timestamp in milliseconds (UTC) when the rule was created.

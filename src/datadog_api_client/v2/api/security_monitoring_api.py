@@ -6663,10 +6663,12 @@ class SecurityMonitoringApi:
 
         Create a ticket creation rule for the current organization.
         The rule automatically creates tickets for new findings that match ``rule.finding_types`` and
-        ``rule.query`` , in the project set by ``action.target`` and ``action.project_id``. It doesn't
-        create tickets for findings that existed before the rule. Use a rule to create tickets for findings
-        continuously as Datadog detects them. To create tickets for specific existing findings, use
-        ``CreateJiraIssues`` or ``CreateCases`` instead.
+        ``rule.query`` , in the ticketing system set by ``action.target``. For Jira, Linear, and ServiceNow, the tickets
+        are created from the integration template set by ``action.integration_template_id`` , otherwise from the
+        default integration template of the project set by ``action.project_id``. It doesn't create tickets for
+        findings that existed before the rule. Use a rule to create tickets for findings continuously as Datadog
+        detects them. To create tickets for specific existing findings, use ``CreateJiraIssues`` ,
+        ``CreateServiceNowTickets`` , ``CreateLinearIssues`` , or ``CreateCases`` instead.
         Datadog adds the new rule to the end of the evaluation order. To move it, use
         ``ReorderSecurityFindingsAutomationTicketCreationRules``. An organization can have at most 1,000 ticket creation rules;
         creating more fails with a ``422`` error.
@@ -9693,7 +9695,7 @@ class SecurityMonitoringApi:
 
         Get all ticket creation rules for the current organization.
         A ticket creation rule automatically creates tickets for new findings that match its ``rule`` ,
-        in Jira, Linear, or Datadog Work Management ( ``action.target`` ; formerly Case Management), up to
+        in Jira, Linear, ServiceNow, or Datadog Work Management ( ``action.target`` ; formerly Case Management), up to
         ``action.max_tickets_per_day``.
         Each returned rule includes its scope ( ``rule`` ), its target project, assignee, and ticket
         fields ( ``action`` ), and ``action.auto_disabled_reason`` when Datadog disabled the rule after a
