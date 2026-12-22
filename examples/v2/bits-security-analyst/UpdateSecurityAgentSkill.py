@@ -32,8 +32,6 @@ body = SecurityAgentSkillUpdateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["create_security_agent_skill"] = True
-configuration.unstable_operations["update_security_agent_skill"] = True
 with ApiClient(configuration) as api_client:
     api_instance = BitsSecurityAnalystApi(api_client)
     response = api_instance.update_security_agent_skill(knowledge_id=SKILL_DATA_ID, body=body)

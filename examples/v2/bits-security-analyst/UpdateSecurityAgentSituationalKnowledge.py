@@ -39,8 +39,6 @@ body = SecurityAgentSituationalKnowledgeUpdateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["create_security_agent_situational_knowledge"] = True
-configuration.unstable_operations["update_security_agent_situational_knowledge"] = True
 with ApiClient(configuration) as api_client:
     api_instance = BitsSecurityAnalystApi(api_client)
     response = api_instance.update_security_agent_situational_knowledge(
