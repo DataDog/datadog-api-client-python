@@ -30,7 +30,6 @@ body = ArchiveSearchRehydrateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["rehydrate_archive_search"] = True
 with ApiClient(configuration) as api_client:
     api_instance = LogsArchiveSearchesApi(api_client)
     response = api_instance.rehydrate_archive_search(archive_search_id="archive_search_id", body=body)
