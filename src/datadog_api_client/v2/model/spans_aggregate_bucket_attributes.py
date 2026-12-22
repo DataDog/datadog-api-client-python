@@ -76,7 +76,7 @@ class SpansAggregateBucketAttributes(ModelNormal):
             ``{time, value}`` points for a ``timeseries`` compute.
         :type compute: dict, optional
 
-        :param computes: Not returned by this endpoint. Read the values from ``compute`` instead.
+        :param computes: Not returned by this endpoint. Read the values from ``compute`` instead. **Deprecated**.
         :type computes: {str: (SpansAggregateBucketValue,)}, optional
         """
         if by is not unset:
