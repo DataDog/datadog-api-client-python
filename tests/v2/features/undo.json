@@ -2234,6 +2234,19 @@
       "type": "unsafe"
     }
   },
+  "CreateLLMObsCustomPricingRule": {
+    "tag": "Agent Observability",
+    "undo": {
+      "operationId": "DeleteLLMObsCustomPricingRule",
+      "parameters": [
+        {
+          "name": "rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateLLMObsDatasetRecords": {
     "tag": "Agent Observability",
     "undo": {
@@ -4841,6 +4854,12 @@
         }
       ],
       "type": "unsafe"
+    }
+  },
+  "DeleteLLMObsCustomPricingRule": {
+    "tag": "Agent Observability",
+    "undo": {
+      "type": "idempotent"
     }
   },
   "DeleteLLMObsExperiments": {
@@ -9642,6 +9661,18 @@
       "type": "safe"
     }
   },
+  "ListLLMObsCustomPricingCatalog": {
+    "tag": "Agent Observability",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListLLMObsCustomPricingRules": {
+    "tag": "Agent Observability",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListLLMObsDatasetRecords": {
     "tag": "Agent Observability",
     "undo": {
@@ -12780,6 +12811,12 @@
     }
   },
   "UpdateLLMObsCustomEvalConfig": {
+    "tag": "Agent Observability",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateLLMObsCustomPricingRule": {
     "tag": "Agent Observability",
     "undo": {
       "type": "idempotent"
