@@ -1,0 +1,56 @@
+{
+  "api": "BitsSecurityAnalyst",
+  "expected_status": 422,
+  "feature": "Bits Security Analyst",
+  "id": "v2/Bits Security Analyst/Update a skill returns \"Unprocessable Entity\" response",
+  "operation_id": "UpdateSecurityAgentSkill",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "SecurityAgentSkillUpdateRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "content": "1. Check the user's recent VPN logins.",
+            "name": "{{ skill.data.attributes.name }}",
+            "status": "disabled",
+            "tags": [
+              "source:okta"
+            ]
+          },
+          "id": "00000000-0000-0000-0000-000000000000",
+          "type": "skills"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PUT",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "knowledge_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "skill.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+  },
+  "scenario": "Update a skill returns \"Unprocessable Entity\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

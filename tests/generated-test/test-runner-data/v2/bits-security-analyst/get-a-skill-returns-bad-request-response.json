@@ -1,0 +1,35 @@
+{
+  "api": "BitsSecurityAnalyst",
+  "expected_status": 400,
+  "feature": "Bits Security Analyst",
+  "id": "v2/Bits Security Analyst/Get a skill returns \"Bad Request\" response",
+  "operation_id": "GetSecurityAgentSkill",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "knowledge_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "not-a-uuid"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+  },
+  "scenario": "Get a skill returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -99,14 +99,14 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Create a situational knowledge entry returns "Bad Request" response
     Given new "CreateSecurityAgentSituationalKnowledge" request
     And body with value {"data": {"type": "situational_knowledge", "attributes": {"content": "Large S3 reads from role backup-runner are expected.", "expiration_time": "2020-01-01T00:00:00Z", "status": "disabled"}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Create a situational knowledge entry returns "Conflict" response
     Given there is a valid "situational_knowledge" in the system
     And new "CreateSecurityAgentSituationalKnowledge" request
@@ -114,7 +114,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 409 Conflict
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Create a situational knowledge entry returns "Created" response
     Given new "CreateSecurityAgentSituationalKnowledge" request
     And body with value {"data": {"type": "situational_knowledge", "attributes": {"title": "{{ unique }}", "content": "Large S3 reads from role backup-runner between 01:00 and 03:00 UTC are expected. {{ unique }}", "tags": ["service:backup"], "status": "disabled"}}}
@@ -124,14 +124,14 @@ Feature: Bits Security Analyst
     And the response "data.attributes.title" is equal to "{{ unique }}"
     And the response "data.attributes.version" is equal to 1
 
-  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
   Scenario: Create a skill returns "Bad Request" response
     Given new "CreateSecurityAgentSkill" request
     And body with value {"data": {"type": "skills", "attributes": {"name": "", "content": "1. Check the user's recent VPN logins.", "tags": ["source:okta"], "status": "disabled"}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Create a skill returns "Conflict" response
     Given there is a valid "skill" in the system
     And new "CreateSecurityAgentSkill" request
@@ -139,7 +139,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 409 Conflict
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Create a skill returns "Created" response
     Given new "CreateSecurityAgentSkill" request
     And body with value {"data": {"type": "skills", "attributes": {"name": "{{ unique }}", "content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login. {{ unique }}", "tags": ["source:okta"], "status": "disabled"}}}
@@ -149,14 +149,14 @@ Feature: Bits Security Analyst
     And the response "data.attributes.name" is equal to "{{ unique }}"
     And the response "data.attributes.version" is equal to 1
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Delete a situational knowledge entry returns "Bad Request" response
     Given new "DeleteSecurityAgentSituationalKnowledge" request
     And request contains "knowledge_id" parameter with value "not-a-uuid"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Delete a situational knowledge entry returns "No Content" response
     Given there is a valid "situational_knowledge" in the system
     And new "DeleteSecurityAgentSituationalKnowledge" request
@@ -164,21 +164,21 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 204 No Content
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Delete a situational knowledge entry returns "Not Found" response
     Given new "DeleteSecurityAgentSituationalKnowledge" request
     And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Delete a skill returns "Bad Request" response
     Given new "DeleteSecurityAgentSkill" request
     And request contains "knowledge_id" parameter with value "not-a-uuid"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Delete a skill returns "No Content" response
     Given there is a valid "skill" in the system
     And new "DeleteSecurityAgentSkill" request
@@ -186,7 +186,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 204 No Content
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Delete a skill returns "Not Found" response
     Given new "DeleteSecurityAgentSkill" request
     And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
@@ -215,21 +215,21 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Get a situational knowledge entry returns "Bad Request" response
     Given new "GetSecurityAgentSituationalKnowledge" request
     And request contains "knowledge_id" parameter with value "not-a-uuid"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Get a situational knowledge entry returns "Not Found" response
     Given new "GetSecurityAgentSituationalKnowledge" request
     And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Get a situational knowledge entry returns "OK" response
     Given there is a valid "situational_knowledge" in the system
     And new "GetSecurityAgentSituationalKnowledge" request
@@ -239,21 +239,21 @@ Feature: Bits Security Analyst
     And the response "data.id" has the same value as "situational_knowledge.data.id"
     And the response "data.attributes.title" has the same value as "situational_knowledge.data.attributes.title"
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Get a skill returns "Bad Request" response
     Given new "GetSecurityAgentSkill" request
     And request contains "knowledge_id" parameter with value "not-a-uuid"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Get a skill returns "Not Found" response
     Given new "GetSecurityAgentSkill" request
     And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Get a skill returns "OK" response
     Given there is a valid "skill" in the system
     And new "GetSecurityAgentSkill" request
@@ -301,14 +301,14 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
   Scenario: List situational knowledge returns "Bad Request" response
     Given new "ListSecurityAgentSituationalKnowledge" request
     And request contains "page[size]" parameter with value 0
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: List situational knowledge returns "OK" response
     Given there is a valid "situational_knowledge" in the system
     And new "ListSecurityAgentSituationalKnowledge" request
@@ -319,7 +319,7 @@ Feature: Bits Security Analyst
     And the response "data[0].id" has the same value as "situational_knowledge.data.id"
     And the response "meta.page.total_filtered_count" is equal to 1
 
-  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
   Scenario: List skills returns "Bad Request" response
     Given new "ListSecurityAgentSkills" request
     And request contains "page[size]" parameter with value 0
@@ -327,7 +327,7 @@ Feature: Bits Security Analyst
     Then the response status is 400 Bad Request
 
   # Lists org-wide data; the list has no id filter.
-  @integration-only @skip @team:ddoghq/k9-bits-ai
+  @integration-only @team:ddoghq/k9-bits-ai
   Scenario: List skills returns "OK" response
     Given there is a valid "skill" in the system
     And new "ListSecurityAgentSkills" request
@@ -368,7 +368,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a situational knowledge entry returns "Bad Request" response
     Given there is a valid "situational_knowledge" in the system
     And new "UpdateSecurityAgentSituationalKnowledge" request
@@ -377,15 +377,17 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a situational knowledge entry returns "Conflict" response
-    Given new "UpdateSecurityAgentSituationalKnowledge" request
-    And request contains "knowledge_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"id": "9b2c1f4e-6a7d-4e3b-8f21-0c5d9e8a7b61", "type": "situational_knowledge", "attributes": {"title": "Nightly backup job", "content": "Large S3 reads from role backup-runner between 01:00 and 03:00 UTC are expected.", "tags": ["service:backup"], "applicable_datasource": "cloudtrail", "expiration_time": "2027-06-30T00:00:00Z", "status": "enabled"}}}
+    Given there is a valid "situational_knowledge" in the system
+    And there is a valid "other_situational_knowledge" in the system
+    And new "UpdateSecurityAgentSituationalKnowledge" request
+    And request contains "knowledge_id" parameter from "situational_knowledge.data.id"
+    And body with value {"data": {"id": "{{ situational_knowledge.data.id }}", "type": "situational_knowledge", "attributes": {"title": "{{ situational_knowledge.data.attributes.title }}", "content": "{{ other_situational_knowledge.data.attributes.content }}", "tags": ["service:backup"], "status": "disabled"}}}
     When the request is sent
     Then the response status is 409 Conflict
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a situational knowledge entry returns "Not Found" response
     Given new "UpdateSecurityAgentSituationalKnowledge" request
     And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
@@ -393,7 +395,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a situational knowledge entry returns "OK" response
     Given there is a valid "situational_knowledge" in the system
     And new "UpdateSecurityAgentSituationalKnowledge" request
@@ -404,7 +406,7 @@ Feature: Bits Security Analyst
     And the response "data.id" has the same value as "situational_knowledge.data.id"
     And the response "data.attributes.version" is equal to 2
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a situational knowledge entry returns "Unprocessable Entity" response
     Given there is a valid "situational_knowledge" in the system
     And new "UpdateSecurityAgentSituationalKnowledge" request
@@ -413,7 +415,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 422 Unprocessable Entity
 
-  @skip @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
+  @skip-python @skip-ruby @team:ddoghq/k9-bits-ai
   Scenario: Update a skill returns "Bad Request" response
     Given there is a valid "skill" in the system
     And new "UpdateSecurityAgentSkill" request
@@ -422,15 +424,17 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a skill returns "Conflict" response
-    Given new "UpdateSecurityAgentSkill" request
-    And request contains "knowledge_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"id": "5e1d2c3b-4a59-4687-9e0f-1a2b3c4d5e6f", "type": "skills", "attributes": {"name": "Impossible travel triage", "content": "1. Check the user's recent VPN logins.\n2. Ask the user to confirm the login.", "tags": ["source:okta"], "status": "enabled"}}}
+    Given there is a valid "skill" in the system
+    And there is a valid "situational_knowledge" in the system
+    And new "UpdateSecurityAgentSkill" request
+    And request contains "knowledge_id" parameter from "skill.data.id"
+    And body with value {"data": {"id": "{{ skill.data.id }}", "type": "skills", "attributes": {"name": "{{ skill.data.attributes.name }}", "content": "{{ situational_knowledge.data.attributes.content }}", "tags": ["source:okta"], "status": "disabled"}}}
     When the request is sent
     Then the response status is 409 Conflict
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a skill returns "Not Found" response
     Given new "UpdateSecurityAgentSkill" request
     And request contains "knowledge_id" parameter with value "00000000-0000-0000-0000-000000000000"
@@ -438,7 +442,7 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 404 Not Found
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a skill returns "OK" response
     Given there is a valid "skill" in the system
     And new "UpdateSecurityAgentSkill" request
@@ -449,7 +453,7 @@ Feature: Bits Security Analyst
     And the response "data.id" has the same value as "skill.data.id"
     And the response "data.attributes.version" is equal to 2
 
-  @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update a skill returns "Unprocessable Entity" response
     Given there is a valid "skill" in the system
     And new "UpdateSecurityAgentSkill" request
@@ -491,17 +495,18 @@ Feature: Bits Security Analyst
     Then the response status is 200 OK
     And the response "data.type" is equal to "outreach_policy"
 
-  @skip @team:ddoghq/k9-bits-ai
+  @skip-java @skip-python @skip-typescript @team:ddoghq/k9-bits-ai
   Scenario: Update the global knowledge returns "Bad Request" response
     Given new "UpdateSecurityAgentGlobalKnowledge" request
     And body with value {"data": {"type": "global_knowledge", "attributes": {}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/k9-bits-ai
+  @team:ddoghq/k9-bits-ai
   Scenario: Update the global knowledge returns "Conflict" response
-    Given new "UpdateSecurityAgentGlobalKnowledge" request
-    And body with value {"data": {"type": "global_knowledge", "attributes": {"content": "Our production AWS accounts are 123456789012 and 210987654321."}}}
+    Given there is a valid "situational_knowledge" in the system
+    And new "UpdateSecurityAgentGlobalKnowledge" request
+    And body with value {"data": {"type": "global_knowledge", "attributes": {"content": "{{ situational_knowledge.data.attributes.content }}"}}}
     When the request is sent
     Then the response status is 409 Conflict
 
