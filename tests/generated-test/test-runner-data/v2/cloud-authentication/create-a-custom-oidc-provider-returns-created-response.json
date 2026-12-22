@@ -18,8 +18,9 @@
             "audiences": [
               "sdk-test"
             ],
-            "discovery_type": "oidc_discovery",
-            "issuer_url": "https://oidc-{{ unique_hash }}.example.com",
+            "discovery_type": "direct_jwks",
+            "issuer_url": "https://example.com/oidc-{{ unique_hash }}",
+            "jwks_url": "https://www.googleapis.com/oauth2/v3/certs",
             "provider_name": "oidc-{{ unique_hash }}"
           },
           "type": "custom_oidc_provider_config"
