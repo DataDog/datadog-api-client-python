@@ -28,7 +28,7 @@ class CloudWorkloadSecurityAgentRuleActionLog(ModelNormal):
 
     def __init__(self_, level: Union[str, UnsetType] = unset, message: Union[str, UnsetType] = unset, **kwargs):
         """
-        The log action applied when the rule is triggered.
+        The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
 
         :param level: The level of the log action.
         :type level: str, optional

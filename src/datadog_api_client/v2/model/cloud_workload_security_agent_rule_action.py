@@ -83,6 +83,9 @@ class CloudWorkloadSecurityAgentRuleAction(ModelNormal):
         "network_filter": "network_filter",
         "set": "set",
     }
+    read_only_vars = {
+        "log",
+    }
 
     def __init__(
         self_,
@@ -115,7 +118,7 @@ class CloudWorkloadSecurityAgentRuleAction(ModelNormal):
         :param kill: Kill system call applied on the container matching the rule
         :type kill: CloudWorkloadSecurityAgentRuleKill, optional
 
-        :param log: The log action applied when the rule is triggered.
+        :param log: The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
         :type log: CloudWorkloadSecurityAgentRuleActionLog, optional
 
         :param metadata: The metadata action applied on the scope matching the rule
