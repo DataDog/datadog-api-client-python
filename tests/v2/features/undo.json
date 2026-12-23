@@ -725,6 +725,12 @@
       "type": "unsafe"
     }
   },
+  "CreateAgentFilteringRule": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "CreateAiCustomRule": {
     "tag": "Static Analysis",
     "undo": {
@@ -2012,6 +2018,19 @@
       "type": "unsafe"
     }
   },
+  "CreateIncidentConfiguration": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "UpdateIncidentConfiguration",
+      "parameters": [
+        {
+          "name": "incident_id",
+          "source": "data.attributes.incident_id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateIncidentImpact": {
     "tag": "Incidents",
     "undo": {
@@ -2023,6 +2042,19 @@
         },
         {
           "name": "impact_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateIncidentImpactField": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "DeleteIncidentImpactField",
+      "parameters": [
+        {
+          "name": "field_id",
           "source": "data.id"
         }
       ],
@@ -2096,6 +2128,36 @@
         },
         {
           "name": "responder_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateIncidentRule": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "DeleteIncidentRule",
+      "parameters": [
+        {
+          "name": "rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateIncidentServiceNowRecord": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "DeleteIncidentIntegration",
+      "parameters": [
+        {
+          "name": "incident_id",
+          "source": "data.attributes.incident_id"
+        },
+        {
+          "name": "integration_metadata_id",
           "source": "data.id"
         }
       ],
@@ -2584,6 +2646,12 @@
       "type": "idempotent"
     }
   },
+  "CreateOnCallPageFromIncident": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "CreateOnCallSchedule": {
     "tag": "On-Call",
     "undo": {
@@ -2789,6 +2857,12 @@
   },
   "CreateOwnershipFeedback": {
     "tag": "CSM Ownership",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "CreatePageFromIncident": {
+    "tag": "Incidents",
     "undo": {
       "type": "idempotent"
     }
@@ -3432,6 +3506,12 @@
       "type": "unsafe"
     }
   },
+  "CreateServerFilteringRule": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "CreateServiceAccount": {
     "tag": "Service Accounts",
     "undo": {
@@ -3663,6 +3743,12 @@
           "template": "{\"data\": {\"type\": \"delete_suites_request\", \"attributes\": {\"public_ids\": [\"{{ data.attributes.public_id }}\"]}}}"
         }
       ],
+      "type": "unsafe"
+    }
+  },
+  "CreateTagAggregationRule": {
+    "tag": "Metrics",
+    "undo": {
       "type": "unsafe"
     }
   },
@@ -3901,6 +3987,23 @@
       "type": "safe"
     }
   },
+  "CreateTimestampOverride": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "DeleteTimestampOverride",
+      "parameters": [
+        {
+          "name": "incident_id",
+          "source": "data.attributes.incident_id"
+        },
+        {
+          "name": "id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateTwilioIntegrationAccount": {
     "tag": "Twilio Integration",
     "undo": {
@@ -4105,6 +4208,12 @@
   },
   "DeleteActionConnection": {
     "tag": "Action Connection",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteAgentFilteringRule": {
+    "tag": "Metrics Filtering",
     "undo": {
       "type": "idempotent"
     }
@@ -4757,6 +4866,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteIncidentImpactField": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteIncidentIntegration": {
     "tag": "Incidents",
     "undo": {
@@ -4782,6 +4897,12 @@
     }
   },
   "DeleteIncidentResponder": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteIncidentRule": {
     "tag": "Incidents",
     "undo": {
       "type": "idempotent"
@@ -5398,6 +5519,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteServerFilteringRule": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteServiceAccountApplicationKey": {
     "tag": "Service Accounts",
     "undo": {
@@ -5502,6 +5629,12 @@
   },
   "DeleteTable": {
     "tag": "Reference Tables",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteTagAggregationRule": {
+    "tag": "Metrics",
     "undo": {
       "type": "idempotent"
     }
@@ -5612,6 +5745,12 @@
     "tag": "Test Optimization",
     "undo": {
       "type": "unsafe"
+    }
+  },
+  "DeleteTimestampOverride": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
     }
   },
   "DeleteTwilioIntegrationAccount": {
@@ -5821,6 +5960,12 @@
       "type": "safe"
     }
   },
+  "ExecuteDdsqlTabularQuery": {
+    "tag": "DDSQL",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "ExportFeatureFlagHistory": {
     "tag": "Feature Flags",
     "undo": {
@@ -5850,6 +5995,12 @@
         }
       ],
       "type": "unsafe"
+    }
+  },
+  "FetchDdsqlTabularQuery": {
+    "tag": "DDSQL",
+    "undo": {
+      "type": "safe"
     }
   },
   "GenerateCostTagDescriptionByKey": {
@@ -5938,6 +6089,12 @@
   },
   "GetActiveBillingDimensions": {
     "tag": "Usage Metering",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetAgentFilteringRule": {
+    "tag": "Metrics Filtering",
     "undo": {
       "type": "safe"
     }
@@ -6596,6 +6753,12 @@
       "type": "safe"
     }
   },
+  "GetDataObservabilityMonitorRunStatus": {
+    "tag": "Data Observability",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetDatabricksIntegrationAccount": {
     "tag": "Databricks Integration",
     "undo": {
@@ -7076,6 +7239,12 @@
       "type": "safe"
     }
   },
+  "GetIncidentAIPostmortem": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetIncidentIntegration": {
     "tag": "Incidents",
     "undo": {
@@ -7101,6 +7270,12 @@
     }
   },
   "GetIncidentResponder": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetIncidentRule": {
     "tag": "Incidents",
     "undo": {
       "type": "safe"
@@ -7388,6 +7563,12 @@
       "type": "safe"
     }
   },
+  "GetOAuth2WellKnownSites": {
+    "tag": "OAuth2 Client Public",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetOIDCCloudAuthIntakeMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -7402,6 +7583,12 @@
   },
   "GetOIDCCloudAuthProvider": {
     "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOIDCDiscoveryDocument": {
+    "tag": "OAuth2 Client Public",
     "undo": {
       "type": "safe"
     }
@@ -7522,6 +7709,12 @@
   },
   "GetOrgGroupPolicyOverride": {
     "tag": "Org Groups",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOrgSettingsByIncidentType": {
+    "tag": "Incidents",
     "undo": {
       "type": "safe"
     }
@@ -8018,6 +8211,12 @@
       "type": "safe"
     }
   },
+  "GetServerFilteringRule": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetServiceAccountAccessToken": {
     "tag": "Service Accounts",
     "undo": {
@@ -8236,6 +8435,12 @@
   },
   "GetTable": {
     "tag": "Reference Tables",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetTagAggregationRule": {
+    "tag": "Metrics",
     "undo": {
       "type": "safe"
     }
@@ -8567,6 +8772,12 @@
       "type": "idempotent"
     }
   },
+  "LinkPageToIncident": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "ListAPIKeys": {
     "tag": "Key Management",
     "undo": {
@@ -8617,6 +8828,18 @@
   },
   "ListActiveMetricConfigurations": {
     "tag": "Metrics",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListAgentFilteringEntries": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListAgentFilteringRules": {
+    "tag": "Metrics Filtering",
     "undo": {
       "type": "safe"
     }
@@ -9377,6 +9600,12 @@
       "type": "safe"
     }
   },
+  "ListFilteringRules": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListFindings": {
     "tag": "Security Monitoring",
     "undo": {
@@ -9581,6 +9810,12 @@
       "type": "safe"
     }
   },
+  "ListIncidentImpactFields": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListIncidentImpacts": {
     "tag": "Incidents",
     "undo": {
@@ -9612,6 +9847,12 @@
     }
   },
   "ListIncidentResponders": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListIncidentRules": {
     "tag": "Incidents",
     "undo": {
       "type": "safe"
@@ -9887,6 +10128,12 @@
       "type": "safe"
     }
   },
+  "ListMetricTagAggregationEstimates": {
+    "tag": "Metrics",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListMetrics": {
     "tag": "Experiments",
     "undo": {
@@ -10117,6 +10364,12 @@
   },
   "ListOrgGroups": {
     "tag": "Org Groups",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOrgSettings": {
+    "tag": "Incidents",
     "undo": {
       "type": "safe"
     }
@@ -10547,6 +10800,18 @@
       "type": "safe"
     }
   },
+  "ListServerFilteringEntries": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListServerFilteringRules": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListServiceAccountAccessTokens": {
     "tag": "Service Accounts",
     "undo": {
@@ -10703,6 +10968,12 @@
       "type": "safe"
     }
   },
+  "ListTagAggregationRules": {
+    "tag": "Metrics",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListTagConfigurationByName": {
     "tag": "Metrics",
     "undo": {
@@ -10837,6 +11108,12 @@
   },
   "ListTerraformCloudAuthPersonaMappings": {
     "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListTimestampOverrides": {
+    "tag": "Incidents",
     "undo": {
       "type": "safe"
     }
@@ -11578,6 +11855,19 @@
       "type": "idempotent"
     }
   },
+  "RunDataObservabilityMonitor": {
+    "tag": "Data Observability",
+    "undo": {
+      "operationId": "RunDataObservabilityMonitor",
+      "parameters": [
+        {
+          "name": "monitor_id",
+          "source": "monitor_id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "RunHistoricalJob": {
     "tag": "Security Monitoring",
     "undo": {
@@ -12052,6 +12342,18 @@
   },
   "UpdateActionConnection": {
     "tag": "Action Connection",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAgentFilteringRule": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAgentFilteringRuleEntries": {
+    "tag": "Metrics Filtering",
     "undo": {
       "type": "idempotent"
     }
@@ -12754,6 +13056,30 @@
       "type": "idempotent"
     }
   },
+  "UpdateIncidentConfiguration": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentGoogleChatConfiguration": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentGoogleMeetConfiguration": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentImpactField": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateIncidentIntegration": {
     "tag": "Incidents",
     "undo": {
@@ -12773,6 +13099,12 @@
     }
   },
   "UpdateIncidentPostmortemTemplate": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentRule": {
     "tag": "Incidents",
     "undo": {
       "type": "idempotent"
@@ -13440,6 +13772,18 @@
       "type": "idempotent"
     }
   },
+  "UpdateServerFilteringRule": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateServerFilteringRuleEntries": {
+    "tag": "Metrics Filtering",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateServiceAccountAccessToken": {
     "tag": "Service Accounts",
     "undo": {
@@ -13540,6 +13884,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateTagAggregationRule": {
+    "tag": "Metrics",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateTagConfiguration": {
     "tag": "Metrics",
     "undo": {
@@ -13634,6 +13984,12 @@
     "tag": "Test Optimization",
     "undo": {
       "type": "unsafe"
+    }
+  },
+  "UpdateTimestampOverride": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
     }
   },
   "UpdateTwilioIntegrationAccount": {

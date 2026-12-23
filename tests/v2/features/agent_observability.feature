@@ -138,7 +138,7 @@ Feature: Agent Observability
   Scenario: Create a new Agent Observability prompt version returns "Bad Request" response
     Given new "CreateLLMObsPromptVersion" request
     And request contains "prompt_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"config": {"model": "provider-model", "response_format": {"type": "json_object"}, "temperature": 0.2}, "env_ids": [], "labels": ["production"], "template": "You are a helpful assistant for {{audience}}."}, "type": "prompt-template-versions"}}
+    And body with value {% raw %}{"data": {"type": "prompt-template-versions", "attributes": {"template": "You are a helpful assistant for {{audience}}.", "config": {"model": "provider-model", "temperature": 0.2, "response_format": {"type": "json_object"}}, "labels": ["production"], "env_ids": []}}}{% endraw %}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -146,7 +146,7 @@ Feature: Agent Observability
   Scenario: Create a new Agent Observability prompt version returns "Not Found" response
     Given new "CreateLLMObsPromptVersion" request
     And request contains "prompt_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"config": {"model": "provider-model", "response_format": {"type": "json_object"}, "temperature": 0.2}, "env_ids": [], "labels": ["production"], "template": "You are a helpful assistant for {{audience}}."}, "type": "prompt-template-versions"}}
+    And body with value {% raw %}{"data": {"type": "prompt-template-versions", "attributes": {"template": "You are a helpful assistant for {{audience}}.", "config": {"model": "provider-model", "temperature": 0.2, "response_format": {"type": "json_object"}}, "labels": ["production"], "env_ids": []}}}{% endraw %}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -154,7 +154,7 @@ Feature: Agent Observability
   Scenario: Create a new Agent Observability prompt version returns "OK" response
     Given new "CreateLLMObsPromptVersion" request
     And request contains "prompt_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"config": {"model": "provider-model", "response_format": {"type": "json_object"}, "temperature": 0.2}, "env_ids": [], "labels": ["production"], "template": "You are a helpful assistant for {{audience}}."}, "type": "prompt-template-versions"}}
+    And body with value {% raw %}{"data": {"type": "prompt-template-versions", "attributes": {"template": "You are a helpful assistant for {{audience}}.", "config": {"model": "provider-model", "temperature": 0.2, "response_format": {"type": "json_object"}}, "labels": ["production"], "env_ids": []}}}{% endraw %}
     When the request is sent
     Then the response status is 200 OK
 
@@ -196,21 +196,21 @@ Feature: Agent Observability
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create an Agent Observability prompt returns "Bad Request" response
     Given new "CreateLLMObsPrompt" request
-    And body with value {"data": {"attributes": {"config": {"model": "provider-model", "response_format": {"type": "json_object"}, "temperature": 0.2}, "env_ids": [], "labels": ["production"], "prompt_id": "customer-support-assistant", "template": "You are a helpful assistant for {{audience}}."}, "type": "prompt-templates"}}
+    And body with value {% raw %}{"data": {"type": "prompt-templates", "attributes": {"prompt_id": "customer-support-assistant", "template": "You are a helpful assistant for {{audience}}.", "config": {"model": "provider-model", "temperature": 0.2, "response_format": {"type": "json_object"}}, "labels": ["production"], "env_ids": []}}}{% endraw %}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create an Agent Observability prompt returns "Conflict" response
     Given new "CreateLLMObsPrompt" request
-    And body with value {"data": {"attributes": {"config": {"model": "provider-model", "response_format": {"type": "json_object"}, "temperature": 0.2}, "env_ids": [], "labels": ["production"], "prompt_id": "customer-support-assistant", "template": "You are a helpful assistant for {{audience}}."}, "type": "prompt-templates"}}
+    And body with value {% raw %}{"data": {"type": "prompt-templates", "attributes": {"prompt_id": "customer-support-assistant", "template": "You are a helpful assistant for {{audience}}.", "config": {"model": "provider-model", "temperature": 0.2, "response_format": {"type": "json_object"}}, "labels": ["production"], "env_ids": []}}}{% endraw %}
     When the request is sent
     Then the response status is 409 Conflict
 
   @generated @skip @team:ddoghq/ml-observability
   Scenario: Create an Agent Observability prompt returns "OK" response
     Given new "CreateLLMObsPrompt" request
-    And body with value {"data": {"attributes": {"config": {"model": "provider-model", "response_format": {"type": "json_object"}, "temperature": 0.2}, "env_ids": [], "labels": ["production"], "prompt_id": "customer-support-assistant", "template": "You are a helpful assistant for {{audience}}."}, "type": "prompt-templates"}}
+    And body with value {% raw %}{"data": {"type": "prompt-templates", "attributes": {"prompt_id": "customer-support-assistant", "template": "You are a helpful assistant for {{audience}}.", "config": {"model": "provider-model", "temperature": 0.2, "response_format": {"type": "json_object"}}, "labels": ["production"], "env_ids": []}}}{% endraw %}
     When the request is sent
     Then the response status is 200 OK
 

@@ -26,6 +26,7 @@ from datadog_api_client.v2.model.timeseries_anomaly_investigation_type import Ti
 
 body = TimeseriesAnomalyInvestigationRequest(
     data=TimeseriesAnomalyInvestigationRequestData(
+        type=TimeseriesAnomalyInvestigationType.TIMESERIES_ANOMALY_INVESTIGATION,
         attributes=TimeseriesAnomalyInvestigationRequestAttributes(
             requests=[
                 TimeseriesAnomalyInvestigationTimeseriesRequest(
@@ -35,6 +36,7 @@ body = TimeseriesAnomalyInvestigationRequest(
                         ),
                     ],
                     _from=1754406000000,
+                    to=1754423940000,
                     queries=[
                         TimeseriesAnomalyInvestigationMetricQuery(
                             data_source=TimeseriesAnomalyInvestigationDataSource.METRICS,
@@ -42,11 +44,9 @@ body = TimeseriesAnomalyInvestigationRequest(
                             query="avg:system.cpu.user{env:prod} by {service}",
                         ),
                     ],
-                    to=1754423940000,
                 ),
             ],
         ),
-        type=TimeseriesAnomalyInvestigationType.TIMESERIES_ANOMALY_INVESTIGATION,
     ),
 )
 

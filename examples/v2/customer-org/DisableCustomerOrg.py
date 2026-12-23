@@ -12,11 +12,11 @@ from datadog_api_client.v2.model.customer_org_disable_type import CustomerOrgDis
 
 body = CustomerOrgDisableRequest(
     data=CustomerOrgDisableRequestData(
+        type=CustomerOrgDisableType.CUSTOMER_ORG_DISABLE,
+        id="1",
         attributes=CustomerOrgDisableRequestAttributes(
             org_uuid="abcdef01-2345-6789-abcd-ef0123456789",
         ),
-        id="1",
-        type=CustomerOrgDisableType.CUSTOMER_ORG_DISABLE,
     ),
 )
 

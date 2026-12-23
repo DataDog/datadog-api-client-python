@@ -25,22 +25,23 @@ from uuid import UUID
 
 body = PostmortemTemplateRequest(
     data=PostmortemTemplateDataRequest(
+        id="00000000-0000-0000-0000-000000000000",
+        type=PostmortemTemplateType.POSTMORTEM_TEMPLATES,
         attributes=PostmortemTemplateAttributesRequest(
+            name="Standard Postmortem Template",
+            content="# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items",
+            is_default=datetime(2024, 1, 1, 0, 0, tzinfo=tzutc()),
+            location=PostmortemTemplateLocation.DATADOG_NOTEBOOKS,
             confluence_postmortem_settings=ConfluencePostmortemSettings(
                 account_id="123456",
-                parent_id="345678",
                 space_id="789012",
+                parent_id="345678",
             ),
-            content="# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items",
             google_docs_postmortem_settings=GoogleDocsPostmortemSettings(
                 account_id="123456",
                 parent_folder_id="789012",
             ),
-            is_default=datetime(2024, 1, 1, 0, 0, tzinfo=tzutc()),
-            location=PostmortemTemplateLocation.DATADOG_NOTEBOOKS,
-            name="Standard Postmortem Template",
         ),
-        id="00000000-0000-0000-0000-000000000000",
         relationships=PostmortemTemplateCreateRelationships(
             incident_type=PostmortemTemplateIncidentTypeRelationship(
                 data=PostmortemTemplateIncidentTypeRelationshipData(
@@ -49,7 +50,6 @@ body = PostmortemTemplateRequest(
                 ),
             ),
         ),
-        type=PostmortemTemplateType.POSTMORTEM_TEMPLATES,
     ),
 )
 
