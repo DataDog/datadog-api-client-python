@@ -12910,6 +12910,22 @@ from datadog_api_client.v2.model.secure_embed_update_response_data import Secure
 from datadog_api_client.v2.model.secure_embed_update_response_type import SecureEmbedUpdateResponseType
 from datadog_api_client.v2.model.secure_embed_viewing_preferences import SecureEmbedViewingPreferences
 from datadog_api_client.v2.model.secure_embed_viewing_preferences_theme import SecureEmbedViewingPreferencesTheme
+from datadog_api_client.v2.model.security_agent_detection_rule_attributes import SecurityAgentDetectionRuleAttributes
+from datadog_api_client.v2.model.security_agent_detection_rule_data import SecurityAgentDetectionRuleData
+from datadog_api_client.v2.model.security_agent_detection_rule_list_meta import SecurityAgentDetectionRuleListMeta
+from datadog_api_client.v2.model.security_agent_detection_rule_list_page import SecurityAgentDetectionRuleListPage
+from datadog_api_client.v2.model.security_agent_detection_rule_list_response import (
+    SecurityAgentDetectionRuleListResponse,
+)
+from datadog_api_client.v2.model.security_agent_detection_rule_response import SecurityAgentDetectionRuleResponse
+from datadog_api_client.v2.model.security_agent_detection_rule_type import SecurityAgentDetectionRuleType
+from datadog_api_client.v2.model.security_agent_detection_rule_update_attributes import (
+    SecurityAgentDetectionRuleUpdateAttributes,
+)
+from datadog_api_client.v2.model.security_agent_detection_rule_update_data import SecurityAgentDetectionRuleUpdateData
+from datadog_api_client.v2.model.security_agent_detection_rule_update_request import (
+    SecurityAgentDetectionRuleUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_global_knowledge_attributes import (
     SecurityAgentGlobalKnowledgeAttributes,
 )
@@ -25155,6 +25171,16 @@ __all__ = [
     "SecureEmbedUpdateResponseType",
     "SecureEmbedViewingPreferences",
     "SecureEmbedViewingPreferencesTheme",
+    "SecurityAgentDetectionRuleAttributes",
+    "SecurityAgentDetectionRuleData",
+    "SecurityAgentDetectionRuleListMeta",
+    "SecurityAgentDetectionRuleListPage",
+    "SecurityAgentDetectionRuleListResponse",
+    "SecurityAgentDetectionRuleResponse",
+    "SecurityAgentDetectionRuleType",
+    "SecurityAgentDetectionRuleUpdateAttributes",
+    "SecurityAgentDetectionRuleUpdateData",
+    "SecurityAgentDetectionRuleUpdateRequest",
     "SecurityAgentGlobalKnowledgeAttributes",
     "SecurityAgentGlobalKnowledgeData",
     "SecurityAgentGlobalKnowledgeResponse",
