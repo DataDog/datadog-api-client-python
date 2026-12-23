@@ -2334,3 +2334,22 @@ Feature: Incidents
     And request contains "incident_handle_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident todo returns "The organization no longer uses the expected follow-up mode." response
+    Given operation "CreateIncidentTodo" enabled
+    And new "CreateIncidentTodo" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incident_todos", "attributes": {"content": "Restore lost data.", "assignees": ["@test.user@test.com"], "completed": "2023-03-06T22:00:00.000000+00:00", "due_date": "2023-07-10T05:00:00.000000+00:00", "incident_id": "00000000-aaaa-0000-0000-000000000000"}}}
+    When the request is sent
+    Then the response status is 409 The organization no longer uses the expected follow-up mode.
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident todo returns "The organization no longer uses the expected follow-up mode." response
+    Given operation "UpdateIncidentTodo" enabled
+    And new "UpdateIncidentTodo" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "todo_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incident_todos", "attributes": {"content": "Restore lost data.", "assignees": ["@test.user@test.com"], "completed": "2023-03-06T22:00:00.000000+00:00", "due_date": "2023-07-10T05:00:00.000000+00:00", "incident_id": "00000000-aaaa-0000-0000-000000000000"}}}
+    When the request is sent
+    Then the response status is 409 The organization no longer uses the expected follow-up mode.
