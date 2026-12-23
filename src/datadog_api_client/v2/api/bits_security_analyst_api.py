@@ -12,6 +12,13 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
+from datadog_api_client.v2.model.security_agent_detection_rule_list_response import (
+    SecurityAgentDetectionRuleListResponse,
+)
+from datadog_api_client.v2.model.security_agent_detection_rule_response import SecurityAgentDetectionRuleResponse
+from datadog_api_client.v2.model.security_agent_detection_rule_update_request import (
+    SecurityAgentDetectionRuleUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_global_knowledge_response import SecurityAgentGlobalKnowledgeResponse
 from datadog_api_client.v2.model.security_agent_global_knowledge_update_request import (
     SecurityAgentGlobalKnowledgeUpdateRequest,
@@ -271,6 +278,29 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._get_security_agent_detection_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentDetectionRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}",
+                "operation_id": "get_security_agent_detection_rule",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_agent_global_knowledge_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentGlobalKnowledgeResponse,),
@@ -370,6 +400,40 @@ class BitsSecurityAnalystApi:
                     "openapi_types": (str,),
                     "attribute": "knowledge_id",
                     "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_security_agent_detection_rules_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentDetectionRuleListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/detection_rules",
+                "operation_id": "list_security_agent_detection_rules",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 100,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -617,6 +681,32 @@ class BitsSecurityAnalystApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._update_security_agent_detection_rule_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentDetectionRuleResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}",
+                "operation_id": "update_security_agent_detection_rule",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentDetectionRuleUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -937,6 +1027,25 @@ class BitsSecurityAnalystApi:
 
         return self._delete_security_agent_skill_endpoint.call_with_http_info(**kwargs)
 
+    def get_security_agent_detection_rule(
+        self,
+        rule_id: str,
+    ) -> SecurityAgentDetectionRuleResponse:
+        """Get a Bits Security Analyst detection rule.
+
+        Get whether Bits Security Analyst is turned on for a detection rule, and whether the rule is eligible.
+
+        :param rule_id: The ID of the detection rule, as the Detection Rules API returns it. A default rule's
+            ``defaultRuleId`` , when it differs from the rule's ID, returns ``400``. An ID that matches no rule in the
+            list returns ``404``.
+        :type rule_id: str
+        :rtype: SecurityAgentDetectionRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        return self._get_security_agent_detection_rule_endpoint.call_with_http_info(**kwargs)
+
     def get_security_agent_global_knowledge(
         self,
     ) -> SecurityAgentGlobalKnowledgeResponse:
@@ -1026,6 +1135,34 @@ class BitsSecurityAnalystApi:
         kwargs["knowledge_id"] = knowledge_id
 
         return self._get_security_agent_skill_endpoint.call_with_http_info(**kwargs)
+
+    def list_security_agent_detection_rules(
+        self,
+        *,
+        page_number: Union[int, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+    ) -> SecurityAgentDetectionRuleListResponse:
+        """List Bits Security Analyst detection rules.
+
+        List the detection rules shown in the Rules section of the Bits Security Analyst settings, with whether
+        each rule is eligible and whether Bits Security Analyst is turned on for it. The list holds the
+        organization's Cloud SIEM detection rules, and its Workload Protection rules where Bits Security Analyst
+        covers Workload Protection.
+
+        :param page_number: Page number, starting at 1.
+        :type page_number: int, optional
+        :param page_size: Number of rules per page, at most 100. Larger values return ``400``.
+        :type page_size: int, optional
+        :rtype: SecurityAgentDetectionRuleListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        return self._list_security_agent_detection_rules_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -1265,6 +1402,31 @@ class BitsSecurityAnalystApi:
         kwargs["domain"] = domain
 
         return self._remove_security_agent_outreach_policy_domain_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_detection_rule(
+        self,
+        rule_id: str,
+        body: SecurityAgentDetectionRuleUpdateRequest,
+    ) -> SecurityAgentDetectionRuleResponse:
+        """Update a Bits Security Analyst detection rule.
+
+        Turn Bits Security Analyst on or off for a detection rule, like the rule's toggle in the Rules section of
+        the Bits Security Analyst settings. The value sent is stored as the rule's toggle.
+
+        :param rule_id: The ID of the detection rule, as the Detection Rules API returns it. A default rule's
+            ``defaultRuleId`` , when it differs from the rule's ID, returns ``400``. An ID that matches no rule in the
+            list returns ``404``.
+        :type rule_id: str
+        :param body: The new setting.
+        :type body: SecurityAgentDetectionRuleUpdateRequest
+        :rtype: SecurityAgentDetectionRuleResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_detection_rule_endpoint.call_with_http_info(**kwargs)
 
     def update_security_agent_global_knowledge(
         self,
