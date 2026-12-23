@@ -100,7 +100,7 @@ class OnCallPageDataRelationships(ModelNormal):
         :param links: Links between the Page and other Datadog resources, such as incidents. Always empty when listing Pages.
         :type links: OnCallPageLinksRelationship, optional
 
-        :param responders: The users responding to the Page.
+        :param responders: Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
         :type responders: OnCallPageRespondersRelationship, optional
 
         :param scheduled_action: The next action scheduled on the Page, such as an escalation.

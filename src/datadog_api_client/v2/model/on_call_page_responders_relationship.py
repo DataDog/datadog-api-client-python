@@ -32,7 +32,7 @@ class OnCallPageRespondersRelationship(ModelNormal):
 
     def __init__(self_, data: Union[List[OnCallPageUserRelationshipData], UnsetType] = unset, **kwargs):
         """
-        The users responding to the Page.
+        Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
 
         :param data: The list of responders.
         :type data: [OnCallPageUserRelationshipData], optional
