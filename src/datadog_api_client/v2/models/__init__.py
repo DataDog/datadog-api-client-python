@@ -8841,6 +8841,15 @@ from datadog_api_client.v2.model.mute_rule_response import MuteRuleResponse
 from datadog_api_client.v2.model.mute_rule_type import MuteRuleType
 from datadog_api_client.v2.model.mute_rule_update_request import MuteRuleUpdateRequest
 from datadog_api_client.v2.model.mute_rules_response import MuteRulesResponse
+from datadog_api_client.v2.model.muted_indicator_attributes import MutedIndicatorAttributes
+from datadog_api_client.v2.model.muted_indicator_data import MutedIndicatorData
+from datadog_api_client.v2.model.muted_indicator_scope import MutedIndicatorScope
+from datadog_api_client.v2.model.muted_indicator_sort_field import MutedIndicatorSortField
+from datadog_api_client.v2.model.muted_indicator_sort_order import MutedIndicatorSortOrder
+from datadog_api_client.v2.model.muted_indicator_type import MutedIndicatorType
+from datadog_api_client.v2.model.muted_indicators_list_meta import MutedIndicatorsListMeta
+from datadog_api_client.v2.model.muted_indicators_list_response import MutedIndicatorsListResponse
+from datadog_api_client.v2.model.muted_indicators_totals import MutedIndicatorsTotals
 from datadog_api_client.v2.model.ndk_sourcemap_attributes import NDKSourcemapAttributes
 from datadog_api_client.v2.model.ndk_sourcemap_data import NDKSourcemapData
 from datadog_api_client.v2.model.ndk_sourcemap_map_kind import NDKSourcemapMapKind
@@ -22772,6 +22781,15 @@ __all__ = [
     "MuteRuleType",
     "MuteRuleUpdateRequest",
     "MuteRulesResponse",
+    "MutedIndicatorAttributes",
+    "MutedIndicatorData",
+    "MutedIndicatorScope",
+    "MutedIndicatorSortField",
+    "MutedIndicatorSortOrder",
+    "MutedIndicatorType",
+    "MutedIndicatorsListMeta",
+    "MutedIndicatorsListResponse",
+    "MutedIndicatorsTotals",
     "NDKSourcemapAttributes",
     "NDKSourcemapData",
     "NDKSourcemapMapKind",

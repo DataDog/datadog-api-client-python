@@ -417,6 +417,7 @@ class Configuration:
                 "v2.list_historical_jobs": False,
                 "v2.list_indicators_of_compromise": False,
                 "v2.list_multiple_rulesets": False,
+                "v2.list_muted_indicators": False,
                 "v2.list_sample_log_generation_subscriptions": False,
                 "v2.list_scanned_assets_metadata": False,
                 "v2.list_security_findings_notification_rules": False,

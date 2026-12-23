@@ -9959,6 +9959,12 @@
       "type": "safe"
     }
   },
+  "ListMutedIndicators": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListMyTemporaryGrantRequests": {
     "tag": "Usage Metering",
     "undo": {
