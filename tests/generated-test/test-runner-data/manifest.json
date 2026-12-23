@@ -10342,6 +10342,13 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/features/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/validate-a-metrics-pipeline-with-datadog-metrics-destination-routes-returns-ok-response.json",
+      "scenario": "Validate a metrics pipeline with Datadog Metrics destination routes returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/features/observability_pipelines.feature",
       "file": "v2/observability-pipelines/validate-a-metrics-pipeline-with-enrichment-table-processor-file-lookup-returns-ok-response.json",
       "scenario": "Validate a metrics pipeline with enrichment table processor file lookup returns \"OK\" response",
       "version": "v2"

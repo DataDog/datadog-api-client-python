@@ -9455,6 +9455,9 @@ from datadog_api_client.v2.model.observability_pipeline_datadog_logs_destination
 from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination import (
     ObservabilityPipelineDatadogMetricsDestination,
 )
+from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination_route import (
+    ObservabilityPipelineDatadogMetricsDestinationRoute,
+)
 from datadog_api_client.v2.model.observability_pipeline_datadog_metrics_destination_type import (
     ObservabilityPipelineDatadogMetricsDestinationType,
 )
@@ -23042,6 +23045,7 @@ __all__ = [
     "ObservabilityPipelineDatadogLogsDestinationRoute",
     "ObservabilityPipelineDatadogLogsDestinationType",
     "ObservabilityPipelineDatadogMetricsDestination",
+    "ObservabilityPipelineDatadogMetricsDestinationRoute",
     "ObservabilityPipelineDatadogMetricsDestinationType",
     "ObservabilityPipelineDatadogTagsProcessor",
     "ObservabilityPipelineDatadogTagsProcessorAction",
