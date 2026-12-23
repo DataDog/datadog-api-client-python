@@ -2814,6 +2814,21 @@ from datadog_api_client.v2.model.create_degradation_template_request_data_attrib
 from datadog_api_client.v2.model.create_degradation_template_request_data_attributes_updates_items import (
     CreateDegradationTemplateRequestDataAttributesUpdatesItems,
 )
+from datadog_api_client.v2.model.create_deployment_gate_evaluation_feedback_attributes import (
+    CreateDeploymentGateEvaluationFeedbackAttributes,
+)
+from datadog_api_client.v2.model.create_deployment_gate_evaluation_feedback_data import (
+    CreateDeploymentGateEvaluationFeedbackData,
+)
+from datadog_api_client.v2.model.create_deployment_gate_evaluation_feedback_request import (
+    CreateDeploymentGateEvaluationFeedbackRequest,
+)
+from datadog_api_client.v2.model.create_deployment_gate_evaluation_feedback_with_legacy_attributes import (
+    CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes,
+)
+from datadog_api_client.v2.model.create_deployment_gate_evaluation_feedback_with_verdict_attributes import (
+    CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes,
+)
 from datadog_api_client.v2.model.create_deployment_gate_params import CreateDeploymentGateParams
 from datadog_api_client.v2.model.create_deployment_gate_params_data import CreateDeploymentGateParamsData
 from datadog_api_client.v2.model.create_deployment_gate_params_data_attributes import (
@@ -3796,9 +3811,27 @@ from datadog_api_client.v2.model.deployment_gate_data_type import DeploymentGate
 from datadog_api_client.v2.model.deployment_gate_evaluation_attributes import DeploymentGateEvaluationAttributes
 from datadog_api_client.v2.model.deployment_gate_evaluation_data import DeploymentGateEvaluationData
 from datadog_api_client.v2.model.deployment_gate_evaluation_data_type import DeploymentGateEvaluationDataType
+from datadog_api_client.v2.model.deployment_gate_evaluation_feedback_list_response import (
+    DeploymentGateEvaluationFeedbackListResponse,
+)
+from datadog_api_client.v2.model.deployment_gate_evaluation_feedback_request_data_type import (
+    DeploymentGateEvaluationFeedbackRequestDataType,
+)
 from datadog_api_client.v2.model.deployment_gate_evaluation_list_meta import DeploymentGateEvaluationListMeta
 from datadog_api_client.v2.model.deployment_gate_evaluation_page import DeploymentGateEvaluationPage
 from datadog_api_client.v2.model.deployment_gate_evaluations_response import DeploymentGateEvaluationsResponse
+from datadog_api_client.v2.model.deployment_gate_feedback_attributes import DeploymentGateFeedbackAttributes
+from datadog_api_client.v2.model.deployment_gate_feedback_data import DeploymentGateFeedbackData
+from datadog_api_client.v2.model.deployment_gate_feedback_data_type import DeploymentGateFeedbackDataType
+from datadog_api_client.v2.model.deployment_gate_feedback_legacy_value import DeploymentGateFeedbackLegacyValue
+from datadog_api_client.v2.model.deployment_gate_feedback_list_meta import DeploymentGateFeedbackListMeta
+from datadog_api_client.v2.model.deployment_gate_feedback_list_response import DeploymentGateFeedbackListResponse
+from datadog_api_client.v2.model.deployment_gate_feedback_notification_kind import (
+    DeploymentGateFeedbackNotificationKind,
+)
+from datadog_api_client.v2.model.deployment_gate_feedback_page import DeploymentGateFeedbackPage
+from datadog_api_client.v2.model.deployment_gate_feedback_response import DeploymentGateFeedbackResponse
+from datadog_api_client.v2.model.deployment_gate_feedback_verdict import DeploymentGateFeedbackVerdict
 from datadog_api_client.v2.model.deployment_gate_response import DeploymentGateResponse
 from datadog_api_client.v2.model.deployment_gate_response_data import DeploymentGateResponseData
 from datadog_api_client.v2.model.deployment_gate_response_data_attributes import DeploymentGateResponseDataAttributes
@@ -16235,6 +16268,15 @@ from datadog_api_client.v2.model.update_connection_request_data_attributes_field
 from datadog_api_client.v2.model.update_connection_request_data_type import UpdateConnectionRequestDataType
 from datadog_api_client.v2.model.update_custom_framework_request import UpdateCustomFrameworkRequest
 from datadog_api_client.v2.model.update_custom_framework_response import UpdateCustomFrameworkResponse
+from datadog_api_client.v2.model.update_deployment_gate_evaluation_feedback_attributes import (
+    UpdateDeploymentGateEvaluationFeedbackAttributes,
+)
+from datadog_api_client.v2.model.update_deployment_gate_evaluation_feedback_data import (
+    UpdateDeploymentGateEvaluationFeedbackData,
+)
+from datadog_api_client.v2.model.update_deployment_gate_evaluation_feedback_request import (
+    UpdateDeploymentGateEvaluationFeedbackRequest,
+)
 from datadog_api_client.v2.model.update_deployment_gate_params import UpdateDeploymentGateParams
 from datadog_api_client.v2.model.update_deployment_gate_params_data import UpdateDeploymentGateParamsData
 from datadog_api_client.v2.model.update_deployment_gate_params_data_attributes import (
@@ -18633,6 +18675,11 @@ __all__ = [
     "CreateDegradationTemplateRequestDataAttributes",
     "CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems",
     "CreateDegradationTemplateRequestDataAttributesUpdatesItems",
+    "CreateDeploymentGateEvaluationFeedbackAttributes",
+    "CreateDeploymentGateEvaluationFeedbackData",
+    "CreateDeploymentGateEvaluationFeedbackRequest",
+    "CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes",
+    "CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes",
     "CreateDeploymentGateParams",
     "CreateDeploymentGateParamsData",
     "CreateDeploymentGateParamsDataAttributes",
@@ -19291,9 +19338,21 @@ __all__ = [
     "DeploymentGateEvaluationAttributes",
     "DeploymentGateEvaluationData",
     "DeploymentGateEvaluationDataType",
+    "DeploymentGateEvaluationFeedbackListResponse",
+    "DeploymentGateEvaluationFeedbackRequestDataType",
     "DeploymentGateEvaluationListMeta",
     "DeploymentGateEvaluationPage",
     "DeploymentGateEvaluationsResponse",
+    "DeploymentGateFeedbackAttributes",
+    "DeploymentGateFeedbackData",
+    "DeploymentGateFeedbackDataType",
+    "DeploymentGateFeedbackLegacyValue",
+    "DeploymentGateFeedbackListMeta",
+    "DeploymentGateFeedbackListResponse",
+    "DeploymentGateFeedbackNotificationKind",
+    "DeploymentGateFeedbackPage",
+    "DeploymentGateFeedbackResponse",
+    "DeploymentGateFeedbackVerdict",
     "DeploymentGateResponse",
     "DeploymentGateResponseData",
     "DeploymentGateResponseDataAttributes",
@@ -27092,6 +27151,9 @@ __all__ = [
     "UpdateConnectionRequestDataType",
     "UpdateCustomFrameworkRequest",
     "UpdateCustomFrameworkResponse",
+    "UpdateDeploymentGateEvaluationFeedbackAttributes",
+    "UpdateDeploymentGateEvaluationFeedbackData",
+    "UpdateDeploymentGateEvaluationFeedbackRequest",
     "UpdateDeploymentGateParams",
     "UpdateDeploymentGateParamsData",
     "UpdateDeploymentGateParamsDataAttributes",
