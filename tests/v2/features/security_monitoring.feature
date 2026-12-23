@@ -3386,6 +3386,20 @@ Feature: Security Monitoring
     When the request is sent
     Then the response status is 200 OK
 
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: List muted indicators returns "Bad Request" response
+    Given operation "ListMutedIndicators" enabled
+    And new "ListMutedIndicators" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: List muted indicators returns "OK" response
+    Given operation "ListMutedIndicators" enabled
+    And new "ListMutedIndicators" request
+    When the request is sent
+    Then the response status is 200 OK
+
   @team:ddoghq/cloud-siem
   Scenario: List resource filters returns "Bad Request" response
     Given new "GetResourceEvaluationFilters" request
