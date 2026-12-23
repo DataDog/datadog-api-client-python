@@ -27,11 +27,23 @@ from datadog_api_client.v2.model.deployment_gate_evaluation_data import Deployme
 from datadog_api_client.v2.model.deployment_gate_rule_evaluations_response import DeploymentGateRuleEvaluationsResponse
 from datadog_api_client.v2.model.deployment_gate_rule_evaluation_type import DeploymentGateRuleEvaluationType
 from datadog_api_client.v2.model.deployment_gate_rule_evaluation_data import DeploymentGateRuleEvaluationData
+from datadog_api_client.v2.model.deployment_gate_evaluation_feedback_list_response import (
+    DeploymentGateEvaluationFeedbackListResponse,
+)
+from datadog_api_client.v2.model.deployment_gate_feedback_response import DeploymentGateFeedbackResponse
+from datadog_api_client.v2.model.create_deployment_gate_evaluation_feedback_request import (
+    CreateDeploymentGateEvaluationFeedbackRequest,
+)
+from datadog_api_client.v2.model.update_deployment_gate_evaluation_feedback_request import (
+    UpdateDeploymentGateEvaluationFeedbackRequest,
+)
 from datadog_api_client.v2.model.deployment_gate_rules_response import DeploymentGateRulesResponse
 from datadog_api_client.v2.model.deployment_rule_response import DeploymentRuleResponse
 from datadog_api_client.v2.model.create_deployment_rule_params import CreateDeploymentRuleParams
 from datadog_api_client.v2.model.update_deployment_rule_params import UpdateDeploymentRuleParams
 from datadog_api_client.v2.model.update_deployment_gate_params import UpdateDeploymentGateParams
+from datadog_api_client.v2.model.deployment_gate_feedback_list_response import DeploymentGateFeedbackListResponse
+from datadog_api_client.v2.model.deployment_gate_feedback_data import DeploymentGateFeedbackData
 from datadog_api_client.v2.model.deployment_gates_evaluation_response import DeploymentGatesEvaluationResponse
 from datadog_api_client.v2.model.deployment_gates_evaluation_request import DeploymentGatesEvaluationRequest
 from datadog_api_client.v2.model.deployment_gates_evaluation_result_response import (
@@ -62,6 +74,32 @@ class DeploymentGatesApi:
                 "body": {
                     "required": True,
                     "openapi_types": (CreateDeploymentGateParams,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_deployment_gate_evaluation_feedback_endpoint = _Endpoint(
+            settings={
+                "response_type": (DeploymentGateFeedbackResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/deployment_gates/evaluations/{id}/feedback",
+                "operation_id": "create_deployment_gate_evaluation_feedback",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (CreateDeploymentGateEvaluationFeedbackRequest,),
                     "location": "body",
                 },
             },
@@ -245,6 +283,29 @@ class DeploymentGatesApi:
             api_client=api_client,
         )
 
+        self._list_deployment_gate_evaluation_feedback_endpoint = _Endpoint(
+            settings={
+                "response_type": (DeploymentGateEvaluationFeedbackListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/deployment_gates/evaluations/{id}/feedback",
+                "operation_id": "list_deployment_gate_evaluation_feedback",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_deployment_gate_evaluations_endpoint = _Endpoint(
             settings={
                 "response_type": (DeploymentGateEvaluationsResponse,),
@@ -313,6 +374,43 @@ class DeploymentGatesApi:
                 "page_size": {
                     "validation": {
                         "inclusive_maximum": 100,
+                        "inclusive_minimum": 1,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+                "page_cursor": {
+                    "openapi_types": (str,),
+                    "attribute": "page[cursor]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_deployment_gate_feedback_endpoint = _Endpoint(
+            settings={
+                "response_type": (DeploymentGateFeedbackListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/deployment_gates/{id}/feedback",
+                "operation_id": "list_deployment_gate_feedback",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 200,
                         "inclusive_minimum": 1,
                     },
                     "openapi_types": (int,),
@@ -541,6 +639,38 @@ class DeploymentGatesApi:
             api_client=api_client,
         )
 
+        self._update_deployment_gate_evaluation_feedback_endpoint = _Endpoint(
+            settings={
+                "response_type": (DeploymentGateFeedbackResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/deployment_gates/evaluations/{id}/feedback/{feedback_id}",
+                "operation_id": "update_deployment_gate_evaluation_feedback",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "id",
+                    "location": "path",
+                },
+                "feedback_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "feedback_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (UpdateDeploymentGateEvaluationFeedbackRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_deployment_rule_endpoint = _Endpoint(
             settings={
                 "response_type": (DeploymentRuleResponse,),
@@ -590,6 +720,32 @@ class DeploymentGatesApi:
         kwargs["body"] = body
 
         return self._create_deployment_gate_endpoint.call_with_http_info(**kwargs)
+
+    def create_deployment_gate_evaluation_feedback(
+        self,
+        id: UUID,
+        body: CreateDeploymentGateEvaluationFeedbackRequest,
+    ) -> DeploymentGateFeedbackResponse:
+        """Create deployment gate evaluation feedback.
+
+        Submit feedback (a verdict and an optional comment) on a finished deployment gate evaluation or one of its rule evaluations.
+        Omit ``rule_evaluation_id`` for gate-level feedback. For per-rule feedback, provide the UUID of a rule evaluation that belongs to ``{id}``.
+
+        Feedback can be submitted only on passed or failed evaluations that are still within retention. Expired or missing evaluations return ``404 Not Found``.
+
+        Each user may submit at most one feedback record per target (gate evaluation or rule evaluation). If feedback already exists for that target, the endpoint returns ``409 Conflict``. Use the feedback UUID in ``errors[0].meta.existing_id`` to update the existing record instead.
+
+        :param id: Deployment gate evaluation UUID.
+        :type id: UUID
+        :type body: CreateDeploymentGateEvaluationFeedbackRequest
+        :rtype: DeploymentGateFeedbackResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["body"] = body
+
+        return self._create_deployment_gate_evaluation_feedback_endpoint.call_with_http_info(**kwargs)
 
     def create_deployment_rule(
         self,
@@ -727,6 +883,24 @@ class DeploymentGatesApi:
         kwargs["id"] = id
 
         return self._get_deployment_rule_endpoint.call_with_http_info(**kwargs)
+
+    def list_deployment_gate_evaluation_feedback(
+        self,
+        id: UUID,
+    ) -> DeploymentGateEvaluationFeedbackListResponse:
+        """List deployment gate evaluation feedback.
+
+        Returns all feedback records (both gate-level and per-rule) submitted for a specific deployment gate evaluation.
+        Each record includes ``is_own`` , which indicates whether the authenticated user authored that feedback.
+
+        :param id: Deployment gate evaluation UUID.
+        :type id: UUID
+        :rtype: DeploymentGateEvaluationFeedbackListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        return self._list_deployment_gate_evaluation_feedback_endpoint.call_with_http_info(**kwargs)
 
     def list_deployment_gate_evaluations(
         self,
@@ -902,6 +1076,80 @@ class DeploymentGatesApi:
 
         local_page_size = get_attribute_from_path(kwargs, "page_size", 20)
         endpoint = self._list_deployment_gate_evaluations_endpoint
+        set_attribute_from_path(kwargs, "page_size", local_page_size, endpoint.params_map)
+        pagination = {
+            "limit_value": local_page_size,
+            "results_path": "data",
+            "cursor_param": "page_cursor",
+            "cursor_path": "meta.page.next_cursor",
+            "endpoint": endpoint,
+            "kwargs": kwargs,
+        }
+        return endpoint.call_with_http_info_paginated(pagination)
+
+    def list_deployment_gate_feedback(
+        self,
+        id: UUID,
+        *,
+        page_size: Union[int, UnsetType] = unset,
+        page_cursor: Union[str, UnsetType] = unset,
+    ) -> DeploymentGateFeedbackListResponse:
+        """List deployment gate feedback.
+
+        Returns a cursor-paginated list of feedback records across evaluations for a configured deployment gate.
+        Use ``page[cursor]`` and ``page[size]`` query parameters to paginate through results.
+
+        :param id: Configured deployment gate UUID.
+        :type id: UUID
+        :param page_size: Maximum number of feedback records returned per page.
+        :type page_size: int, optional
+        :param page_cursor: Opaque cursor returned in ``meta.page.next_cursor`` by the previous page. Invalid cursors return ``400 Bad Request``.
+        :type page_cursor: str, optional
+        :rtype: DeploymentGateFeedbackListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        if page_cursor is not unset:
+            kwargs["page_cursor"] = page_cursor
+
+        return self._list_deployment_gate_feedback_endpoint.call_with_http_info(**kwargs)
+
+    def list_deployment_gate_feedback_with_pagination(
+        self,
+        id: UUID,
+        *,
+        page_size: Union[int, UnsetType] = unset,
+        page_cursor: Union[str, UnsetType] = unset,
+    ) -> collections.abc.Iterable[DeploymentGateFeedbackData]:
+        """List deployment gate feedback.
+
+        Provide a paginated version of :meth:`list_deployment_gate_feedback`, returning all items.
+
+        :param id: Configured deployment gate UUID.
+        :type id: UUID
+        :param page_size: Maximum number of feedback records returned per page.
+        :type page_size: int, optional
+        :param page_cursor: Opaque cursor returned in ``meta.page.next_cursor`` by the previous page. Invalid cursors return ``400 Bad Request``.
+        :type page_cursor: str, optional
+
+        :return: A generator of paginated results.
+        :rtype: collections.abc.Iterable[DeploymentGateFeedbackData]
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        if page_cursor is not unset:
+            kwargs["page_cursor"] = page_cursor
+
+        local_page_size = get_attribute_from_path(kwargs, "page_size", 50)
+        endpoint = self._list_deployment_gate_feedback_endpoint
         set_attribute_from_path(kwargs, "page_size", local_page_size, endpoint.params_map)
         pagination = {
             "limit_value": local_page_size,
@@ -1255,6 +1503,35 @@ class DeploymentGatesApi:
         kwargs["body"] = body
 
         return self._update_deployment_gate_endpoint.call_with_http_info(**kwargs)
+
+    def update_deployment_gate_evaluation_feedback(
+        self,
+        id: UUID,
+        feedback_id: UUID,
+        body: UpdateDeploymentGateEvaluationFeedbackRequest,
+    ) -> DeploymentGateFeedbackResponse:
+        """Update deployment gate evaluation feedback.
+
+        Update an existing deployment gate evaluation feedback record authored by the authenticated user.
+        Provide at least one of ``verdict`` (or legacy ``feedback`` ) or ``comment``.
+        Omitting ``comment`` (or passing ``null`` ) preserves the existing comment; passing an empty string clears it.
+        Returns ``403 Forbidden`` if the feedback was authored by a different user.
+
+        :param id: Deployment gate evaluation UUID.
+        :type id: UUID
+        :param feedback_id: Deployment gate feedback UUID to update.
+        :type feedback_id: UUID
+        :type body: UpdateDeploymentGateEvaluationFeedbackRequest
+        :rtype: DeploymentGateFeedbackResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["id"] = id
+
+        kwargs["feedback_id"] = feedback_id
+
+        kwargs["body"] = body
+
+        return self._update_deployment_gate_evaluation_feedback_endpoint.call_with_http_info(**kwargs)
 
     def update_deployment_rule(
         self,

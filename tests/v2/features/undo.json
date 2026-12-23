@@ -1481,6 +1481,12 @@
       "type": "unsafe"
     }
   },
+  "CreateDeploymentGateEvaluationFeedback": {
+    "tag": "Deployment Gates",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "CreateDeploymentRule": {
     "tag": "Deployment Gates",
     "undo": {
@@ -9456,7 +9462,19 @@
       "type": "safe"
     }
   },
+  "ListDeploymentGateEvaluationFeedback": {
+    "tag": "Deployment Gates",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListDeploymentGateEvaluations": {
+    "tag": "Deployment Gates",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListDeploymentGateFeedback": {
     "tag": "Deployment Gates",
     "undo": {
       "type": "safe"
@@ -12774,6 +12792,12 @@
     }
   },
   "UpdateDeploymentGate": {
+    "tag": "Deployment Gates",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateDeploymentGateEvaluationFeedback": {
     "tag": "Deployment Gates",
     "undo": {
       "type": "idempotent"
