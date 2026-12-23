@@ -31,8 +31,7 @@ Feature: Error Tracking
 
   @team:ddoghq/error-tracking
   Scenario: Get the accounts affected by an issue returns "Bad Request" response
-    Given operation "GetErrorTrackingIssueImpactedAccounts" enabled
-    And new "GetErrorTrackingIssueImpactedAccounts" request
+    Given new "GetErrorTrackingIssueImpactedAccounts" request
     And there is a valid "issue" in the system
     And request contains "issue_id" parameter from "issue.id"
     And request contains "filter[from]" parameter with value {{ timestamp("now") }}000
@@ -42,8 +41,7 @@ Feature: Error Tracking
 
   @team:ddoghq/error-tracking
   Scenario: Get the accounts affected by an issue returns "Not Found" response
-    Given operation "GetErrorTrackingIssueImpactedAccounts" enabled
-    And new "GetErrorTrackingIssueImpactedAccounts" request
+    Given new "GetErrorTrackingIssueImpactedAccounts" request
     And request contains "issue_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
     And request contains "filter[from]" parameter with value {{ timestamp("now - 15d") }}000
     And request contains "filter[to]" parameter with value {{ timestamp("now") }}000
@@ -52,8 +50,7 @@ Feature: Error Tracking
 
   @replay-only @team:ddoghq/error-tracking
   Scenario: Get the accounts affected by an issue returns "OK" response
-    Given operation "GetErrorTrackingIssueImpactedAccounts" enabled
-    And new "GetErrorTrackingIssueImpactedAccounts" request
+    Given new "GetErrorTrackingIssueImpactedAccounts" request
     And there is a valid "issue" in the system
     And request contains "issue_id" parameter from "issue.id"
     And request contains "filter[from]" parameter with value {{ timestamp("now - 15d") }}000
@@ -158,8 +155,7 @@ Feature: Error Tracking
 
   @team:ddoghq/error-tracking
   Scenario: Get the users affected by an issue returns "Bad Request" response
-    Given operation "GetErrorTrackingIssueImpactedUsers" enabled
-    And new "GetErrorTrackingIssueImpactedUsers" request
+    Given new "GetErrorTrackingIssueImpactedUsers" request
     And there is a valid "issue" in the system
     And request contains "issue_id" parameter from "issue.id"
     And request contains "filter[from]" parameter with value {{ timestamp("now") }}000
@@ -169,8 +165,7 @@ Feature: Error Tracking
 
   @team:ddoghq/error-tracking
   Scenario: Get the users affected by an issue returns "Not Found" response
-    Given operation "GetErrorTrackingIssueImpactedUsers" enabled
-    And new "GetErrorTrackingIssueImpactedUsers" request
+    Given new "GetErrorTrackingIssueImpactedUsers" request
     And request contains "issue_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
     And request contains "filter[from]" parameter with value {{ timestamp("now - 15d") }}000
     And request contains "filter[to]" parameter with value {{ timestamp("now") }}000
@@ -179,8 +174,7 @@ Feature: Error Tracking
 
   @replay-only @team:ddoghq/error-tracking
   Scenario: Get the users affected by an issue returns "OK" response
-    Given operation "GetErrorTrackingIssueImpactedUsers" enabled
-    And new "GetErrorTrackingIssueImpactedUsers" request
+    Given new "GetErrorTrackingIssueImpactedUsers" request
     And there is a valid "issue" in the system
     And request contains "issue_id" parameter from "issue.id"
     And request contains "filter[from]" parameter with value {{ timestamp("now - 15d") }}000
