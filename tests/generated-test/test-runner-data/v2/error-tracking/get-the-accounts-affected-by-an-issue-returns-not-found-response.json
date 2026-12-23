@@ -1,0 +1,71 @@
+{
+  "api": "ErrorTracking",
+  "expected_status": 404,
+  "feature": "Error Tracking",
+  "id": "v2/Error Tracking/Get the accounts affected by an issue returns \"Not Found\" response",
+  "operation_id": "GetErrorTrackingIssueImpactedAccounts",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "issue_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "67d80aa3-36ff-44b9-a694-c501a7591737"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[from]",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": {
+            "$openapi_transformer_template": "{{ timestamp(\"now - 15d\") }}000"
+          }
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[to]",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": {
+            "$openapi_transformer_template": "{{ timestamp(\"now\") }}000"
+          }
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/error-tracking/issues/{issue_id}/impact/accounts"
+  },
+  "scenario": "Get the accounts affected by an issue returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -1,0 +1,71 @@
+{
+  "api": "ErrorTracking",
+  "expected_status": 400,
+  "feature": "Error Tracking",
+  "id": "v2/Error Tracking/Get the users affected by an issue returns \"Bad Request\" response",
+  "operation_id": "GetErrorTrackingIssueImpactedUsers",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "issue_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "issue.id",
+          "type": "fixture"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[from]",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": {
+            "$openapi_transformer_template": "{{ timestamp(\"now\") }}000"
+          }
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "filter[to]",
+        "required": true,
+        "schema": {
+          "format": "int64",
+          "ref": null,
+          "type": "integer"
+        },
+        "source": {
+          "type": "literal",
+          "value": {
+            "$openapi_transformer_template": "{{ timestamp(\"now - 15d\") }}000"
+          }
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/error-tracking/issues/{issue_id}/impact/users"
+  },
+  "scenario": "Get the users affected by an issue returns \"Bad Request\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
