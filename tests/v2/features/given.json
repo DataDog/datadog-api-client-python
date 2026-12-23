@@ -1,18 +1,5 @@
 [
   {
-    "key": "fleet_access_scope",
-    "operationId": "CreateFleetAccessScopeV2",
-    "parameters": [
-      {
-        "name": "body",
-        "value": "{\n  \"data\": {\n    \"type\": \"access_scope\",\n    \"attributes\": {\n      \"description\": \"Test {{ unique }} scope\",\n      \"query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"features\": {\"upgrade\": true, \"configure\": false}\n    }\n  }\n}"
-      }
-    ],
-    "source": "data",
-    "step": "there is a valid \"fleet_access_scope\" in the system",
-    "tag": "Fleet Automation"
-  },
-  {
     "key": "fleet_config_policy",
     "operationId": "CreateFleetConfigPolicyV2",
     "parameters": [
@@ -767,22 +754,6 @@
     "source": "data",
     "step": "there is a valid \"package_deployment\" in the system",
     "tag": "Fleet Automation"
-  },
-  {
-    "key": "folder_membership",
-    "operationId": "AddFolderItems",
-    "parameters": [
-      {
-        "name": "folder_id",
-        "source": "folder.data.id"
-      },
-      {
-        "name": "body",
-        "value": "{\"data\": [{\"type\": \"folders\", \"id\": \"{{ destination_folder.data.id }}\"}]}"
-      }
-    ],
-    "step": "the \"folder\" contains the \"destination_folder\"",
-    "tag": "Notebooks Folders"
   },
   {
     "key": "form",
@@ -2569,6 +2540,22 @@
     "tag": "Notebooks Folders"
   },
   {
+    "key": "folder_membership",
+    "operationId": "AddFolderItems",
+    "parameters": [
+      {
+        "name": "folder_id",
+        "source": "folder.data.id"
+      },
+      {
+        "name": "body",
+        "value": "{\"data\": [{\"type\": \"folders\", \"id\": \"{{ destination_folder.data.id }}\"}]}"
+      }
+    ],
+    "step": "the \"folder\" contains the \"destination_folder\"",
+    "tag": "Notebooks Folders"
+  },
+  {
     "key": "oidc_cloud_auth_provider",
     "operationId": "CreateOIDCCloudAuthProvider",
     "parameters": [
@@ -2579,5 +2566,18 @@
     ],
     "step": "there is a valid \"oidc_cloud_auth_provider\" in the system",
     "tag": "Cloud Authentication"
+  },
+  {
+    "key": "fleet_access_scope",
+    "operationId": "CreateFleetAccessScopeV2",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"access_scope\",\n    \"attributes\": {\n      \"description\": \"Test {{ unique }} scope\",\n      \"query\": \"env:prod AND service:{{ unique_lower }}\",\n      \"features\": {\"upgrade\": true, \"configure\": false}\n    }\n  }\n}"
+      }
+    ],
+    "source": "data",
+    "step": "there is a valid \"fleet_access_scope\" in the system",
+    "tag": "Fleet Automation"
   }
 ]

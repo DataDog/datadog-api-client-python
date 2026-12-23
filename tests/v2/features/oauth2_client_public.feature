@@ -98,3 +98,17 @@ Feature: OAuth2 Client Public
     And body with value {"data": {"attributes": {"oidc_scopes": ["openid", "email"], "permission_scopes": ["dashboards_read", "metrics_read"]}, "type": "upsert_scopes_restriction"}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/delegated-auth-login
+  Scenario: Get OAuth2 well-known sites returns "OK" response
+    Given operation "GetOAuth2WellKnownSites" enabled
+    And new "GetOAuth2WellKnownSites" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/delegated-auth-login
+  Scenario: Get OpenID Connect provider metadata returns "OK" response
+    Given operation "GetOIDCDiscoveryDocument" enabled
+    And new "GetOIDCDiscoveryDocument" request
+    When the request is sent
+    Then the response status is 200 OK

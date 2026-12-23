@@ -17,23 +17,23 @@ from datadog_api_client.v2.model.postmortem_cell_type import PostmortemCellType
 
 body = PostmortemAttachmentRequest(
     data=PostmortemAttachmentRequestData(
+        type=IncidentAttachmentType.INCIDENT_ATTACHMENTS,
         attributes=PostmortemAttachmentRequestAttributes(
-            cells=[
-                PostmortemCell(
-                    attributes=PostmortemCellAttributes(
-                        definition=PostmortemCellDefinition(
-                            text="## Incident Summary\nThis incident was caused by...",
-                            type=PostmortemCellDefinitionType.MARKDOWN,
-                        ),
-                    ),
-                    type=PostmortemCellType.NOTEBOOK_CELLS,
-                ),
-            ],
-            content="# Incident Report - IR-123\n[...]",
             postmortem_template_id="93645509-874e-45c4-adfa-623bfeaead89-123",
             title="Postmortem-IR-123",
+            content="# Incident Report - IR-123\n[...]",
+            cells=[
+                PostmortemCell(
+                    type=PostmortemCellType.NOTEBOOK_CELLS,
+                    attributes=PostmortemCellAttributes(
+                        definition=PostmortemCellDefinition(
+                            type=PostmortemCellDefinitionType.MARKDOWN,
+                            text="## Incident Summary\nThis incident was caused by...",
+                        ),
+                    ),
+                ),
+            ],
         ),
-        type=IncidentAttachmentType.INCIDENT_ATTACHMENTS,
     ),
 )
 

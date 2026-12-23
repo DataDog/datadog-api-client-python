@@ -32,23 +32,23 @@ from datadog_api_client.v2.model.security_monitoring_integration_type_google_wor
 
 body = SecurityMonitoringIntegrationConfigUpdateRequest(
     data=SecurityMonitoringIntegrationConfigUpdateData(
+        type=SecurityMonitoringIntegrationConfigResourceType.INTEGRATION_CONFIG,
         attributes=SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes(
+            integration_type=SecurityMonitoringIntegrationTypeGoogleWorkspace.GOOGLE_WORKSPACE,
             domain="siem-test.com",
             enabled=True,
-            integration_type=SecurityMonitoringIntegrationTypeGoogleWorkspace.GOOGLE_WORKSPACE,
             name="My GWS Integration (renamed)",
             secrets=SecurityMonitoringIntegrationConfigGoogleWorkspaceSecrets(
-                admin_email="admin@example.com",
                 service_account_json=SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccount(
-                    client_email="svc@my-project.iam.gserviceaccount.com",
-                    private_key="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----",
-                    project_id="my-project",
                     type="service_account",
+                    project_id="my-project",
+                    private_key="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----",
+                    client_email="svc@my-project.iam.gserviceaccount.com",
                 ),
+                admin_email="admin@example.com",
             ),
             settings=SecurityMonitoringIntegrationConfigSettings([("setting1", "value1")]),
         ),
-        type=SecurityMonitoringIntegrationConfigResourceType.INTEGRATION_CONFIG,
     ),
 )
 

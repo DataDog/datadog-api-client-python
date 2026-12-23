@@ -343,7 +343,7 @@ Feature: Incidents
   Scenario: Create postmortem template returns "Bad Request" response
     Given operation "CreateIncidentPostmortemTemplate" enabled
     And new "CreateIncidentPostmortemTemplate" request
-    And body with value {"data": {"attributes": {"confluence_postmortem_settings": {"account_id": "123456", "parent_id": "345678", "space_id": "789012"}, "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}, "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "name": "Standard Postmortem Template"}, "id": "00000000-0000-0000-0000-000000000000", "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}, "type": "postmortem_templates"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "postmortem_templates", "attributes": {"name": "Standard Postmortem Template", "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "confluence_postmortem_settings": {"account_id": "123456", "space_id": "789012", "parent_id": "345678"}, "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -351,7 +351,7 @@ Feature: Incidents
   Scenario: Create postmortem template returns "Created" response
     Given operation "CreateIncidentPostmortemTemplate" enabled
     And new "CreateIncidentPostmortemTemplate" request
-    And body with value {"data": {"attributes": {"confluence_postmortem_settings": {"account_id": "123456", "parent_id": "345678", "space_id": "789012"}, "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}, "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "name": "Standard Postmortem Template"}, "id": "00000000-0000-0000-0000-000000000000", "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}, "type": "postmortem_templates"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "postmortem_templates", "attributes": {"name": "Standard Postmortem Template", "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "confluence_postmortem_settings": {"account_id": "123456", "space_id": "789012", "parent_id": "345678"}, "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}}}
     When the request is sent
     Then the response status is 201 Created
 
@@ -621,14 +621,6 @@ Feature: Incidents
     And request contains "incident_handle_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 204 No Content
-
-  @generated @skip @team:ddoghq/incident-app
-  Scenario: Delete global incident handle returns "Not Found" response
-    Given operation "DeleteGlobalIncidentHandle" enabled
-    And new "DeleteGlobalIncidentHandle" request
-    And request contains "incident_handle_id" parameter from "REPLACE.ME"
-    When the request is sent
-    Then the response status is 404 Not Found
 
   @skip @team:ddoghq/incident-app
   Scenario: Delete incident attachment returns "Bad Request" response
@@ -1732,7 +1724,7 @@ Feature: Incidents
     Given operation "UpdateIncidentPostmortemTemplate" enabled
     And new "UpdateIncidentPostmortemTemplate" request
     And request contains "template_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"confluence_postmortem_settings": {"account_id": "123456", "parent_id": "345678", "space_id": "789012"}, "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}, "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "name": "Standard Postmortem Template"}, "id": "00000000-0000-0000-0000-000000000000", "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}, "type": "postmortem_templates"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "postmortem_templates", "attributes": {"name": "Standard Postmortem Template", "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "confluence_postmortem_settings": {"account_id": "123456", "space_id": "789012", "parent_id": "345678"}, "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1741,7 +1733,7 @@ Feature: Incidents
     Given operation "UpdateIncidentPostmortemTemplate" enabled
     And new "UpdateIncidentPostmortemTemplate" request
     And request contains "template_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"confluence_postmortem_settings": {"account_id": "123456", "parent_id": "345678", "space_id": "789012"}, "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}, "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "name": "Standard Postmortem Template"}, "id": "00000000-0000-0000-0000-000000000000", "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}, "type": "postmortem_templates"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "postmortem_templates", "attributes": {"name": "Standard Postmortem Template", "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "confluence_postmortem_settings": {"account_id": "123456", "space_id": "789012", "parent_id": "345678"}, "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1750,6 +1742,595 @@ Feature: Incidents
     Given operation "UpdateIncidentPostmortemTemplate" enabled
     And new "UpdateIncidentPostmortemTemplate" request
     And request contains "template_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"confluence_postmortem_settings": {"account_id": "123456", "parent_id": "345678", "space_id": "789012"}, "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}, "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "name": "Standard Postmortem Template"}, "id": "00000000-0000-0000-0000-000000000000", "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}, "type": "postmortem_templates"}}
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "postmortem_templates", "attributes": {"name": "Standard Postmortem Template", "content": "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items", "is_default": "2024-01-01T00:00:00+00:00", "location": "datadog_notebooks", "confluence_postmortem_settings": {"account_id": "123456", "space_id": "789012", "parent_id": "345678"}, "google_docs_postmortem_settings": {"account_id": "123456", "parent_folder_id": "789012"}}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000009", "type": "incident_types"}}}}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create a page from an incident returns "Bad Request" response
+    Given operation "CreatePageFromIncident" enabled
+    And new "CreatePageFromIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "page", "attributes": {"incident_public_id": "12345", "title": "Production outage - SEV-1", "description": "A critical incident affecting production systems.", "services": ["web-store", "checkout"], "tags": ["env:prod"], "target": {"type": "team_uuid", "identifier": "my-team-handle"}, "role": {"type": "incident_user_defined_roles", "id": "00000000-0000-0000-0000-000000000000"}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create a page from an incident returns "Not Found" response
+    Given operation "CreatePageFromIncident" enabled
+    And new "CreatePageFromIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "page", "attributes": {"incident_public_id": "12345", "title": "Production outage - SEV-1", "description": "A critical incident affecting production systems.", "services": ["web-store", "checkout"], "tags": ["env:prod"], "target": {"type": "team_uuid", "identifier": "my-team-handle"}, "role": {"type": "incident_user_defined_roles", "id": "00000000-0000-0000-0000-000000000000"}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create a page from an incident returns "OK" response
+    Given operation "CreatePageFromIncident" enabled
+    And new "CreatePageFromIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "page", "attributes": {"incident_public_id": "12345", "title": "Production outage - SEV-1", "description": "A critical incident affecting production systems.", "services": ["web-store", "checkout"], "tags": ["env:prod"], "target": {"type": "team_uuid", "identifier": "my-team-handle"}, "role": {"type": "incident_user_defined_roles", "id": "00000000-0000-0000-0000-000000000000"}}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident ServiceNow record returns "Bad Request" response
+    Given operation "CreateIncidentServiceNowRecord" enabled
+    And new "CreateIncidentServiceNowRecord" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incident_servicenow_record_prompt", "attributes": {"instance_name": "my-instance", "assignment_group": "IT Support", "configuration_item_mapping": "my-service", "record_id": "abc123def456"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident ServiceNow record returns "Created" response
+    Given operation "CreateIncidentServiceNowRecord" enabled
+    And new "CreateIncidentServiceNowRecord" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incident_servicenow_record_prompt", "attributes": {"instance_name": "my-instance", "assignment_group": "IT Support", "configuration_item_mapping": "my-service", "record_id": "abc123def456"}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident ServiceNow record returns "Not Found" response
+    Given operation "CreateIncidentServiceNowRecord" enabled
+    And new "CreateIncidentServiceNowRecord" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incident_servicenow_record_prompt", "attributes": {"instance_name": "my-instance", "assignment_group": "IT Support", "configuration_item_mapping": "my-service", "record_id": "abc123def456"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident configuration returns "Bad Request" response
+    Given operation "CreateIncidentConfiguration" enabled
+    And new "CreateIncidentConfiguration" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incidents_configurations", "attributes": {"include_in_search": true, "include_in_analytics": true, "execute_integrations": true, "execute_notification_rules": true}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident configuration returns "Not Found" response
+    Given operation "CreateIncidentConfiguration" enabled
+    And new "CreateIncidentConfiguration" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incidents_configurations", "attributes": {"include_in_search": true, "include_in_analytics": true, "execute_integrations": true, "execute_notification_rules": true}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident configuration returns "OK" response
+    Given operation "CreateIncidentConfiguration" enabled
+    And new "CreateIncidentConfiguration" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incidents_configurations", "attributes": {"include_in_search": true, "include_in_analytics": true, "execute_integrations": true, "execute_notification_rules": true}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident impact field returns "Bad Request" response
+    Given operation "CreateIncidentImpactField" enabled
+    And new "CreateIncidentImpactField" request
+    And body with value {"data": {"type": "impact_fields", "attributes": {"name": "customer_impact_scope", "display_name": "Customer Impact Scope", "field_type": "dropdown", "tag_key": "env", "field_choices": [{"value": "critical", "display_name": "Critical", "description": "Affects all customers"}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident impact field returns "Created" response
+    Given operation "CreateIncidentImpactField" enabled
+    And new "CreateIncidentImpactField" request
+    And body with value {"data": {"type": "impact_fields", "attributes": {"name": "customer_impact_scope", "display_name": "Customer Impact Scope", "field_type": "dropdown", "tag_key": "env", "field_choices": [{"value": "critical", "display_name": "Critical", "description": "Affects all customers"}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident rule returns "Bad Request" response
+    Given operation "CreateIncidentRule" enabled
+    And new "CreateIncidentRule" request
+    And body with value {"data": {"type": "incident_rules", "attributes": {"execution_type": 1, "condition_table_type": 1, "condition": {"raw_query": "severity:SEV-1", "normalized_query": "severity:SEV-1"}, "conditions": [{"field": "severity", "values": ["SEV-1", "SEV-2"]}], "match_any_condition": false, "task_id": "notify-incident-handles-job", "task_payload": "{}", "enabled": true, "incident_type_uuid": "00000000-0000-0000-0000-000000000000", "trigger": "incident_created_trigger"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident rule returns "Created" response
+    Given operation "CreateIncidentRule" enabled
+    And new "CreateIncidentRule" request
+    And body with value {"data": {"type": "incident_rules", "attributes": {"execution_type": 1, "condition_table_type": 1, "condition": {"raw_query": "severity:SEV-1", "normalized_query": "severity:SEV-1"}, "conditions": [{"field": "severity", "values": ["SEV-1", "SEV-2"]}], "match_any_condition": false, "task_id": "notify-incident-handles-job", "task_payload": "{}", "enabled": true, "incident_type_uuid": "00000000-0000-0000-0000-000000000000", "trigger": "incident_created_trigger"}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident timestamp override returns "Bad Request" response
+    Given operation "CreateTimestampOverride" enabled
+    And new "CreateTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incidents_timestamp_overrides", "attributes": {"timestamp_type": "detected", "timestamp_value": "2024-01-01T10:00:00.000Z"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident timestamp override returns "Created" response
+    Given operation "CreateTimestampOverride" enabled
+    And new "CreateTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incidents_timestamp_overrides", "attributes": {"timestamp_type": "detected", "timestamp_value": "2024-01-01T10:00:00.000Z"}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident timestamp override returns "Not Found" response
+    Given operation "CreateTimestampOverride" enabled
+    And new "CreateTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "incidents_timestamp_overrides", "attributes": {"timestamp_type": "detected", "timestamp_value": "2024-01-01T10:00:00.000Z"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an on-call page from an incident returns "Bad Request" response
+    Given operation "CreateOnCallPageFromIncident" enabled
+    And new "CreateOnCallPageFromIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "page", "attributes": {"title": "Production outage - SEV-1", "description": "A critical incident affecting production systems.", "services": ["web-store"], "tags": ["env:prod"], "target": {"type": "team_uuid", "identifier": "my-team-handle"}, "role": {"type": "incident_user_defined_roles", "id": "00000000-0000-0000-0000-000000000000"}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an on-call page from an incident returns "Not Found" response
+    Given operation "CreateOnCallPageFromIncident" enabled
+    And new "CreateOnCallPageFromIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "page", "attributes": {"title": "Production outage - SEV-1", "description": "A critical incident affecting production systems.", "services": ["web-store"], "tags": ["env:prod"], "target": {"type": "team_uuid", "identifier": "my-team-handle"}, "role": {"type": "incident_user_defined_roles", "id": "00000000-0000-0000-0000-000000000000"}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an on-call page from an incident returns "OK" response
+    Given operation "CreateOnCallPageFromIncident" enabled
+    And new "CreateOnCallPageFromIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "page", "attributes": {"title": "Production outage - SEV-1", "description": "A critical incident affecting production systems.", "services": ["web-store"], "tags": ["env:prod"], "target": {"type": "team_uuid", "identifier": "my-team-handle"}, "role": {"type": "incident_user_defined_roles", "id": "00000000-0000-0000-0000-000000000000"}}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident impact field returns "Bad Request" response
+    Given operation "DeleteIncidentImpactField" enabled
+    And new "DeleteIncidentImpactField" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident impact field returns "No Content" response
+    Given operation "DeleteIncidentImpactField" enabled
+    And new "DeleteIncidentImpactField" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident impact field returns "Not Found" response
+    Given operation "DeleteIncidentImpactField" enabled
+    And new "DeleteIncidentImpactField" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident rule returns "Bad Request" response
+    Given operation "DeleteIncidentRule" enabled
+    And new "DeleteIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident rule returns "No Content" response
+    Given operation "DeleteIncidentRule" enabled
+    And new "DeleteIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident rule returns "Not Found" response
+    Given operation "DeleteIncidentRule" enabled
+    And new "DeleteIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident timestamp override returns "Bad Request" response
+    Given operation "DeleteTimestampOverride" enabled
+    And new "DeleteTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident timestamp override returns "No Content" response
+    Given operation "DeleteTimestampOverride" enabled
+    And new "DeleteTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident timestamp override returns "Not Found" response
+    Given operation "DeleteTimestampOverride" enabled
+    And new "DeleteTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an AI-generated incident postmortem returns "Bad Request" response
+    Given operation "GetIncidentAIPostmortem" enabled
+    And new "GetIncidentAIPostmortem" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an AI-generated incident postmortem returns "Not Found" response
+    Given operation "GetIncidentAIPostmortem" enabled
+    And new "GetIncidentAIPostmortem" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an AI-generated incident postmortem returns "OK" response
+    Given operation "GetIncidentAIPostmortem" enabled
+    And new "GetIncidentAIPostmortem" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an incident rule returns "Bad Request" response
+    Given operation "GetIncidentRule" enabled
+    And new "GetIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an incident rule returns "Not Found" response
+    Given operation "GetIncidentRule" enabled
+    And new "GetIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an incident rule returns "OK" response
+    Given operation "GetIncidentRule" enabled
+    And new "GetIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get org settings by incident type returns "Bad Request" response
+    Given operation "GetOrgSettingsByIncidentType" enabled
+    And new "GetOrgSettingsByIncidentType" request
+    And request contains "incident_type_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get org settings by incident type returns "Not Found" response
+    Given operation "GetOrgSettingsByIncidentType" enabled
+    And new "GetOrgSettingsByIncidentType" request
+    And request contains "incident_type_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get org settings by incident type returns "OK" response
+    Given operation "GetOrgSettingsByIncidentType" enabled
+    And new "GetOrgSettingsByIncidentType" request
+    And request contains "incident_type_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Link a page to an incident returns "Bad Request" response
+    Given operation "LinkPageToIncident" enabled
+    And new "LinkPageToIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "PAGE-12345", "type": "page", "attributes": {"key": "PAGE-12345", "team_id": "team-abc-123", "page_target": {"type": "team_handle", "identifier": "my-oncall-team"}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Link a page to an incident returns "Conflict - page already linked to incident." response
+    Given operation "LinkPageToIncident" enabled
+    And new "LinkPageToIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "PAGE-12345", "type": "page", "attributes": {"key": "PAGE-12345", "team_id": "team-abc-123", "page_target": {"type": "team_handle", "identifier": "my-oncall-team"}}}}
+    When the request is sent
+    Then the response status is 409 Conflict - page already linked to incident.
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Link a page to an incident returns "Created" response
+    Given operation "LinkPageToIncident" enabled
+    And new "LinkPageToIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "PAGE-12345", "type": "page", "attributes": {"key": "PAGE-12345", "team_id": "team-abc-123", "page_target": {"type": "team_handle", "identifier": "my-oncall-team"}}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Link a page to an incident returns "Not Found" response
+    Given operation "LinkPageToIncident" enabled
+    And new "LinkPageToIncident" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "PAGE-12345", "type": "page", "attributes": {"key": "PAGE-12345", "team_id": "team-abc-123", "page_target": {"type": "team_handle", "identifier": "my-oncall-team"}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident impact fields returns "Bad Request" response
+    Given operation "ListIncidentImpactFields" enabled
+    And new "ListIncidentImpactFields" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident impact fields returns "OK" response
+    Given operation "ListIncidentImpactFields" enabled
+    And new "ListIncidentImpactFields" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident rules returns "Bad Request" response
+    Given operation "ListIncidentRules" enabled
+    And new "ListIncidentRules" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident rules returns "OK" response
+    Given operation "ListIncidentRules" enabled
+    And new "ListIncidentRules" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident timestamp overrides returns "Bad Request" response
+    Given operation "ListTimestampOverrides" enabled
+    And new "ListTimestampOverrides" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident timestamp overrides returns "Not Found" response
+    Given operation "ListTimestampOverrides" enabled
+    And new "ListTimestampOverrides" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident timestamp overrides returns "OK" response
+    Given operation "ListTimestampOverrides" enabled
+    And new "ListTimestampOverrides" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident type org settings returns "Bad Request" response
+    Given operation "ListOrgSettings" enabled
+    And new "ListOrgSettings" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident type org settings returns "OK" response
+    Given operation "ListOrgSettings" enabled
+    And new "ListOrgSettings" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident Google Chat configuration returns "Bad Request" response
+    Given operation "UpdateIncidentGoogleChatConfiguration" enabled
+    And new "UpdateIncidentGoogleChatConfiguration" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {% raw %}{"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "google_chat_configurations", "attributes": {"domain_id": "my-domain", "space_name_template": "{{incident.title}}", "space_time_zone": "America/New_York", "space_target_audience_id": "123456789"}}}{% endraw %}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident Google Chat configuration returns "Not Found" response
+    Given operation "UpdateIncidentGoogleChatConfiguration" enabled
+    And new "UpdateIncidentGoogleChatConfiguration" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {% raw %}{"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "google_chat_configurations", "attributes": {"domain_id": "my-domain", "space_name_template": "{{incident.title}}", "space_time_zone": "America/New_York", "space_target_audience_id": "123456789"}}}{% endraw %}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident Google Chat configuration returns "OK" response
+    Given operation "UpdateIncidentGoogleChatConfiguration" enabled
+    And new "UpdateIncidentGoogleChatConfiguration" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {% raw %}{"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "google_chat_configurations", "attributes": {"domain_id": "my-domain", "space_name_template": "{{incident.title}}", "space_time_zone": "America/New_York", "space_target_audience_id": "123456789"}}}{% endraw %}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident Google Meet configuration returns "Bad Request" response
+    Given operation "UpdateIncidentGoogleMeetConfiguration" enabled
+    And new "UpdateIncidentGoogleMeetConfiguration" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "google_meet_configurations", "attributes": {"allow_manual_meeting_creation": true, "auto_summarize": false}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident Google Meet configuration returns "Not Found" response
+    Given operation "UpdateIncidentGoogleMeetConfiguration" enabled
+    And new "UpdateIncidentGoogleMeetConfiguration" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "google_meet_configurations", "attributes": {"allow_manual_meeting_creation": true, "auto_summarize": false}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident Google Meet configuration returns "OK" response
+    Given operation "UpdateIncidentGoogleMeetConfiguration" enabled
+    And new "UpdateIncidentGoogleMeetConfiguration" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "google_meet_configurations", "attributes": {"allow_manual_meeting_creation": true, "auto_summarize": false}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident configuration returns "Bad Request" response
+    Given operation "UpdateIncidentConfiguration" enabled
+    And new "UpdateIncidentConfiguration" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incidents_configurations", "attributes": {"include_in_search": true, "include_in_analytics": true, "execute_integrations": true, "execute_notification_rules": true}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident configuration returns "Not Found" response
+    Given operation "UpdateIncidentConfiguration" enabled
+    And new "UpdateIncidentConfiguration" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incidents_configurations", "attributes": {"include_in_search": true, "include_in_analytics": true, "execute_integrations": true, "execute_notification_rules": true}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident configuration returns "OK" response
+    Given operation "UpdateIncidentConfiguration" enabled
+    And new "UpdateIncidentConfiguration" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incidents_configurations", "attributes": {"include_in_search": true, "include_in_analytics": true, "execute_integrations": true, "execute_notification_rules": true}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident impact field returns "Bad Request" response
+    Given operation "UpdateIncidentImpactField" enabled
+    And new "UpdateIncidentImpactField" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "impact_fields", "attributes": {"name": "customer_impact_scope", "display_name": "Customer Impact Scope", "field_type": "dropdown", "tag_key": "env", "field_choices": [{"value": "critical", "display_name": "Critical", "description": "Affects all customers"}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident impact field returns "Not Found" response
+    Given operation "UpdateIncidentImpactField" enabled
+    And new "UpdateIncidentImpactField" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "impact_fields", "attributes": {"name": "customer_impact_scope", "display_name": "Customer Impact Scope", "field_type": "dropdown", "tag_key": "env", "field_choices": [{"value": "critical", "display_name": "Critical", "description": "Affects all customers"}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident impact field returns "OK" response
+    Given operation "UpdateIncidentImpactField" enabled
+    And new "UpdateIncidentImpactField" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "impact_fields", "attributes": {"name": "customer_impact_scope", "display_name": "Customer Impact Scope", "field_type": "dropdown", "tag_key": "env", "field_choices": [{"value": "critical", "display_name": "Critical", "description": "Affects all customers"}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident rule returns "Bad Request" response
+    Given operation "UpdateIncidentRule" enabled
+    And new "UpdateIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_rules", "attributes": {"condition": {"raw_query": "severity:SEV-1", "normalized_query": "severity:SEV-1"}, "conditions": [{"field": "severity", "values": ["SEV-1", "SEV-2"]}], "task_payload": "{}", "enabled": true, "trigger": "incident_created_trigger"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident rule returns "Not Found" response
+    Given operation "UpdateIncidentRule" enabled
+    And new "UpdateIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_rules", "attributes": {"condition": {"raw_query": "severity:SEV-1", "normalized_query": "severity:SEV-1"}, "conditions": [{"field": "severity", "values": ["SEV-1", "SEV-2"]}], "task_payload": "{}", "enabled": true, "trigger": "incident_created_trigger"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident rule returns "OK" response
+    Given operation "UpdateIncidentRule" enabled
+    And new "UpdateIncidentRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incident_rules", "attributes": {"condition": {"raw_query": "severity:SEV-1", "normalized_query": "severity:SEV-1"}, "conditions": [{"field": "severity", "values": ["SEV-1", "SEV-2"]}], "task_payload": "{}", "enabled": true, "trigger": "incident_created_trigger"}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident timestamp override returns "Bad Request" response
+    Given operation "UpdateTimestampOverride" enabled
+    And new "UpdateTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incidents_timestamp_overrides", "attributes": {"timestamp_value": "2024-01-01T10:00:00.000Z"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident timestamp override returns "Not Found" response
+    Given operation "UpdateTimestampOverride" enabled
+    And new "UpdateTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incidents_timestamp_overrides", "attributes": {"timestamp_value": "2024-01-01T10:00:00.000Z"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident timestamp override returns "OK" response
+    Given operation "UpdateTimestampOverride" enabled
+    And new "UpdateTimestampOverride" request
+    And request contains "incident_id" parameter from "REPLACE.ME"
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000000", "type": "incidents_timestamp_overrides", "attributes": {"timestamp_value": "2024-01-01T10:00:00.000Z"}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete global incident handle returns "Not Found" response
+    Given operation "DeleteGlobalIncidentHandle" enabled
+    And new "DeleteGlobalIncidentHandle" request
+    And request contains "incident_handle_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found

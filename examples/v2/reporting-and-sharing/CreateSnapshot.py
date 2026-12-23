@@ -16,7 +16,15 @@ from datadog_api_client.v2.model.create_snapshot_type import CreateSnapshotType
 
 body = CreateSnapshotRequest(
     data=CreateSnapshotDataRequest(
+        type=CreateSnapshotType.CREATE_SNAPSHOT,
         attributes=CreateSnapshotDataAttributesRequest(
+            widget_definition=dict([("type", "timeseries"), ("requests", "[{'q': 'avg:system.cpu.user{*}'}]")]),
+            start=1692464000000,
+            end=1692464800000,
+            is_authenticated=False,
+            ttl=CreateSnapshotTTL.SIXTY_DAYS,
+            height=185,
+            width=300,
             additional_config=CreateSnapshotAdditionalConfig(
                 template_variables=[
                     CreateSnapshotTemplateVariable(
@@ -31,15 +39,7 @@ body = CreateSnapshotRequest(
                 timeseries_legend_type=CreateSnapshotTimeseriesLegendType.EXPANDED,
                 timezone_offset_minutes=300,
             ),
-            end=1692464800000,
-            height=185,
-            is_authenticated=False,
-            start=1692464000000,
-            ttl=CreateSnapshotTTL.SIXTY_DAYS,
-            widget_definition=dict([("requests", "[{'q': 'avg:system.cpu.user{*}'}]"), ("type", "timeseries")]),
-            width=300,
         ),
-        type=CreateSnapshotType.CREATE_SNAPSHOT,
     ),
 )
 

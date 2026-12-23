@@ -707,7 +707,7 @@ Feature: Metrics
     And new "ListMetricAssets" request
     And request contains "metric_name" parameter from "REPLACE.ME"
     When the request is sent
-    Then the response status is 404 API error response.
+    Then the response status is 400 API error response.
 
   @team:ddoghq/metrics-experience
   Scenario: Related Assets to a Metric returns "Success" response
@@ -976,7 +976,7 @@ Feature: Metrics
     And new "EstimateMetricsOutputSeries" request
     And request contains "metric_name" parameter from "REPLACE.ME"
     When the request is sent
-    Then the response status is 404 API error response.
+    Then the response status is 400 API error response.
 
   @replay-only @team:ddoghq/metrics-experience
   Scenario: Tag Configuration Cardinality Estimator returns "Success" response
@@ -1324,5 +1324,143 @@ Feature: Metrics
     And new "UpdateTagIndexingRule" request
     And request contains "id" parameter from "tag_indexing_rule_exclude_mode.data.id"
     And body with value {"data": {"attributes": {"exclude_tags_mode": true, "ignored_metric_name_matches": [], "metric_name_matches": ["dd.test.*"], "name": "my-indexing-rule", "options": {"data": {"dynamic_tags": {"exclude_not_queried_window_seconds": 7200, "exclude_not_used_in_assets": true}, "manage_preexisting_metrics": true, "override_previous_rules": false}, "version": 1}, "tags": ["env", "service"]}, "type": "tag_indexing_rules"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Create a tag aggregation rule returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "CreateTagAggregationRule" enabled
+    And new "CreateTagAggregationRule" request
+    And body with value {"data": {"type": "metric_tag_aggregation_rules", "attributes": {"rule_name": "my-rule", "metric_names": ["my.metric"]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Create a tag aggregation rule returns "Created" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "CreateTagAggregationRule" enabled
+    And new "CreateTagAggregationRule" request
+    And body with value {"data": {"type": "metric_tag_aggregation_rules", "attributes": {"rule_name": "my-rule", "metric_names": ["my.metric"]}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Delete a tag aggregation rule returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "DeleteTagAggregationRule" enabled
+    And new "DeleteTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Delete a tag aggregation rule returns "No Content" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "DeleteTagAggregationRule" enabled
+    And new "DeleteTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Delete a tag aggregation rule returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "DeleteTagAggregationRule" enabled
+    And new "DeleteTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Get a tag aggregation rule returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "GetTagAggregationRule" enabled
+    And new "GetTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Get a tag aggregation rule returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "GetTagAggregationRule" enabled
+    And new "GetTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Get a tag aggregation rule returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "GetTagAggregationRule" enabled
+    And new "GetTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: List metric tag aggregation estimates returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "ListMetricTagAggregationEstimates" enabled
+    And new "ListMetricTagAggregationEstimates" request
+    And request contains "filter[metric_name]" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: List metric tag aggregation estimates returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "ListMetricTagAggregationEstimates" enabled
+    And new "ListMetricTagAggregationEstimates" request
+    And request contains "filter[metric_name]" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: List tag aggregation rules returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "ListTagAggregationRules" enabled
+    And new "ListTagAggregationRules" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update a tag aggregation rule returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "UpdateTagAggregationRule" enabled
+    And new "UpdateTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "metric_tag_aggregation_rules", "id": "abc", "attributes": {"rule_name": "my-rule", "metrics_to_add": ["my.metric"], "metrics_to_remove": ["my.other.metric"]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update a tag aggregation rule returns "Conflict: the request body `data.id` does not match the `id` path parameter." response
+    Given a valid "appKeyAuth" key in the system
+    And operation "UpdateTagAggregationRule" enabled
+    And new "UpdateTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "metric_tag_aggregation_rules", "id": "abc", "attributes": {"rule_name": "my-rule", "metrics_to_add": ["my.metric"], "metrics_to_remove": ["my.other.metric"]}}}
+    When the request is sent
+    Then the response status is 409 Conflict: the request body `data.id` does not match the `id` path parameter.
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update a tag aggregation rule returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "UpdateTagAggregationRule" enabled
+    And new "UpdateTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "metric_tag_aggregation_rules", "id": "abc", "attributes": {"rule_name": "my-rule", "metrics_to_add": ["my.metric"], "metrics_to_remove": ["my.other.metric"]}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/metrics-experience
+  Scenario: Update a tag aggregation rule returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "UpdateTagAggregationRule" enabled
+    And new "UpdateTagAggregationRule" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "metric_tag_aggregation_rules", "id": "abc", "attributes": {"rule_name": "my-rule", "metrics_to_add": ["my.metric"], "metrics_to_remove": ["my.other.metric"]}}}
     When the request is sent
     Then the response status is 200 OK

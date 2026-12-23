@@ -14,18 +14,18 @@ from datadog_api_client.v2.model.llm_obs_prompt_version_label import LLMObsPromp
 
 body = LLMObsCreatePromptRequest(
     data=LLMObsCreatePromptData(
+        type=LLMObsPromptType.PROMPT_TEMPLATES,
         attributes=LLMObsCreatePromptDataAttributes(
+            prompt_id="customer-support-assistant",
+            template="You are a helpful assistant for {{audience}}.",
             config=LLMObsPromptConfig(
-                [("model", "provider-model"), ("response_format", "{'type': 'json_object'}"), ("temperature", "0.2")]
+                [("model", "provider-model"), ("temperature", "0.2"), ("response_format", "{'type': 'json_object'}")]
             ),
-            env_ids=[],
             labels=[
                 LLMObsPromptVersionLabel.PRODUCTION,
             ],
-            prompt_id="customer-support-assistant",
-            template="You are a helpful assistant for .",
+            env_ids=[],
         ),
-        type=LLMObsPromptType.PROMPT_TEMPLATES,
     ),
 )
 
