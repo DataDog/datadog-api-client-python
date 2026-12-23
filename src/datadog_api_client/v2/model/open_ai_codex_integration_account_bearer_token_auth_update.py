@@ -47,12 +47,12 @@ class OpenAICodexIntegrationAccountBearerTokenAuthUpdate(ModelNormal):
         **kwargs,
     ):
         """
-        Bearer token authentication. Use a workspace-scoped OpenAI Admin key with the ``codex.enterprise.analytics.read`` scope. Only the provided fields are changed. To keep the stored token, omit ``token``.
+        Bearer token authentication. Use a workspace-scoped OpenAI Admin key with both the ``enterprise.analytics.usage.read`` scope (for daily usage metrics) and the ``codex.enterprise.analytics.read`` scope (for Codex code-review metrics). Only the provided fields are changed. To keep the stored token, omit ``token``.
 
         :param auth_type: The authentication method type.
         :type auth_type: OpenAICodexIntegrationAccountBearerTokenAuthType
 
-        :param token: Workspace-scoped OpenAI Admin key with the ``codex.enterprise.analytics.read`` scope. To collect turn metrics, also grant ``chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read`` to the same key.
+        :param token: Workspace-scoped OpenAI Admin key with both the ``enterprise.analytics.usage.read`` scope (for daily usage metrics) and the ``codex.enterprise.analytics.read`` scope (for Codex code-review metrics). To collect turn metrics, also grant ``chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read`` to the same key.
         :type token: str, optional
         """
         if token is not unset:
