@@ -117,6 +117,7 @@ from datadog_api_client.v2.model.incident_integration_metadata_patch_request imp
 )
 from datadog_api_client.v2.model.incident_todo_list_response import IncidentTodoListResponse
 from datadog_api_client.v2.model.incident_todo_response import IncidentTodoResponse
+from datadog_api_client.v2.model.incident_todo_expected_follow_up_mode import IncidentTodoExpectedFollowUpMode
 from datadog_api_client.v2.model.incident_todo_create_request import IncidentTodoCreateRequest
 from datadog_api_client.v2.model.incident_todo_patch_request import IncidentTodoPatchRequest
 from datadog_api_client.v2.model.incident_responders_response import IncidentRespondersResponse
@@ -533,6 +534,11 @@ class IncidentsApi:
                     "openapi_types": (str,),
                     "attribute": "incident_id",
                     "location": "path",
+                },
+                "expected_follow_up_mode": {
+                    "openapi_types": (IncidentTodoExpectedFollowUpMode,),
+                    "attribute": "expected_follow_up_mode",
+                    "location": "query",
                 },
                 "body": {
                     "required": True,
@@ -1143,6 +1149,11 @@ class IncidentsApi:
                     "attribute": "include",
                     "location": "query",
                     "collection_format": "csv",
+                },
+                "include_follow_up_mode": {
+                    "openapi_types": (bool,),
+                    "attribute": "include_follow_up_mode",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -2476,6 +2487,21 @@ class IncidentsApi:
                     "attribute": "todo_id",
                     "location": "path",
                 },
+                "expected_follow_up_mode": {
+                    "openapi_types": (IncidentTodoExpectedFollowUpMode,),
+                    "attribute": "expected_follow_up_mode",
+                    "location": "query",
+                },
+                "update_fields": {
+                    "openapi_types": (str,),
+                    "attribute": "update_fields",
+                    "location": "query",
+                },
+                "preserve_completion_time": {
+                    "openapi_types": (bool,),
+                    "attribute": "preserve_completion_time",
+                    "location": "query",
+                },
                 "body": {
                     "required": True,
                     "openapi_types": (IncidentTodoPatchRequest,),
@@ -2937,6 +2963,8 @@ class IncidentsApi:
         self,
         incident_id: str,
         body: IncidentTodoCreateRequest,
+        *,
+        expected_follow_up_mode: Union[IncidentTodoExpectedFollowUpMode, UnsetType] = unset,
     ) -> IncidentTodoResponse:
         """Create an incident todo.
 
@@ -2946,10 +2974,15 @@ class IncidentsApi:
         :type incident_id: str
         :param body: Incident todo payload.
         :type body: IncidentTodoCreateRequest
+        :param expected_follow_up_mode: Set to ``legacy`` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a ``409`` error.
+        :type expected_follow_up_mode: IncidentTodoExpectedFollowUpMode, optional
         :rtype: IncidentTodoResponse
         """
         kwargs: Dict[str, Any] = {}
         kwargs["incident_id"] = incident_id
+
+        if expected_follow_up_mode is not unset:
+            kwargs["expected_follow_up_mode"] = expected_follow_up_mode
 
         kwargs["body"] = body
 
@@ -3420,6 +3453,7 @@ class IncidentsApi:
         incident_id: str,
         *,
         include: Union[List[IncidentRelatedObject], UnsetType] = unset,
+        include_follow_up_mode: Union[bool, UnsetType] = unset,
     ) -> IncidentResponse:
         """Get the details of an incident.
 
@@ -3429,6 +3463,8 @@ class IncidentsApi:
         :type incident_id: str
         :param include: Specifies which types of related objects should be included in the response.
         :type include: [IncidentRelatedObject], optional
+        :param include_follow_up_mode: Include the incident organization's follow-up mode in ``meta.follow_up_mode`` when available.
+        :type include_follow_up_mode: bool, optional
         :rtype: IncidentResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -3436,6 +3472,9 @@ class IncidentsApi:
 
         if include is not unset:
             kwargs["include"] = include
+
+        if include_follow_up_mode is not unset:
+            kwargs["include_follow_up_mode"] = include_follow_up_mode
 
         return self._get_incident_endpoint.call_with_http_info(**kwargs)
 
@@ -4663,6 +4702,10 @@ class IncidentsApi:
         incident_id: str,
         todo_id: str,
         body: IncidentTodoPatchRequest,
+        *,
+        expected_follow_up_mode: Union[IncidentTodoExpectedFollowUpMode, UnsetType] = unset,
+        update_fields: Union[str, UnsetType] = unset,
+        preserve_completion_time: Union[bool, UnsetType] = unset,
     ) -> IncidentTodoResponse:
         """Update an incident todo.
 
@@ -4674,12 +4717,27 @@ class IncidentsApi:
         :type todo_id: str
         :param body: Incident todo payload.
         :type body: IncidentTodoPatchRequest
+        :param expected_follow_up_mode: Set to ``legacy`` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a ``409`` error.
+        :type expected_follow_up_mode: IncidentTodoExpectedFollowUpMode, optional
+        :param update_fields: Comma-separated fields to update. Supported fields are ``content`` , ``assignees`` , ``completed`` , and ``due_date``. Other request body fields keep their current values.
+        :type update_fields: str, optional
+        :param preserve_completion_time: Keep an existing completion timestamp when the request supplies a timestamp. A null completion value still reopens the todo.
+        :type preserve_completion_time: bool, optional
         :rtype: IncidentTodoResponse
         """
         kwargs: Dict[str, Any] = {}
         kwargs["incident_id"] = incident_id
 
         kwargs["todo_id"] = todo_id
+
+        if expected_follow_up_mode is not unset:
+            kwargs["expected_follow_up_mode"] = expected_follow_up_mode
+
+        if update_fields is not unset:
+            kwargs["update_fields"] = update_fields
+
+        if preserve_completion_time is not unset:
+            kwargs["preserve_completion_time"] = preserve_completion_time
 
         kwargs["body"] = body
 
