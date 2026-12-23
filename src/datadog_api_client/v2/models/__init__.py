@@ -8258,6 +8258,7 @@ from datadog_api_client.v2.model.maintenance_data_relationships_template import 
 from datadog_api_client.v2.model.maintenance_data_relationships_template_data import (
     MaintenanceDataRelationshipsTemplateData,
 )
+from datadog_api_client.v2.model.maintenance_request_meta import MaintenanceRequestMeta
 from datadog_api_client.v2.model.maintenance_template import MaintenanceTemplate
 from datadog_api_client.v2.model.maintenance_template_array import MaintenanceTemplateArray
 from datadog_api_client.v2.model.maintenance_template_data import MaintenanceTemplateData
@@ -22363,6 +22364,7 @@ __all__ = [
     "MaintenanceDataRelationshipsStatusPageData",
     "MaintenanceDataRelationshipsTemplate",
     "MaintenanceDataRelationshipsTemplateData",
+    "MaintenanceRequestMeta",
     "MaintenanceTemplate",
     "MaintenanceTemplateArray",
     "MaintenanceTemplateData",
