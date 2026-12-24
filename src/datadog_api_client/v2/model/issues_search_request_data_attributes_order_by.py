@@ -15,8 +15,10 @@ from typing import ClassVar
 class IssuesSearchRequestDataAttributesOrderBy(ModelSimple):
     """
     The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
+        `IMPACTED_ACCOUNTS` and `IMPACTED_USERS` sort by the number of distinct `account.id` or `usr.id` values in the
+        issue's errors over the time range.
 
-    :param value: Must be one of ["TOTAL_COUNT", "FIRST_SEEN", "IMPACTED_SESSIONS", "PRIORITY", "IMPACTED_ACCOUNTS"].
+    :param value: Must be one of ["TOTAL_COUNT", "FIRST_SEEN", "IMPACTED_SESSIONS", "PRIORITY", "IMPACTED_ACCOUNTS", "IMPACTED_USERS"].
     :type value: str
     """
 
@@ -26,12 +28,14 @@ class IssuesSearchRequestDataAttributesOrderBy(ModelSimple):
         "IMPACTED_SESSIONS",
         "PRIORITY",
         "IMPACTED_ACCOUNTS",
+        "IMPACTED_USERS",
     }
     TOTAL_COUNT: ClassVar["IssuesSearchRequestDataAttributesOrderBy"]
     FIRST_SEEN: ClassVar["IssuesSearchRequestDataAttributesOrderBy"]
     IMPACTED_SESSIONS: ClassVar["IssuesSearchRequestDataAttributesOrderBy"]
     PRIORITY: ClassVar["IssuesSearchRequestDataAttributesOrderBy"]
     IMPACTED_ACCOUNTS: ClassVar["IssuesSearchRequestDataAttributesOrderBy"]
+    IMPACTED_USERS: ClassVar["IssuesSearchRequestDataAttributesOrderBy"]
 
     @cached_property
     def openapi_types(_):
@@ -49,3 +53,4 @@ IssuesSearchRequestDataAttributesOrderBy.PRIORITY = IssuesSearchRequestDataAttri
 IssuesSearchRequestDataAttributesOrderBy.IMPACTED_ACCOUNTS = IssuesSearchRequestDataAttributesOrderBy(
     "IMPACTED_ACCOUNTS"
 )
+IssuesSearchRequestDataAttributesOrderBy.IMPACTED_USERS = IssuesSearchRequestDataAttributesOrderBy("IMPACTED_USERS")
