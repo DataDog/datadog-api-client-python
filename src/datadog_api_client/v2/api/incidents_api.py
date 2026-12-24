@@ -66,6 +66,10 @@ from datadog_api_client.v2.model.incident_rules_response import IncidentRulesRes
 from datadog_api_client.v2.model.incident_rule_response import IncidentRuleResponse
 from datadog_api_client.v2.model.incident_rule_request import IncidentRuleRequest
 from datadog_api_client.v2.model.incident_rule_patch_request import IncidentRulePatchRequest
+from datadog_api_client.v2.model.incident_transition_forms_response import IncidentTransitionFormsResponse
+from datadog_api_client.v2.model.incident_transition_form_response import IncidentTransitionFormResponse
+from datadog_api_client.v2.model.incident_transition_form_request import IncidentTransitionFormRequest
+from datadog_api_client.v2.model.incident_transition_form_patch_request import IncidentTransitionFormPatchRequest
 from datadog_api_client.v2.model.incident_type_list_response import IncidentTypeListResponse
 from datadog_api_client.v2.model.incident_type_response import IncidentTypeResponse
 from datadog_api_client.v2.model.incident_type_create_request import IncidentTypeCreateRequest
@@ -537,6 +541,26 @@ class IncidentsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (IncidentTodoCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_incident_transition_form_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentTransitionFormResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/transition-forms",
+                "operation_id": "create_incident_transition_form",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (IncidentTransitionFormRequest,),
                     "location": "body",
                 },
             },
@@ -1851,6 +1875,28 @@ class IncidentsApi:
             api_client=api_client,
         )
 
+        self._list_incident_transition_forms_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentTransitionFormsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/transition-forms",
+                "operation_id": "list_incident_transition_forms",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_incident_type": {
+                    "openapi_types": (UUID,),
+                    "attribute": "filter[incident-type]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_incident_types_endpoint = _Endpoint(
             settings={
                 "response_type": (IncidentTypeListResponse,),
@@ -2486,6 +2532,32 @@ class IncidentsApi:
             api_client=api_client,
         )
 
+        self._update_incident_transition_form_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentTransitionFormResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/transition-forms/{transition_form_id}",
+                "operation_id": "update_incident_transition_form",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "transition_form_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "transition_form_id",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IncidentTransitionFormPatchRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_incident_type_endpoint = _Endpoint(
             settings={
                 "response_type": (IncidentTypeResponse,),
@@ -2954,6 +3026,22 @@ class IncidentsApi:
         kwargs["body"] = body
 
         return self._create_incident_todo_endpoint.call_with_http_info(**kwargs)
+
+    def create_incident_transition_form(
+        self,
+        body: IncidentTransitionFormRequest,
+    ) -> IncidentTransitionFormResponse:
+        """Create an incident transition form.
+
+        Create a transition form for an incident status. Each status of an incident type can have one transition form.
+
+        :type body: IncidentTransitionFormRequest
+        :rtype: IncidentTransitionFormResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_incident_transition_form_endpoint.call_with_http_info(**kwargs)
 
     def create_incident_type(
         self,
@@ -4070,6 +4158,25 @@ class IncidentsApi:
 
         return self._list_incident_todos_endpoint.call_with_http_info(**kwargs)
 
+    def list_incident_transition_forms(
+        self,
+        *,
+        filter_incident_type: Union[UUID, UnsetType] = unset,
+    ) -> IncidentTransitionFormsResponse:
+        """List incident transition forms.
+
+        List incident transition forms. A transition form lists the fields and roles that responders are prompted to fill in when they move an incident to a given status, such as ``resolved``.
+
+        :param filter_incident_type: Only return transition forms that belong to this incident type.
+        :type filter_incident_type: UUID, optional
+        :rtype: IncidentTransitionFormsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_incident_type is not unset:
+            kwargs["filter_incident_type"] = filter_incident_type
+
+        return self._list_incident_transition_forms_endpoint.call_with_http_info(**kwargs)
+
     def list_incident_types(
         self,
         *,
@@ -4684,6 +4791,27 @@ class IncidentsApi:
         kwargs["body"] = body
 
         return self._update_incident_todo_endpoint.call_with_http_info(**kwargs)
+
+    def update_incident_transition_form(
+        self,
+        transition_form_id: UUID,
+        body: IncidentTransitionFormPatchRequest,
+    ) -> IncidentTransitionFormResponse:
+        """Update an incident transition form.
+
+        Replace the elements of an incident transition form. To stop prompting responders, set ``elements`` to an empty list.
+
+        :param transition_form_id: The UUID of the incident transition form.
+        :type transition_form_id: UUID
+        :type body: IncidentTransitionFormPatchRequest
+        :rtype: IncidentTransitionFormResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["transition_form_id"] = transition_form_id
+
+        kwargs["body"] = body
+
+        return self._update_incident_transition_form_endpoint.call_with_http_info(**kwargs)
 
     def update_incident_type(
         self,

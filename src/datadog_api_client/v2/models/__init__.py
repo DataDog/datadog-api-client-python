@@ -6994,6 +6994,39 @@ from datadog_api_client.v2.model.incident_todo_response import IncidentTodoRespo
 from datadog_api_client.v2.model.incident_todo_response_data import IncidentTodoResponseData
 from datadog_api_client.v2.model.incident_todo_response_included_item import IncidentTodoResponseIncludedItem
 from datadog_api_client.v2.model.incident_todo_type import IncidentTodoType
+from datadog_api_client.v2.model.incident_transition_form_data_attributes_request import (
+    IncidentTransitionFormDataAttributesRequest,
+)
+from datadog_api_client.v2.model.incident_transition_form_data_attributes_response import (
+    IncidentTransitionFormDataAttributesResponse,
+)
+from datadog_api_client.v2.model.incident_transition_form_data_request import IncidentTransitionFormDataRequest
+from datadog_api_client.v2.model.incident_transition_form_data_response import IncidentTransitionFormDataResponse
+from datadog_api_client.v2.model.incident_transition_form_element import IncidentTransitionFormElement
+from datadog_api_client.v2.model.incident_transition_form_element_type import IncidentTransitionFormElementType
+from datadog_api_client.v2.model.incident_transition_form_incident_type_relationship import (
+    IncidentTransitionFormIncidentTypeRelationship,
+)
+from datadog_api_client.v2.model.incident_transition_form_incident_type_relationship_data import (
+    IncidentTransitionFormIncidentTypeRelationshipData,
+)
+from datadog_api_client.v2.model.incident_transition_form_patch_data_attributes_request import (
+    IncidentTransitionFormPatchDataAttributesRequest,
+)
+from datadog_api_client.v2.model.incident_transition_form_patch_data_request import (
+    IncidentTransitionFormPatchDataRequest,
+)
+from datadog_api_client.v2.model.incident_transition_form_patch_request import IncidentTransitionFormPatchRequest
+from datadog_api_client.v2.model.incident_transition_form_relationships_request import (
+    IncidentTransitionFormRelationshipsRequest,
+)
+from datadog_api_client.v2.model.incident_transition_form_relationships_response import (
+    IncidentTransitionFormRelationshipsResponse,
+)
+from datadog_api_client.v2.model.incident_transition_form_request import IncidentTransitionFormRequest
+from datadog_api_client.v2.model.incident_transition_form_response import IncidentTransitionFormResponse
+from datadog_api_client.v2.model.incident_transition_form_type import IncidentTransitionFormType
+from datadog_api_client.v2.model.incident_transition_forms_response import IncidentTransitionFormsResponse
 from datadog_api_client.v2.model.incident_trigger import IncidentTrigger
 from datadog_api_client.v2.model.incident_trigger_wrapper import IncidentTriggerWrapper
 from datadog_api_client.v2.model.incident_type import IncidentType
@@ -21417,6 +21450,23 @@ __all__ = [
     "IncidentTodoResponseData",
     "IncidentTodoResponseIncludedItem",
     "IncidentTodoType",
+    "IncidentTransitionFormDataAttributesRequest",
+    "IncidentTransitionFormDataAttributesResponse",
+    "IncidentTransitionFormDataRequest",
+    "IncidentTransitionFormDataResponse",
+    "IncidentTransitionFormElement",
+    "IncidentTransitionFormElementType",
+    "IncidentTransitionFormIncidentTypeRelationship",
+    "IncidentTransitionFormIncidentTypeRelationshipData",
+    "IncidentTransitionFormPatchDataAttributesRequest",
+    "IncidentTransitionFormPatchDataRequest",
+    "IncidentTransitionFormPatchRequest",
+    "IncidentTransitionFormRelationshipsRequest",
+    "IncidentTransitionFormRelationshipsResponse",
+    "IncidentTransitionFormRequest",
+    "IncidentTransitionFormResponse",
+    "IncidentTransitionFormType",
+    "IncidentTransitionFormsResponse",
     "IncidentTrigger",
     "IncidentTriggerWrapper",
     "IncidentType",
