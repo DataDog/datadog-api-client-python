@@ -1,0 +1,50 @@
+{
+  "api": "ActionPlatform",
+  "expected_status": 200,
+  "feature": "Action Platform",
+  "id": "v2/Action Platform/Update a saved action returns \"OK\" response",
+  "operation_id": "UpdateActionPlatformSavedAction",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ActionPlatformUpdateSavedActionRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "name": "Updated saved action {{ unique_lower_alnum }}"
+          },
+          "type": "saved_actions"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "saved_action_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "saved_action.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/saved_action/{saved_action_id}"
+  },
+  "scenario": "Update a saved action returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

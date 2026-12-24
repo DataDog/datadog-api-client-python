@@ -1,0 +1,18 @@
+{
+  "api": "ActionPlatform",
+  "expected_status": 200,
+  "feature": "Action Platform",
+  "id": "v2/Action Platform/ListActionPlatformSavedActions returns a collection",
+  "operation_id": "ListActionPlatformSavedActions",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/saved_action"
+  },
+  "scenario": "ListActionPlatformSavedActions returns a collection",
+  "schema_version": 1,
+  "version": "v2"
+}

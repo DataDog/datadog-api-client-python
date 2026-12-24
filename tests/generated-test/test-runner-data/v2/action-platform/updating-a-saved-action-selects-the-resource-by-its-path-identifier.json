@@ -1,0 +1,51 @@
+{
+  "api": "ActionPlatform",
+  "expected_status": 200,
+  "feature": "Action Platform",
+  "id": "v2/Action Platform/Updating a saved action selects the resource by its path identifier",
+  "operation_id": "UpdateActionPlatformSavedAction",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ActionPlatformUpdateSavedActionRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "name": "Updated saved action {{ unique_lower_alnum }}"
+          },
+          "id": "00000000-0000-0000-0000-000000000000",
+          "type": "saved_actions"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "saved_action_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "saved_action.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/saved_action/{saved_action_id}"
+  },
+  "scenario": "Updating a saved action selects the resource by its path identifier",
+  "schema_version": 1,
+  "version": "v2"
+}

@@ -6946,6 +6946,596 @@ components:
     ActionConnectionLiteralValue:
       description: A literal string value for a connection credential.
       type: string
+    ActionPlatformCatalogBundle:
+      description: Action bundle resource.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/ActionPlatformCatalogBundleAttributes"
+        id:
+          description: Resource identifier.
+          example: 00000000-0000-0000-0000-000000000001
+          type: string
+        meta:
+          additionalProperties: {}
+          description: Resource metadata.
+          type: object
+        relationships:
+          additionalProperties: {}
+          description: Related resource identifiers.
+          type: object
+        type:
+          $ref: "#/components/schemas/ActionPlatformCatalogBundleType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    ActionPlatformCatalogBundleAttributes:
+      description: Action bundle attributes. Property names use camel case.
+      properties:
+        actions:
+          description: Actions in this bundle.
+          items:
+            additionalProperties: {}
+            description: Versioned action manifest, including input and output schemas.
+            type: object
+          type: array
+        azureScope:
+          description: Azure authorization scope.
+          example: example
+          type: string
+        deprecated:
+          description: Deprecation message.
+          example: example
+          type: string
+        description:
+          description: Bundle description.
+          example: example
+          type: string
+        documentationUrl:
+          description: Documentation URL.
+          example: example
+          type: string
+        environments:
+          description: Supported environments.
+          items:
+            description: Environment.
+            example: example
+            type: string
+          type: array
+        iconData:
+          additionalProperties: {}
+          description: Bundle icon data.
+          type: object
+        integration:
+          description: Integration enum name.
+          example: example
+          type: string
+        oboAuthRegistration:
+          additionalProperties: {}
+          description: On-behalf-of authorization metadata.
+          type: object
+        schemaVersion:
+          description: Manifest schema version.
+          example: example
+          type: string
+        tags:
+          description: Bundle tags.
+          items:
+            description: Tag.
+            example: example
+            type: string
+          type: array
+        title:
+          description: Bundle title.
+          example: example
+          type: string
+        types:
+          additionalProperties: {}
+          description: Named JSON schema definitions.
+          type: object
+        version:
+          description: Bundle version.
+          example: example
+          type: string
+      type: object
+    ActionPlatformCatalogBundleResponse:
+      description: Response document.
+      properties:
+        data:
+          $ref: "#/components/schemas/ActionPlatformCatalogBundle"
+        included:
+          description: Included related resources.
+          items:
+            additionalProperties: {}
+            description: Included related resource.
+            type: object
+          type: array
+        meta:
+          additionalProperties: {}
+          description: Pagination and integration count metadata.
+          type: object
+      required:
+        - data
+      type: object
+    ActionPlatformCatalogBundleType:
+      description: Bundle resource type returned by the catalog API.
+      enum:
+        - action_bundle
+      example: action_bundle
+      type: string
+      x-enum-varnames:
+        - ACTION_BUNDLE
+    ActionPlatformCatalogResponse:
+      description: Response document.
+      properties:
+        data:
+          description: Returned resources.
+          items:
+            $ref: "#/components/schemas/ActionPlatformCatalogBundle"
+          type: array
+        included:
+          description: Included related resources.
+          items:
+            additionalProperties: {}
+            description: Included related resource.
+            type: object
+          type: array
+        meta:
+          additionalProperties: {}
+          description: Pagination and integration count metadata.
+          type: object
+      required:
+        - data
+      type: object
+    ActionPlatformConnection:
+      description: Action connection resource.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/ActionPlatformConnectionAttributes"
+        id:
+          description: Resource identifier.
+          example: 00000000-0000-0000-0000-000000000001
+          type: string
+        meta:
+          additionalProperties: {}
+          description: Resource metadata.
+          type: object
+        relationships:
+          additionalProperties: {}
+          description: Related resource identifiers.
+          type: object
+        type:
+          $ref: "#/components/schemas/ActionConnectionDataType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    ActionPlatformConnectionAttributes:
+      description: Action connection attributes.
+      properties:
+        acting_user_can_resolve:
+          description: Whether the caller may resolve credentials.
+          example: false
+          type: boolean
+        created_at:
+          description: Creation timestamp.
+          example: example
+          type: string
+        description:
+          description: Connection description.
+          example: example
+          type: string
+        environment:
+          description: Connection environment.
+          example: example
+          type: string
+        external_secrets_manager:
+          additionalProperties: {}
+          description: External secrets manager configuration.
+          nullable: true
+          type: object
+        integration:
+          additionalProperties: {}
+          description: Integration-specific connection configuration.
+          type: object
+        is_favorite:
+          description: Whether the connection is a favorite.
+          example: false
+          type: boolean
+        last_updated:
+          description: Last update timestamp.
+          example: example
+          type: string
+        name:
+          description: Connection name.
+          example: example
+          type: string
+        runner_id:
+          description: Runner identifier.
+          example: example
+          nullable: true
+          type: string
+        tags:
+          description: Connection tags.
+          items:
+            description: Tag.
+            example: example
+            type: string
+          type: array
+      type: object
+    ActionPlatformConnectionsMeta:
+      description: Connection list metadata. Counts are returned directly in metadata, without a page wrapper.
+      properties:
+        integration_counts:
+          description: Counts by integration.
+          items:
+            $ref: "#/components/schemas/ActionPlatformIntegrationCount"
+          nullable: true
+          type: array
+        total:
+          description: Total number of connections.
+          example: 0
+          format: int64
+          type: integer
+        total_filtered:
+          description: Number of filtered connections.
+          example: 0
+          format: int64
+          type: integer
+      required:
+        - total
+        - total_filtered
+        - integration_counts
+      type: object
+    ActionPlatformConnectionsResponse:
+      description: Response document.
+      properties:
+        data:
+          description: Returned resources.
+          items:
+            $ref: "#/components/schemas/ActionPlatformConnection"
+          type: array
+        included:
+          description: Included related resources.
+          items:
+            additionalProperties: {}
+            description: Included related resource.
+            type: object
+          type: array
+        meta:
+          $ref: "#/components/schemas/ActionPlatformConnectionsMeta"
+      required:
+        - data
+      type: object
+    ActionPlatformCreateSavedActionRequest:
+      description: Request document.
+      properties:
+        data:
+          $ref: "#/components/schemas/ActionPlatformCreateSavedActionRequestData"
+        meta:
+          additionalProperties: {}
+          description: Optional policy_attributes metadata.
+          type: object
+      required:
+        - data
+      type: object
+    ActionPlatformCreateSavedActionRequestAttributes:
+      description: Request attributes.
+      properties:
+        actionDisplayName:
+          description: Action display name.
+          example: HTTP request
+          minLength: 1
+          type: string
+        actionFqn:
+          description: Fully qualified action name.
+          example: com.datadoghq.http.request
+          minLength: 1
+          type: string
+        description:
+          description: Saved action description.
+          example: example
+          maxLength: 300
+          type: string
+        name:
+          description: Saved action name.
+          example: HTTP request
+          minLength: 1
+          type: string
+        snippetData:
+          $ref: "#/components/schemas/ActionPlatformSavedActionRequestSnippet"
+        visibility:
+          $ref: "#/components/schemas/ActionPlatformSavedActionAttributesVisibility"
+      required:
+        - name
+        - visibility
+        - actionFqn
+        - actionDisplayName
+        - snippetData
+      type: object
+    ActionPlatformCreateSavedActionRequestData:
+      description: Request resource.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/ActionPlatformCreateSavedActionRequestAttributes"
+        type:
+          description: JSON:API resource type. Request and response type values can differ.
+          example: snippets
+          type: string
+      required:
+        - type
+        - attributes
+      type: object
+    ActionPlatformIntegrationCount:
+      description: Counts for an integration.
+      properties:
+        filtered_count:
+          description: Filtered count.
+          example: 0
+          format: int64
+          type: integer
+        integration_type:
+          description: Integration name.
+          example: AWS
+          type: string
+        total_count:
+          description: Total count.
+          example: 0
+          format: int64
+          type: integer
+      required:
+        - integration_type
+        - total_count
+        - filtered_count
+      type: object
+    ActionPlatformSavedAction:
+      description: Saved action resource.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/ActionPlatformSavedActionAttributes"
+        id:
+          description: Resource identifier.
+          example: 00000000-0000-0000-0000-000000000001
+          type: string
+        meta:
+          additionalProperties: {}
+          description: Resource metadata.
+          type: object
+        relationships:
+          additionalProperties: {}
+          description: Related resource identifiers.
+          type: object
+        type:
+          $ref: "#/components/schemas/ActionPlatformSavedActionType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    ActionPlatformSavedActionAttributes:
+      description: Saved action attributes. Property names use camel case.
+      properties:
+        actionDisplayName:
+          description: Action display name.
+          example: HTTP request
+          type: string
+        actionFqn:
+          description: Fully qualified action name.
+          example: com.datadoghq.http.request
+          type: string
+        createdAt:
+          description: Creation time.
+          example: "2026-01-01T00:00:00Z"
+          format: date-time
+          type: string
+        description:
+          description: Saved action description.
+          example: example
+          type: string
+        name:
+          description: Saved action name.
+          example: HTTP request
+          type: string
+        snippetData:
+          $ref: "#/components/schemas/ActionPlatformSavedActionSnippet"
+        updatedAt:
+          description: Last update time.
+          example: "2026-01-01T00:00:00Z"
+          format: date-time
+          type: string
+        visibility:
+          $ref: "#/components/schemas/ActionPlatformSavedActionAttributesVisibility"
+      type: object
+    ActionPlatformSavedActionAttributesVisibility:
+      description: Saved action visibility.
+      enum:
+        - USER
+        - ORG
+      example: USER
+      type: string
+      x-enum-varnames:
+        - USER
+        - ORG
+    ActionPlatformSavedActionInput:
+      description: Named action input.
+      properties:
+        name:
+          description: Input name.
+          example: url
+          type: string
+        value:
+          description: Input value, including expressions and structured values.
+      type: object
+    ActionPlatformSavedActionPage:
+      description: Saved action page counts. Property names use camel case.
+      properties:
+        totalCount:
+          description: Total number of saved actions.
+          example: 0
+          format: int64
+          type: integer
+        totalFilteredCount:
+          description: Filtered number of saved actions.
+          example: 0
+          format: int64
+          type: integer
+      required:
+        - totalCount
+        - totalFilteredCount
+      type: object
+    ActionPlatformSavedActionRequestSnippet:
+      description: Saved action configuration supplied on write. The integration is computed by the server.
+      properties:
+        actionInputs:
+          description: Action inputs.
+          items:
+            $ref: "#/components/schemas/ActionPlatformSavedActionInput"
+          type: array
+        completionGate:
+          additionalProperties: {}
+          description: Completion condition and retry strategy.
+          type: object
+        connectionId:
+          description: Connection identifier.
+          example: example
+          type: string
+      type: object
+    ActionPlatformSavedActionResponse:
+      description: Response document.
+      properties:
+        data:
+          $ref: "#/components/schemas/ActionPlatformSavedAction"
+        included:
+          description: Included related resources.
+          items:
+            additionalProperties: {}
+            description: Included related resource.
+            type: object
+          type: array
+        meta:
+          additionalProperties: {}
+          description: Pagination and integration count metadata.
+          type: object
+      required:
+        - data
+      type: object
+    ActionPlatformSavedActionSnippet:
+      description: Reusable action configuration.
+      properties:
+        actionInputs:
+          description: Action inputs.
+          items:
+            $ref: "#/components/schemas/ActionPlatformSavedActionInput"
+          type: array
+        completionGate:
+          additionalProperties: {}
+          description: Completion condition and retry strategy.
+          type: object
+        connectionId:
+          description: Connection identifier.
+          example: example
+          type: string
+        connectionIntegration:
+          description: Integration enum value.
+          example: 1
+          format: int64
+          type: integer
+      type: object
+    ActionPlatformSavedActionType:
+      description: Resource type.
+      enum:
+        - saved_actions
+      example: saved_actions
+      type: string
+      x-enum-varnames:
+        - SAVED_ACTIONS
+    ActionPlatformSavedActionsMeta:
+      description: Saved action pagination metadata.
+      properties:
+        page:
+          $ref: "#/components/schemas/ActionPlatformSavedActionPage"
+      required:
+        - page
+      type: object
+    ActionPlatformSavedActionsResponse:
+      description: Response document.
+      properties:
+        data:
+          description: Returned resources.
+          items:
+            $ref: "#/components/schemas/ActionPlatformSavedAction"
+          type: array
+        included:
+          description: Included related resources.
+          items:
+            additionalProperties: {}
+            description: Included related resource.
+            type: object
+          type: array
+        meta:
+          $ref: "#/components/schemas/ActionPlatformSavedActionsMeta"
+      required:
+        - data
+      type: object
+    ActionPlatformUpdateSavedActionRequest:
+      description: Request document.
+      properties:
+        data:
+          $ref: "#/components/schemas/ActionPlatformUpdateSavedActionRequestData"
+        meta:
+          additionalProperties: {}
+          description: Optional policy_attributes metadata.
+          type: object
+      required:
+        - data
+      type: object
+    ActionPlatformUpdateSavedActionRequestAttributes:
+      description: Update attributes. A nonempty name is required, even for partial updates.
+      properties:
+        actionDisplayName:
+          description: Action display name.
+          example: HTTP request
+          type: string
+        actionFqn:
+          description: Fully qualified action name.
+          example: com.datadoghq.http.request
+          type: string
+        description:
+          description: Saved action description.
+          example: example
+          maxLength: 300
+          type: string
+        name:
+          description: Saved action name.
+          example: HTTP request
+          minLength: 1
+          type: string
+        snippetData:
+          $ref: "#/components/schemas/ActionPlatformSavedActionRequestSnippet"
+        visibility:
+          $ref: "#/components/schemas/ActionPlatformSavedActionAttributesVisibility"
+      required:
+        - name
+      type: object
+    ActionPlatformUpdateSavedActionRequestData:
+      description: Request resource. The path parameter selects the action to update.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/ActionPlatformUpdateSavedActionRequestAttributes"
+        id:
+          description: Optional saved action identifier. The server selects the action using the path parameter.
+          example: 00000000-0000-0000-0000-000000000001
+          type: string
+        type:
+          description: JSON:API resource type. Request and response type values can differ.
+          example: saved_actions
+          type: string
+      required:
+        - type
+        - attributes
+      type: object
     ActionQuery:
       description: An action query. This query type is used to trigger an action, such as sending a HTTP request.
       properties:
@@ -185185,6 +185775,155 @@ paths:
           - user_app_keys
           - service_account_write
   /api/v2/actions/connections:
+    get:
+      description: |-
+        List action connections. This API requires a registered application key with Actions API access
+        enabled.
+      operationId: ListActionConnections
+      parameters:
+        - description: Number of resources per page. Defaults to 50.
+          example: 1
+          in: query
+          name: page[size]
+          required: false
+          schema:
+            format: int64
+            type: integer
+        - description: Zero-based page number. Defaults to 0.
+          example: 1
+          in: query
+          name: page[number]
+          required: false
+          schema:
+            format: int64
+            type: integer
+        - description: Integration types to include, such as AWS, HTTP, or RemoteAction.
+          example:
+            - example
+          explode: true
+          in: query
+          name: filter[integration]
+          required: false
+          schema:
+            items:
+              type: string
+            type: array
+          style: form
+        - description: Comma-separated search terms to match against connections.
+          example: example
+          in: query
+          name: filter[search]
+          required: false
+          schema:
+            type: string
+        - description: Connection tags to filter by.
+          example:
+            - example
+          explode: true
+          in: query
+          name: filter[tags]
+          required: false
+          schema:
+            items:
+              type: string
+            type: array
+          style: form
+        - description: Connection environment to filter by.
+          example: example
+          in: query
+          name: filter[environment]
+          required: false
+          schema:
+            type: string
+        - description: Connection identifiers to include.
+          example:
+            - example
+          explode: true
+          in: query
+          name: filter[connection_ids]
+          required: false
+          schema:
+            items:
+              type: string
+            type: array
+          style: form
+        - description: Creator identifiers to include.
+          example:
+            - example
+          explode: true
+          in: query
+          name: filter[creator_ids]
+          required: false
+          schema:
+            items:
+              type: string
+            type: array
+          style: form
+        - description: Sort fields, such as connection_name or created_at. Prefix a field with `-` for descending order.
+          example:
+            - example
+          explode: true
+          in: query
+          name: sort
+          required: false
+          schema:
+            items:
+              type: string
+            type: array
+          style: form
+        - description: Related resources to include in the response.
+          example: example
+          in: query
+          name: include
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data: []
+                    meta:
+                      integration_counts:
+                      total: 0
+                      total_filtered: 0
+              schema:
+                $ref: "#/components/schemas/ActionPlatformConnectionsResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: List action connections
+      tags:
+        - Action Platform
+      x-pagination:
+        limitParam: page[size]
+        pageParam: page[number]
+        resultsPath: data
+      x-permission:
+        operator: OR
+        permissions:
+          - connections_read
     post:
       description: Create a new Action Connection. This API requires a [registered application key](https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key).
       operationId: CreateActionConnection
@@ -284627,6 +285366,287 @@ paths:
         operator: OR
         permissions:
           - org_management
+  /api/v2/saved_action:
+    get:
+      description: List saved actions. This API requires a registered application key with Actions API access enabled.
+      operationId: ListActionPlatformSavedActions
+      parameters:
+        - description: Number of resources per page. Defaults to 50.
+          example: 1
+          in: query
+          name: page[size]
+          required: false
+          schema:
+            format: int64
+            type: integer
+        - description: Zero-based page number. Defaults to 0.
+          example: 1
+          in: query
+          name: page[number]
+          required: false
+          schema:
+            format: int64
+            type: integer
+        - description: Text to match against saved actions.
+          example: example
+          in: query
+          name: filter[search_text_like]
+          required: false
+          schema:
+            type: string
+        - description: Legacy client selector. The API accepts this unwrapped query parameter.
+          example: example
+          in: query
+          name: client
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data: []
+                    meta:
+                      page:
+                        totalCount: 0
+                        totalFilteredCount: 0
+              schema:
+                $ref: "#/components/schemas/ActionPlatformSavedActionsResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: List saved actions
+      tags:
+        - Action Platform
+      x-pagination:
+        limitParam: page[size]
+        pageParam: page[number]
+        resultsPath: data
+      x-permission:
+        operator: OR
+        permissions:
+          - workflows_read
+    post:
+      description: |-
+        Create a saved action. This API requires a registered application key with Actions API access
+        enabled.
+      operationId: CreateActionPlatformSavedAction
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      actionDisplayName: Chat completion
+                      actionFqn: com.datadoghq.anthropic.chatCompletion
+                      name: Chat completion
+                      snippetData:
+                        actionInputs: []
+                        completionGate:
+                          completionCondition:
+                            operand1: test
+                            operand2: test
+                            operator: OPERATOR_EQUAL
+                          retryStrategy:
+                            kind: RETRY_STRATEGY_LINEAR
+                            linear:
+                              interval: 10s
+                              maxRetries: 3
+                      visibility: ORG
+                    type: snippets
+            schema:
+              $ref: "#/components/schemas/ActionPlatformCreateSavedActionRequest"
+        description: Request document.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        name: HTTP request
+                      id: 00000000-0000-0000-0000-000000000001
+                      type: saved_actions
+              schema:
+                $ref: "#/components/schemas/ActionPlatformSavedActionResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Create a saved action
+      tags:
+        - Action Platform
+      x-permission:
+        operator: OR
+        permissions:
+          - workflows_write
+  /api/v2/saved_action/{saved_action_id}:
+    delete:
+      description: |-
+        Delete a saved action. This API requires a registered application key with Actions API access
+        enabled.
+      operationId: DeleteActionPlatformSavedAction
+      parameters:
+        - description: Resource identifier.
+          example: 00000000-0000-0000-0000-000000000001
+          in: path
+          name: saved_action_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Delete a saved action
+      tags:
+        - Action Platform
+      x-permission:
+        operator: OR
+        permissions:
+          - workflows_write
+    patch:
+      description: |-
+        Update a saved action. This API requires a registered application key with Actions API access
+        enabled.
+      operationId: UpdateActionPlatformSavedAction
+      parameters:
+        - description: Resource identifier.
+          example: 00000000-0000-0000-0000-000000000001
+          in: path
+          name: saved_action_id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      actionFqn: com.datadoghq.anthropic.listModels
+                      name: List Models 2
+                      snippetData:
+                        actionInputs:
+                          - name: before_id
+                            value: testt
+                          - name: after_id
+                            value: testt
+                          - name: limit
+                            value: 21
+                      visibility: ORG
+                    id: 0cc1171d-78c9-4f15-8ae5-89ae301612a6
+                    type: saved_actions
+            schema:
+              $ref: "#/components/schemas/ActionPlatformUpdateSavedActionRequest"
+        description: Request document.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        name: HTTP request
+                      id: 00000000-0000-0000-0000-000000000001
+                      type: saved_actions
+              schema:
+                $ref: "#/components/schemas/ActionPlatformSavedActionResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Update a saved action
+      tags:
+        - Action Platform
+      x-permission:
+        operator: OR
+        permissions:
+          - workflows_write
   /api/v2/scorecard/campaigns:
     get:
       description: Fetches all scorecard campaigns.
@@ -323749,6 +324769,151 @@ paths:
       x-unstable: |-
         **Note**: This endpoint is in Preview and is subject to change.
         If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+  /api/v2/workflow_actions:
+    get:
+      description: |-
+        List action bundles. This API requires a registered application key with Actions API access
+        enabled. OAuth bearer tokens are not supported by this endpoint.
+      operationId: ListActionPlatformBundles
+      parameters:
+        - description: Legacy client selector. The API accepts this unwrapped query parameter.
+          example: example
+          in: query
+          name: client
+          required: false
+          schema:
+            type: string
+        - description: Comma-separated integration enum names to include, such as INTEGRATION_AWS.
+          example: example
+          in: query
+          name: filter[integrations]
+          required: false
+          schema:
+            type: string
+        - description: Comma-separated action environments to include, such as aws or azure.
+          example: example
+          in: query
+          name: filter[environments]
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      - attributes:
+                          title: HTTP
+                          types:
+                            input: value
+                        id: com.datadoghq.http
+                        type: action_bundle
+              schema:
+                $ref: "#/components/schemas/ActionPlatformCatalogResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+      summary: List action bundles
+      tags:
+        - Action Platform
+      x-permission:
+        operator: OR
+        permissions:
+          - apps_run
+          - workflows_read
+  /api/v2/workflow_actions/{bundle_name}:
+    get:
+      description: |-
+        Get an action bundle manifest. This API requires a registered application key with Actions API
+        access enabled. OAuth bearer tokens are not supported by this endpoint.
+      operationId: GetActionPlatformBundle
+      parameters:
+        - description: Resource identifier.
+          example: com.datadoghq.http
+          in: path
+          name: bundle_name
+          required: true
+          schema:
+            type: string
+        - description: Legacy client selector. The API accepts this unwrapped query parameter.
+          example: example
+          in: query
+          name: client
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        title: HTTP
+                        types:
+                          input: value
+                      id: com.datadoghq.http
+                      type: action_bundle
+              schema:
+                $ref: "#/components/schemas/ActionPlatformCatalogBundleResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+      summary: Get an action bundle manifest
+      tags:
+        - Action Platform
+      x-permission:
+        operator: OR
+        permissions:
+          - apps_run
+          - workflows_read
   /api/v2/workflows:
     get:
       description: List all workflows in your organization. This API requires a [registered application key](https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key). Alternatively, you can configure these permissions [in the UI](https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access).
@@ -324461,6 +325626,8 @@ tags:
       description: Find out more at
       url: https://docs.datadoghq.com/service_management/workflows/connections/
     name: Action Connection
+  - description: Manage action connections, saved actions, and catalogs.
+    name: Action Platform
   - description: |-
       Leverage the Actions Datastore API to create, modify, and delete
       items in datastores owned by your organization.

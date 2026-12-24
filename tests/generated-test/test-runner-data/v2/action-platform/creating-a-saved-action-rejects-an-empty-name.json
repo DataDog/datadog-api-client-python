@@ -1,0 +1,39 @@
+{
+  "api": "ActionPlatform",
+  "expected_status": 400,
+  "feature": "Action Platform",
+  "id": "v2/Action Platform/Creating a saved action rejects an empty name",
+  "operation_id": "CreateActionPlatformSavedAction",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ActionPlatformCreateSavedActionRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "actionDisplayName": "HTTP request",
+            "actionFqn": "com.datadoghq.http.request",
+            "name": "",
+            "snippetData": {
+              "actionInputs": []
+            },
+            "visibility": "USER"
+          },
+          "type": "snippets"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/saved_action"
+  },
+  "scenario": "Creating a saved action rejects an empty name",
+  "schema_version": 1,
+  "version": "v2"
+}

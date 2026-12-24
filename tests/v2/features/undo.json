@@ -725,6 +725,19 @@
       "type": "unsafe"
     }
   },
+  "CreateActionPlatformSavedAction": {
+    "tag": "Action Platform",
+    "undo": {
+      "operationId": "DeleteActionPlatformSavedAction",
+      "parameters": [
+        {
+          "name": "saved_action_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateAgentFilteringRule": {
     "tag": "Metrics Filtering",
     "undo": {
@@ -4212,6 +4225,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteActionPlatformSavedAction": {
+    "tag": "Action Platform",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteAgentFilteringRule": {
     "tag": "Metrics Filtering",
     "undo": {
@@ -6083,6 +6102,12 @@
   },
   "GetActionConnection": {
     "tag": "Action Connection",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetActionPlatformBundle": {
+    "tag": "Action Platform",
     "undo": {
       "type": "safe"
     }
@@ -8822,6 +8847,24 @@
   },
   "ListAWSNamespaces": {
     "tag": "AWS Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListActionConnections": {
+    "tag": "Action Platform",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListActionPlatformBundles": {
+    "tag": "Action Platform",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListActionPlatformSavedActions": {
+    "tag": "Action Platform",
     "undo": {
       "type": "safe"
     }
@@ -12342,6 +12385,12 @@
   },
   "UpdateActionConnection": {
     "tag": "Action Connection",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateActionPlatformSavedAction": {
+    "tag": "Action Platform",
     "undo": {
       "type": "idempotent"
     }

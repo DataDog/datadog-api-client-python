@@ -7,6 +7,7 @@ from datadog_api_client.v2.api.apm_trace_api import APMTraceApi
 from datadog_api_client.v2.api.aws_integration_api import AWSIntegrationApi
 from datadog_api_client.v2.api.aws_logs_integration_api import AWSLogsIntegrationApi
 from datadog_api_client.v2.api.action_connection_api import ActionConnectionApi
+from datadog_api_client.v2.api.action_platform_api import ActionPlatformApi
 from datadog_api_client.v2.api.actions_datastores_api import ActionsDatastoresApi
 from datadog_api_client.v2.api.agent_health_api import AgentHealthApi
 from datadog_api_client.v2.api.agent_observability_api import AgentObservabilityApi
@@ -187,6 +188,7 @@ __all__ = [
     "AWSIntegrationApi",
     "AWSLogsIntegrationApi",
     "ActionConnectionApi",
+    "ActionPlatformApi",
     "ActionsDatastoresApi",
     "AgentHealthApi",
     "AgentObservabilityApi",

@@ -263,6 +263,49 @@ from datadog_api_client.v2.model.action_connection_data_type import ActionConnec
 from datadog_api_client.v2.model.action_connection_data_update import ActionConnectionDataUpdate
 from datadog_api_client.v2.model.action_connection_integration import ActionConnectionIntegration
 from datadog_api_client.v2.model.action_connection_integration_update import ActionConnectionIntegrationUpdate
+from datadog_api_client.v2.model.action_platform_catalog_bundle import ActionPlatformCatalogBundle
+from datadog_api_client.v2.model.action_platform_catalog_bundle_attributes import ActionPlatformCatalogBundleAttributes
+from datadog_api_client.v2.model.action_platform_catalog_bundle_response import ActionPlatformCatalogBundleResponse
+from datadog_api_client.v2.model.action_platform_catalog_bundle_type import ActionPlatformCatalogBundleType
+from datadog_api_client.v2.model.action_platform_catalog_response import ActionPlatformCatalogResponse
+from datadog_api_client.v2.model.action_platform_connection import ActionPlatformConnection
+from datadog_api_client.v2.model.action_platform_connection_attributes import ActionPlatformConnectionAttributes
+from datadog_api_client.v2.model.action_platform_connections_meta import ActionPlatformConnectionsMeta
+from datadog_api_client.v2.model.action_platform_connections_response import ActionPlatformConnectionsResponse
+from datadog_api_client.v2.model.action_platform_create_saved_action_request import (
+    ActionPlatformCreateSavedActionRequest,
+)
+from datadog_api_client.v2.model.action_platform_create_saved_action_request_attributes import (
+    ActionPlatformCreateSavedActionRequestAttributes,
+)
+from datadog_api_client.v2.model.action_platform_create_saved_action_request_data import (
+    ActionPlatformCreateSavedActionRequestData,
+)
+from datadog_api_client.v2.model.action_platform_integration_count import ActionPlatformIntegrationCount
+from datadog_api_client.v2.model.action_platform_saved_action import ActionPlatformSavedAction
+from datadog_api_client.v2.model.action_platform_saved_action_attributes import ActionPlatformSavedActionAttributes
+from datadog_api_client.v2.model.action_platform_saved_action_attributes_visibility import (
+    ActionPlatformSavedActionAttributesVisibility,
+)
+from datadog_api_client.v2.model.action_platform_saved_action_input import ActionPlatformSavedActionInput
+from datadog_api_client.v2.model.action_platform_saved_action_page import ActionPlatformSavedActionPage
+from datadog_api_client.v2.model.action_platform_saved_action_request_snippet import (
+    ActionPlatformSavedActionRequestSnippet,
+)
+from datadog_api_client.v2.model.action_platform_saved_action_response import ActionPlatformSavedActionResponse
+from datadog_api_client.v2.model.action_platform_saved_action_snippet import ActionPlatformSavedActionSnippet
+from datadog_api_client.v2.model.action_platform_saved_action_type import ActionPlatformSavedActionType
+from datadog_api_client.v2.model.action_platform_saved_actions_meta import ActionPlatformSavedActionsMeta
+from datadog_api_client.v2.model.action_platform_saved_actions_response import ActionPlatformSavedActionsResponse
+from datadog_api_client.v2.model.action_platform_update_saved_action_request import (
+    ActionPlatformUpdateSavedActionRequest,
+)
+from datadog_api_client.v2.model.action_platform_update_saved_action_request_attributes import (
+    ActionPlatformUpdateSavedActionRequestAttributes,
+)
+from datadog_api_client.v2.model.action_platform_update_saved_action_request_data import (
+    ActionPlatformUpdateSavedActionRequestData,
+)
 from datadog_api_client.v2.model.action_query import ActionQuery
 from datadog_api_client.v2.model.action_query_condition import ActionQueryCondition
 from datadog_api_client.v2.model.action_query_debounce_in_ms import ActionQueryDebounceInMs
@@ -16904,6 +16947,33 @@ __all__ = [
     "ActionConnectionDataUpdate",
     "ActionConnectionIntegration",
     "ActionConnectionIntegrationUpdate",
+    "ActionPlatformCatalogBundle",
+    "ActionPlatformCatalogBundleAttributes",
+    "ActionPlatformCatalogBundleResponse",
+    "ActionPlatformCatalogBundleType",
+    "ActionPlatformCatalogResponse",
+    "ActionPlatformConnection",
+    "ActionPlatformConnectionAttributes",
+    "ActionPlatformConnectionsMeta",
+    "ActionPlatformConnectionsResponse",
+    "ActionPlatformCreateSavedActionRequest",
+    "ActionPlatformCreateSavedActionRequestAttributes",
+    "ActionPlatformCreateSavedActionRequestData",
+    "ActionPlatformIntegrationCount",
+    "ActionPlatformSavedAction",
+    "ActionPlatformSavedActionAttributes",
+    "ActionPlatformSavedActionAttributesVisibility",
+    "ActionPlatformSavedActionInput",
+    "ActionPlatformSavedActionPage",
+    "ActionPlatformSavedActionRequestSnippet",
+    "ActionPlatformSavedActionResponse",
+    "ActionPlatformSavedActionSnippet",
+    "ActionPlatformSavedActionType",
+    "ActionPlatformSavedActionsMeta",
+    "ActionPlatformSavedActionsResponse",
+    "ActionPlatformUpdateSavedActionRequest",
+    "ActionPlatformUpdateSavedActionRequestAttributes",
+    "ActionPlatformUpdateSavedActionRequestData",
     "ActionQuery",
     "ActionQueryCondition",
     "ActionQueryDebounceInMs",

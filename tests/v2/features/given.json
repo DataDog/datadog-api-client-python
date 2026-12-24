@@ -2579,5 +2579,17 @@
     "source": "data",
     "step": "there is a valid \"fleet_access_scope\" in the system",
     "tag": "Fleet Automation"
+  },
+  {
+    "key": "saved_action",
+    "operationId": "CreateActionPlatformSavedAction",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"snippets\",\n    \"attributes\": {\n      \"name\": \"Cassette Saved Action {{ unique_lower_alnum }}\",\n      \"visibility\": \"USER\",\n      \"actionFqn\": \"com.datadoghq.http.request\",\n      \"actionDisplayName\": \"HTTP request\",\n      \"snippetData\": {\"actionInputs\": []}\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"saved_action\" in the system",
+    "tag": "Action Platform"
   }
 ]

@@ -2542,6 +2542,69 @@
       "version": "v2"
     },
     {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/creating-a-saved-action-rejects-an-empty-name.json",
+      "scenario": "Creating a saved action rejects an empty name",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/delete-a-saved-action-returns-no-content-response.json",
+      "scenario": "Delete a saved action returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/get-an-action-bundle-manifest.json",
+      "scenario": "Get an action bundle manifest",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/listactionconnections-returns-a-collection.json",
+      "scenario": "ListActionConnections returns a collection",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/listactionplatformbundles-returns-a-collection.json",
+      "scenario": "ListActionPlatformBundles returns a collection",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/listactionplatformsavedactions-returns-a-collection.json",
+      "scenario": "ListActionPlatformSavedActions returns a collection",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/update-a-saved-action-returns-ok-response.json",
+      "scenario": "Update a saved action returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/updating-a-saved-action-rejects-an-empty-name.json",
+      "scenario": "Updating a saved action rejects an empty name",
+      "version": "v2"
+    },
+    {
+      "feature": "Action Platform",
+      "feature_file": "../../v2/features/action_platform.feature",
+      "file": "v2/action-platform/updating-a-saved-action-selects-the-resource-by-its-path-identifier.json",
+      "scenario": "Updating a saved action selects the resource by its path identifier",
+      "version": "v2"
+    },
+    {
       "feature": "Actions Datastores",
       "feature_file": "../../v2/features/actions_datastores.feature",
       "file": "v2/actions-datastores/bulk-delete-datastore-items-returns-bad-request-response.json",

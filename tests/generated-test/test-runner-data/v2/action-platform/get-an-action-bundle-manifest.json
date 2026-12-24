@@ -1,0 +1,51 @@
+{
+  "api": "ActionPlatform",
+  "expected_status": 200,
+  "feature": "Action Platform",
+  "id": "v2/Action Platform/Get an action bundle manifest",
+  "operation_id": "GetActionPlatformBundle",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "GET",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "bundle_name",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "com.datadoghq.http"
+        },
+        "style": null
+      },
+      {
+        "explode": null,
+        "in": "query",
+        "name": "client",
+        "required": false,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "type": "literal",
+          "value": "WORKFLOWS"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/workflow_actions/{bundle_name}"
+  },
+  "scenario": "Get an action bundle manifest",
+  "schema_version": 1,
+  "version": "v2"
+}
