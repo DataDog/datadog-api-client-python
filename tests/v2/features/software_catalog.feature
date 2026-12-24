@@ -145,6 +145,31 @@ Feature: Software Catalog
     When the request with pagination is sent
     Then the response status is 200 OK
 
+  @team:ddoghq/idp
+  Scenario: Patch an entity returns "ACCEPTED" response
+    Given there is a valid "entity" in the system
+    And new "UpdateCatalogEntity" request
+    And body with value {"apiVersion": "v3", "kind": "service", "metadata": {"name": "{{ entity.data[0].attributes.name }}", "description": "Patched description"}}
+    When the request is sent
+    Then the response status is 202 ACCEPTED
+    And the response "data[0].attributes.name" is equal to "{{ entity.data[0].attributes.name }}"
+    And the response "data[0].attributes.description" is equal to "Patched description"
+
+  @team:ddoghq/idp
+  Scenario: Patch an entity returns "Bad Request" response
+    Given there is a valid "entity" in the system
+    And new "UpdateCatalogEntity" request
+    And body with value {"apiVersion": "v2", "kind": "service", "metadata": {"name": "{{ entity.data[0].attributes.name }}", "description": "Patched description"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/idp
+  Scenario: Patch an entity returns "Not Found" response
+    Given new "UpdateCatalogEntity" request
+    And body with value {"apiVersion": "v3", "kind": "service", "metadata": {"name": "service-{{ unique_lower_alnum }}", "description": "Patched description"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
   @generated @skip @team:ddoghq/idp
   Scenario: Preview catalog entities returns "Accepted" response
     Given new "PreviewCatalogEntities" request

@@ -11130,6 +11130,8 @@ from datadog_api_client.v2.model.patch_attachment_request_data_attributes import
 from datadog_api_client.v2.model.patch_attachment_request_data_attributes_attachment import (
     PatchAttachmentRequestDataAttributesAttachment,
 )
+from datadog_api_client.v2.model.patch_catalog_entity_request import PatchCatalogEntityRequest
+from datadog_api_client.v2.model.patch_catalog_entity_request_metadata import PatchCatalogEntityRequestMetadata
 from datadog_api_client.v2.model.patch_component_request import PatchComponentRequest
 from datadog_api_client.v2.model.patch_component_request_data import PatchComponentRequestData
 from datadog_api_client.v2.model.patch_component_request_data_attributes import PatchComponentRequestDataAttributes
@@ -23853,6 +23855,8 @@ __all__ = [
     "PatchAttachmentRequestData",
     "PatchAttachmentRequestDataAttributes",
     "PatchAttachmentRequestDataAttributesAttachment",
+    "PatchCatalogEntityRequest",
+    "PatchCatalogEntityRequestMetadata",
     "PatchComponentRequest",
     "PatchComponentRequestData",
     "PatchComponentRequestDataAttributes",

@@ -14897,6 +14897,27 @@
       "version": "v2"
     },
     {
+      "feature": "Software Catalog",
+      "feature_file": "../../v2/features/software_catalog.feature",
+      "file": "v2/software-catalog/patch-an-entity-returns-accepted-response.json",
+      "scenario": "Patch an entity returns \"ACCEPTED\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Software Catalog",
+      "feature_file": "../../v2/features/software_catalog.feature",
+      "file": "v2/software-catalog/patch-an-entity-returns-bad-request-response.json",
+      "scenario": "Patch an entity returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Software Catalog",
+      "feature_file": "../../v2/features/software_catalog.feature",
+      "file": "v2/software-catalog/patch-an-entity-returns-not-found-response.json",
+      "scenario": "Patch an entity returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
       "feature": "Spans",
       "feature_file": "../../v2/features/spans.feature",
       "file": "v2/spans/aggregate-spans-returns-ok-response.json",

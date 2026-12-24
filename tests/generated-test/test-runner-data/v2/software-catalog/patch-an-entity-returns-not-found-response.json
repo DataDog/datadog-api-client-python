@@ -1,0 +1,33 @@
+{
+  "api": "SoftwareCatalog",
+  "expected_status": 404,
+  "feature": "Software Catalog",
+  "id": "v2/Software Catalog/Patch an entity returns \"Not Found\" response",
+  "operation_id": "UpdateCatalogEntity",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "PatchCatalogEntityRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "apiVersion": "v3",
+        "kind": "service",
+        "metadata": {
+          "description": "Patched description",
+          "name": "service-{{ unique_lower_alnum }}"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/catalog/entity"
+  },
+  "scenario": "Patch an entity returns \"Not Found\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
