@@ -182254,7 +182254,7 @@ components:
         - INFRA
         - SAST
     VulnerabilityType:
-      description: The vulnerability type.
+      description: The vulnerability type. An empty value means the vulnerability type is unknown.
       enum:
         - AdminConsoleActive
         - CodeInjection
@@ -182300,6 +182300,7 @@ components:
         - XContentTypeHeaderMissing
         - XPathInjection
         - Xss
+        - ""
       example: WeakCipher
       type: string
       x-enum-varnames:
@@ -182347,6 +182348,7 @@ components:
         - X_CONTENT_TYPE_HEADER_MISSING
         - X_PATH_INJECTION
         - XSS
+        - EMPTY
     WASMSourcemapAttributes:
       description: Attributes of a WebAssembly symbol file.
       properties:
