@@ -48,7 +48,7 @@ class CSMThreatsApi:
     """
     Workload Protection monitors file, network, and process activity across your environment to detect real-time threats to your infrastructure. See `Workload Protection <https://docs.datadoghq.com/security/workload_protection/>`_ for more information on setting up Workload Protection.
 
-    **Note** : The ``/api/v2/security_monitoring/cloud_workload_security`` endpoints are deprecated. Use the ``/api/v2/remote_config/products/cws`` endpoints on all sites, including US1-FED.
+    **Note** : The ``/api/v2/security_monitoring/cloud_workload_security/agent_rules`` endpoints are deprecated. Use the ``/api/v2/remote_config/products/cws/agent_rules`` endpoints on all sites, including US1-FED and US2-FED.
     """
 
     def __init__(self, api_client=None):
@@ -519,6 +519,8 @@ class CSMThreatsApi:
 
         The query is always scoped to Workload Protection agent events. Internal agent events are excluded
         unless ``filter.include_internal_events`` is ``true``. Results respect the caller's data access restrictions.
+
+        This endpoint is rate limited to ``60`` requests per minute per organization.
 
         :type body: CSMThreatsAgentEventsSearchRequest, optional
         :rtype: CSMThreatsAgentEventsResponse
