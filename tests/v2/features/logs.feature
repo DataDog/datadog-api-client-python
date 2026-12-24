@@ -43,6 +43,33 @@ Feature: Logs
     Then the response status is 200 OK
     And the response "meta.status" is equal to "done"
 
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Cancel a logs patterns query returns "Gone" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "DeleteLogsPatternsQuery" enabled
+    And new "DeleteLogsPatternsQuery" request
+    And request contains "request_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 410 Gone
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Cancel a logs patterns query returns "No Content" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "DeleteLogsPatternsQuery" enabled
+    And new "DeleteLogsPatternsQuery" request
+    And request contains "request_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Cancel a logs patterns query returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "DeleteLogsPatternsQuery" enabled
+    And new "DeleteLogsPatternsQuery" request
+    And request contains "request_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
   @replay-only @skip-validation @team:ddoghq/logs-app @with-pagination
   Scenario: Get a list of logs returns "OK" response with pagination
     Given a valid "appKeyAuth" key in the system
@@ -51,6 +78,33 @@ Feature: Logs
     When the request with pagination is sent
     Then the response status is 200 OK
     And the response has 3 items
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Get a logs patterns query returns "Gone" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "GetLogsPatternsQuery" enabled
+    And new "GetLogsPatternsQuery" request
+    And request contains "request_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 410 Gone
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Get a logs patterns query returns "Not Found" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "GetLogsPatternsQuery" enabled
+    And new "GetLogsPatternsQuery" request
+    And request contains "request_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Get a logs patterns query returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "GetLogsPatternsQuery" enabled
+    And new "GetLogsPatternsQuery" request
+    And request contains "request_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
 
   @team:ddoghq/logs-app
   Scenario: Get a quick list of logs returns "OK" response
@@ -211,3 +265,21 @@ Feature: Logs
     And body with value [{"ddsource": "nginx", "ddtags": "env:staging,version:5.1", "hostname": "i-012345678", "message": "2019-11-19T14:37:58,995 INFO [process.name][20081] Hello World", "service": "payment", "status": "info"}]
     When the request is sent
     Then the response status is 202 Request accepted for processing (always 202 empty JSON).
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Start a logs patterns query returns "Bad Request" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "CreateLogsPatternsQuery" enabled
+    And new "CreateLogsPatternsQuery" request
+    And body with value {"data": {"type": "logs_patterns_query", "attributes": {"filter": {"query": "service:web-api AND @http.status_code:[200 TO 299]", "indexes": ["main", "web"], "from": "now-15m", "to": "now", "storage_tier": "indexes"}, "pattern_field": "message", "group_by": ["service", "status"], "options": {"sample_size": 10000, "samples_per_pattern": 5, "time_buckets": 10, "scaled": true, "ignore_empty_values": true, "timezone": "UTC"}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/logs-app
+  Scenario: Start a logs patterns query returns "OK" response
+    Given a valid "appKeyAuth" key in the system
+    And operation "CreateLogsPatternsQuery" enabled
+    And new "CreateLogsPatternsQuery" request
+    And body with value {"data": {"type": "logs_patterns_query", "attributes": {"filter": {"query": "service:web-api AND @http.status_code:[200 TO 299]", "indexes": ["main", "web"], "from": "now-15m", "to": "now", "storage_tier": "indexes"}, "pattern_field": "message", "group_by": ["service", "status"], "options": {"sample_size": 10000, "samples_per_pattern": 5, "time_buckets": 10, "scaled": true, "ignore_empty_values": true, "timezone": "UTC"}}}}
+    When the request is sent
+    Then the response status is 200 OK
