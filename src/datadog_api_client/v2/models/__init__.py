@@ -6947,6 +6947,30 @@ from datadog_api_client.v2.model.incident_service_now_record_data_request import
 from datadog_api_client.v2.model.incident_service_now_record_prompt_type import IncidentServiceNowRecordPromptType
 from datadog_api_client.v2.model.incident_service_now_record_request import IncidentServiceNowRecordRequest
 from datadog_api_client.v2.model.incident_severity import IncidentSeverity
+from datadog_api_client.v2.model.incident_status_category import IncidentStatusCategory
+from datadog_api_client.v2.model.incident_status_color import IncidentStatusColor
+from datadog_api_client.v2.model.incident_status_data_attributes_request import IncidentStatusDataAttributesRequest
+from datadog_api_client.v2.model.incident_status_data_attributes_response import IncidentStatusDataAttributesResponse
+from datadog_api_client.v2.model.incident_status_data_request import IncidentStatusDataRequest
+from datadog_api_client.v2.model.incident_status_data_response import IncidentStatusDataResponse
+from datadog_api_client.v2.model.incident_status_incident_type_relationship import (
+    IncidentStatusIncidentTypeRelationship,
+)
+from datadog_api_client.v2.model.incident_status_incident_type_relationship_data import (
+    IncidentStatusIncidentTypeRelationshipData,
+)
+from datadog_api_client.v2.model.incident_status_included_item import IncidentStatusIncludedItem
+from datadog_api_client.v2.model.incident_status_patch_data_attributes_request import (
+    IncidentStatusPatchDataAttributesRequest,
+)
+from datadog_api_client.v2.model.incident_status_patch_data_request import IncidentStatusPatchDataRequest
+from datadog_api_client.v2.model.incident_status_patch_request import IncidentStatusPatchRequest
+from datadog_api_client.v2.model.incident_status_relationships_request import IncidentStatusRelationshipsRequest
+from datadog_api_client.v2.model.incident_status_relationships_response import IncidentStatusRelationshipsResponse
+from datadog_api_client.v2.model.incident_status_request import IncidentStatusRequest
+from datadog_api_client.v2.model.incident_status_response import IncidentStatusResponse
+from datadog_api_client.v2.model.incident_status_type import IncidentStatusType
+from datadog_api_client.v2.model.incident_statuses_response import IncidentStatusesResponse
 from datadog_api_client.v2.model.incident_tag_value import IncidentTagValue
 from datadog_api_client.v2.model.incident_timeline_cell_create_attributes import IncidentTimelineCellCreateAttributes
 from datadog_api_client.v2.model.incident_timeline_cell_markdown_content_type import (
@@ -21384,6 +21408,24 @@ __all__ = [
     "IncidentServiceNowRecordPromptType",
     "IncidentServiceNowRecordRequest",
     "IncidentSeverity",
+    "IncidentStatusCategory",
+    "IncidentStatusColor",
+    "IncidentStatusDataAttributesRequest",
+    "IncidentStatusDataAttributesResponse",
+    "IncidentStatusDataRequest",
+    "IncidentStatusDataResponse",
+    "IncidentStatusIncidentTypeRelationship",
+    "IncidentStatusIncidentTypeRelationshipData",
+    "IncidentStatusIncludedItem",
+    "IncidentStatusPatchDataAttributesRequest",
+    "IncidentStatusPatchDataRequest",
+    "IncidentStatusPatchRequest",
+    "IncidentStatusRelationshipsRequest",
+    "IncidentStatusRelationshipsResponse",
+    "IncidentStatusRequest",
+    "IncidentStatusResponse",
+    "IncidentStatusType",
+    "IncidentStatusesResponse",
     "IncidentTagValue",
     "IncidentTimelineCellCreateAttributes",
     "IncidentTimelineCellMarkdownContentType",

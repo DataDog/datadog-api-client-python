@@ -2334,3 +2334,157 @@ Feature: Incidents
     And request contains "incident_handle_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident statuses returns "Bad Request" response
+    Given operation "ListIncidentStatuses" enabled
+    And new "ListIncidentStatuses" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident statuses returns "Not Found" response
+    Given operation "ListIncidentStatuses" enabled
+    And new "ListIncidentStatuses" request
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident statuses returns "OK" response
+    Given operation "ListIncidentStatuses" enabled
+    And new "ListIncidentStatuses" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident status returns "Bad Request" response
+    Given operation "CreateIncidentStatus" enabled
+    And new "CreateIncidentStatus" request
+    And body with value {"data": {"type": "incident_statuses", "attributes": {"name": "Investigating", "description": "The team is investigating the cause of the incident.", "color": "red", "category": "live", "ordinal": "1", "is_default": false, "enabled": true}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Create an incident status returns "Conflict" response
+    Given operation "CreateIncidentStatus" enabled
+    And there is a valid "incident_type" in the system
+    And there is a valid "incident_status" in the system
+    And new "CreateIncidentStatus" request
+    And body with value {"data": {"type": "incident_statuses", "attributes": {"name": "{{ incident_status.data.attributes.name }}", "color": "red", "category": "live", "is_default": false}, "relationships": {"incident_type": {"data": {"id": "{{ incident_type.data.id }}", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Create an incident status returns "Created" response
+    Given operation "CreateIncidentStatus" enabled
+    And there is a valid "incident_type" in the system
+    And new "CreateIncidentStatus" request
+    And body with value {"data": {"type": "incident_statuses", "attributes": {"name": "{{ unique }}", "description": "The team is investigating the cause of the incident.", "color": "red", "category": "live", "is_default": false, "enabled": true}, "relationships": {"incident_type": {"data": {"id": "{{ incident_type.data.id }}", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident status returns "Not Found" response
+    Given operation "CreateIncidentStatus" enabled
+    And new "CreateIncidentStatus" request
+    And body with value {"data": {"type": "incident_statuses", "attributes": {"name": "Investigating", "description": "The team is investigating the cause of the incident.", "color": "red", "category": "live", "ordinal": "1", "is_default": false, "enabled": true}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an incident status returns "Bad Request" response
+    Given operation "GetIncidentStatus" enabled
+    And new "GetIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Get an incident status returns "Not Found" response
+    Given operation "GetIncidentStatus" enabled
+    And new "GetIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Get an incident status returns "OK" response
+    Given operation "GetIncidentStatus" enabled
+    And there is a valid "incident_type" in the system
+    And there is a valid "incident_status" in the system
+    And new "GetIncidentStatus" request
+    And request contains "status_id" parameter from "incident_status.data.id"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident status returns "Bad Request" response
+    Given operation "UpdateIncidentStatus" enabled
+    And new "UpdateIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000002", "type": "incident_statuses", "attributes": {"description": "The team is investigating the cause of the incident.", "color": "red", "ordinal": "1.5", "is_default": true, "enabled": true}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident status returns "Conflict" response
+    Given operation "UpdateIncidentStatus" enabled
+    And new "UpdateIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000002", "type": "incident_statuses", "attributes": {"description": "The team is investigating the cause of the incident.", "color": "red", "ordinal": "1.5", "is_default": true, "enabled": true}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident status returns "Not Found" response
+    Given operation "UpdateIncidentStatus" enabled
+    And new "UpdateIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000002", "type": "incident_statuses", "attributes": {"description": "The team is investigating the cause of the incident.", "color": "red", "ordinal": "1.5", "is_default": true, "enabled": true}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Update an incident status returns "OK" response
+    Given operation "UpdateIncidentStatus" enabled
+    And there is a valid "incident_type" in the system
+    And there is a valid "incident_status" in the system
+    And new "UpdateIncidentStatus" request
+    And request contains "status_id" parameter from "incident_status.data.id"
+    And body with value {"data": {"id": "{{ incident_status.data.id }}", "type": "incident_statuses", "attributes": {"description": "The team is investigating the cause of the incident.", "color": "orange", "ordinal": "1.5", "enabled": true}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident status returns "Bad Request" response
+    Given operation "DeleteIncidentStatus" enabled
+    And new "DeleteIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident status returns "Conflict" response
+    Given operation "DeleteIncidentStatus" enabled
+    And new "DeleteIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident status returns "No Content" response
+    Given operation "DeleteIncidentStatus" enabled
+    And there is a valid "incident_type" in the system
+    And there is a valid "incident_status" in the system
+    And new "DeleteIncidentStatus" request
+    And request contains "status_id" parameter from "incident_status.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Delete an incident status returns "Not Found" response
+    Given operation "DeleteIncidentStatus" enabled
+    And new "DeleteIncidentStatus" request
+    And request contains "status_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
