@@ -2334,3 +2334,90 @@ Feature: Incidents
     And request contains "incident_handle_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident transition forms returns "Bad Request" response
+    Given operation "ListIncidentTransitionForms" enabled
+    And new "ListIncidentTransitionForms" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: List incident transition forms returns "OK" response
+    Given operation "ListIncidentTransitionForms" enabled
+    And new "ListIncidentTransitionForms" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident transition form returns "Bad Request" response
+    Given operation "CreateIncidentTransitionForm" enabled
+    And new "CreateIncidentTransitionForm" request
+    And body with value {"data": {"type": "transition_forms", "attributes": {"incident_state": "resolved", "elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident transition form returns "Conflict" response
+    Given operation "CreateIncidentTransitionForm" enabled
+    And new "CreateIncidentTransitionForm" request
+    And body with value {"data": {"type": "transition_forms", "attributes": {"incident_state": "resolved", "elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident transition form returns "Created" response
+    Given operation "CreateIncidentTransitionForm" enabled
+    And new "CreateIncidentTransitionForm" request
+    And body with value {"data": {"type": "transition_forms", "attributes": {"incident_state": "resolved", "elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Create an incident transition form returns "Not Found" response
+    Given operation "CreateIncidentTransitionForm" enabled
+    And new "CreateIncidentTransitionForm" request
+    And body with value {"data": {"type": "transition_forms", "attributes": {"incident_state": "resolved", "elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}, "relationships": {"incident_type": {"data": {"id": "00000000-0000-0000-0000-000000000001", "type": "incident_types"}}}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Update an incident transition form returns "Bad Request" response
+    Given there is a valid "incident_type" in the system
+    And there is a valid "incident_transition_form" in the system
+    And operation "UpdateIncidentTransitionForm" enabled
+    And new "UpdateIncidentTransitionForm" request
+    And request contains "transition_form_id" parameter from "incident_transition_form.data.id"
+    And body with value {"data": {"id": "{{ incident_transition_form.data.id }}", "type": "transition_forms", "attributes": {"elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident transition form returns "Conflict" response
+    Given operation "UpdateIncidentTransitionForm" enabled
+    And new "UpdateIncidentTransitionForm" request
+    And request contains "transition_form_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000002", "type": "transition_forms", "attributes": {"elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Update an incident transition form returns "Not Found" response
+    Given operation "UpdateIncidentTransitionForm" enabled
+    And new "UpdateIncidentTransitionForm" request
+    And request contains "transition_form_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "00000000-0000-0000-0000-000000000002", "type": "transition_forms", "attributes": {"elements": [{"element_type": "user_defined_field", "object_id": "00000000-0000-0000-0000-000000000003", "required": true}]}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/incident-app
+  Scenario: Update an incident transition form returns "OK" response
+    Given there is a valid "incident_type" in the system
+    And there is a valid "incident_transition_form" in the system
+    And operation "UpdateIncidentTransitionForm" enabled
+    And new "UpdateIncidentTransitionForm" request
+    And request contains "transition_form_id" parameter from "incident_transition_form.data.id"
+    And body with value {"data": {"id": "{{ incident_transition_form.data.id }}", "type": "transition_forms", "attributes": {"elements": []}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "incident_transition_form.data.id"

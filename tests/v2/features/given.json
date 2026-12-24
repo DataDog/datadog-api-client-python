@@ -2579,5 +2579,17 @@
     "source": "data",
     "step": "there is a valid \"fleet_access_scope\" in the system",
     "tag": "Fleet Automation"
+  },
+  {
+    "key": "incident_transition_form",
+    "operationId": "CreateIncidentTransitionForm",
+    "parameters": [
+      {
+        "name": "body",
+        "value": "{\n  \"data\": {\n    \"type\": \"transition_forms\",\n    \"attributes\": {\n      \"incident_state\": \"resolved\",\n      \"elements\": []\n    },\n    \"relationships\": {\n      \"incident_type\": {\n        \"data\": {\n          \"id\": \"{{ incident_type.data.id }}\",\n          \"type\": \"incident_types\"\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "step": "there is a valid \"incident_transition_form\" in the system",
+    "tag": "Incidents"
   }
 ]

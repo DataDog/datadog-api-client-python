@@ -2181,6 +2181,12 @@
       "type": "unsafe"
     }
   },
+  "CreateIncidentTransitionForm": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "CreateIncidentType": {
     "tag": "Incidents",
     "undo": {
@@ -9864,6 +9870,12 @@
       "type": "safe"
     }
   },
+  "ListIncidentTransitionForms": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListIncidentTypes": {
     "tag": "Incidents",
     "undo": {
@@ -13111,6 +13123,12 @@
     }
   },
   "UpdateIncidentTodo": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentTransitionForm": {
     "tag": "Incidents",
     "undo": {
       "type": "idempotent"
