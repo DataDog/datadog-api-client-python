@@ -66,6 +66,10 @@ from datadog_api_client.v2.model.incident_rules_response import IncidentRulesRes
 from datadog_api_client.v2.model.incident_rule_response import IncidentRuleResponse
 from datadog_api_client.v2.model.incident_rule_request import IncidentRuleRequest
 from datadog_api_client.v2.model.incident_rule_patch_request import IncidentRulePatchRequest
+from datadog_api_client.v2.model.incident_statuses_response import IncidentStatusesResponse
+from datadog_api_client.v2.model.incident_status_response import IncidentStatusResponse
+from datadog_api_client.v2.model.incident_status_request import IncidentStatusRequest
+from datadog_api_client.v2.model.incident_status_patch_request import IncidentStatusPatchRequest
 from datadog_api_client.v2.model.incident_type_list_response import IncidentTypeListResponse
 from datadog_api_client.v2.model.incident_type_response import IncidentTypeResponse
 from datadog_api_client.v2.model.incident_type_create_request import IncidentTypeCreateRequest
@@ -511,6 +515,31 @@ class IncidentsApi:
                 "body": {
                     "required": True,
                     "openapi_types": (IncidentServiceNowRecordRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_incident_status_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentStatusResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/statuses",
+                "operation_id": "create_incident_status",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IncidentStatusRequest,),
                     "location": "body",
                 },
             },
@@ -979,6 +1008,29 @@ class IncidentsApi:
             api_client=api_client,
         )
 
+        self._delete_incident_status_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/statuses/{status_id}",
+                "operation_id": "delete_incident_status",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "status_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "status_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_incident_todo_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -1326,6 +1378,34 @@ class IncidentsApi:
                     "openapi_types": (UUID,),
                     "attribute": "rule_id",
                     "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_incident_status_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentStatusResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/statuses/{status_id}",
+                "operation_id": "get_incident_status",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "status_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "status_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
                 },
             },
             headers_map={
@@ -1819,6 +1899,43 @@ class IncidentsApi:
                 "page_offset": {
                     "openapi_types": (int,),
                     "attribute": "page[offset]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_incident_statuses_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentStatusesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/statuses",
+                "operation_id": "list_incident_statuses",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "filter_incident_type": {
+                    "openapi_types": (UUID,),
+                    "attribute": "filter[incident-type]",
+                    "location": "query",
+                },
+                "filter_enabled": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[enabled]",
+                    "location": "query",
+                },
+                "filter_with_archived": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[with_archived]",
+                    "location": "query",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
                     "location": "query",
                 },
             },
@@ -2454,6 +2571,37 @@ class IncidentsApi:
             api_client=api_client,
         )
 
+        self._update_incident_status_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentStatusResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/statuses/{status_id}",
+                "operation_id": "update_incident_status",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "status_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "status_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (IncidentStatusPatchRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_incident_todo_endpoint = _Endpoint(
             settings={
                 "response_type": (IncidentTodoResponse,),
@@ -2933,6 +3081,29 @@ class IncidentsApi:
 
         return self._create_incident_service_now_record_endpoint.call_with_http_info(**kwargs)
 
+    def create_incident_status(
+        self,
+        body: IncidentStatusRequest,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> IncidentStatusResponse:
+        """Create an incident status.
+
+        Create a status for an incident type. An incident type can have at most 30 statuses, and at most 10 in each category.
+
+        :type body: IncidentStatusRequest
+        :param include: Comma-separated list of related resources to include in the response. Supported values are ``incident_type`` , ``created_by_user`` , and ``last_modified_by_user``.
+        :type include: str, optional
+        :rtype: IncidentStatusResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._create_incident_status_endpoint.call_with_http_info(**kwargs)
+
     def create_incident_todo(
         self,
         incident_id: str,
@@ -3308,6 +3479,23 @@ class IncidentsApi:
 
         return self._delete_incident_rule_endpoint.call_with_http_info(**kwargs)
 
+    def delete_incident_status(
+        self,
+        status_id: UUID,
+    ) -> None:
+        """Delete an incident status.
+
+        Delete an incident status. The status is archived and is only listed when ``filter[with_archived]`` is ``true``. The default status, and statuses that incidents currently use, cannot be deleted.
+
+        :param status_id: The UUID of the incident status.
+        :type status_id: UUID
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["status_id"] = status_id
+
+        return self._delete_incident_status_endpoint.call_with_http_info(**kwargs)
+
     def delete_incident_todo(
         self,
         incident_id: str,
@@ -3581,6 +3769,30 @@ class IncidentsApi:
         kwargs["rule_id"] = rule_id
 
         return self._get_incident_rule_endpoint.call_with_http_info(**kwargs)
+
+    def get_incident_status(
+        self,
+        status_id: UUID,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> IncidentStatusResponse:
+        """Get an incident status.
+
+        Get a single incident status. Deleted statuses are not returned.
+
+        :param status_id: The UUID of the incident status.
+        :type status_id: UUID
+        :param include: Comma-separated list of related resources to include in the response. Supported values are ``incident_type`` , ``created_by_user`` , and ``last_modified_by_user``.
+        :type include: str, optional
+        :rtype: IncidentStatusResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["status_id"] = status_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._get_incident_status_endpoint.call_with_http_info(**kwargs)
 
     def get_incident_todo(
         self,
@@ -4052,6 +4264,43 @@ class IncidentsApi:
             "kwargs": kwargs,
         }
         return endpoint.call_with_http_info_paginated(pagination)
+
+    def list_incident_statuses(
+        self,
+        *,
+        filter_incident_type: Union[UUID, UnsetType] = unset,
+        filter_enabled: Union[bool, UnsetType] = unset,
+        filter_with_archived: Union[bool, UnsetType] = unset,
+        include: Union[str, UnsetType] = unset,
+    ) -> IncidentStatusesResponse:
+        """List incident statuses.
+
+        List the statuses that incidents can be in. Each incident type has its own set of statuses, grouped into the ``live`` , ``resolved`` , and ``completed`` categories. Deleted statuses are excluded unless ``filter[with_archived]`` is ``true``.
+
+        :param filter_incident_type: Only return statuses that belong to this incident type.
+        :type filter_incident_type: UUID, optional
+        :param filter_enabled: Only return statuses that are enabled ( ``true`` ) or disabled ( ``false`` ).
+        :type filter_enabled: bool, optional
+        :param filter_with_archived: Whether to include deleted statuses.
+        :type filter_with_archived: bool, optional
+        :param include: Comma-separated list of related resources to include in the response. Supported values are ``incident_type`` , ``created_by_user`` , and ``last_modified_by_user``.
+        :type include: str, optional
+        :rtype: IncidentStatusesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if filter_incident_type is not unset:
+            kwargs["filter_incident_type"] = filter_incident_type
+
+        if filter_enabled is not unset:
+            kwargs["filter_enabled"] = filter_enabled
+
+        if filter_with_archived is not unset:
+            kwargs["filter_with_archived"] = filter_with_archived
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._list_incident_statuses_endpoint.call_with_http_info(**kwargs)
 
     def list_incident_todos(
         self,
@@ -4657,6 +4906,34 @@ class IncidentsApi:
         kwargs["body"] = body
 
         return self._update_incident_rule_endpoint.call_with_http_info(**kwargs)
+
+    def update_incident_status(
+        self,
+        status_id: UUID,
+        body: IncidentStatusPatchRequest,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> IncidentStatusResponse:
+        """Update an incident status.
+
+        Update an incident status. Only the attributes in the request are changed. A status's name and category cannot be changed; to change them, delete the status and create a new one.
+
+        :param status_id: The UUID of the incident status.
+        :type status_id: UUID
+        :type body: IncidentStatusPatchRequest
+        :param include: Comma-separated list of related resources to include in the response. Supported values are ``incident_type`` , ``created_by_user`` , and ``last_modified_by_user``.
+        :type include: str, optional
+        :rtype: IncidentStatusResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["status_id"] = status_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._update_incident_status_endpoint.call_with_http_info(**kwargs)
 
     def update_incident_todo(
         self,

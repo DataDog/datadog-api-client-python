@@ -2164,6 +2164,19 @@
       "type": "unsafe"
     }
   },
+  "CreateIncidentStatus": {
+    "tag": "Incidents",
+    "undo": {
+      "operationId": "DeleteIncidentStatus",
+      "parameters": [
+        {
+          "name": "status_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateIncidentTodo": {
     "tag": "Incidents",
     "undo": {
@@ -4908,6 +4921,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteIncidentStatus": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteIncidentTodo": {
     "tag": "Incidents",
     "undo": {
@@ -7276,6 +7295,12 @@
     }
   },
   "GetIncidentRule": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetIncidentStatus": {
     "tag": "Incidents",
     "undo": {
       "type": "safe"
@@ -9853,6 +9878,12 @@
     }
   },
   "ListIncidentRules": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListIncidentStatuses": {
     "tag": "Incidents",
     "undo": {
       "type": "safe"
@@ -13105,6 +13136,12 @@
     }
   },
   "UpdateIncidentRule": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateIncidentStatus": {
     "tag": "Incidents",
     "undo": {
       "type": "idempotent"
