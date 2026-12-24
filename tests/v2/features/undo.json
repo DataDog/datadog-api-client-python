@@ -2429,6 +2429,12 @@
       "type": "unsafe"
     }
   },
+  "CreateLogsPatternsQuery": {
+    "tag": "Logs",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "CreateMaintenance": {
     "tag": "Status Pages",
     "undo": {
@@ -5030,6 +5036,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteLogsPatternsQuery": {
+    "tag": "Logs",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteMSTeamsUserBinding": {
     "tag": "Microsoft Teams Integration",
     "undo": {
@@ -7445,6 +7457,12 @@
   },
   "GetLogsMetric": {
     "tag": "Logs Metrics",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetLogsPatternsQuery": {
+    "tag": "Logs",
     "undo": {
       "type": "safe"
     }

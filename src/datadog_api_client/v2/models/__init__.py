@@ -8210,6 +8210,23 @@ from datadog_api_client.v2.model.logs_metric_update_compute import LogsMetricUpd
 from datadog_api_client.v2.model.logs_metric_update_data import LogsMetricUpdateData
 from datadog_api_client.v2.model.logs_metric_update_request import LogsMetricUpdateRequest
 from datadog_api_client.v2.model.logs_metrics_response import LogsMetricsResponse
+from datadog_api_client.v2.model.logs_pattern import LogsPattern
+from datadog_api_client.v2.model.logs_pattern_count_estimate import LogsPatternCountEstimate
+from datadog_api_client.v2.model.logs_pattern_count_estimate_kind import LogsPatternCountEstimateKind
+from datadog_api_client.v2.model.logs_pattern_sample import LogsPatternSample
+from datadog_api_client.v2.model.logs_pattern_top_index import LogsPatternTopIndex
+from datadog_api_client.v2.model.logs_patterns_query_attributes import LogsPatternsQueryAttributes
+from datadog_api_client.v2.model.logs_patterns_query_data import LogsPatternsQueryData
+from datadog_api_client.v2.model.logs_patterns_query_meta import LogsPatternsQueryMeta
+from datadog_api_client.v2.model.logs_patterns_query_options import LogsPatternsQueryOptions
+from datadog_api_client.v2.model.logs_patterns_query_request import LogsPatternsQueryRequest
+from datadog_api_client.v2.model.logs_patterns_query_request_attributes import LogsPatternsQueryRequestAttributes
+from datadog_api_client.v2.model.logs_patterns_query_request_data import LogsPatternsQueryRequestData
+from datadog_api_client.v2.model.logs_patterns_query_response import LogsPatternsQueryResponse
+from datadog_api_client.v2.model.logs_patterns_query_sampling import LogsPatternsQuerySampling
+from datadog_api_client.v2.model.logs_patterns_query_status import LogsPatternsQueryStatus
+from datadog_api_client.v2.model.logs_patterns_query_time_range import LogsPatternsQueryTimeRange
+from datadog_api_client.v2.model.logs_patterns_query_type import LogsPatternsQueryType
 from datadog_api_client.v2.model.logs_query_filter import LogsQueryFilter
 from datadog_api_client.v2.model.logs_query_options import LogsQueryOptions
 from datadog_api_client.v2.model.logs_response_metadata import LogsResponseMetadata
@@ -22333,6 +22350,23 @@ __all__ = [
     "LogsMetricUpdateData",
     "LogsMetricUpdateRequest",
     "LogsMetricsResponse",
+    "LogsPattern",
+    "LogsPatternCountEstimate",
+    "LogsPatternCountEstimateKind",
+    "LogsPatternSample",
+    "LogsPatternTopIndex",
+    "LogsPatternsQueryAttributes",
+    "LogsPatternsQueryData",
+    "LogsPatternsQueryMeta",
+    "LogsPatternsQueryOptions",
+    "LogsPatternsQueryRequest",
+    "LogsPatternsQueryRequestAttributes",
+    "LogsPatternsQueryRequestData",
+    "LogsPatternsQueryResponse",
+    "LogsPatternsQuerySampling",
+    "LogsPatternsQueryStatus",
+    "LogsPatternsQueryTimeRange",
+    "LogsPatternsQueryType",
     "LogsQueryFilter",
     "LogsQueryOptions",
     "LogsResponseMetadata",

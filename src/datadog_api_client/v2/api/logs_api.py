@@ -24,6 +24,8 @@ from datadog_api_client.v2.model.logs_storage_tier import LogsStorageTier
 from datadog_api_client.v2.model.logs_sort import LogsSort
 from datadog_api_client.v2.model.log import Log
 from datadog_api_client.v2.model.logs_list_request import LogsListRequest
+from datadog_api_client.v2.model.logs_patterns_query_response import LogsPatternsQueryResponse
+from datadog_api_client.v2.model.logs_patterns_query_request import LogsPatternsQueryRequest
 
 
 class LogsApi:
@@ -53,6 +55,72 @@ class LogsApi:
                 },
             },
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._create_logs_patterns_query_endpoint = _Endpoint(
+            settings={
+                "response_type": (LogsPatternsQueryResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/logs/patterns",
+                "operation_id": "create_logs_patterns_query",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (LogsPatternsQueryRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._delete_logs_patterns_query_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/logs/patterns/{request_id}",
+                "operation_id": "delete_logs_patterns_query",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "request_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "request_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_logs_patterns_query_endpoint = _Endpoint(
+            settings={
+                "response_type": (LogsPatternsQueryResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/logs/patterns/{request_id}",
+                "operation_id": "get_logs_patterns_query",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "request_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "request_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
             api_client=api_client,
         )
 
@@ -237,6 +305,75 @@ class LogsApi:
         kwargs["body"] = body
 
         return self._aggregate_logs_endpoint.call_with_http_info(**kwargs)
+
+    def create_logs_patterns_query(
+        self,
+        body: LogsPatternsQueryRequest,
+    ) -> LogsPatternsQueryResponse:
+        """Start a logs patterns query.
+
+        Group the logs matching a query into patterns: log messages with their variable parts,
+        such as IDs, numbers, or IP addresses, replaced by wildcards. Each pattern comes with its
+        volume over time, sample logs, and a search query that matches its logs.
+
+        When more logs match the query than ``options.sample_size`` , the patterns are computed on a
+        sample. Set ``options.scaled`` to also get counts extrapolated to all matching logs.
+
+        The query runs asynchronously:
+
+        #. This request starts the query and returns its first results.
+        #. If ``data.attributes.status`` is ``running`` , poll
+           `Get a logs patterns query <#get-a-logs-patterns-query>`_ with ``data.id`` until the status
+           is ``done`` or ``cancelled``. To stop the query early, use
+           `Cancel a logs patterns query <#cancel-a-logs-patterns-query>`_.
+        #. When the status is ``done`` , the results are final.
+
+        :type body: LogsPatternsQueryRequest
+        :rtype: LogsPatternsQueryResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._create_logs_patterns_query_endpoint.call_with_http_info(**kwargs)
+
+    def delete_logs_patterns_query(
+        self,
+        request_id: str,
+    ) -> None:
+        """Cancel a logs patterns query.
+
+        Cancel a running logs patterns query started with
+        `Start a logs patterns query <#start-a-logs-patterns-query>`_. Returns ``410`` if the query
+        has already expired.
+
+        :param request_id: ID of the query, returned in ``data.id`` when the query is started.
+        :type request_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["request_id"] = request_id
+
+        return self._delete_logs_patterns_query_endpoint.call_with_http_info(**kwargs)
+
+    def get_logs_patterns_query(
+        self,
+        request_id: str,
+    ) -> LogsPatternsQueryResponse:
+        """Get a logs patterns query.
+
+        Get the status and the latest results of a logs patterns query started with
+        `Start a logs patterns query <#start-a-logs-patterns-query>`_. Poll it while
+        ``data.attributes.status`` is ``running``. After the query expires, this endpoint returns ``410``.
+        To get results again, start a new query.
+
+        :param request_id: ID of the query, returned in ``data.id`` when the query is started.
+        :type request_id: str
+        :rtype: LogsPatternsQueryResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["request_id"] = request_id
+
+        return self._get_logs_patterns_query_endpoint.call_with_http_info(**kwargs)
 
     def list_logs(
         self,

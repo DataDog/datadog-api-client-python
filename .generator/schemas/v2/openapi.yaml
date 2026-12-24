@@ -1694,6 +1694,14 @@ components:
         items:
           type: string
         type: array
+    LogsPatternsQueryRequestIdParameter:
+      description: ID of the query, returned in `data.id` when the query is started.
+      example: "ZmFrZVJlcXVlc3RJZA"
+      in: path
+      name: request_id
+      required: true
+      schema:
+        type: string
     MaintenanceWindowIDPathParameter:
       description: The UUID of the maintenance window.
       example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
@@ -102688,6 +102696,380 @@ components:
             $ref: "#/components/schemas/LogsMetricResponseData"
           type: array
       type: object
+    LogsPattern:
+      description: A pattern and the logs that match it.
+      properties:
+        estimated_count:
+          $ref: "#/components/schemas/LogsPatternCountEstimate"
+        estimated_count_by_time_bucket:
+          description: |-
+            Estimated number of matching logs that belong to the pattern, for each time bucket.
+            Only returned when `options.scaled` is `true`.
+          items:
+            $ref: "#/components/schemas/LogsPatternCountEstimate"
+          type: array
+        first_seen:
+          description: Timestamp of the oldest sampled log that matches the pattern.
+          example: "2026-11-20T07:32:54.720Z"
+          format: date-time
+          type: string
+        group:
+          additionalProperties:
+            type: string
+          description: |-
+            Values of the `group_by` attributes shared by the logs of the pattern. Empty when
+            `group_by` is an empty array.
+          example:
+            service: web-store
+            status: error
+          type: object
+        last_seen:
+          description: Timestamp of the most recent sampled log that matches the pattern.
+          example: "2026-11-20T07:34:13.923Z"
+          format: date-time
+          type: string
+        pattern:
+          description: Text of the logs, with its variable parts replaced by wildcards (`*`).
+          example: "Request failed after * ms"
+          type: string
+        percent_of_logs:
+          description: |-
+            Share of the matching logs that belong to the pattern, between 0 and 100.
+            Only returned when `options.scaled` is `true`.
+          example: 32.0
+          format: double
+          type: number
+        query:
+          description: Search query that matches the logs of the pattern.
+          example: 'service:web-store status:error "Request failed"'
+          type: string
+        rank:
+          description: Position of the pattern, starting at 1 for the most frequent one.
+          example: 1
+          format: int64
+          type: integer
+        sampled_count:
+          description: Number of sampled logs that match the pattern.
+          example: 3200
+          format: int64
+          type: integer
+        sampled_count_by_time_bucket:
+          description: |-
+            Number of sampled logs that match the pattern, for each time bucket, from the oldest to
+            the most recent. See `data.attributes.time_range` for the bucket bounds.
+          example: [310, 295, 342]
+          items:
+            format: int64
+            type: integer
+          type: array
+        samples:
+          description: Sample logs that match the pattern.
+          items:
+            $ref: "#/components/schemas/LogsPatternSample"
+          type: array
+        top_index:
+          $ref: "#/components/schemas/LogsPatternTopIndex"
+      required:
+        - rank
+        - pattern
+        - query
+        - group
+        - sampled_count
+        - sampled_count_by_time_bucket
+        - first_seen
+        - last_seen
+        - samples
+      type: object
+    LogsPatternCountEstimate:
+      description: Number of logs extrapolated from the sample to all matching logs.
+      properties:
+        kind:
+          $ref: "#/components/schemas/LogsPatternCountEstimateKind"
+        value:
+          description: Estimated count. Use `kind` to determine how to interpret it.
+          example: 1683000
+          format: int64
+          type: integer
+      required:
+        - kind
+        - value
+      type: object
+    LogsPatternCountEstimateKind:
+      description: |-
+        How to read an estimated count: `exact` when the count is exact, `approximate` when it
+        is about `value`, and `less_than` when it is below `value`.
+      enum: ["exact", "approximate", "less_than"]
+      example: "approximate"
+      type: string
+      x-enum-varnames: ["EXACT", "APPROXIMATE", "LESS_THAN"]
+    LogsPatternSample:
+      description: A sample log that matches the pattern.
+      properties:
+        attributes:
+          additionalProperties: {}
+          description: Content of the log.
+          example:
+            message: Request failed after 1250 ms
+            service: web-store
+            status: error
+            timestamp: "2026-11-20T07:34:13.923Z"
+          type: object
+        id:
+          description: Unique ID of the log.
+          example: "AQAAAYj2n-SjAAAAAAAAAABGYWtlSWQxMA"
+          type: string
+      required:
+        - id
+        - attributes
+      type: object
+    LogsPatternTopIndex:
+      description: Index that holds the most sampled logs of the pattern.
+      properties:
+        name:
+          description: Name of the index.
+          example: "main"
+          type: string
+        sampled_count:
+          description: Number of sampled logs of the pattern in this index.
+          example: 3100
+          format: int64
+          type: integer
+      required:
+        - name
+        - sampled_count
+      type: object
+    LogsPatternsQueryAttributes:
+      description: Status and results of a logs patterns query.
+      properties:
+        log_count:
+          description: Number of logs matching the query.
+          example: 5260175
+          format: int64
+          type: integer
+        pattern_count:
+          description: Number of patterns found, including the ones not returned in `patterns`.
+          example: 42
+          format: int64
+          type: integer
+        patterns:
+          description: Patterns, from the most to the least frequent.
+          items:
+            $ref: "#/components/schemas/LogsPattern"
+          type: array
+        sampling:
+          $ref: "#/components/schemas/LogsPatternsQuerySampling"
+        status:
+          $ref: "#/components/schemas/LogsPatternsQueryStatus"
+        time_range:
+          $ref: "#/components/schemas/LogsPatternsQueryTimeRange"
+      required:
+        - status
+        - time_range
+      type: object
+    LogsPatternsQueryData:
+      description: A logs patterns query.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/LogsPatternsQueryAttributes"
+        id:
+          description: Identifier of the query, used to poll it or cancel it while it is running.
+          example: "ZmFrZVJlcXVlc3RJZA"
+          type: string
+        type:
+          $ref: "#/components/schemas/LogsPatternsQueryType"
+      required:
+        - id
+        - type
+        - attributes
+      type: object
+    LogsPatternsQueryMeta:
+      description: Metadata about the query execution.
+      properties:
+        elapsed:
+          description: Time spent running the query, in milliseconds.
+          example: 1250
+          format: int64
+          type: integer
+        warnings:
+          description: Warnings raised while running the query.
+          items:
+            $ref: "#/components/schemas/LogsWarning"
+          type: array
+      type: object
+    LogsPatternsQueryOptions:
+      description: Options that control how the patterns are computed.
+      properties:
+        ignore_empty_values:
+          default: false
+          description: Whether logs with an empty or missing `pattern_field` are left out of the patterns.
+          example: true
+          type: boolean
+        sample_size:
+          default: 10000
+          description: |-
+            Maximum number of matching logs sampled to compute the patterns. When more logs
+            match the query, the patterns are computed on a sample of them.
+          example: 10000
+          format: int32
+          maximum: 10000
+          minimum: 1
+          type: integer
+        samples_per_pattern:
+          default: 10
+          description: Maximum number of sample logs returned for each pattern.
+          example: 5
+          format: int32
+          maximum: 100
+          minimum: 0
+          type: integer
+        scaled:
+          default: true
+          description: |-
+            Whether pattern counts are also extrapolated from the sample to all matching logs.
+            When `false`, the counts cover only the sampled logs.
+          example: true
+          type: boolean
+        time_buckets:
+          default: 10
+          description: |-
+            Number of time buckets in the volume timeseries of each pattern. The buckets split
+            the time range of the query into intervals of equal length, returned in
+            `data.attributes.time_range`.
+          example: 10
+          format: int32
+          maximum: 500
+          minimum: 1
+          type: integer
+        timezone:
+          default: "UTC"
+          description: |-
+            Timezone used to resolve date math in `filter.from` and `filter.to`. It can be
+            GMT, UTC, an offset from UTC (such as UTC+1), or a Timezone Database identifier
+            (such as America/New_York).
+          example: "UTC"
+          maxLength: 64
+          type: string
+      type: object
+    LogsPatternsQueryRequest:
+      description: Request to group the logs matching a query into patterns.
+      properties:
+        data:
+          $ref: "#/components/schemas/LogsPatternsQueryRequestData"
+      required:
+        - data
+      type: object
+    LogsPatternsQueryRequestAttributes:
+      description: Settings of the logs patterns query.
+      properties:
+        filter:
+          $ref: "#/components/schemas/LogsQueryFilter"
+        group_by:
+          description: |-
+            Log attributes whose values split the patterns into separate groups.
+            Defaults to `["service", "status"]` when omitted. With an empty array, the patterns
+            are not grouped.
+          example: ["service", "status"]
+          items:
+            description: Name of a log attribute.
+            maxLength: 255
+            type: string
+          maxItems: 10
+          type: array
+        options:
+          $ref: "#/components/schemas/LogsPatternsQueryOptions"
+        pattern_field:
+          default: "message"
+          description: Log attribute whose text is grouped into patterns.
+          example: "message"
+          maxLength: 255
+          type: string
+      type: object
+    LogsPatternsQueryRequestData:
+      description: The logs patterns query to start.
+      properties:
+        attributes:
+          $ref: "#/components/schemas/LogsPatternsQueryRequestAttributes"
+        type:
+          $ref: "#/components/schemas/LogsPatternsQueryType"
+      required:
+        - type
+        - attributes
+      type: object
+    LogsPatternsQueryResponse:
+      description: State of a logs patterns query and, once available, its patterns.
+      properties:
+        data:
+          $ref: "#/components/schemas/LogsPatternsQueryData"
+        meta:
+          $ref: "#/components/schemas/LogsPatternsQueryMeta"
+      required:
+        - data
+      type: object
+    LogsPatternsQuerySampling:
+      description: |-
+        How the sample used to compute the patterns relates to all matching logs. Only returned
+        when `options.scaled` is `true`.
+      properties:
+        is_sampled:
+          description: Whether the patterns were computed on a sample rather than on all matching logs.
+          example: true
+          type: boolean
+        precision:
+          description: Granularity that estimated counts are rounded to. `1` when counts are exact.
+          example: 1000
+          format: int64
+          type: integer
+        sampled_log_count:
+          description: Number of logs sampled to compute the patterns.
+          example: 10000
+          format: int64
+          type: integer
+        sampling_rate:
+          description: Share of the matching logs that were sampled, between 0 and 1.
+          example: 0.0019
+          format: double
+          type: number
+      required:
+        - is_sampled
+        - sampled_log_count
+        - sampling_rate
+        - precision
+      type: object
+    LogsPatternsQueryStatus:
+      description: |-
+        Execution status of the query. While it is `running`, poll the query to get more
+        complete results.
+      enum: ["running", "done", "cancelled"]
+      example: "done"
+      type: string
+      x-enum-varnames: ["RUNNING", "DONE", "CANCELLED"]
+    LogsPatternsQueryTimeRange:
+      description: |-
+        Time range of the query, with relative bounds such as `now-15m` resolved when the query
+        started. The time buckets split it into equal intervals: with `n` buckets, bucket `i`
+        (from `0`) starts at `from + i * (to - from) / n`.
+      properties:
+        from:
+          description: Start of the time range, inclusive.
+          example: "2026-11-20T07:20:00.000Z"
+          format: date-time
+          type: string
+        to:
+          description: End of the time range, exclusive.
+          example: "2026-11-20T07:35:00.000Z"
+          format: date-time
+          type: string
+      required:
+        - from
+        - to
+      type: object
+    LogsPatternsQueryType:
+      default: "logs_patterns_query"
+      description: Type of the logs patterns query resource.
+      enum: ["logs_patterns_query"]
+      example: "logs_patterns_query"
+      type: string
+      x-enum-varnames: ["LOGS_PATTERNS_QUERY"]
     LogsQueryFilter:
       description: The search and filter query settings
       properties:
@@ -255631,6 +256013,278 @@ paths:
         operator: OR
         permissions:
           - logs_read_data
+  /api/v2/logs/patterns:
+    post:
+      description: |-
+        Group the logs matching a query into patterns: log messages with their variable parts,
+        such as IDs, numbers, or IP addresses, replaced by wildcards. Each pattern comes with its
+        volume over time, sample logs, and a search query that matches its logs.
+
+        When more logs match the query than `options.sample_size`, the patterns are computed on a
+        sample. Set `options.scaled` to also get counts extrapolated to all matching logs.
+
+        The query runs asynchronously:
+
+        1. This request starts the query and returns its first results.
+        2. If `data.attributes.status` is `running`, poll
+           [Get a logs patterns query](#get-a-logs-patterns-query) with `data.id` until the status
+           is `done` or `cancelled`. To stop the query early, use
+           [Cancel a logs patterns query](#cancel-a-logs-patterns-query).
+        3. When the status is `done`, the results are final.
+      operationId: CreateLogsPatternsQuery
+      requestBody:
+        content:
+          "application/json":
+            examples:
+              default:
+                value:
+                  data:
+                    attributes:
+                      filter:
+                        from: now-15m
+                        indexes:
+                          - main
+                        query: service:web-store status:error
+                        to: now
+                      group_by:
+                        - service
+                        - status
+                      options:
+                        samples_per_pattern: 5
+                        time_buckets: 3
+                      pattern_field: message
+                    type: logs_patterns_query
+            schema:
+              $ref: "#/components/schemas/LogsPatternsQueryRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        log_count: 5260175
+                        pattern_count: 42
+                        patterns:
+                          - estimated_count:
+                              kind: approximate
+                              value: 1683000
+                            estimated_count_by_time_bucket:
+                              - kind: approximate
+                                value: 163000
+                              - kind: approximate
+                                value: 155000
+                              - kind: approximate
+                                value: 180000
+                            first_seen: "2026-11-20T07:32:54.720Z"
+                            group:
+                              service: web-store
+                              status: error
+                            last_seen: "2026-11-20T07:34:13.923Z"
+                            pattern: Request failed after * ms
+                            percent_of_logs: 32.0
+                            query: 'service:web-store status:error "Request failed"'
+                            rank: 1
+                            sampled_count: 3200
+                            sampled_count_by_time_bucket: [310, 295, 342]
+                            samples:
+                              - attributes:
+                                  message: Request failed after 1250 ms
+                                  service: web-store
+                                  status: error
+                                  timestamp: "2026-11-20T07:34:13.923Z"
+                                id: AQAAAYj2n-SjAAAAAAAAAABGYWtlSWQxMA
+                        sampling:
+                          is_sampled: true
+                          precision: 1000
+                          sampled_log_count: 10000
+                          sampling_rate: 0.0019
+                        status: done
+                        time_range:
+                          from: "2026-11-20T07:20:00.000Z"
+                          to: "2026-11-20T07:35:00.000Z"
+                      id: ZmFrZVJlcXVlc3RJZA
+                      type: logs_patterns_query
+                    meta:
+                      elapsed: 1250
+              schema:
+                $ref: "#/components/schemas/LogsPatternsQueryResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Authorized
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - logs_read_data
+      summary: Start a logs patterns query
+      tags: ["Logs"]
+      x-codegen-request-body-name: body
+      "x-permission":
+        operator: OR
+        permissions:
+          - logs_read_data
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+  /api/v2/logs/patterns/{request_id}:
+    delete:
+      description: |-
+        Cancel a running logs patterns query started with
+        [Start a logs patterns query](#start-a-logs-patterns-query). Returns `410` if the query
+        has already expired.
+      operationId: DeleteLogsPatternsQuery
+      parameters:
+        - $ref: "#/components/parameters/LogsPatternsQueryRequestIdParameter"
+      responses:
+        "204":
+          description: No Content
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Authorized
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Gone
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - logs_read_data
+      summary: Cancel a logs patterns query
+      tags: ["Logs"]
+      "x-permission":
+        operator: OR
+        permissions:
+          - logs_read_data
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+    get:
+      description: |-
+        Get the status and the latest results of a logs patterns query started with
+        [Start a logs patterns query](#start-a-logs-patterns-query). Poll it while
+        `data.attributes.status` is `running`. After the query expires, this endpoint returns `410`.
+        To get results again, start a new query.
+      operationId: GetLogsPatternsQuery
+      parameters:
+        - $ref: "#/components/parameters/LogsPatternsQueryRequestIdParameter"
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data:
+                      attributes:
+                        log_count: 1250000
+                        pattern_count: 18
+                        patterns:
+                          - estimated_count:
+                              kind: approximate
+                              value: 175000
+                            estimated_count_by_time_bucket:
+                              - kind: exact
+                                value: 0
+                              - kind: exact
+                                value: 0
+                              - kind: approximate
+                                value: 175000
+                            first_seen: "2026-11-20T07:32:54.720Z"
+                            group:
+                              service: web-store
+                              status: error
+                            last_seen: "2026-11-20T07:33:02.105Z"
+                            pattern: Request failed after * ms
+                            query: 'service:web-store status:error "Request failed"'
+                            rank: 1
+                            sampled_count: 1400
+                            sampled_count_by_time_bucket: [0, 0, 1400]
+                            samples:
+                              - attributes:
+                                  message: Request failed after 1250 ms
+                                  service: web-store
+                                  status: error
+                                id: AQAAAYj2n-SjAAAAAAAAAABGYWtlSWQxMA
+                        sampling:
+                          is_sampled: true
+                          precision: 1000
+                          sampled_log_count: 10000
+                          sampling_rate: 0.008
+                        status: running
+                        time_range:
+                          from: "2026-11-20T07:20:00.000Z"
+                          to: "2026-11-20T07:35:00.000Z"
+                      id: ZmFrZVJlcXVlc3RJZA
+                      type: logs_patterns_query
+                    meta:
+                      elapsed: 640
+              schema:
+                $ref: "#/components/schemas/LogsPatternsQueryResponse"
+          description: OK
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Authorized
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Not Found
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONAPIErrorResponse"
+          description: Gone
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      security:
+        - apiKeyAuth: []
+          appKeyAuth: []
+        - AuthZ:
+            - logs_read_data
+      summary: Get a logs patterns query
+      tags: ["Logs"]
+      "x-permission":
+        operator: OR
+        permissions:
+          - logs_read_data
+      x-unstable: |-
+        **Note**: This endpoint is in preview and is subject to change.
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
   /api/v2/maintenance_windows:
     get:
       description: Returns all configured maintenance windows for event management work items. Maintenance windows define time periods during which work item notifications and automation rules are suppressed for work items matching a given query.
