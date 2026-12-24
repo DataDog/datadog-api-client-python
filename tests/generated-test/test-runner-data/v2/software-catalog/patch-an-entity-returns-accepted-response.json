@@ -1,0 +1,33 @@
+{
+  "api": "SoftwareCatalog",
+  "expected_status": 202,
+  "feature": "Software Catalog",
+  "id": "v2/Software Catalog/Patch an entity returns \"ACCEPTED\" response",
+  "operation_id": "UpdateCatalogEntity",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "PatchCatalogEntityRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "apiVersion": "v3",
+        "kind": "service",
+        "metadata": {
+          "description": "Patched description",
+          "name": "{{ entity.data[0].attributes.name }}"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "PATCH",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/catalog/entity"
+  },
+  "scenario": "Patch an entity returns \"ACCEPTED\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
