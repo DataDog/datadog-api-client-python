@@ -7043,6 +7043,9 @@ from datadog_api_client.v2.model.incident_user_defined_field_type import Inciden
 from datadog_api_client.v2.model.incident_user_defined_field_update_data import IncidentUserDefinedFieldUpdateData
 from datadog_api_client.v2.model.incident_user_defined_field_update_request import IncidentUserDefinedFieldUpdateRequest
 from datadog_api_client.v2.model.incident_user_defined_field_valid_value import IncidentUserDefinedFieldValidValue
+from datadog_api_client.v2.model.incident_user_defined_field_values_import_form_data import (
+    IncidentUserDefinedFieldValuesImportFormData,
+)
 from datadog_api_client.v2.model.incident_user_defined_role_data_attributes_request import (
     IncidentUserDefinedRoleDataAttributesRequest,
 )
@@ -21458,6 +21461,7 @@ __all__ = [
     "IncidentUserDefinedFieldUpdateData",
     "IncidentUserDefinedFieldUpdateRequest",
     "IncidentUserDefinedFieldValidValue",
+    "IncidentUserDefinedFieldValuesImportFormData",
     "IncidentUserDefinedRoleDataAttributesRequest",
     "IncidentUserDefinedRoleDataAttributesResponse",
     "IncidentUserDefinedRoleDataRequest",

@@ -669,6 +669,7 @@ class Configuration:
                 "v2.get_incident_user_defined_role": False,
                 "v2.get_org_settings_by_incident_type": False,
                 "v2.import_incident": False,
+                "v2.import_incident_user_defined_field_values": False,
                 "v2.link_page_to_incident": False,
                 "v2.list_global_incident_handles": False,
                 "v2.list_incident_attachments": False,
