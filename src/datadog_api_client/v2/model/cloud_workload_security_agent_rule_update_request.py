@@ -36,7 +36,7 @@ class CloudWorkloadSecurityAgentRuleUpdateRequest(ModelNormal):
         """
         Request object that includes the Agent rule with the attributes to update
 
-        :param data: Object for a single Agent rule
+        :param data: Object for a single Agent rule. On the ``remote_config/products/cws/agent_rules`` endpoint, ``id`` is required and must match the ``agent_rule_id`` path parameter, otherwise the request returns a ``400`` error.
         :type data: CloudWorkloadSecurityAgentRuleUpdateData
         """
         super().__init__(kwargs)

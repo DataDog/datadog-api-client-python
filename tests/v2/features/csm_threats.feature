@@ -23,12 +23,19 @@ Feature: CSM Threats
     Then the response status is 400 Bad Request
 
   @skip @team:ddoghq/k9-cws-backend
-  Scenario: Create a Workload Protection agent rule returns "Conflict" response
+  Scenario: Create a Workload Protection agent rule returns "Concurrent Modification" response
     Given there is a valid "policy_rc" in the system
     And new "CreateCSMThreatsAgentRule" request
     And body with value {"data": {"attributes": {"description": "My Agent rule", "enabled": true, "expression": "exec.file.name == \"sh\"", "filters": [], "name": "my_agent_rule", "policy_id": "{{ policy.data.id }}", "product_tags": []}, "type": "agent_rule"}}
     When the request is sent
-    Then the response status is 409 Conflict
+    Then the response status is 409 Concurrent Modification
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Create a Workload Protection agent rule returns "Not Found" response
+    Given new "CreateCSMThreatsAgentRule" request
+    And body with value {"data": {"attributes": {"name": "my_agent_rule", "description": "My Agent rule", "expression": "exec.file.name == \"sh\"", "every": 60000000000, "group_id": "my_group", "product_tags": [], "silent": false, "disabled": [], "monitoring": [], "policy_id": "a8c8e364-6556-434d-b798-a4c23de29c0b", "enabled": true, "filters": [], "actions": [{"kill": {}, "set": {}, "metadata": {"short_image": [], "image_tag": [], "service": []}, "hash": {}, "coredump": {}, "network_filter": {}, "disabled": false}]}, "type": "agent_rule"}}
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @team:ddoghq/k9-cws-backend
   Scenario: Create a Workload Protection agent rule returns "OK" response
@@ -62,11 +69,11 @@ Feature: CSM Threats
     Then the response status is 400 Bad Request
 
   @skip @team:ddoghq/k9-cws-backend
-  Scenario: Create a Workload Protection policy returns "Conflict" response
+  Scenario: Create a Workload Protection policy returns "Concurrent Modification" response
     Given new "CreateCSMThreatsAgentPolicy" request
     And body with value {"data": {"attributes": {"description": "My agent policy", "enabled": true, "hostTags": [], "name": "my_agent_policy"}, "type": "policy"}}
     When the request is sent
-    Then the response status is 409 Conflict
+    Then the response status is 409 Concurrent Modification
 
   @team:ddoghq/k9-cws-backend
   Scenario: Create a Workload Protection policy returns "Created" response
@@ -74,6 +81,13 @@ Feature: CSM Threats
     And body with value {"data": {"attributes": {"description": "My agent policy", "enabled": false, "hostTagsLists": [["env:test"]], "name": "my_agent_policy_2"}, "type": "policy"}}
     When the request is sent
     Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Delete a Workload Protection agent rule returns "Bad Request" response
+    Given new "DeleteCSMThreatsAgentRule" request
+    And request contains "agent_rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-cws-backend
   Scenario: Delete a Workload Protection agent rule returns "Not Found" response
@@ -92,6 +106,20 @@ Feature: CSM Threats
     When the request is sent
     Then the response status is 204 OK
 
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Delete a Workload Protection policy returns "Bad Request" response
+    Given new "DeleteCSMThreatsAgentPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Delete a Workload Protection policy returns "Locked" response
+    Given new "DeleteCSMThreatsAgentPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 423 Locked
+
   @team:ddoghq/k9-cws-backend
   Scenario: Delete a Workload Protection policy returns "Not Found" response
     Given new "DeleteCSMThreatsAgentPolicy" request
@@ -106,6 +134,12 @@ Feature: CSM Threats
     And request contains "policy_id" parameter from "policy.data.id"
     When the request is sent
     Then the response status is 204 OK
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Download the Workload Protection policy returns "Not Found" response
+    Given new "DownloadCSMThreatsPolicy" request
+    When the request is sent
+    Then the response status is 404 Not Found
 
   @team:ddoghq/k9-cws-backend
   Scenario: Download the Workload Protection policy returns "OK" response
@@ -145,11 +179,29 @@ Feature: CSM Threats
     When the request is sent
     Then the response status is 200 OK
 
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Get all Workload Protection agent rules returns "Bad Request" response
+    Given new "ListCSMThreatsAgentRules" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Get all Workload Protection agent rules returns "Not Found" response
+    Given new "ListCSMThreatsAgentRules" request
+    When the request is sent
+    Then the response status is 404 Not Found
+
   @team:ddoghq/k9-cws-backend
   Scenario: Get all Workload Protection agent rules returns "OK" response
     Given new "ListCSMThreatsAgentRules" request
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Get all Workload Protection policies returns "Bad Request" response
+    Given new "ListCSMThreatsAgentPolicies" request
+    When the request is sent
+    Then the response status is 400 Bad Request
 
   @team:ddoghq/k9-cws-backend
   Scenario: Get all Workload Protection policies returns "OK" response
@@ -198,6 +250,14 @@ Feature: CSM Threats
     When the request is sent
     Then the response status is 409 Concurrent Modification
 
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Update a Workload Protection agent rule returns "Locked" response
+    Given new "UpdateCSMThreatsAgentRule" request
+    And request contains "agent_rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "My Agent rule", "expression": "exec.file.name == \"sh\"", "every": 60000000000, "group_id": "my_group", "enabled": true, "policy_id": "a8c8e364-6556-434d-b798-a4c23de29c0b", "disabled": [], "silent": false, "monitoring": [], "actions": [{"kill": {}, "set": {}, "metadata": {"short_image": [], "image_tag": [], "service": []}, "hash": {}, "coredump": {}, "network_filter": {}, "disabled": false}], "product_tags": []}, "type": "agent_rule", "id": "3dd-0uc-h1s"}}
+    When the request is sent
+    Then the response status is 423 Locked
+
   @team:ddoghq/k9-cws-backend
   Scenario: Update a Workload Protection agent rule returns "Not Found" response
     Given there is a valid "policy_rc" in the system
@@ -236,13 +296,21 @@ Feature: CSM Threats
     When the request is sent
     Then the response status is 409 Concurrent Modification
 
+  @generated @skip @team:ddoghq/k9-cws-backend
+  Scenario: Update a Workload Protection policy returns "Locked" response
+    Given new "UpdateCSMThreatsAgentPolicy" request
+    And request contains "policy_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"description": "My agent policy", "enabled": true, "hostTags": [], "hostTagsLists": [[]], "name": "my_agent_policy", "rules": [{"id": "3dd-0uc-h1s", "status": "monitoring"}]}, "id": "6517fcc1-cec7-4394-a655-8d6e9d085255", "type": "policy"}}
+    When the request is sent
+    Then the response status is 423 Locked
+
   @team:ddoghq/k9-cws-backend
   Scenario: Update a Workload Protection policy returns "Not Found" response
     Given new "UpdateCSMThreatsAgentPolicy" request
     And request contains "policy_id" parameter with value "non-existent-policy-id"
     And body with value {"data": {"attributes": {"description": "My agent policy", "enabled": true, "hostTags": [], "name": "my_agent_policy"}, "id": "non-existent-policy-id", "type": "policy"}}
     When the request is sent
-    Then the response status is 404 Bad Request
+    Then the response status is 404 Not Found
 
   @team:ddoghq/k9-cws-backend
   Scenario: Update a Workload Protection policy returns "OK" response
