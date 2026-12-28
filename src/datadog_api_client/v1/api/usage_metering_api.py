@@ -534,14 +534,17 @@ class UsageMeteringApi:
         `Get available fields for usage summary <https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/>`_
         to enumerate every available key at each response level.
 
-        This endpoint is only accessible for `parent-level organizations <https://docs.datadoghq.com/account_management/multi_organization/>`_.
+        Requires the ``usage_read`` permission. Returns usage for the calling organization and its
+        descendants, including when the calling organization is a child organization.
+        Calling from a child organization does not grant access to its parent or siblings.
 
         :param start_month: Datetime in ISO-8601 format, UTC, precise to month: ``[YYYY-MM]`` for usage beginning in this month.
             Maximum of 15 months ago.
         :type start_month: datetime
         :param end_month: Datetime in ISO-8601 format, UTC, precise to month: ``[YYYY-MM]`` for usage ending this month.
         :type end_month: datetime, optional
-        :param include_org_details: Include usage summaries for each sub-org.
+        :param include_org_details: Include per-organization usage summaries.
+            Includes the calling organization and its descendants.
         :type include_org_details: bool, optional
         :param include_connected_accounts: Boolean to specify whether to include accounts connected to the current account as partner customers in the Datadog partner network program. Defaults to ``false``.
         :type include_connected_accounts: bool, optional
