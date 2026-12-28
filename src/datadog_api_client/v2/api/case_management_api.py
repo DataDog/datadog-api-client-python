@@ -1228,6 +1228,9 @@ class CaseManagementApi:
                     "location": "query",
                 },
                 "page_number": {
+                    "validation": {
+                        "inclusive_minimum": 1,
+                    },
                     "openapi_types": (int,),
                     "attribute": "page[number]",
                     "location": "query",
@@ -2735,7 +2738,7 @@ class CaseManagementApi:
 
         :param page_size: Number of items to return per page. The maximum allowed value is 100.
         :type page_size: int, optional
-        :param page_number: Specific page number to return.
+        :param page_number: Page number to return, starting at 1.
         :type page_number: int, optional
         :param sort_field: Specify which field to sort
         :type sort_field: CaseSortableField, optional
@@ -2780,7 +2783,7 @@ class CaseManagementApi:
 
         :param page_size: Number of items to return per page. The maximum allowed value is 100.
         :type page_size: int, optional
-        :param page_number: Specific page number to return.
+        :param page_number: Page number to return, starting at 1.
         :type page_number: int, optional
         :param sort_field: Specify which field to sort
         :type sort_field: CaseSortableField, optional
