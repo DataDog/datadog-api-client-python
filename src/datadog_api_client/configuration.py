@@ -284,6 +284,8 @@ class Configuration:
                 "v2.get_open_api": False,
                 "v2.list_apis": False,
                 "v2.update_open_api": False,
+                "v2.resume_investigation": False,
+                "v2.steer_investigation": False,
                 "v2.bulk_create_ai_gateway_models": False,
                 "v2.confirm_ai_gateway_provider_deletion": False,
                 "v2.confirm_ai_gateway_routing_rule_deletion": False,
