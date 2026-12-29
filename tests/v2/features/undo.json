@@ -8791,6 +8791,12 @@
       "type": "unsafe"
     }
   },
+  "ImportIncidentUserDefinedFieldValues": {
+    "tag": "Incidents",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "ImportSecurityVulnerabilities": {
     "tag": "Security Monitoring",
     "undo": {

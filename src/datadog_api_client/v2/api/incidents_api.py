@@ -12,6 +12,7 @@ from datadog_api_client.configuration import Configuration
 from datadog_api_client.model_utils import (
     set_attribute_from_path,
     get_attribute_from_path,
+    file_type,
     UnsetType,
     unset,
     UUID,
@@ -21,6 +22,7 @@ from datadog_api_client.v2.model.incident_related_object import IncidentRelatedO
 from datadog_api_client.v2.model.incident_response_data import IncidentResponseData
 from datadog_api_client.v2.model.incident_response import IncidentResponse
 from datadog_api_client.v2.model.incident_create_request import IncidentCreateRequest
+from datadog_api_client.v2.model.incident_user_defined_field_response import IncidentUserDefinedFieldResponse
 from datadog_api_client.v2.model.incident_handles_response import IncidentHandlesResponse
 from datadog_api_client.v2.model.incident_handle_response import IncidentHandleResponse
 from datadog_api_client.v2.model.incident_handle_request import IncidentHandleRequest
@@ -81,7 +83,6 @@ from datadog_api_client.v2.model.incident_org_settings_list_response import Inci
 from datadog_api_client.v2.model.incident_type_patch_request import IncidentTypePatchRequest
 from datadog_api_client.v2.model.incident_org_settings_response import IncidentOrgSettingsResponse
 from datadog_api_client.v2.model.incident_user_defined_field_list_response import IncidentUserDefinedFieldListResponse
-from datadog_api_client.v2.model.incident_user_defined_field_response import IncidentUserDefinedFieldResponse
 from datadog_api_client.v2.model.incident_user_defined_field_create_request import IncidentUserDefinedFieldCreateRequest
 from datadog_api_client.v2.model.incident_user_defined_field_update_request import IncidentUserDefinedFieldUpdateRequest
 from datadog_api_client.v2.model.incident_user_defined_roles_response import IncidentUserDefinedRolesResponse
@@ -1597,6 +1598,50 @@ class IncidentsApi:
                 },
             },
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._import_incident_user_defined_field_values_endpoint = _Endpoint(
+            settings={
+                "response_type": (IncidentUserDefinedFieldResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/incidents/config/fields/{field_id}/values/import",
+                "operation_id": "import_incident_user_defined_field_values",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "field_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "field_id",
+                    "location": "path",
+                },
+                "column_name": {
+                    "validation": {
+                        "max_length": 255,
+                    },
+                    "openapi_types": (str,),
+                    "attribute": "column_name",
+                    "location": "query",
+                },
+                "column_idx": {
+                    "openapi_types": (int,),
+                    "attribute": "column_idx",
+                    "location": "query",
+                },
+                "replace_values": {
+                    "openapi_types": (bool,),
+                    "attribute": "replace_values",
+                    "location": "query",
+                },
+                "file": {
+                    "openapi_types": (file_type,),
+                    "attribute": "file",
+                    "location": "form",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["multipart/form-data"]},
             api_client=api_client,
         )
 
@@ -4018,6 +4063,48 @@ class IncidentsApi:
         kwargs["body"] = body
 
         return self._import_incident_endpoint.call_with_http_info(**kwargs)
+
+    def import_incident_user_defined_field_values(
+        self,
+        field_id: str,
+        *,
+        column_name: Union[str, UnsetType] = unset,
+        column_idx: Union[int, UnsetType] = unset,
+        replace_values: Union[bool, UnsetType] = unset,
+        file: Union[file_type, UnsetType] = unset,
+    ) -> IncidentUserDefinedFieldResponse:
+        """Import incident user-defined field values.
+
+        Import valid values into an incident user-defined field from a column of a CSV file. Only dropdown, multiselect, and autocomplete fields accept imported values, and reserved fields cannot be changed. The import fails if it would leave the field with duplicate values. If the field's default value is not among the resulting values, the default value is cleared.
+
+        :param field_id: The ID of the incident user-defined field.
+        :type field_id: str
+        :param column_name: The header of the column to read values from. Matching is case-insensitive and ignores surrounding whitespace. At least one of ``column_name`` and ``column_idx`` is required. If neither is provided, the request returns HTTP 400 Bad Request.
+        :type column_name: str, optional
+        :param column_idx: The zero-based index of the column to read values from. Takes precedence over ``column_name``.
+        :type column_idx: int, optional
+        :param replace_values: Whether to replace the field's existing valid values with the imported ones. When ``false`` , imported values are appended to the existing ones.
+        :type replace_values: bool, optional
+        :param file: A CSV file with a header row. Each distinct, non-empty value in the selected column becomes a valid value of the field. Required.
+        :type file: file_type, optional
+        :rtype: IncidentUserDefinedFieldResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["field_id"] = field_id
+
+        if column_name is not unset:
+            kwargs["column_name"] = column_name
+
+        if column_idx is not unset:
+            kwargs["column_idx"] = column_idx
+
+        if replace_values is not unset:
+            kwargs["replace_values"] = replace_values
+
+        if file is not unset:
+            kwargs["file"] = file
+
+        return self._import_incident_user_defined_field_values_endpoint.call_with_http_info(**kwargs)
 
     def link_page_to_incident(
         self,
