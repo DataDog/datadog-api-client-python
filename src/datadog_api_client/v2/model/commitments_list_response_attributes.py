@@ -25,6 +25,10 @@ if TYPE_CHECKING:
     from datadog_api_client.v2.model.commitments_aws_sp_commitment import CommitmentsAwsSPCommitment
     from datadog_api_client.v2.model.commitments_azure_vmri_commitment import CommitmentsAzureVMRICommitment
     from datadog_api_client.v2.model.commitments_azure_compute_sp_commitment import CommitmentsAzureComputeSPCommitment
+    from datadog_api_client.v2.model.commitments_azure_pre_purchase_plan_commitment import (
+        CommitmentsAzurePrePurchasePlanCommitment,
+    )
+    from datadog_api_client.v2.model.commitments_gcp_flex_cud_commitment import CommitmentsGcpFlexCUDCommitment
 
 
 class CommitmentsListResponseAttributes(ModelNormal):
@@ -57,6 +61,8 @@ class CommitmentsListResponseAttributes(ModelNormal):
                 CommitmentsAwsSPCommitment,
                 CommitmentsAzureVMRICommitment,
                 CommitmentsAzureComputeSPCommitment,
+                CommitmentsAzurePrePurchasePlanCommitment,
+                CommitmentsGcpFlexCUDCommitment,
             ]
         ],
         meta: Union[CommitmentsListMeta, UnsetType] = unset,

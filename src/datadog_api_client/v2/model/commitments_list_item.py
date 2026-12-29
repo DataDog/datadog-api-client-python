@@ -83,6 +83,45 @@ class CommitmentsListItem(ModelComposed):
 
         :param status: Status of an Azure VM Reserved Instance.
         :type status: CommitmentsAzureVMRIStatus
+
+        :param cost: The purchase cost of the plan. `null` when unknown.
+        :type cost: float, none_type
+
+        :param discount: The discount on the list value of the purchased units, from 0 to 100. `null` when it cannot be derived.
+        :type discount: float, none_type
+
+        :param name: The display name of the plan.
+        :type name: str
+
+        :param purchased_units: The number of units purchased. `null` when unknown.
+        :type purchased_units: float, none_type
+
+        :param realized_savings_in_period: The savings realized during the requested time range. `null` when unknown.
+        :type realized_savings_in_period: float, none_type
+
+        :param remaining: The cost left to use at the end of the requested time range. `null` when unknown.
+        :type remaining: float, none_type
+
+        :param remaining_percent: The percentage of the cost left to use, from 0 to 100. `null` when unknown.
+        :type remaining_percent: float, none_type
+
+        :param type: The Azure meter category of the plan.
+        :type type: str
+
+        :param unit_label: The label of the purchased units. `null` when unknown.
+        :type unit_label: str, none_type
+
+        :param used: The cost used from the purchase to the end of the requested time range. `null` when unknown.
+        :type used: float, none_type
+
+        :param used_in_period: The cost used during the requested time range. `null` when unknown.
+        :type used_in_period: float, none_type
+
+        :param wasted: The cost an expired plan left unused. `0` for an active plan, and `null` when unknown.
+        :type wasted: float, none_type
+
+        :param description: The SKU description of the commitment. Omitted when the metadata export is unavailable.
+        :type description: str, optional
         """
         super().__init__(kwargs)
 
@@ -105,6 +144,10 @@ class CommitmentsListItem(ModelComposed):
         from datadog_api_client.v2.model.commitments_azure_compute_sp_commitment import (
             CommitmentsAzureComputeSPCommitment,
         )
+        from datadog_api_client.v2.model.commitments_azure_pre_purchase_plan_commitment import (
+            CommitmentsAzurePrePurchasePlanCommitment,
+        )
+        from datadog_api_client.v2.model.commitments_gcp_flex_cud_commitment import CommitmentsGcpFlexCUDCommitment
 
         return {
             "oneOf": [
@@ -114,5 +157,7 @@ class CommitmentsListItem(ModelComposed):
                 CommitmentsAwsSPCommitment,
                 CommitmentsAzureVMRICommitment,
                 CommitmentsAzureComputeSPCommitment,
+                CommitmentsAzurePrePurchasePlanCommitment,
+                CommitmentsGcpFlexCUDCommitment,
             ],
         }
