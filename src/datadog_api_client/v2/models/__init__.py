@@ -16226,6 +16226,9 @@ from datadog_api_client.v2.model.update_apps_datastore_request_data_attributes i
 from datadog_api_client.v2.model.update_campaign_request import UpdateCampaignRequest
 from datadog_api_client.v2.model.update_campaign_request_attributes import UpdateCampaignRequestAttributes
 from datadog_api_client.v2.model.update_campaign_request_data import UpdateCampaignRequestData
+from datadog_api_client.v2.model.update_catalog_entity_request import UpdateCatalogEntityRequest
+from datadog_api_client.v2.model.update_catalog_entity_request_metadata import UpdateCatalogEntityRequestMetadata
+from datadog_api_client.v2.model.update_catalog_entity_response import UpdateCatalogEntityResponse
 from datadog_api_client.v2.model.update_connection_request import UpdateConnectionRequest
 from datadog_api_client.v2.model.update_connection_request_data import UpdateConnectionRequestData
 from datadog_api_client.v2.model.update_connection_request_data_attributes import UpdateConnectionRequestDataAttributes
@@ -27085,6 +27088,9 @@ __all__ = [
     "UpdateCampaignRequest",
     "UpdateCampaignRequestAttributes",
     "UpdateCampaignRequestData",
+    "UpdateCatalogEntityRequest",
+    "UpdateCatalogEntityRequestMetadata",
+    "UpdateCatalogEntityResponse",
     "UpdateConnectionRequest",
     "UpdateConnectionRequestData",
     "UpdateConnectionRequestDataAttributes",
