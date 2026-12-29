@@ -10,10 +10,15 @@ from datadog_api_client.model_utils import (
     cached_property,
     datetime,
     none_type,
+    unset,
+    UnsetType,
 )
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.security_agent_situational_knowledge_author_type import (
+        SecurityAgentSituationalKnowledgeAuthorType,
+    )
     from datadog_api_client.v2.model.security_agent_situational_knowledge_status import (
         SecurityAgentSituationalKnowledgeStatus,
     )
@@ -22,15 +27,20 @@ if TYPE_CHECKING:
 class SecurityAgentSituationalKnowledgeAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.security_agent_situational_knowledge_author_type import (
+            SecurityAgentSituationalKnowledgeAuthorType,
+        )
         from datadog_api_client.v2.model.security_agent_situational_knowledge_status import (
             SecurityAgentSituationalKnowledgeStatus,
         )
 
         return {
             "applicable_datasource": (str, none_type),
+            "author_type": (SecurityAgentSituationalKnowledgeAuthorType,),
             "author_uuid": (str,),
             "content": (str,),
             "expiration_time": (datetime, none_type),
+            "learned_by_bits": (bool,),
             "modified_at": (datetime,),
             "status": (SecurityAgentSituationalKnowledgeStatus,),
             "tags": ([str],),
@@ -40,9 +50,11 @@ class SecurityAgentSituationalKnowledgeAttributes(ModelNormal):
 
     attribute_map = {
         "applicable_datasource": "applicable_datasource",
+        "author_type": "author_type",
         "author_uuid": "author_uuid",
         "content": "content",
         "expiration_time": "expiration_time",
+        "learned_by_bits": "learned_by_bits",
         "modified_at": "modified_at",
         "status": "status",
         "tags": "tags",
@@ -61,6 +73,8 @@ class SecurityAgentSituationalKnowledgeAttributes(ModelNormal):
         tags: List[str],
         title: Union[str, none_type],
         version: int,
+        author_type: Union[SecurityAgentSituationalKnowledgeAuthorType, UnsetType] = unset,
+        learned_by_bits: Union[bool, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -69,7 +83,12 @@ class SecurityAgentSituationalKnowledgeAttributes(ModelNormal):
         :param applicable_datasource: The data source the entry is about. ``null`` when none is set.
         :type applicable_datasource: str, none_type
 
-        :param author_uuid: The UUID of the user who saved this version.
+        :param author_type: Who saved this version: ``bits`` when Bits Security Analyst wrote the entry and no person has changed it since,
+            otherwise ``user``.
+        :type author_type: SecurityAgentSituationalKnowledgeAuthorType, optional
+
+        :param author_uuid: The UUID of the user who saved this version. ``00000000-0000-0000-0000-000000000000`` when Bits Security
+            Analyst saved it (see ``author_type`` ).
         :type author_uuid: str
 
         :param content: The note Bits Security Analyst reads.
@@ -77,6 +96,9 @@ class SecurityAgentSituationalKnowledgeAttributes(ModelNormal):
 
         :param expiration_time: When the entry expires. ``null`` when it never expires.
         :type expiration_time: datetime, none_type
+
+        :param learned_by_bits: Whether Bits Security Analyst learned the entry. Stays ``true`` after a person edits it.
+        :type learned_by_bits: bool, optional
 
         :param modified_at: When this version was saved.
         :type modified_at: datetime
@@ -95,6 +117,10 @@ class SecurityAgentSituationalKnowledgeAttributes(ModelNormal):
         :param version: The version of the entry, incremented by each change.
         :type version: int
         """
+        if author_type is not unset:
+            kwargs["author_type"] = author_type
+        if learned_by_bits is not unset:
+            kwargs["learned_by_bits"] = learned_by_bits
         super().__init__(kwargs)
 
         self_.applicable_datasource = applicable_datasource

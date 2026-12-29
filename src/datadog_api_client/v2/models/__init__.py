@@ -13033,6 +13033,9 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_type impor
 from datadog_api_client.v2.model.security_agent_situational_knowledge_attributes import (
     SecurityAgentSituationalKnowledgeAttributes,
 )
+from datadog_api_client.v2.model.security_agent_situational_knowledge_author_type import (
+    SecurityAgentSituationalKnowledgeAuthorType,
+)
 from datadog_api_client.v2.model.security_agent_situational_knowledge_create_attributes import (
     SecurityAgentSituationalKnowledgeCreateAttributes,
 )
@@ -25222,6 +25225,7 @@ __all__ = [
     "SecurityAgentOutreachRulesUpdateRequestData",
     "SecurityAgentOutreachRulesUpdateType",
     "SecurityAgentSituationalKnowledgeAttributes",
+    "SecurityAgentSituationalKnowledgeAuthorType",
     "SecurityAgentSituationalKnowledgeCreateAttributes",
     "SecurityAgentSituationalKnowledgeCreateData",
     "SecurityAgentSituationalKnowledgeCreateRequest",
