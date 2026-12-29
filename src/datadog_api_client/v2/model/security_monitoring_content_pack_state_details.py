@@ -20,17 +20,17 @@ class SecurityMonitoringContentPackStateDetails(ModelComposed):
         :type cp_activation: SecurityMonitoringContentPackActivation
 
         :param data_last_seen: Timestamp bucket indicating when logs were last collected.
-        :type data_last_seen: SecurityMonitoringContentPackTimestampBucket
+        :type data_last_seen: SecurityMonitoringContentPackTimestampBucket, none_type
 
         :param filters_configured: Whether filters (Security Filters or Index Query depending on the pricing model) are
             present and correctly configured to route logs into Cloud SIEM.
         :type filters_configured: bool
 
         :param integration_installed_status: The installation status of the related integration.
-        :type integration_installed_status: SecurityMonitoringContentPackIntegrationStatus
+        :type integration_installed_status: SecurityMonitoringContentPackIntegrationStatus, none_type
 
         :param logs_seen_from_any_index: Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
-        :type logs_seen_from_any_index: bool
+        :type logs_seen_from_any_index: bool, none_type
 
         :param siem_index_incorrect: Whether the Cloud SIEM index configuration is incorrect (only applies to certain pricing models).
         :type siem_index_incorrect: bool

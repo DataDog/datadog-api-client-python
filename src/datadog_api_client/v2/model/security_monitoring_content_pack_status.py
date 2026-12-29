@@ -16,7 +16,7 @@ class SecurityMonitoringContentPackStatus(ModelSimple):
     """
     The current operational status of a content pack.
 
-    :param value: Must be one of ["install", "activate", "initializing", "active", "warning", "broken", "not_configured"].
+    :param value: Must be one of ["install", "activate", "initializing", "active", "warning", "broken", "not_configured", "unresolved"].
     :type value: str
     """
 
@@ -28,6 +28,7 @@ class SecurityMonitoringContentPackStatus(ModelSimple):
         "warning",
         "broken",
         "not_configured",
+        "unresolved",
     }
     INSTALL: ClassVar["SecurityMonitoringContentPackStatus"]
     ACTIVATE: ClassVar["SecurityMonitoringContentPackStatus"]
@@ -36,6 +37,7 @@ class SecurityMonitoringContentPackStatus(ModelSimple):
     WARNING: ClassVar["SecurityMonitoringContentPackStatus"]
     BROKEN: ClassVar["SecurityMonitoringContentPackStatus"]
     NOT_CONFIGURED: ClassVar["SecurityMonitoringContentPackStatus"]
+    UNRESOLVED: ClassVar["SecurityMonitoringContentPackStatus"]
 
     @cached_property
     def openapi_types(_):
@@ -51,3 +53,4 @@ SecurityMonitoringContentPackStatus.ACTIVE = SecurityMonitoringContentPackStatus
 SecurityMonitoringContentPackStatus.WARNING = SecurityMonitoringContentPackStatus("warning")
 SecurityMonitoringContentPackStatus.BROKEN = SecurityMonitoringContentPackStatus("broken")
 SecurityMonitoringContentPackStatus.NOT_CONFIGURED = SecurityMonitoringContentPackStatus("not_configured")
+SecurityMonitoringContentPackStatus.UNRESOLVED = SecurityMonitoringContentPackStatus("unresolved")

@@ -8,6 +8,7 @@ from typing import Union, TYPE_CHECKING
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
     unset,
     UnsetType,
 )
@@ -34,7 +35,7 @@ class SecurityMonitoringContentPackOnboardingDetails(ModelNormal):
 
         return {
             "integration_installed_status": (SecurityMonitoringContentPackIntegrationStatus,),
-            "logs_seen_from_any_index": (bool,),
+            "logs_seen_from_any_index": (bool, none_type),
             "type": (SecurityMonitoringContentPackOnboardingDetailsType,),
         }
 
@@ -46,19 +47,21 @@ class SecurityMonitoringContentPackOnboardingDetails(ModelNormal):
 
     def __init__(
         self_,
-        logs_seen_from_any_index: bool,
+        logs_seen_from_any_index: Union[bool, none_type],
         type: SecurityMonitoringContentPackOnboardingDetailsType,
-        integration_installed_status: Union[SecurityMonitoringContentPackIntegrationStatus, UnsetType] = unset,
+        integration_installed_status: Union[
+            SecurityMonitoringContentPackIntegrationStatus, none_type, UnsetType
+        ] = unset,
         **kwargs,
     ):
         """
         Content pack details returned when Cloud SIEM is inactive for the requesting organization.
 
         :param integration_installed_status: The installation status of the related integration.
-        :type integration_installed_status: SecurityMonitoringContentPackIntegrationStatus, optional
+        :type integration_installed_status: SecurityMonitoringContentPackIntegrationStatus, none_type, optional
 
         :param logs_seen_from_any_index: Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
-        :type logs_seen_from_any_index: bool
+        :type logs_seen_from_any_index: bool, none_type
 
         :param type: Type for onboarding content pack details.
         :type type: SecurityMonitoringContentPackOnboardingDetailsType

@@ -3,11 +3,12 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    none_type,
 )
 
 
@@ -59,8 +60,8 @@ class SecurityMonitoringContentPackThreatIntelDetails(ModelNormal):
     def __init__(
         self_,
         cp_activation: SecurityMonitoringContentPackActivation,
-        data_last_seen: SecurityMonitoringContentPackTimestampBucket,
-        integration_installed_status: SecurityMonitoringContentPackIntegrationStatus,
+        data_last_seen: Union[SecurityMonitoringContentPackTimestampBucket, none_type],
+        integration_installed_status: Union[SecurityMonitoringContentPackIntegrationStatus, none_type],
         type: SecurityMonitoringContentPackThreatIntelDetailsType,
         **kwargs,
     ):
@@ -71,10 +72,10 @@ class SecurityMonitoringContentPackThreatIntelDetails(ModelNormal):
         :type cp_activation: SecurityMonitoringContentPackActivation
 
         :param data_last_seen: Timestamp bucket indicating when logs were last collected.
-        :type data_last_seen: SecurityMonitoringContentPackTimestampBucket
+        :type data_last_seen: SecurityMonitoringContentPackTimestampBucket, none_type
 
         :param integration_installed_status: The installation status of the related integration.
-        :type integration_installed_status: SecurityMonitoringContentPackIntegrationStatus
+        :type integration_installed_status: SecurityMonitoringContentPackIntegrationStatus, none_type
 
         :param type: Type for threat intelligence content pack details.
         :type type: SecurityMonitoringContentPackThreatIntelDetailsType
