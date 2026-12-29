@@ -889,7 +889,15 @@ class FleetAutomationApi:
         #. Validates that the specified version is available.
         #. Begins rolling out the package upgrade to the target hosts.
 
-        Returns a 400 if ``filter_query`` or ``target_packages`` is missing, a target package is missing a name or version, or the filter query does not match any host eligible for the upgrade. Returns a 409 if a conflicting upgrade is already running on one or more target hosts.
+        Set ``dry_run`` to ``true`` to validate the target packages against the catalog and resolve
+        target hosts without creating or starting a deployment. At runtime, dry-run requests
+        return HTTP 200 with ``data.id`` set to ``"dry-run"`` , ``query`` , ``total_hosts`` , and the
+        validation result in ``data.attributes.dry_run``.
+
+        Returns a 400 if ``filter_query`` or ``target_packages`` is missing, a target package is
+        missing a name or version, appears more than once, or cannot be resolved, or the filter
+        query does not match any host eligible for the upgrade. Returns a 409 if a conflicting
+        upgrade is already running on one or more target hosts.
 
         :param body: Request payload containing the package upgrade details.
         :type body: FleetDeploymentPackageUpgradeV2CreateRequest

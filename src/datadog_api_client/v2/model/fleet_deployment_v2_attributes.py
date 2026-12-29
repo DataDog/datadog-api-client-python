@@ -15,16 +15,23 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.fleet_deployment_operation import FleetDeploymentOperation
+    from datadog_api_client.v2.model.fleet_deployment_package_upgrade_v2_dry_run_result import (
+        FleetDeploymentPackageUpgradeV2DryRunResult,
+    )
 
 
 class FleetDeploymentV2Attributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.fleet_deployment_operation import FleetDeploymentOperation
+        from datadog_api_client.v2.model.fleet_deployment_package_upgrade_v2_dry_run_result import (
+            FleetDeploymentPackageUpgradeV2DryRunResult,
+        )
 
         return {
             "author": (str,),
             "config_operations": ([FleetDeploymentOperation],),
+            "dry_run": (FleetDeploymentPackageUpgradeV2DryRunResult,),
             "duration_seconds": (int,),
             "error_summary": (str,),
             "estimated_finished_at": (int,),
@@ -42,6 +49,7 @@ class FleetDeploymentV2Attributes(ModelNormal):
     attribute_map = {
         "author": "author",
         "config_operations": "config_operations",
+        "dry_run": "dry_run",
         "duration_seconds": "duration_seconds",
         "error_summary": "error_summary",
         "estimated_finished_at": "estimated_finished_at",
@@ -60,6 +68,7 @@ class FleetDeploymentV2Attributes(ModelNormal):
         self_,
         author: Union[str, UnsetType] = unset,
         config_operations: Union[List[FleetDeploymentOperation], UnsetType] = unset,
+        dry_run: Union[FleetDeploymentPackageUpgradeV2DryRunResult, UnsetType] = unset,
         duration_seconds: Union[int, UnsetType] = unset,
         error_summary: Union[str, UnsetType] = unset,
         estimated_finished_at: Union[int, UnsetType] = unset,
@@ -83,6 +92,11 @@ class FleetDeploymentV2Attributes(ModelNormal):
         :param config_operations: Ordered list of configuration file operations applied by this deployment.
             Absent for package deployments, which have no configuration file operations.
         :type config_operations: [FleetDeploymentOperation], optional
+
+        :param dry_run: Validation result of a package upgrade deployment dry run. Populated only when
+            ``dry_run`` is ``true`` on ``POST /api/v2/fleet/deployments/upgrade`` ; absent on real
+            deployments and list responses.
+        :type dry_run: FleetDeploymentPackageUpgradeV2DryRunResult, optional
 
         :param duration_seconds: Duration of the deployment in seconds, computed as ``finished_at - started_at``.
             Zero if the deployment has not finished.
@@ -127,6 +141,8 @@ class FleetDeploymentV2Attributes(ModelNormal):
             kwargs["author"] = author
         if config_operations is not unset:
             kwargs["config_operations"] = config_operations
+        if dry_run is not unset:
+            kwargs["dry_run"] = dry_run
         if duration_seconds is not unset:
             kwargs["duration_seconds"] = duration_seconds
         if error_summary is not unset:

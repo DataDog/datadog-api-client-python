@@ -5662,6 +5662,9 @@ from datadog_api_client.v2.model.fleet_deployment_package_upgrade_v2_create impo
 from datadog_api_client.v2.model.fleet_deployment_package_upgrade_v2_create_request import (
     FleetDeploymentPackageUpgradeV2CreateRequest,
 )
+from datadog_api_client.v2.model.fleet_deployment_package_upgrade_v2_dry_run_result import (
+    FleetDeploymentPackageUpgradeV2DryRunResult,
+)
 from datadog_api_client.v2.model.fleet_deployment_resource_type import FleetDeploymentResourceType
 from datadog_api_client.v2.model.fleet_deployment_response import FleetDeploymentResponse
 from datadog_api_client.v2.model.fleet_deployment_response_meta import FleetDeploymentResponseMeta
@@ -20419,6 +20422,7 @@ __all__ = [
     "FleetDeploymentPackageUpgradeV2Attributes",
     "FleetDeploymentPackageUpgradeV2Create",
     "FleetDeploymentPackageUpgradeV2CreateRequest",
+    "FleetDeploymentPackageUpgradeV2DryRunResult",
     "FleetDeploymentResourceType",
     "FleetDeploymentResponse",
     "FleetDeploymentResponseMeta",
