@@ -1,0 +1,28 @@
+{
+  "api": "Metrics",
+  "expected_status": 200,
+  "feature": "Metrics",
+  "id": "v2/Metrics/Timeseries query with top function metadata returns \"OK\" response",
+  "operation_id": "QueryTimeseriesData",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "TimeseriesFormulaQueryRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "$openapi_transformer_template": "{\"data\": {\"attributes\": {\"formulas\": [{\"formula\": \"top(a, 1, 'max', 'desc')\"}], \"from\": {{ timestamp('now - 1h') }}000, \"queries\": [{\"data_source\": \"metrics\", \"query\": \"avg:system.cpu.user{*} by {host}\", \"name\": \"a\"}], \"to\": {{ timestamp('now') }}000}, \"type\": \"timeseries_request\"}}"
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/query/timeseries"
+  },
+  "scenario": "Timeseries query with top function metadata returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
