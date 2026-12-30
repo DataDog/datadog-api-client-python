@@ -15,6 +15,8 @@ from typing import ClassVar
 class EventsSort(ModelSimple):
     """
     The sort parameters when querying events.
+        The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+        so one page may not reach the end of the time range.
 
     :param value: Must be one of ["timestamp", "-timestamp"].
     :type value: str
