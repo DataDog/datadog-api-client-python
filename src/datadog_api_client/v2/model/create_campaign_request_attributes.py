@@ -15,12 +15,25 @@ from datadog_api_client.model_utils import (
 
 
 if TYPE_CHECKING:
+    from datadog_api_client.v2.model.scorecard_policy_scope import ScorecardPolicyScope
+    from datadog_api_client.v2.model.campaign_priority import CampaignPriority
     from datadog_api_client.v2.model.campaign_status import CampaignStatus
 
 
 class CreateCampaignRequestAttributes(ModelNormal):
+    validations = {
+        "entity_scope": {
+            "max_length": 2000,
+        },
+        "guidance": {
+            "max_length": 20000,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.scorecard_policy_scope import ScorecardPolicyScope
+        from datadog_api_client.v2.model.campaign_priority import CampaignPriority
         from datadog_api_client.v2.model.campaign_status import CampaignStatus
 
         return {
@@ -31,6 +44,8 @@ class CreateCampaignRequestAttributes(ModelNormal):
             "key": (str,),
             "name": (str,),
             "owner_id": (str,),
+            "policy_scope": (ScorecardPolicyScope,),
+            "priority": (CampaignPriority,),
             "rule_ids": ([str],),
             "start_date": (datetime,),
             "status": (CampaignStatus,),
@@ -44,6 +59,8 @@ class CreateCampaignRequestAttributes(ModelNormal):
         "key": "key",
         "name": "name",
         "owner_id": "owner_id",
+        "policy_scope": "policy_scope",
+        "priority": "priority",
         "rule_ids": "rule_ids",
         "start_date": "start_date",
         "status": "status",
@@ -60,11 +77,14 @@ class CreateCampaignRequestAttributes(ModelNormal):
         due_date: Union[datetime, UnsetType] = unset,
         entity_scope: Union[str, UnsetType] = unset,
         guidance: Union[str, UnsetType] = unset,
+        policy_scope: Union[ScorecardPolicyScope, UnsetType] = unset,
+        priority: Union[CampaignPriority, UnsetType] = unset,
         status: Union[CampaignStatus, UnsetType] = unset,
         **kwargs,
     ):
         """
-        Attributes for creating a new campaign.
+        Attributes for creating a new campaign. ``status`` defaults to ``not_started``.
+        The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
 
         :param description: The description of the campaign.
         :type description: str, optional
@@ -72,20 +92,26 @@ class CreateCampaignRequestAttributes(ModelNormal):
         :param due_date: The due date of the campaign.
         :type due_date: datetime, optional
 
-        :param entity_scope: Entity scope query to filter entities for this campaign.
+        :param entity_scope: The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use ``policy_scope`` instead. **Deprecated**.
         :type entity_scope: str, optional
 
-        :param guidance: Guidance for the campaign.
+        :param guidance: Guidance for the campaign, up to 20,000 characters.
         :type guidance: str, optional
 
-        :param key: The unique key for the campaign.
+        :param key: The unique key for the campaign. It cannot be changed later. A key already used in the organization returns 409.
         :type key: str
 
         :param name: The name of the campaign.
         :type name: str
 
-        :param owner_id: The UUID of the campaign owner.
+        :param owner_id: The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not that the team exists.
         :type owner_id: str
+
+        :param policy_scope: The entities a rule or campaign applies to, as one entity query per kind. Replaces ``scope_query`` on rules and ``entity_scope`` on campaigns; do not send both.
+        :type policy_scope: ScorecardPolicyScope, optional
+
+        :param priority: The priority of the campaign.
+        :type priority: CampaignPriority, optional
 
         :param rule_ids: Array of rule IDs associated with this campaign.
         :type rule_ids: [str]
@@ -104,6 +130,10 @@ class CreateCampaignRequestAttributes(ModelNormal):
             kwargs["entity_scope"] = entity_scope
         if guidance is not unset:
             kwargs["guidance"] = guidance
+        if policy_scope is not unset:
+            kwargs["policy_scope"] = policy_scope
+        if priority is not unset:
+            kwargs["priority"] = priority
         if status is not unset:
             kwargs["status"] = status
         super().__init__(kwargs)

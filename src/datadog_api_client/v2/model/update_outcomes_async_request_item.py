@@ -40,9 +40,10 @@ class UpdateOutcomesAsyncRequestItem(ModelNormal):
         self_, entity_reference: str, rule_id: str, state: State, remarks: Union[str, UnsetType] = unset, **kwargs
     ):
         """
-        Scorecard outcome for a single entity and rule.
+        Scorecard outcome for a single entity and rule. A request that sends the same ``rule_id`` and ``entity_reference`` twice returns 400. When two references name the same entity in different forms, such as ``service:my-service`` and ``service:default/my-service`` , the first result is kept.
+        A result for an unknown ``rule_id`` is skipped. An outcome counts in scores and campaigns only when its entity is in the rule's scope.
 
-        :param entity_reference: The unique reference for an IDP entity.
+        :param entity_reference: The unique reference for an IDP entity, as ``kind:name`` or ``kind:namespace/name``.
         :type entity_reference: str
 
         :param remarks: Any remarks regarding the scorecard rule's evaluation. Supports HTML hyperlinks.

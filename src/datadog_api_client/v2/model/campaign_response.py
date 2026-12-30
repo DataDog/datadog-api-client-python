@@ -3,38 +3,58 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
     cached_property,
+    unset,
+    UnsetType,
 )
 
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.campaign_response_data import CampaignResponseData
+    from datadog_api_client.v2.model.campaign_response_included_item import CampaignResponseIncludedItem
+    from datadog_api_client.v2.model.scorecard_included_policy_scope import ScorecardIncludedPolicyScope
+    from datadog_api_client.v2.model.campaign_included_score import CampaignIncludedScore
 
 
 class CampaignResponse(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.campaign_response_data import CampaignResponseData
+        from datadog_api_client.v2.model.campaign_response_included_item import CampaignResponseIncludedItem
 
         return {
             "data": (CampaignResponseData,),
+            "included": ([CampaignResponseIncludedItem],),
         }
 
     attribute_map = {
         "data": "data",
+        "included": "included",
     }
 
-    def __init__(self_, data: CampaignResponseData, **kwargs):
+    def __init__(
+        self_,
+        data: CampaignResponseData,
+        included: Union[
+            List[Union[CampaignResponseIncludedItem, ScorecardIncludedPolicyScope, CampaignIncludedScore]], UnsetType
+        ] = unset,
+        **kwargs,
+    ):
         """
         Response containing campaign data.
 
         :param data: Campaign data.
         :type data: CampaignResponseData
+
+        :param included: Resources related to the returned campaigns. Holds the policy scope of each campaign that has one, and the scores returned with ``include=scores``.
+        :type included: [CampaignResponseIncludedItem], optional
         """
+        if included is not unset:
+            kwargs["included"] = included
         super().__init__(kwargs)
 
         self_.data = data

@@ -3275,6 +3275,13 @@
   "CreateScorecardCampaign": {
     "tag": "Scorecards",
     "undo": {
+      "operationId": "DeleteScorecardCampaign",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "source": "data.id"
+        }
+      ],
       "type": "unsafe"
     }
   },
@@ -8809,6 +8816,12 @@
       "type": "idempotent"
     }
   },
+  "LinkWorkflowToScorecardRule": {
+    "tag": "Scorecards",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "ListAPIKeys": {
     "tag": "Key Management",
     "undo": {
@@ -12301,6 +12314,12 @@
   },
   "UnlinkJiraIssue": {
     "tag": "Case Management",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UnlinkWorkflowFromScorecardRule": {
+    "tag": "Scorecards",
     "undo": {
       "type": "idempotent"
     }

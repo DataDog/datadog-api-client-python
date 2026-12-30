@@ -44,6 +44,8 @@ class UpdateRuleRequestData(ModelNormal):
         Data for the request to update a scorecard rule.
 
         :param attributes: Attributes for creating or updating a rule. Server-managed fields (created_at, modified_at, custom) are excluded.
+            Set the scorecard with one of ``scorecard_id`` or ``scorecard_name``. When both are sent, ``scorecard_id`` is used.
+            For a rule defined in a Git repository ( ``source_repo_id`` or ``source_file_path`` is set), an update ignores the policy and scope fields and changes only the other attributes.
         :type attributes: RuleAttributesRequest, optional
 
         :param type: The JSON:API type for scorecard rules.

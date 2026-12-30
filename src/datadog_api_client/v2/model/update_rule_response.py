@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union, TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -15,28 +15,62 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.update_rule_response_data import UpdateRuleResponseData
+    from datadog_api_client.v2.model.rule_response_included_item import RuleResponseIncludedItem
+    from datadog_api_client.v2.model.rule_included_scorecard import RuleIncludedScorecard
+    from datadog_api_client.v2.model.scorecard_included_policy_scope import ScorecardIncludedPolicyScope
+    from datadog_api_client.v2.model.rule_included_policy_scope_diagnostics import RuleIncludedPolicyScopeDiagnostics
+    from datadog_api_client.v2.model.rule_included_entity_scope import RuleIncludedEntityScope
+    from datadog_api_client.v2.model.rule_included_template import RuleIncludedTemplate
+    from datadog_api_client.v2.model.rule_included_execution_state import RuleIncludedExecutionState
 
 
 class UpdateRuleResponse(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.update_rule_response_data import UpdateRuleResponseData
+        from datadog_api_client.v2.model.rule_response_included_item import RuleResponseIncludedItem
 
         return {
             "data": (UpdateRuleResponseData,),
+            "included": ([RuleResponseIncludedItem],),
         }
 
     attribute_map = {
         "data": "data",
+        "included": "included",
     }
 
-    def __init__(self_, data: Union[UpdateRuleResponseData, UnsetType] = unset, **kwargs):
+    def __init__(
+        self_,
+        data: Union[UpdateRuleResponseData, UnsetType] = unset,
+        included: Union[
+            List[
+                Union[
+                    RuleResponseIncludedItem,
+                    RuleIncludedScorecard,
+                    ScorecardIncludedPolicyScope,
+                    RuleIncludedPolicyScopeDiagnostics,
+                    RuleIncludedEntityScope,
+                    RuleIncludedTemplate,
+                    RuleIncludedExecutionState,
+                ]
+            ],
+            UnsetType,
+        ] = unset,
+        **kwargs,
+    ):
         """
         The response from a rule update request.
 
         :param data: The data for a rule update response.
         :type data: UpdateRuleResponseData, optional
+
+        :param included: Resources related to the returned rules. On create and update, it holds the rule's ``policy_scope`` when the rule has one; a ``ddsql`` rule saved without a scope has none.
+            On list, it holds the resources requested with ``include``.
+        :type included: [RuleResponseIncludedItem], optional
         """
         if data is not unset:
             kwargs["data"] = data
+        if included is not unset:
+            kwargs["included"] = included
         super().__init__(kwargs)

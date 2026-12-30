@@ -12,16 +12,19 @@ Feature: Scorecards
   @generated @skip @team:ddoghq/idp
   Scenario: Create a new campaign returns "Bad Request" response
     Given new "CreateScorecardCampaign" request
-    And body with value {"data": {"attributes": {"description": "Campaign to improve security posture for Q1 2024.", "due_date": "2024-03-31T23:59:59Z", "entity_scope": "kind:service AND team:platform", "guidance": "Please ensure all services pass the security requirements.", "key": "q1-security-2024", "name": "Q1 Security Campaign", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"], "start_date": "2024-01-01T00:00:00Z", "status": "in_progress"}, "type": "campaign"}}
+    And body with value {"data": {"type": "campaign", "attributes": {"name": "Q1 Security Campaign", "key": "q1-security-2024", "description": "Campaign to improve security posture for Q1 2024.", "guidance": "Please ensure all services pass the security requirements.", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "entity_scope": "kind:service AND team:platform", "policy_scope": {"scopes": [{"kind": "service", "query": "team:my-team"}]}, "priority": "high", "status": "in_progress", "start_date": "2024-01-01T00:00:00Z", "due_date": "2024-03-31T23:59:59Z", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"]}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/idp
+  @team:ddoghq/idp
   Scenario: Create a new campaign returns "Created" response
-    Given new "CreateScorecardCampaign" request
-    And body with value {"data": {"attributes": {"description": "Campaign to improve security posture for Q1 2024.", "due_date": "2024-03-31T23:59:59Z", "entity_scope": "kind:service AND team:platform", "guidance": "Please ensure all services pass the security requirements.", "key": "q1-security-2024", "name": "Q1 Security Campaign", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"], "start_date": "2024-01-01T00:00:00Z", "status": "in_progress"}, "type": "campaign"}}
+    Given there is a valid "create_scorecard_rule" in the system
+    And new "CreateScorecardCampaign" request
+    And body with value {"data": {"attributes": {"name": "{{ unique }}", "key": "{{ unique_lower_alnum }}", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "start_date": "2026-01-01T00:00:00Z", "priority": "high", "policy_scope": {"scopes": [{"kind": "service", "query": "*:*"}]}, "rule_ids": ["{{ create_scorecard_rule.data.id }}"]}, "type": "campaign"}}
     When the request is sent
     Then the response status is 201 Created
+    And the response "data.attributes.priority" is equal to "high"
+    And the response "data.attributes.status" is equal to "not_started"
 
   @team:ddoghq/idp
   Scenario: Create a new rule returns "Bad Request" response
@@ -94,9 +97,10 @@ Feature: Scorecards
 
   @team:ddoghq/idp
   Scenario: Delete a rule returns "OK" response
-    Given there is a valid "create_scorecard_rule" in the system
+    Given there is a valid "rule_in_new_scorecard" in the system
+    And there is a valid "second_rule_in_new_scorecard" in the system
     And new "DeleteScorecardRule" request
-    And request contains "rule_id" parameter from "create_scorecard_rule.data.id"
+    And request contains "rule_id" parameter from "rule_in_new_scorecard.data.id"
     When the request is sent
     Then the response status is 204 OK
 
@@ -218,12 +222,11 @@ Feature: Scorecards
     And the response "errors[0]" has field "detail"
 
   @team:ddoghq/idp
-  Scenario: Update Scorecard outcomes asynchronously returns "Conflict" response
+  Scenario: Update Scorecard outcomes asynchronously returns "Accepted" response for an unknown rule
     Given new "UpdateScorecardOutcomes" request
     And body with value {"data": {"attributes": {"results": [{"rule_id": "INVALID.RULE_ID", "entity_reference": "service:my-service", "remarks": "See: <a href=\"https://app.datadoghq.com/services\">Services</a>", "state": "pass"}]}, "type": "batched-outcome"}}
     When the request is sent
-    Then the response status is 409 Conflict
-    And the response "errors" has length 1
+    Then the response status is 202 Accepted
 
   @generated @skip @team:ddoghq/idp
   Scenario: Update Scorecard outcomes returns "Accepted" response
@@ -239,18 +242,12 @@ Feature: Scorecards
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/idp
-  Scenario: Update Scorecard outcomes returns "Conflict" response
-    Given new "UpdateScorecardOutcomes" request
-    And body with value {"data": {"attributes": {"results": [{"entity_reference": "service:my-service", "remarks": "See: <a href=\"https://app.datadoghq.com/services\">Services</a>", "rule_id": "q8MQxk8TCqrHnWkx", "state": "pass"}]}, "type": "batched-outcome"}}
-    When the request is sent
-    Then the response status is 409 Conflict
 
   @generated @skip @team:ddoghq/idp
   Scenario: Update a campaign returns "Bad Request" response
     Given new "UpdateScorecardCampaign" request
     And request contains "campaign_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Campaign to improve security posture for Q1 2024.", "due_date": "2024-03-31T23:59:59Z", "entity_scope": "kind:service AND team:platform", "guidance": "Please ensure all services pass the security requirements.", "key": "q1-security-2024", "name": "Q1 Security Campaign", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"], "start_date": "2024-01-01T00:00:00Z", "status": "in_progress"}, "type": "campaign"}}
+    And body with value {"data": {"type": "campaign", "attributes": {"name": "Q1 Security Campaign", "key": "q1-security-2024", "description": "Campaign to improve security posture for Q1 2024.", "guidance": "Please ensure all services pass the security requirements.", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "entity_scope": "kind:service AND team:platform", "policy_scope": {"scopes": [{"kind": "service", "query": "team:my-team"}]}, "priority": "high", "status": "in_progress", "start_date": "2024-01-01T00:00:00Z", "due_date": "2024-03-31T23:59:59Z", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"]}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -258,7 +255,7 @@ Feature: Scorecards
   Scenario: Update a campaign returns "Not Found" response
     Given new "UpdateScorecardCampaign" request
     And request contains "campaign_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Campaign to improve security posture for Q1 2024.", "due_date": "2024-03-31T23:59:59Z", "entity_scope": "kind:service AND team:platform", "guidance": "Please ensure all services pass the security requirements.", "key": "q1-security-2024", "name": "Q1 Security Campaign", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"], "start_date": "2024-01-01T00:00:00Z", "status": "in_progress"}, "type": "campaign"}}
+    And body with value {"data": {"type": "campaign", "attributes": {"name": "Q1 Security Campaign", "key": "q1-security-2024", "description": "Campaign to improve security posture for Q1 2024.", "guidance": "Please ensure all services pass the security requirements.", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "entity_scope": "kind:service AND team:platform", "policy_scope": {"scopes": [{"kind": "service", "query": "team:my-team"}]}, "priority": "high", "status": "in_progress", "start_date": "2024-01-01T00:00:00Z", "due_date": "2024-03-31T23:59:59Z", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"]}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -266,7 +263,7 @@ Feature: Scorecards
   Scenario: Update a campaign returns "OK" response
     Given new "UpdateScorecardCampaign" request
     And request contains "campaign_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Campaign to improve security posture for Q1 2024.", "due_date": "2024-03-31T23:59:59Z", "entity_scope": "kind:service AND team:platform", "guidance": "Please ensure all services pass the security requirements.", "key": "q1-security-2024", "name": "Q1 Security Campaign", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"], "start_date": "2024-01-01T00:00:00Z", "status": "in_progress"}, "type": "campaign"}}
+    And body with value {"data": {"type": "campaign", "attributes": {"name": "Q1 Security Campaign", "key": "q1-security-2024", "description": "Campaign to improve security posture for Q1 2024.", "guidance": "Please ensure all services pass the security requirements.", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "entity_scope": "kind:service AND team:platform", "policy_scope": {"scopes": [{"kind": "service", "query": "team:my-team"}]}, "priority": "high", "status": "in_progress", "start_date": "2024-01-01T00:00:00Z", "due_date": "2024-03-31T23:59:59Z", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"]}}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -300,6 +297,73 @@ Feature: Scorecards
   Scenario: Update an existing scorecard rule returns "Rule updated successfully" response
     Given new "UpdateScorecardRule" request
     And request contains "rule_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"enabled": true, "level": 2, "name": "Team Defined", "scope_query": "kind:service", "scorecard_name": "Deployments automated via Deployment Trains"}, "type": "rule"}}
+    And body with value {"data": {"type": "rule", "attributes": {"name": "Team Defined", "enabled": true, "scorecard_id": "q8MQxk8TCqrHnWkp", "scorecard_name": "Deployments automated via Deployment Trains", "level": 2, "policy_scope": {"scopes": [{"kind": "service", "query": "team:my-team"}]}, "policy_type": "ddsql", "policy_definition": "SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE"}}}
     When the request is sent
     Then the response status is 200 Rule updated successfully
+
+  @team:ddoghq/idp
+  Scenario: Create a new rule returns "Bad Request" response for an invalid DDSQL query
+    Given new "CreateScorecardRule" request
+    And body with value {"data": {"attributes": {"enabled": true, "name": "{{unique}}", "scorecard_name": "OpenAPI Spec Test Best Practices", "policy_type": "ddsql", "policy_definition": "SELECT 'service' AS entity_kind, name AS entity_key FROM dd.services"}, "type": "rule"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/idp
+  Scenario: Create a new rule returns "Created" response for a DDSQL rule
+    Given new "CreateScorecardRule" request
+    And body with value {"data": {"attributes": {"enabled": true, "name": "{{unique}}", "scorecard_name": "OpenAPI Spec Test Best Practices", "policy_type": "ddsql", "policy_definition": "SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE AND service.name LIKE 'openapi-spec-test%'"}, "type": "rule"}}
+    When the request is sent
+    Then the response status is 201 Created
+    And the response "data.attributes.policy_type" is equal to "ddsql"
+
+  @team:ddoghq/idp
+  Scenario: Link a workflow to a rule returns "No Content" response
+    Given operation "LinkWorkflowToScorecardRule" enabled
+    And there is a valid "create_scorecard_rule" in the system
+    And new "LinkWorkflowToScorecardRule" request
+    And request contains "rule_id" parameter from "create_scorecard_rule.data.id"
+    And request contains "workflow_id" parameter with value "9a3f1b2c-4d5e-4f60-8a7b-1c2d3e4f5a6b"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @team:ddoghq/idp
+  Scenario: Link a workflow to a rule returns "Not Found" response
+    Given operation "LinkWorkflowToScorecardRule" enabled
+    And new "LinkWorkflowToScorecardRule" request
+    And request contains "rule_id" parameter with value "2a4f524e-168a-429d-bb75-7b1ffeab0cbb"
+    And request contains "workflow_id" parameter with value "9a3f1b2c-4d5e-4f60-8a7b-1c2d3e4f5a6b"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @team:ddoghq/idp
+  Scenario: Unlink the workflow from a rule returns "No Content" response
+    Given operation "UnlinkWorkflowFromScorecardRule" enabled
+    And there is a valid "create_scorecard_rule" in the system
+    And new "UnlinkWorkflowFromScorecardRule" request
+    And request contains "rule_id" parameter from "create_scorecard_rule.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @team:ddoghq/idp
+  Scenario: Unlink the workflow from a rule returns "Not Found" response
+    Given operation "UnlinkWorkflowFromScorecardRule" enabled
+    And new "UnlinkWorkflowFromScorecardRule" request
+    And request contains "rule_id" parameter with value "2a4f524e-168a-429d-bb75-7b1ffeab0cbb"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/idp
+  Scenario: Link a workflow to a rule returns "Bad Request" response
+    Given operation "LinkWorkflowToScorecardRule" enabled
+    And new "LinkWorkflowToScorecardRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And request contains "workflow_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/idp
+  Scenario: Create a new campaign returns "Conflict" response
+    Given new "CreateScorecardCampaign" request
+    And body with value {"data": {"type": "campaign", "attributes": {"name": "Q1 Security Campaign", "key": "q1-security-2024", "description": "Campaign to improve security posture for Q1 2024.", "guidance": "Please ensure all services pass the security requirements.", "owner_id": "550e8400-e29b-41d4-a716-446655440000", "entity_scope": "kind:service AND team:platform", "policy_scope": {"scopes": [{"kind": "service", "query": "team:my-team"}]}, "priority": "high", "status": "in_progress", "start_date": "2024-01-01T00:00:00Z", "due_date": "2024-03-31T23:59:59Z", "rule_ids": ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"]}}}
+    When the request is sent
+    Then the response status is 409 Conflict

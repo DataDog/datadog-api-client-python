@@ -12596,6 +12596,13 @@
     {
       "feature": "Scorecards",
       "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/create-a-new-campaign-returns-created-response.json",
+      "scenario": "Create a new campaign returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
       "file": "v2/scorecards/create-a-new-rule-returns-bad-request-response.json",
       "scenario": "Create a new rule returns \"Bad Request\" response",
       "version": "v2"
@@ -12680,8 +12687,8 @@
     {
       "feature": "Scorecards",
       "feature_file": "../../v2/features/scorecards.feature",
-      "file": "v2/scorecards/update-scorecard-outcomes-asynchronously-returns-conflict-response.json",
-      "scenario": "Update Scorecard outcomes asynchronously returns \"Conflict\" response",
+      "file": "v2/scorecards/update-scorecard-outcomes-asynchronously-returns-accepted-response-for-an-unknown-rule.json",
+      "scenario": "Update Scorecard outcomes asynchronously returns \"Accepted\" response for an unknown rule",
       "version": "v2"
     },
     {
@@ -12703,6 +12710,48 @@
       "feature_file": "../../v2/features/scorecards.feature",
       "file": "v2/scorecards/update-an-existing-scorecard-rule-returns-not-found-response.json",
       "scenario": "Update an existing scorecard rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/create-a-new-rule-returns-bad-request-response-for-an-invalid-ddsql-query.json",
+      "scenario": "Create a new rule returns \"Bad Request\" response for an invalid DDSQL query",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/create-a-new-rule-returns-created-response-for-a-ddsql-rule.json",
+      "scenario": "Create a new rule returns \"Created\" response for a DDSQL rule",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/link-a-workflow-to-a-rule-returns-no-content-response.json",
+      "scenario": "Link a workflow to a rule returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/link-a-workflow-to-a-rule-returns-not-found-response.json",
+      "scenario": "Link a workflow to a rule returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/unlink-the-workflow-from-a-rule-returns-no-content-response.json",
+      "scenario": "Unlink the workflow from a rule returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Scorecards",
+      "feature_file": "../../v2/features/scorecards.feature",
+      "file": "v2/scorecards/unlink-the-workflow-from-a-rule-returns-not-found-response.json",
+      "scenario": "Unlink the workflow from a rule returns \"Not Found\" response",
       "version": "v2"
     },
     {

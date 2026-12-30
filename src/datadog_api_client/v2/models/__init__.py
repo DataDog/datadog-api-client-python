@@ -1748,9 +1748,22 @@ from datadog_api_client.v2.model.csm_threats_agent_events_sort import CSMThreats
 from datadog_api_client.v2.model.csm_threats_agent_events_warning import CSMThreatsAgentEventsWarning
 from datadog_api_client.v2.model.cvss import CVSS
 from datadog_api_client.v2.model.calculated_field import CalculatedField
+from datadog_api_client.v2.model.campaign_included_score import CampaignIncludedScore
+from datadog_api_client.v2.model.campaign_included_score_attributes import CampaignIncludedScoreAttributes
+from datadog_api_client.v2.model.campaign_meta import CampaignMeta
+from datadog_api_client.v2.model.campaign_priority import CampaignPriority
+from datadog_api_client.v2.model.campaign_relationship_policy_scope import CampaignRelationshipPolicyScope
+from datadog_api_client.v2.model.campaign_relationship_policy_scope_data import CampaignRelationshipPolicyScopeData
+from datadog_api_client.v2.model.campaign_relationship_rule_data import CampaignRelationshipRuleData
+from datadog_api_client.v2.model.campaign_relationship_rules import CampaignRelationshipRules
+from datadog_api_client.v2.model.campaign_relationship_score import CampaignRelationshipScore
+from datadog_api_client.v2.model.campaign_relationship_score_data import CampaignRelationshipScoreData
+from datadog_api_client.v2.model.campaign_relationship_scores import CampaignRelationshipScores
+from datadog_api_client.v2.model.campaign_relationships import CampaignRelationships
 from datadog_api_client.v2.model.campaign_response import CampaignResponse
 from datadog_api_client.v2.model.campaign_response_attributes import CampaignResponseAttributes
 from datadog_api_client.v2.model.campaign_response_data import CampaignResponseData
+from datadog_api_client.v2.model.campaign_response_included_item import CampaignResponseIncludedItem
 from datadog_api_client.v2.model.campaign_status import CampaignStatus
 from datadog_api_client.v2.model.campaign_type import CampaignType
 from datadog_api_client.v2.model.cancel_data_deletion_response_body import CancelDataDeletionResponseBody
@@ -11087,6 +11100,14 @@ from datadog_api_client.v2.model.organization import Organization
 from datadog_api_client.v2.model.organization_attributes import OrganizationAttributes
 from datadog_api_client.v2.model.organizations_type import OrganizationsType
 from datadog_api_client.v2.model.outbound_edge import OutboundEdge
+from datadog_api_client.v2.model.outcome_included_entity import OutcomeIncludedEntity
+from datadog_api_client.v2.model.outcome_included_entity_attributes import OutcomeIncludedEntityAttributes
+from datadog_api_client.v2.model.outcome_included_rule_execution_state import OutcomeIncludedRuleExecutionState
+from datadog_api_client.v2.model.outcome_included_rule_execution_state_data import OutcomeIncludedRuleExecutionStateData
+from datadog_api_client.v2.model.outcome_included_rule_relationships import OutcomeIncludedRuleRelationships
+from datadog_api_client.v2.model.outcome_relationship_entity import OutcomeRelationshipEntity
+from datadog_api_client.v2.model.outcome_relationship_entity_data import OutcomeRelationshipEntityData
+from datadog_api_client.v2.model.outcome_state import OutcomeState
 from datadog_api_client.v2.model.outcome_type import OutcomeType
 from datadog_api_client.v2.model.outcomes_batch_attributes import OutcomesBatchAttributes
 from datadog_api_client.v2.model.outcomes_batch_request import OutcomesBatchRequest
@@ -11099,6 +11120,7 @@ from datadog_api_client.v2.model.outcomes_batch_type import OutcomesBatchType
 from datadog_api_client.v2.model.outcomes_response import OutcomesResponse
 from datadog_api_client.v2.model.outcomes_response_data_item import OutcomesResponseDataItem
 from datadog_api_client.v2.model.outcomes_response_included_item import OutcomesResponseIncludedItem
+from datadog_api_client.v2.model.outcomes_response_included_resource import OutcomesResponseIncludedResource
 from datadog_api_client.v2.model.outcomes_response_included_rule_attributes import (
     OutcomesResponseIncludedRuleAttributes,
 )
@@ -12563,7 +12585,30 @@ from datadog_api_client.v2.model.rule_based_view_rule import RuleBasedViewRule
 from datadog_api_client.v2.model.rule_based_view_rule_category import RuleBasedViewRuleCategory
 from datadog_api_client.v2.model.rule_based_view_rule_stats import RuleBasedViewRuleStats
 from datadog_api_client.v2.model.rule_based_view_type import RuleBasedViewType
+from datadog_api_client.v2.model.rule_execution_lifecycle import RuleExecutionLifecycle
+from datadog_api_client.v2.model.rule_included_entity_scope import RuleIncludedEntityScope
+from datadog_api_client.v2.model.rule_included_entity_scope_attributes import RuleIncludedEntityScopeAttributes
+from datadog_api_client.v2.model.rule_included_entity_scope_type import RuleIncludedEntityScopeType
+from datadog_api_client.v2.model.rule_included_execution_state import RuleIncludedExecutionState
+from datadog_api_client.v2.model.rule_included_execution_state_attributes import RuleIncludedExecutionStateAttributes
+from datadog_api_client.v2.model.rule_included_execution_state_type import RuleIncludedExecutionStateType
+from datadog_api_client.v2.model.rule_included_policy_scope_diagnostics import RuleIncludedPolicyScopeDiagnostics
+from datadog_api_client.v2.model.rule_included_policy_scope_diagnostics_attributes import (
+    RuleIncludedPolicyScopeDiagnosticsAttributes,
+)
+from datadog_api_client.v2.model.rule_included_policy_scope_diagnostics_type import (
+    RuleIncludedPolicyScopeDiagnosticsType,
+)
+from datadog_api_client.v2.model.rule_included_scorecard import RuleIncludedScorecard
+from datadog_api_client.v2.model.rule_included_scorecard_attributes import RuleIncludedScorecardAttributes
+from datadog_api_client.v2.model.rule_included_template import RuleIncludedTemplate
+from datadog_api_client.v2.model.rule_included_template_attributes import RuleIncludedTemplateAttributes
+from datadog_api_client.v2.model.rule_included_template_type import RuleIncludedTemplateType
 from datadog_api_client.v2.model.rule_outcome_relationships import RuleOutcomeRelationships
+from datadog_api_client.v2.model.rule_policy_scope_diagnostics_entry import RulePolicyScopeDiagnosticsEntry
+from datadog_api_client.v2.model.rule_policy_scope_diagnostics_term import RulePolicyScopeDiagnosticsTerm
+from datadog_api_client.v2.model.rule_policy_type import RulePolicyType
+from datadog_api_client.v2.model.rule_response_included_item import RuleResponseIncludedItem
 from datadog_api_client.v2.model.rule_severity import RuleSeverity
 from datadog_api_client.v2.model.rule_type import RuleType
 from datadog_api_client.v2.model.rule_types_items import RuleTypesItems
@@ -12911,9 +12956,16 @@ from datadog_api_client.v2.model.schedule_user_type import ScheduleUserType
 from datadog_api_client.v2.model.schedules import Schedules
 from datadog_api_client.v2.model.schedules_response_meta import SchedulesResponseMeta
 from datadog_api_client.v2.model.schedules_response_meta_page import SchedulesResponseMetaPage
+from datadog_api_client.v2.model.scorecard_included_policy_scope import ScorecardIncludedPolicyScope
+from datadog_api_client.v2.model.scorecard_included_policy_scope_attributes import (
+    ScorecardIncludedPolicyScopeAttributes,
+)
+from datadog_api_client.v2.model.scorecard_included_policy_scope_type import ScorecardIncludedPolicyScopeType
 from datadog_api_client.v2.model.scorecard_list_response_attributes import ScorecardListResponseAttributes
 from datadog_api_client.v2.model.scorecard_list_response_data import ScorecardListResponseData
 from datadog_api_client.v2.model.scorecard_list_type import ScorecardListType
+from datadog_api_client.v2.model.scorecard_policy_scope import ScorecardPolicyScope
+from datadog_api_client.v2.model.scorecard_policy_scope_entry import ScorecardPolicyScopeEntry
 from datadog_api_client.v2.model.scorecard_score_attributes import ScorecardScoreAttributes
 from datadog_api_client.v2.model.scorecard_score_data import ScorecardScoreData
 from datadog_api_client.v2.model.scorecard_score_data_type import ScorecardScoreDataType
@@ -18005,9 +18057,22 @@ __all__ = [
     "CSMThreatsAgentEventsWarning",
     "CVSS",
     "CalculatedField",
+    "CampaignIncludedScore",
+    "CampaignIncludedScoreAttributes",
+    "CampaignMeta",
+    "CampaignPriority",
+    "CampaignRelationshipPolicyScope",
+    "CampaignRelationshipPolicyScopeData",
+    "CampaignRelationshipRuleData",
+    "CampaignRelationshipRules",
+    "CampaignRelationshipScore",
+    "CampaignRelationshipScoreData",
+    "CampaignRelationshipScores",
+    "CampaignRelationships",
     "CampaignResponse",
     "CampaignResponseAttributes",
     "CampaignResponseData",
+    "CampaignResponseIncludedItem",
     "CampaignStatus",
     "CampaignType",
     "CancelDataDeletionResponseBody",
@@ -23854,6 +23919,14 @@ __all__ = [
     "OrganizationAttributes",
     "OrganizationsType",
     "OutboundEdge",
+    "OutcomeIncludedEntity",
+    "OutcomeIncludedEntityAttributes",
+    "OutcomeIncludedRuleExecutionState",
+    "OutcomeIncludedRuleExecutionStateData",
+    "OutcomeIncludedRuleRelationships",
+    "OutcomeRelationshipEntity",
+    "OutcomeRelationshipEntityData",
+    "OutcomeState",
     "OutcomeType",
     "OutcomesBatchAttributes",
     "OutcomesBatchRequest",
@@ -23866,6 +23939,7 @@ __all__ = [
     "OutcomesResponse",
     "OutcomesResponseDataItem",
     "OutcomesResponseIncludedItem",
+    "OutcomesResponseIncludedResource",
     "OutcomesResponseIncludedRuleAttributes",
     "OutcomesResponseLinks",
     "OutputSchema",
@@ -24966,7 +25040,26 @@ __all__ = [
     "RuleBasedViewRuleCategory",
     "RuleBasedViewRuleStats",
     "RuleBasedViewType",
+    "RuleExecutionLifecycle",
+    "RuleIncludedEntityScope",
+    "RuleIncludedEntityScopeAttributes",
+    "RuleIncludedEntityScopeType",
+    "RuleIncludedExecutionState",
+    "RuleIncludedExecutionStateAttributes",
+    "RuleIncludedExecutionStateType",
+    "RuleIncludedPolicyScopeDiagnostics",
+    "RuleIncludedPolicyScopeDiagnosticsAttributes",
+    "RuleIncludedPolicyScopeDiagnosticsType",
+    "RuleIncludedScorecard",
+    "RuleIncludedScorecardAttributes",
+    "RuleIncludedTemplate",
+    "RuleIncludedTemplateAttributes",
+    "RuleIncludedTemplateType",
     "RuleOutcomeRelationships",
+    "RulePolicyScopeDiagnosticsEntry",
+    "RulePolicyScopeDiagnosticsTerm",
+    "RulePolicyType",
+    "RuleResponseIncludedItem",
     "RuleSeverity",
     "RuleType",
     "RuleTypesItems",
@@ -25202,9 +25295,14 @@ __all__ = [
     "Schedules",
     "SchedulesResponseMeta",
     "SchedulesResponseMetaPage",
+    "ScorecardIncludedPolicyScope",
+    "ScorecardIncludedPolicyScopeAttributes",
+    "ScorecardIncludedPolicyScopeType",
     "ScorecardListResponseAttributes",
     "ScorecardListResponseData",
     "ScorecardListType",
+    "ScorecardPolicyScope",
+    "ScorecardPolicyScopeEntry",
     "ScorecardScoreAttributes",
     "ScorecardScoreData",
     "ScorecardScoreDataType",

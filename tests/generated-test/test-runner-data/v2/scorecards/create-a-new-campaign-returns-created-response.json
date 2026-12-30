@@ -1,0 +1,48 @@
+{
+  "api": "Scorecards",
+  "expected_status": 201,
+  "feature": "Scorecards",
+  "id": "v2/Scorecards/Create a new campaign returns \"Created\" response",
+  "operation_id": "CreateScorecardCampaign",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "CreateCampaignRequest",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "key": "{{ unique_lower_alnum }}",
+            "name": "{{ unique }}",
+            "owner_id": "550e8400-e29b-41d4-a716-446655440000",
+            "policy_scope": {
+              "scopes": [
+                {
+                  "kind": "service",
+                  "query": "*:*"
+                }
+              ]
+            },
+            "priority": "high",
+            "rule_ids": [
+              "{{ create_scorecard_rule.data.id }}"
+            ],
+            "start_date": "2026-01-01T00:00:00Z"
+          },
+          "type": "campaign"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/scorecard/campaigns"
+  },
+  "scenario": "Create a new campaign returns \"Created\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

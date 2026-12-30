@@ -48,7 +48,7 @@ class OutcomesBatchRequestItem(ModelNormal):
         :param rule_id: The unique ID for a scorecard rule.
         :type rule_id: str
 
-        :param service_name: The unique name for a service in the catalog.
+        :param service_name: The unique name for a service in the catalog. Deprecated with this endpoint; use ``entity_reference`` with ``POST /api/v2/scorecard/outcomes`` instead.
         :type service_name: str
 
         :param state: The state of the rule evaluation.
