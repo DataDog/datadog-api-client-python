@@ -1,0 +1,84 @@
+{
+  "api": "ObservabilityPipelines",
+  "expected_status": 200,
+  "feature": "Observability Pipelines",
+  "id": "v2/Observability Pipelines/Validate a metrics pipeline with Datadog Metrics destination routes returns \"OK\" response",
+  "operation_id": "ValidatePipeline",
+  "request": {
+    "body": {
+      "schema": {
+        "format": null,
+        "ref": "ObservabilityPipelineSpec",
+        "type": "object"
+      },
+      "source": "inline",
+      "value": {
+        "data": {
+          "attributes": {
+            "config": {
+              "destinations": [
+                {
+                  "id": "datadog-metrics-destination",
+                  "inputs": [
+                    "my-processor-group"
+                  ],
+                  "routes": [
+                    {
+                      "api_key_key": "API_KEY_IDENTIFIER",
+                      "include": "name:checkout.*",
+                      "name": "Production metrics",
+                      "route_id": "datadog-metrics-route-us1",
+                      "site": "us1"
+                    },
+                    {
+                      "api_key_key": "EU_API_KEY_IDENTIFIER",
+                      "include": "name:payments.*",
+                      "route_id": "datadog-metrics-route-eu",
+                      "site": "eu"
+                    }
+                  ],
+                  "type": "datadog_metrics"
+                }
+              ],
+              "pipeline_type": "metrics",
+              "processor_groups": [
+                {
+                  "enabled": true,
+                  "id": "my-processor-group",
+                  "include": "*",
+                  "inputs": [
+                    "datadog-agent-source"
+                  ],
+                  "processors": [
+                    {
+                      "enabled": true,
+                      "id": "filter-processor",
+                      "include": "*",
+                      "type": "filter"
+                    }
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "id": "datadog-agent-source",
+                  "type": "datadog_agent"
+                }
+              ]
+            },
+            "name": "Metrics Pipeline with Datadog Metrics Routes"
+          },
+          "type": "pipelines"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "method": "POST",
+    "pagination": false,
+    "parameters": [],
+    "path": "/api/v2/obs-pipelines/pipelines/validate"
+  },
+  "scenario": "Validate a metrics pipeline with Datadog Metrics destination routes returns \"OK\" response",
+  "schema_version": 1,
+  "version": "v2"
+}
