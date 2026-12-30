@@ -136,7 +136,7 @@ class SearchServiceLevelObjectiveAttributes(ModelNormal):
         :param name: The name of the service level objective object.
         :type name: str, optional
 
-        :param overall_status: calculated status and error budget remaining.
+        :param overall_status: Calculated status and error budget remaining.
         :type overall_status: [SLOOverallStatuses], optional
 
         :param query: A metric-based SLO. **Required if type is metric**. Note that Datadog only allows the sum by aggregator
