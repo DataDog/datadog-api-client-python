@@ -5085,6 +5085,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteMetricPercentileAggregations": {
+    "tag": "Metrics",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteModelLabRun": {
     "tag": "Model Lab API",
     "undo": {
@@ -7512,6 +7518,12 @@
   },
   "GetMetricCollection": {
     "tag": "Experiments",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetMetricPercentileAggregations": {
+    "tag": "Metrics",
     "undo": {
       "type": "safe"
     }
@@ -13335,6 +13347,12 @@
   },
   "UpdateMetricCollection": {
     "tag": "Experiments",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateMetricPercentileAggregations": {
+    "tag": "Metrics",
     "undo": {
       "type": "idempotent"
     }
