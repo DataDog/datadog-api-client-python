@@ -44,6 +44,7 @@ from datadog_api_client.v2.model.budget_array import BudgetArray
 from datadog_api_client.v2.model.cloud_cost_accounts_response import CloudCostAccountsResponse
 from datadog_api_client.v2.model.commitments_list_response import CommitmentsListResponse
 from datadog_api_client.v2.model.commitments_provider import CommitmentsProvider
+from datadog_api_client.v2.model.commitments_product_scope import CommitmentsProductScope
 from datadog_api_client.v2.model.commitments_commitment_type import CommitmentsCommitmentType
 from datadog_api_client.v2.model.commitments_coverage_scalar_response import CommitmentsCoverageScalarResponse
 from datadog_api_client.v2.model.commitments_coverage_timeseries_response import CommitmentsCoverageTimeseriesResponse
@@ -568,9 +569,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -619,9 +624,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -665,9 +674,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -711,9 +724,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -757,9 +774,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -803,9 +824,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -849,9 +874,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -900,9 +929,13 @@ class CloudCostManagementApi:
                     "location": "query",
                 },
                 "product": {
-                    "required": True,
                     "openapi_types": (str,),
                     "attribute": "product",
+                    "location": "query",
+                },
+                "product_scope": {
+                    "openapi_types": (CommitmentsProductScope,),
+                    "attribute": "productScope",
                     "location": "query",
                 },
                 "start": {
@@ -2640,35 +2673,46 @@ class CloudCostManagementApi:
     def get_commitments_commitment_list(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
         commitment_type: Union[CommitmentsCommitmentType, UnsetType] = unset,
     ) -> CommitmentsListResponse:
         """Get commitments list.
 
-        Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type.
+        Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type.
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
-        :param commitment_type: Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+        :param commitment_type: Type of commitment to query: ``ri`` for Reserved Instances, ``sp`` for Savings Plans, ``ppp`` for Azure pre-purchase
+            plans (commitments list only, when enabled for your organization), or ``flex-cud`` for GCP Flex committed use
+            discounts. Defaults to ``flex-cud`` for ``gcp`` , and to ``ri`` otherwise.
         :type commitment_type: CommitmentsCommitmentType, optional
         :rtype: CommitmentsListResponse
         """
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2685,10 +2729,11 @@ class CloudCostManagementApi:
     def get_commitments_coverage_scalar(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
     ) -> CommitmentsCoverageScalarResponse:
         """Get commitments coverage (scalar).
@@ -2697,12 +2742,16 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
         :rtype: CommitmentsCoverageScalarResponse
@@ -2710,7 +2759,11 @@ class CloudCostManagementApi:
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2724,10 +2777,11 @@ class CloudCostManagementApi:
     def get_commitments_coverage_timeseries(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
     ) -> CommitmentsCoverageTimeseriesResponse:
         """Get commitments coverage (timeseries).
@@ -2736,12 +2790,16 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
         :rtype: CommitmentsCoverageTimeseriesResponse
@@ -2749,7 +2807,11 @@ class CloudCostManagementApi:
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2763,10 +2825,11 @@ class CloudCostManagementApi:
     def get_commitments_on_demand_hotspots_scalar(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
     ) -> CommitmentsOnDemandHotspotsScalarResponse:
         """Get commitments on-demand hot spots (scalar).
@@ -2775,12 +2838,16 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
         :rtype: CommitmentsOnDemandHotspotsScalarResponse
@@ -2788,7 +2855,11 @@ class CloudCostManagementApi:
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2802,10 +2873,11 @@ class CloudCostManagementApi:
     def get_commitments_savings_scalar(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
     ) -> CommitmentsSavingsScalarResponse:
         """Get commitments savings (scalar).
@@ -2814,12 +2886,16 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
         :rtype: CommitmentsSavingsScalarResponse
@@ -2827,7 +2903,11 @@ class CloudCostManagementApi:
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2841,10 +2921,11 @@ class CloudCostManagementApi:
     def get_commitments_savings_timeseries(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
     ) -> CommitmentsSavingsTimeseriesResponse:
         """Get commitments savings (timeseries).
@@ -2853,12 +2934,16 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
         :rtype: CommitmentsSavingsTimeseriesResponse
@@ -2866,7 +2951,11 @@ class CloudCostManagementApi:
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2880,10 +2969,11 @@ class CloudCostManagementApi:
     def get_commitments_utilization_scalar(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
         commitment_type: Union[CommitmentsCommitmentType, UnsetType] = unset,
     ) -> CommitmentsUtilizationScalarResponse:
@@ -2893,22 +2983,32 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
-        :param commitment_type: Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+        :param commitment_type: Type of commitment to query: ``ri`` for Reserved Instances, ``sp`` for Savings Plans, ``ppp`` for Azure pre-purchase
+            plans (commitments list only, when enabled for your organization), or ``flex-cud`` for GCP Flex committed use
+            discounts. Defaults to ``flex-cud`` for ``gcp`` , and to ``ri`` otherwise.
         :type commitment_type: CommitmentsCommitmentType, optional
         :rtype: CommitmentsUtilizationScalarResponse
         """
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 
@@ -2925,10 +3025,11 @@ class CloudCostManagementApi:
     def get_commitments_utilization_timeseries(
         self,
         provider: CommitmentsProvider,
-        product: str,
         start: int,
         end: int,
         *,
+        product: Union[str, UnsetType] = unset,
+        product_scope: Union[CommitmentsProductScope, UnsetType] = unset,
         filter_by: Union[str, UnsetType] = unset,
         commitment_type: Union[CommitmentsCommitmentType, UnsetType] = unset,
     ) -> CommitmentsUtilizationTimeseriesResponse:
@@ -2938,22 +3039,32 @@ class CloudCostManagementApi:
 
         :param provider: Cloud provider for commitment programs (aws, azure, or gcp).
         :type provider: CommitmentsProvider
-        :param product: Cloud product identifier (for example, ec2, rds, virtualmachines).
-        :type product: str
         :param start: Start of the query time range in Unix milliseconds.
         :type start: int
         :param end: End of the query time range in Unix milliseconds.
         :type end: int
+        :param product: Cloud product identifier (for example, ``ec2`` , ``rds`` , ``virtualmachines`` ). Required for ``aws`` , and for ``azure``
+            when ``productScope`` is ``single`` , except when ``commitmentType`` is ``ppp``. Omit it for ``gcp``.
+        :type product: str, optional
+        :param product_scope: Whether an Azure request covers a single product or all products. When set to ``all`` , ``product`` is ignored.
+            Defaults to ``single``.
+        :type product_scope: CommitmentsProductScope, optional
         :param filter_by: Optional filter expression to narrow down results.
         :type filter_by: str, optional
-        :param commitment_type: Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+        :param commitment_type: Type of commitment to query: ``ri`` for Reserved Instances, ``sp`` for Savings Plans, ``ppp`` for Azure pre-purchase
+            plans (commitments list only, when enabled for your organization), or ``flex-cud`` for GCP Flex committed use
+            discounts. Defaults to ``flex-cud`` for ``gcp`` , and to ``ri`` otherwise.
         :type commitment_type: CommitmentsCommitmentType, optional
         :rtype: CommitmentsUtilizationTimeseriesResponse
         """
         kwargs: Dict[str, Any] = {}
         kwargs["provider"] = provider
 
-        kwargs["product"] = product
+        if product is not unset:
+            kwargs["product"] = product
+
+        if product_scope is not unset:
+            kwargs["product_scope"] = product_scope
 
         kwargs["start"] = start
 

@@ -2305,6 +2305,11 @@ from datadog_api_client.v2.model.commitments_aws_elasticache_ri_commitment impor
 from datadog_api_client.v2.model.commitments_aws_rdsri_commitment import CommitmentsAwsRDSRICommitment
 from datadog_api_client.v2.model.commitments_aws_sp_commitment import CommitmentsAwsSPCommitment
 from datadog_api_client.v2.model.commitments_azure_compute_sp_commitment import CommitmentsAzureComputeSPCommitment
+from datadog_api_client.v2.model.commitments_azure_pre_purchase_plan_commitment import (
+    CommitmentsAzurePrePurchasePlanCommitment,
+)
+from datadog_api_client.v2.model.commitments_azure_pre_purchase_plan_status import CommitmentsAzurePrePurchasePlanStatus
+from datadog_api_client.v2.model.commitments_azure_sp_status import CommitmentsAzureSPStatus
 from datadog_api_client.v2.model.commitments_azure_vmri_commitment import CommitmentsAzureVMRICommitment
 from datadog_api_client.v2.model.commitments_azure_vmri_status import CommitmentsAzureVMRIStatus
 from datadog_api_client.v2.model.commitments_commitment_type import CommitmentsCommitmentType
@@ -2324,6 +2329,9 @@ from datadog_api_client.v2.model.commitments_coverage_timeseries_response_data i
 from datadog_api_client.v2.model.commitments_coverage_timeseries_response_type import (
     CommitmentsCoverageTimeseriesResponseType,
 )
+from datadog_api_client.v2.model.commitments_gcp_flex_cud_commitment import CommitmentsGcpFlexCUDCommitment
+from datadog_api_client.v2.model.commitments_gcp_metadata_export_state import CommitmentsGcpMetadataExportState
+from datadog_api_client.v2.model.commitments_gcp_metadata_export_status import CommitmentsGcpMetadataExportStatus
 from datadog_api_client.v2.model.commitments_list_item import CommitmentsListItem
 from datadog_api_client.v2.model.commitments_list_meta import CommitmentsListMeta
 from datadog_api_client.v2.model.commitments_list_response import CommitmentsListResponse
@@ -2339,6 +2347,7 @@ from datadog_api_client.v2.model.commitments_on_demand_hotspots_scalar_response_
 from datadog_api_client.v2.model.commitments_on_demand_hotspots_scalar_response_data import (
     CommitmentsOnDemandHotspotsScalarResponseData,
 )
+from datadog_api_client.v2.model.commitments_product_scope import CommitmentsProductScope
 from datadog_api_client.v2.model.commitments_provider import CommitmentsProvider
 from datadog_api_client.v2.model.commitments_query_definition import CommitmentsQueryDefinition
 from datadog_api_client.v2.model.commitments_query_definition_aggregator import CommitmentsQueryDefinitionAggregator
@@ -18349,6 +18358,9 @@ __all__ = [
     "CommitmentsAwsRDSRICommitment",
     "CommitmentsAwsSPCommitment",
     "CommitmentsAzureComputeSPCommitment",
+    "CommitmentsAzurePrePurchasePlanCommitment",
+    "CommitmentsAzurePrePurchasePlanStatus",
+    "CommitmentsAzureSPStatus",
     "CommitmentsAzureVMRICommitment",
     "CommitmentsAzureVMRIStatus",
     "CommitmentsCommitmentType",
@@ -18360,6 +18372,9 @@ __all__ = [
     "CommitmentsCoverageTimeseriesResponseAttributes",
     "CommitmentsCoverageTimeseriesResponseData",
     "CommitmentsCoverageTimeseriesResponseType",
+    "CommitmentsGcpFlexCUDCommitment",
+    "CommitmentsGcpMetadataExportState",
+    "CommitmentsGcpMetadataExportStatus",
     "CommitmentsListItem",
     "CommitmentsListMeta",
     "CommitmentsListResponse",
@@ -18369,6 +18384,7 @@ __all__ = [
     "CommitmentsOnDemandHotspotsScalarResponse",
     "CommitmentsOnDemandHotspotsScalarResponseAttributes",
     "CommitmentsOnDemandHotspotsScalarResponseData",
+    "CommitmentsProductScope",
     "CommitmentsProvider",
     "CommitmentsQueryDefinition",
     "CommitmentsQueryDefinitionAggregator",

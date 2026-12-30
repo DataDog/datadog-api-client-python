@@ -534,7 +534,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsCoverageScalar" enabled
     And new "GetCommitmentsCoverageScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -545,7 +544,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsCoverageScalar" enabled
     And new "GetCommitmentsCoverageScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -556,7 +554,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsCoverageTimeseries" enabled
     And new "GetCommitmentsCoverageTimeseries" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -567,7 +564,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsCoverageTimeseries" enabled
     And new "GetCommitmentsCoverageTimeseries" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -604,7 +600,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsOnDemandHotspotsScalar" enabled
     And new "GetCommitmentsOnDemandHotspotsScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -615,7 +610,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsOnDemandHotspotsScalar" enabled
     And new "GetCommitmentsOnDemandHotspotsScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -626,7 +620,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsSavingsScalar" enabled
     And new "GetCommitmentsSavingsScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -637,7 +630,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsSavingsScalar" enabled
     And new "GetCommitmentsSavingsScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -648,7 +640,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsSavingsTimeseries" enabled
     And new "GetCommitmentsSavingsTimeseries" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -659,7 +650,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsSavingsTimeseries" enabled
     And new "GetCommitmentsSavingsTimeseries" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -670,7 +660,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsUtilizationScalar" enabled
     And new "GetCommitmentsUtilizationScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -681,7 +670,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsUtilizationScalar" enabled
     And new "GetCommitmentsUtilizationScalar" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -692,7 +680,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsUtilizationTimeseries" enabled
     And new "GetCommitmentsUtilizationTimeseries" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent
@@ -703,7 +690,6 @@ Feature: Cloud Cost Management
     Given operation "GetCommitmentsUtilizationTimeseries" enabled
     And new "GetCommitmentsUtilizationTimeseries" request
     And request contains "provider" parameter from "REPLACE.ME"
-    And request contains "product" parameter from "REPLACE.ME"
     And request contains "start" parameter from "REPLACE.ME"
     And request contains "end" parameter from "REPLACE.ME"
     When the request is sent

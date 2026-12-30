@@ -30,7 +30,7 @@
         "explode": null,
         "in": "query",
         "name": "product",
-        "required": true,
+        "required": false,
         "schema": {
           "format": null,
           "ref": null,

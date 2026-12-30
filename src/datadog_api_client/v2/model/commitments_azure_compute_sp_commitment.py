@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -13,9 +13,19 @@ from datadog_api_client.model_utils import (
 )
 
 
+if TYPE_CHECKING:
+    from datadog_api_client.v2.model.commitments_azure_sp_status import CommitmentsAzureSPStatus
+
+
 class CommitmentsAzureComputeSPCommitment(ModelNormal):
     @cached_property
+    def additional_properties_type(_):
+        return None
+
+    @cached_property
     def openapi_types(_):
+        from datadog_api_client.v2.model.commitments_azure_sp_status import CommitmentsAzureSPStatus
+
         return {
             "benefit_name": (str,),
             "commitment_id": (str,),
@@ -23,6 +33,7 @@ class CommitmentsAzureComputeSPCommitment(ModelNormal):
             "expiration_date": (str,),
             "savings_plan_type": (str,),
             "start_date": (str,),
+            "status": (CommitmentsAzureSPStatus,),
             "term_length_months": (int,),
             "utilization": (float,),
         }
@@ -34,6 +45,7 @@ class CommitmentsAzureComputeSPCommitment(ModelNormal):
         "expiration_date": "expiration_date",
         "savings_plan_type": "savings_plan_type",
         "start_date": "start_date",
+        "status": "status",
         "term_length_months": "term_length_months",
         "utilization": "utilization",
     }
@@ -42,6 +54,7 @@ class CommitmentsAzureComputeSPCommitment(ModelNormal):
         self_,
         benefit_name: str,
         commitment_id: str,
+        status: CommitmentsAzureSPStatus,
         committed_spend_per_hour: Union[float, UnsetType] = unset,
         expiration_date: Union[str, UnsetType] = unset,
         savings_plan_type: Union[str, UnsetType] = unset,
@@ -72,6 +85,9 @@ class CommitmentsAzureComputeSPCommitment(ModelNormal):
         :param start_date: The start date of the commitment.
         :type start_date: str, optional
 
+        :param status: Status of an Azure Savings Plan.
+        :type status: CommitmentsAzureSPStatus
+
         :param term_length_months: The commitment term in whole months. Omitted when the term is unknown.
         :type term_length_months: int, optional
 
@@ -94,3 +110,4 @@ class CommitmentsAzureComputeSPCommitment(ModelNormal):
 
         self_.benefit_name = benefit_name
         self_.commitment_id = commitment_id
+        self_.status = status

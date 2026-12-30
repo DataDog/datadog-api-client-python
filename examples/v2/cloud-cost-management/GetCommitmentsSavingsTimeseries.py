@@ -14,7 +14,6 @@ with ApiClient(configuration) as api_client:
     api_instance = CloudCostManagementApi(api_client)
     response = api_instance.get_commitments_savings_timeseries(
         provider=CommitmentsProvider.AWS,
-        product="product",
         start=9223372036854775807,
         end=9223372036854775807,
     )
