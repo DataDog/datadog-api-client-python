@@ -1371,3 +1371,117 @@ Feature: Agent Observability
     And request contains "dataset_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: List custom pricing rules returns "OK" response
+    Given operation "ListLLMObsCustomPricingRules" enabled
+    And new "ListLLMObsCustomPricingRules" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Create a custom pricing rule returns "Bad Request" response
+    Given operation "CreateLLMObsCustomPricingRule" enabled
+    And new "CreateLLMObsCustomPricingRule" request
+    And body with value {"data": {"attributes": {"applies_to_tools": false, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": 0.25, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": 2, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 8, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Create a custom pricing rule returns "Conflict" response
+    Given operation "CreateLLMObsCustomPricingRule" enabled
+    And new "CreateLLMObsCustomPricingRule" request
+    And body with value {"data": {"attributes": {"applies_to_tools": false, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": 0.25, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": 2, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 8, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 409 Conflict
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Create a custom pricing rule returns "Created" response
+    Given operation "CreateLLMObsCustomPricingRule" enabled
+    And new "CreateLLMObsCustomPricingRule" request
+    And body with value {"data": {"attributes": {"applies_to_tools": false, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": 0.25, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": 2, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 8, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Create a custom pricing rule returns "Payload Too Large" response
+    Given operation "CreateLLMObsCustomPricingRule" enabled
+    And new "CreateLLMObsCustomPricingRule" request
+    And body with value {"data": {"attributes": {"applies_to_tools": false, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": 0.25, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": 2, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 8, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 413 Payload Too Large
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Create a custom pricing rule returns "Unprocessable Entity" response
+    Given operation "CreateLLMObsCustomPricingRule" enabled
+    And new "CreateLLMObsCustomPricingRule" request
+    And body with value {"data": {"attributes": {"applies_to_tools": false, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": 0.25, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": 2, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 8, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a custom pricing rule returns "Bad Request" response
+    Given operation "UpdateLLMObsCustomPricingRule" enabled
+    And new "UpdateLLMObsCustomPricingRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applies_to_tools": null, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": null, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": null, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 3, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a custom pricing rule returns "Not Found" response
+    Given operation "UpdateLLMObsCustomPricingRule" enabled
+    And new "UpdateLLMObsCustomPricingRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applies_to_tools": null, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": null, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": null, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 3, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a custom pricing rule returns "OK" response
+    Given operation "UpdateLLMObsCustomPricingRule" enabled
+    And new "UpdateLLMObsCustomPricingRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applies_to_tools": null, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": null, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": null, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 3, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Update a custom pricing rule returns "Payload Too Large" response
+    Given operation "UpdateLLMObsCustomPricingRule" enabled
+    And new "UpdateLLMObsCustomPricingRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"applies_to_tools": null, "cache_audio_read_mtok": null, "cache_image_read_mtok": null, "cache_read_input_mtok": null, "cache_write_mtok": null, "extra_tiers": [{"cache_audio_read_mtok": 0.5, "cache_image_read_mtok": 0.5, "cache_read_input_mtok": 0.5, "cache_write_mtok": 3.75, "input_audio_mtok": 40, "input_image_mtok": 5, "min_input_tokens": 200000, "non_cached_input_mtok": 5, "output_audio_mtok": 80, "output_image_mtok": 40, "output_mtok": 22.5, "storage_search_kcall": 2.5, "web_search_kcall": 10}], "input_audio_mtok": null, "input_image_mtok": null, "model_id": "gpt-4o", "model_match": null, "multiplier": null, "non_cached_input_mtok": null, "output_audio_mtok": null, "output_image_mtok": null, "output_mtok": 3, "provider_id": "openai", "rule_type": "custom_catalog_rates", "service_tier": "standard", "storage_search_kcall": null, "web_search_kcall": null}, "type": "custom_pricing_rules"}}
+    When the request is sent
+    Then the response status is 413 Payload Too Large
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Delete a custom pricing rule returns "No Content" response
+    Given operation "DeleteLLMObsCustomPricingRule" enabled
+    And new "DeleteLLMObsCustomPricingRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Delete a custom pricing rule returns "Not Found" response
+    Given operation "DeleteLLMObsCustomPricingRule" enabled
+    And new "DeleteLLMObsCustomPricingRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/ml-observability
+  Scenario: Search the custom pricing catalog returns "Bad Request" response
+    Given operation "ListLLMObsCustomPricingCatalog" enabled
+    And new "ListLLMObsCustomPricingCatalog" request
+    And request contains "page[cursor]" parameter with value "not-a-cursor"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ml-observability
+  Scenario: Search the custom pricing catalog returns "OK" response
+    Given operation "ListLLMObsCustomPricingCatalog" enabled
+    And new "ListLLMObsCustomPricingCatalog" request
+    When the request is sent
+    Then the response status is 200 OK
