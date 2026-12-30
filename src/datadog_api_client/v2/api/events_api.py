@@ -228,9 +228,9 @@ class EventsApi:
     ) -> V2EventResponse:
         """Get an event.
 
-        Get the details of an event by ``event_id``.
+        Get the details of an event by ``event_id``. Use ``attributes.attributes.evt.uid`` from a list or search result when that field is present. The top-level ``id`` of a list or search result is a different identifier and is not accepted here.
 
-        :param event_id: The UID of the event.
+        :param event_id: The UID of the event. When present in a list or search result, the UID is at ``attributes.attributes.evt.uid``.
         :type event_id: str
         :rtype: V2EventResponse
         """
