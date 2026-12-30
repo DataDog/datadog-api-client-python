@@ -35,7 +35,6 @@ body = ArchiveSearchCreateRequest(
 
 configuration = Configuration()
 configuration.access_token = environ["DD_BEARER_TOKEN"]
-configuration.unstable_operations["create_archive_search"] = True
 with ApiClient(configuration) as api_client:
     api_instance = LogsArchiveSearchesApi(api_client)
     response = api_instance.create_archive_search(body=body)
