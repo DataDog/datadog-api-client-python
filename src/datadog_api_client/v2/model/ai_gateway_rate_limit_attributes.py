@@ -18,6 +18,7 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.ai_gateway_rate_limit_mode import AiGatewayRateLimitMode
+    from datadog_api_client.v2.model.ai_gateway_monitor_status import AiGatewayMonitorStatus
     from datadog_api_client.v2.model.ai_gateway_rate_limit_selector_entry import AiGatewayRateLimitSelectorEntry
     from datadog_api_client.v2.model.ai_gateway_rate_limit_window_limit import AiGatewayRateLimitWindowLimit
 
@@ -30,6 +31,9 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         "input_tokens_per_minute": {
             "inclusive_maximum": 100000000000,
             "inclusive_minimum": 1,
+        },
+        "monitor_tags": {
+            "max_items": 20,
         },
         "output_tokens_per_minute": {
             "inclusive_maximum": 100000000000,
@@ -47,6 +51,7 @@ class AiGatewayRateLimitAttributes(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.ai_gateway_rate_limit_mode import AiGatewayRateLimitMode
+        from datadog_api_client.v2.model.ai_gateway_monitor_status import AiGatewayMonitorStatus
         from datadog_api_client.v2.model.ai_gateway_rate_limit_selector_entry import AiGatewayRateLimitSelectorEntry
         from datadog_api_client.v2.model.ai_gateway_rate_limit_window_limit import AiGatewayRateLimitWindowLimit
 
@@ -61,6 +66,10 @@ class AiGatewayRateLimitAttributes(ModelNormal):
             "is_template": (bool,),
             "mode": (AiGatewayRateLimitMode,),
             "monitor_id": (int, none_type),
+            "monitor_status": (AiGatewayMonitorStatus,),
+            "monitor_status_checked_at": (datetime,),
+            "monitor_status_reason": (str,),
+            "monitor_tags": ([str],),
             "name": (str,),
             "output_tokens_per_minute": (int, none_type),
             "requests_per_minute": (int, none_type),
@@ -87,6 +96,10 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         "is_template": "is_template",
         "mode": "mode",
         "monitor_id": "monitor_id",
+        "monitor_status": "monitor_status",
+        "monitor_status_checked_at": "monitor_status_checked_at",
+        "monitor_status_reason": "monitor_status_reason",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "output_tokens_per_minute": "output_tokens_per_minute",
         "requests_per_minute": "requests_per_minute",
@@ -121,6 +134,10 @@ class AiGatewayRateLimitAttributes(ModelNormal):
         cost_microcents_per_minute: Union[int, none_type, UnsetType] = unset,
         input_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         monitor_id: Union[int, none_type, UnsetType] = unset,
+        monitor_status: Union[AiGatewayMonitorStatus, UnsetType] = unset,
+        monitor_status_checked_at: Union[datetime, UnsetType] = unset,
+        monitor_status_reason: Union[str, UnsetType] = unset,
+        monitor_tags: Union[List[str], UnsetType] = unset,
         output_tokens_per_minute: Union[int, none_type, UnsetType] = unset,
         requests_per_minute: Union[int, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayRateLimitSelectorEntry], none_type, UnsetType] = unset,
@@ -161,6 +178,18 @@ class AiGatewayRateLimitAttributes(ModelNormal):
 
         :param monitor_id: Datadog monitor that alerts on this rule. Null until one is provisioned.
         :type monitor_id: int, none_type, optional
+
+        :param monitor_status: Result of the last attempt to sync the Datadog monitor with this rule. ``rejected`` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+        :type monitor_status: AiGatewayMonitorStatus, optional
+
+        :param monitor_status_checked_at: When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+        :type monitor_status_checked_at: datetime, optional
+
+        :param monitor_status_reason: Why Datadog rejected the monitor change. Set only when ``monitor_status`` is ``rejected``.
+        :type monitor_status_reason: str, optional
+
+        :param monitor_tags: Tags added to the rate limit's Datadog monitor. Empty when there are none.
+        :type monitor_tags: [str], optional
 
         :param name: Rate limit name.
         :type name: str
@@ -211,6 +240,14 @@ class AiGatewayRateLimitAttributes(ModelNormal):
             kwargs["input_tokens_per_minute"] = input_tokens_per_minute
         if monitor_id is not unset:
             kwargs["monitor_id"] = monitor_id
+        if monitor_status is not unset:
+            kwargs["monitor_status"] = monitor_status
+        if monitor_status_checked_at is not unset:
+            kwargs["monitor_status_checked_at"] = monitor_status_checked_at
+        if monitor_status_reason is not unset:
+            kwargs["monitor_status_reason"] = monitor_status_reason
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if output_tokens_per_minute is not unset:
             kwargs["output_tokens_per_minute"] = output_tokens_per_minute
         if requests_per_minute is not unset:

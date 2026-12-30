@@ -18,6 +18,7 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
+    from datadog_api_client.v2.model.ai_gateway_monitor_status import AiGatewayMonitorStatus
     from datadog_api_client.v2.model.ai_gateway_budget_reporting_summary import AiGatewayBudgetReportingSummary
     from datadog_api_client.v2.model.ai_gateway_budget_selector_entry import AiGatewayBudgetSelectorEntry
     from datadog_api_client.v2.model.ai_gateway_budget_tags import AiGatewayBudgetTags
@@ -25,9 +26,16 @@ if TYPE_CHECKING:
 
 
 class AiGatewayBudgetListAttributes(ModelNormal):
+    validations = {
+        "monitor_tags": {
+            "max_items": 20,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.ai_gateway_budget_enforcement import AiGatewayBudgetEnforcement
+        from datadog_api_client.v2.model.ai_gateway_monitor_status import AiGatewayMonitorStatus
         from datadog_api_client.v2.model.ai_gateway_budget_reporting_summary import AiGatewayBudgetReportingSummary
         from datadog_api_client.v2.model.ai_gateway_budget_selector_entry import AiGatewayBudgetSelectorEntry
         from datadog_api_client.v2.model.ai_gateway_budget_tags import AiGatewayBudgetTags
@@ -42,6 +50,10 @@ class AiGatewayBudgetListAttributes(ModelNormal):
             "enabled": (bool,),
             "enforcement": (AiGatewayBudgetEnforcement,),
             "monitor_id": (int, none_type),
+            "monitor_status": (AiGatewayMonitorStatus,),
+            "monitor_status_checked_at": (datetime,),
+            "monitor_status_reason": (str,),
+            "monitor_tags": ([str],),
             "name": (str,),
             "reporting_summary": (AiGatewayBudgetReportingSummary,),
             "scope_restricted": (bool,),
@@ -66,6 +78,10 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         "enabled": "enabled",
         "enforcement": "enforcement",
         "monitor_id": "monitor_id",
+        "monitor_status": "monitor_status",
+        "monitor_status_checked_at": "monitor_status_checked_at",
+        "monitor_status_reason": "monitor_status_reason",
+        "monitor_tags": "monitor_tags",
         "name": "name",
         "reporting_summary": "reporting_summary",
         "scope_restricted": "scope_restricted",
@@ -99,6 +115,10 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         window_end: datetime,
         window_policy: AiGatewayBudgetWindowPolicy,
         window_start: datetime,
+        monitor_status: Union[AiGatewayMonitorStatus, UnsetType] = unset,
+        monitor_status_checked_at: Union[datetime, UnsetType] = unset,
+        monitor_status_reason: Union[str, UnsetType] = unset,
+        monitor_tags: Union[List[str], UnsetType] = unset,
         reporting_summary: Union[AiGatewayBudgetReportingSummary, UnsetType] = unset,
         scope_updated_at: Union[datetime, none_type, UnsetType] = unset,
         selector: Union[List[AiGatewayBudgetSelectorEntry], none_type, UnsetType] = unset,
@@ -132,6 +152,18 @@ class AiGatewayBudgetListAttributes(ModelNormal):
 
         :param monitor_id: Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
         :type monitor_id: int, none_type
+
+        :param monitor_status: Result of the last attempt to sync the Datadog monitor with this rule. ``rejected`` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+        :type monitor_status: AiGatewayMonitorStatus, optional
+
+        :param monitor_status_checked_at: When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+        :type monitor_status_checked_at: datetime, optional
+
+        :param monitor_status_reason: Why Datadog rejected the monitor change. Set only when ``monitor_status`` is ``rejected``.
+        :type monitor_status_reason: str, optional
+
+        :param monitor_tags: Tags added to the budget's Datadog monitor. Empty when there are none.
+        :type monitor_tags: [str], optional
 
         :param name: Human-readable resource name.
         :type name: str
@@ -175,6 +207,14 @@ class AiGatewayBudgetListAttributes(ModelNormal):
         :param window_start: Start of the active accounting window.
         :type window_start: datetime
         """
+        if monitor_status is not unset:
+            kwargs["monitor_status"] = monitor_status
+        if monitor_status_checked_at is not unset:
+            kwargs["monitor_status_checked_at"] = monitor_status_checked_at
+        if monitor_status_reason is not unset:
+            kwargs["monitor_status_reason"] = monitor_status_reason
+        if monitor_tags is not unset:
+            kwargs["monitor_tags"] = monitor_tags
         if reporting_summary is not unset:
             kwargs["reporting_summary"] = reporting_summary
         if scope_updated_at is not unset:

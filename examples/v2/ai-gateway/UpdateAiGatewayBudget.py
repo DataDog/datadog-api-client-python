@@ -15,28 +15,32 @@ from uuid import UUID
 
 body = AiGatewayBudgetUpdateRequest(
     data=AiGatewayBudgetUpdateData(
-        type=AiGatewayBudgetType.BUDGETS,
-        id=UUID("11111111-1111-1111-1111-111111111111"),
         attributes=AiGatewayBudgetUpdateAttributes(
+            apply_to_current_period=False,
+            capacity_microcents=120000000,
+            enabled=True,
+            enforcement=AiGatewayBudgetEnforcement.BLOCK,
+            monitor_tags=[
+                "team:ml-platform",
+                "env:prod",
+            ],
             name="Coding agents",
+            reason="Temporary capacity increase approved for an incident",
             selector=[
                 AiGatewayBudgetSelectorEntry(
                     dim="user_id",
+                    per_value=True,
                     values=[
                         "11111111-1111-1111-1111-111111111111",
                         "33333333-3333-3333-3333-333333333333",
                     ],
-                    per_value=True,
                 ),
             ],
-            capacity_microcents=120000000,
-            warning_threshold=0.8,
-            enforcement=AiGatewayBudgetEnforcement.BLOCK,
-            enabled=True,
-            apply_to_current_period=False,
-            reason="Temporary capacity increase approved for an incident",
             track_existing=False,
+            warning_threshold=0.8,
         ),
+        id=UUID("11111111-1111-1111-1111-111111111111"),
+        type=AiGatewayBudgetType.BUDGETS,
     ),
 )
 
