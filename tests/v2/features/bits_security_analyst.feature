@@ -264,6 +264,14 @@ Feature: Bits Security Analyst
     And the response "data.attributes.name" has the same value as "skill.data.attributes.name"
 
   @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get the Bits Security Analyst settings returns "OK" response
+    Given new "GetSecurityAgentSettings" request
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "settings"
+    And the response "data.attributes" has field "minimum_severity"
+
+  @skip @team:ddoghq/k9-bits-ai
   Scenario: Get the global knowledge returns "OK" response
     Given there is a valid "global_knowledge" in the system
     And new "GetSecurityAgentGlobalKnowledge" request
@@ -494,6 +502,21 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
     And the response "data.type" is equal to "outreach_policy"
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update the Bits Security Analyst settings returns "Bad Request" response
+    Given new "UpdateSecurityAgentSettings" request
+    And body with value {"data": {"type": "settings", "attributes": {}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update the Bits Security Analyst settings returns "OK" response
+    Given new "UpdateSecurityAgentSettings" request
+    And body with value {"data": {"type": "settings", "attributes": {"minimum_severity": "medium"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.minimum_severity" is equal to "medium"
 
   @skip-java @skip-python @skip-typescript @team:ddoghq/k9-bits-ai
   Scenario: Update the global knowledge returns "Bad Request" response
