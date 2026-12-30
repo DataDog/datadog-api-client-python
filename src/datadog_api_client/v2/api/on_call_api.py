@@ -16,6 +16,16 @@ from datadog_api_client.model_utils import (
     UnsetType,
     unset,
 )
+from datadog_api_client.v2.model.configuration_policies_response import ConfigurationPoliciesResponse
+from datadog_api_client.v2.model.configuration_policy_response import ConfigurationPolicyResponse
+from datadog_api_client.v2.model.configuration_policy_create_request import ConfigurationPolicyCreateRequest
+from datadog_api_client.v2.model.configuration_policy_validation_response import ConfigurationPolicyValidationResponse
+from datadog_api_client.v2.model.configuration_policy_validation_request import ConfigurationPolicyValidationRequest
+from datadog_api_client.v2.model.configuration_policy_update_request import ConfigurationPolicyUpdateRequest
+from datadog_api_client.v2.model.configuration_policy_violation_groups_response import (
+    ConfigurationPolicyViolationGroupsResponse,
+)
+from datadog_api_client.v2.model.configuration_policy_violation_group_by import ConfigurationPolicyViolationGroupBy
 from datadog_api_client.v2.model.escalation_policies import EscalationPolicies
 from datadog_api_client.v2.model.escalation_policy_list_item import EscalationPolicyListItem
 from datadog_api_client.v2.model.escalation_policy import EscalationPolicy
@@ -42,6 +52,7 @@ from datadog_api_client.v2.model.on_call_team_response import OnCallTeamResponse
 from datadog_api_client.v2.model.team_on_call_responders import TeamOnCallResponders
 from datadog_api_client.v2.model.team_routing_rules import TeamRoutingRules
 from datadog_api_client.v2.model.team_routing_rules_request import TeamRoutingRulesRequest
+from datadog_api_client.v2.model.user_configuration_policies_response import UserConfigurationPoliciesResponse
 from datadog_api_client.v2.model.list_notification_channels_response import ListNotificationChannelsResponse
 from datadog_api_client.v2.model.notification_channel import NotificationChannel
 from datadog_api_client.v2.model.create_user_notification_channel_request import CreateUserNotificationChannelRequest
@@ -61,6 +72,31 @@ class OnCallApi:
         if api_client is None:
             api_client = ApiClient(Configuration())
         self.api_client = api_client
+
+        self._create_on_call_configuration_policy_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPolicyResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies",
+                "operation_id": "create_on_call_configuration_policy",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ConfigurationPolicyCreateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
 
         self._create_on_call_escalation_policy_endpoint = _Endpoint(
             settings={
@@ -221,6 +257,29 @@ class OnCallApi:
             api_client=api_client,
         )
 
+        self._delete_on_call_configuration_policy_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies/{policy_id}",
+                "operation_id": "delete_on_call_configuration_policy",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "policy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "policy_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_on_call_escalation_policy_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -350,6 +409,34 @@ class OnCallApi:
             },
             headers_map={
                 "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_on_call_configuration_policy_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPolicyResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies/{policy_id}",
+                "operation_id": "get_on_call_configuration_policy",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "policy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "policy_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
             },
             api_client=api_client,
         )
@@ -646,6 +733,74 @@ class OnCallApi:
             api_client=api_client,
         )
 
+        self._list_on_call_configuration_policies_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPoliciesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies",
+                "operation_id": "list_on_call_configuration_policies",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_on_call_configuration_policy_violations_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPolicyViolationGroupsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies/{policy_id}/violations",
+                "operation_id": "list_on_call_configuration_policy_violations",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "policy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "policy_id",
+                    "location": "path",
+                },
+                "group_by": {
+                    "openapi_types": (ConfigurationPolicyViolationGroupBy,),
+                    "attribute": "group_by",
+                    "location": "query",
+                },
+                "filter_team_ids": {
+                    "openapi_types": (str,),
+                    "attribute": "filter[team_ids]",
+                    "location": "query",
+                },
+                "page_size": {
+                    "validation": {
+                        "inclusive_maximum": 200,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "page[size]",
+                    "location": "query",
+                },
+                "page_number": {
+                    "openapi_types": (int,),
+                    "attribute": "page[number]",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_on_call_escalation_policies_endpoint = _Endpoint(
             settings={
                 "response_type": (EscalationPolicies,),
@@ -807,6 +962,62 @@ class OnCallApi:
             api_client=api_client,
         )
 
+        self._list_on_call_user_configuration_policies_endpoint = _Endpoint(
+            settings={
+                "response_type": (UserConfigurationPoliciesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/users/{user_id}/configuration-policies",
+                "operation_id": "list_on_call_user_configuration_policies",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "user_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "user_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_on_call_user_configuration_policy_violations_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPoliciesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/users/{user_id}/configuration-policies/violations",
+                "operation_id": "list_on_call_user_configuration_policy_violations",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "user_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "user_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._list_schedule_overrides_endpoint = _Endpoint(
             settings={
                 "response_type": (Overrides,),
@@ -942,6 +1153,37 @@ class OnCallApi:
             api_client=api_client,
         )
 
+        self._update_on_call_configuration_policy_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPolicyResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies/{policy_id}",
+                "operation_id": "update_on_call_configuration_policy",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "policy_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "policy_id",
+                    "location": "path",
+                },
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ConfigurationPolicyUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_on_call_escalation_policy_endpoint = _Endpoint(
             settings={
                 "response_type": (EscalationPolicy,),
@@ -1040,6 +1282,55 @@ class OnCallApi:
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
+
+        self._validate_on_call_configuration_policies_endpoint = _Endpoint(
+            settings={
+                "response_type": (ConfigurationPolicyValidationResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/on-call/configuration-policies/validate",
+                "operation_id": "validate_on_call_configuration_policies",
+                "http_method": "POST",
+                "version": "v2",
+            },
+            params_map={
+                "include": {
+                    "openapi_types": (str,),
+                    "attribute": "include",
+                    "location": "query",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (ConfigurationPolicyValidationRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+    def create_on_call_configuration_policy(
+        self,
+        body: ConfigurationPolicyCreateRequest,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> ConfigurationPolicyResponse:
+        """Create an On-Call configuration policy.
+
+        Create a configuration policy. Responders on the policy's teams, or on every team with routing rules when no teams are set, must keep a notification rule that satisfies the policy's scope.
+        Returns ``400`` when the organization has reached its configuration policy limit.
+
+        :type body: ConfigurationPolicyCreateRequest
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: ConfigurationPolicyResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._create_on_call_configuration_policy_endpoint.call_with_http_info(**kwargs)
 
     def create_on_call_escalation_policy(
         self,
@@ -1178,6 +1469,23 @@ class OnCallApi:
 
         return self._create_user_notification_rule_endpoint.call_with_http_info(**kwargs)
 
+    def delete_on_call_configuration_policy(
+        self,
+        policy_id: str,
+    ) -> None:
+        """Delete an On-Call configuration policy.
+
+        Delete a configuration policy.
+
+        :param policy_id: The configuration policy ID
+        :type policy_id: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["policy_id"] = policy_id
+
+        return self._delete_on_call_configuration_policy_endpoint.call_with_http_info(**kwargs)
+
     def delete_on_call_escalation_policy(
         self,
         policy_id: str,
@@ -1277,6 +1585,30 @@ class OnCallApi:
         kwargs["rule_id"] = rule_id
 
         return self._delete_user_notification_rule_endpoint.call_with_http_info(**kwargs)
+
+    def get_on_call_configuration_policy(
+        self,
+        policy_id: str,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> ConfigurationPolicyResponse:
+        """Get an On-Call configuration policy.
+
+        Get a configuration policy, with its compliance score as of its last evaluation.
+
+        :param policy_id: The configuration policy ID
+        :type policy_id: str
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: ConfigurationPolicyResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["policy_id"] = policy_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._get_on_call_configuration_policy_endpoint.call_with_http_info(**kwargs)
 
     def get_on_call_escalation_policy(
         self,
@@ -1525,6 +1857,68 @@ class OnCallApi:
             kwargs["include"] = include
 
         return self._get_user_notification_rule_endpoint.call_with_http_info(**kwargs)
+
+    def list_on_call_configuration_policies(
+        self,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> ConfigurationPoliciesResponse:
+        """List On-Call configuration policies.
+
+        List the configuration policies in the organization, with each policy's compliance score as of its last evaluation.
+        Returns ``403`` until configuration policies are enabled for the organization.
+
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: ConfigurationPoliciesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._list_on_call_configuration_policies_endpoint.call_with_http_info(**kwargs)
+
+    def list_on_call_configuration_policy_violations(
+        self,
+        policy_id: str,
+        *,
+        group_by: Union[ConfigurationPolicyViolationGroupBy, UnsetType] = unset,
+        filter_team_ids: Union[str, UnsetType] = unset,
+        page_size: Union[int, UnsetType] = unset,
+        page_number: Union[int, UnsetType] = unset,
+    ) -> ConfigurationPolicyViolationGroupsResponse:
+        """List violations of an On-Call configuration policy.
+
+        List the responders who don't comply with a configuration policy, grouped by user or by team, as of the policy's last evaluation.
+
+        :param policy_id: The configuration policy ID
+        :type policy_id: str
+        :param group_by: How to group violations.
+        :type group_by: ConfigurationPolicyViolationGroupBy, optional
+        :param filter_team_ids: Comma-separated list of team IDs. Only violations for these teams are returned.
+        :type filter_team_ids: str, optional
+        :param page_size: Number of groups per page. Defaults to 50, maximum 200.
+        :type page_size: int, optional
+        :param page_number: Page number, starting at 0.
+        :type page_number: int, optional
+        :rtype: ConfigurationPolicyViolationGroupsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["policy_id"] = policy_id
+
+        if group_by is not unset:
+            kwargs["group_by"] = group_by
+
+        if filter_team_ids is not unset:
+            kwargs["filter_team_ids"] = filter_team_ids
+
+        if page_size is not unset:
+            kwargs["page_size"] = page_size
+
+        if page_number is not unset:
+            kwargs["page_number"] = page_number
+
+        return self._list_on_call_configuration_policy_violations_endpoint.call_with_http_info(**kwargs)
 
     def list_on_call_escalation_policies(
         self,
@@ -1859,6 +2253,54 @@ class OnCallApi:
         kwargs: Dict[str, Any] = {}
         return self._list_on_call_teams_endpoint.call_with_http_info(**kwargs)
 
+    def list_on_call_user_configuration_policies(
+        self,
+        user_id: str,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> UserConfigurationPoliciesResponse:
+        """List On-Call configuration policies for a user.
+
+        List the configuration policies that apply to a user, with whether the user's current notification rules comply with each one.
+
+        :param user_id: The user ID
+        :type user_id: str
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: UserConfigurationPoliciesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["user_id"] = user_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._list_on_call_user_configuration_policies_endpoint.call_with_http_info(**kwargs)
+
+    def list_on_call_user_configuration_policy_violations(
+        self,
+        user_id: str,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> ConfigurationPoliciesResponse:
+        """List configuration policies a user violates.
+
+        List the configuration policies a user violates as of each policy's last evaluation.
+
+        :param user_id: The user ID
+        :type user_id: str
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: ConfigurationPoliciesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["user_id"] = user_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        return self._list_on_call_user_configuration_policy_violations_endpoint.call_with_http_info(**kwargs)
+
     def list_schedule_overrides(
         self,
         schedule_id: str,
@@ -2033,6 +2475,34 @@ class OnCallApi:
 
         return self._set_on_call_team_routing_rules_endpoint.call_with_http_info(**kwargs)
 
+    def update_on_call_configuration_policy(
+        self,
+        policy_id: str,
+        body: ConfigurationPolicyUpdateRequest,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> ConfigurationPolicyResponse:
+        """Update an On-Call configuration policy.
+
+        Replace a configuration policy. Every attribute must be sent. When ``data.id`` is set, it must match ``policy_id``.
+
+        :param policy_id: The configuration policy ID
+        :type policy_id: str
+        :type body: ConfigurationPolicyUpdateRequest
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: ConfigurationPolicyResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["policy_id"] = policy_id
+
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._update_on_call_configuration_policy_endpoint.call_with_http_info(**kwargs)
+
     def update_on_call_escalation_policy(
         self,
         policy_id: str,
@@ -2121,3 +2591,27 @@ class OnCallApi:
         kwargs["body"] = body
 
         return self._update_user_notification_rule_endpoint.call_with_http_info(**kwargs)
+
+    def validate_on_call_configuration_policies(
+        self,
+        body: ConfigurationPolicyValidationRequest,
+        *,
+        include: Union[str, UnsetType] = unset,
+    ) -> ConfigurationPolicyValidationResponse:
+        """Validate a notification rule change.
+
+        Check a pending change to the caller's own notification rules against the configuration policies that apply to the caller, without saving it.
+        This endpoint never blocks: it returns ``200`` with the enforced policies the change would break in ``data`` and the suggested ones in ``meta.unenforced_policies``.
+
+        :type body: ConfigurationPolicyValidationRequest
+        :param include: Comma-separated list of included relationships to be returned. Allowed values: ``teams``.
+        :type include: str, optional
+        :rtype: ConfigurationPolicyValidationResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if include is not unset:
+            kwargs["include"] = include
+
+        kwargs["body"] = body
+
+        return self._validate_on_call_configuration_policies_endpoint.call_with_http_info(**kwargs)
