@@ -298,6 +298,9 @@ from datadog_api_client.v2.model.security_monitoring_rule_proposal_start_request
 from datadog_api_client.v2.model.security_monitoring_rule_proposal_response import (
     SecurityMonitoringRuleProposalResponse,
 )
+from datadog_api_client.v2.model.security_monitoring_failed_scheduled_rules_response import (
+    SecurityMonitoringFailedScheduledRulesResponse,
+)
 from datadog_api_client.v2.model.security_monitoring_rule_test_response import SecurityMonitoringRuleTestResponse
 from datadog_api_client.v2.model.security_monitoring_rule_test_request import SecurityMonitoringRuleTestRequest
 from datadog_api_client.v2.model.security_monitoring_rule_validate_payload import SecurityMonitoringRuleValidatePayload
@@ -309,6 +312,9 @@ from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_respons
 )
 from datadog_api_client.v2.model.security_monitoring_rule_hygiene_action_request import (
     SecurityMonitoringRuleHygieneActionRequest,
+)
+from datadog_api_client.v2.model.security_monitoring_scheduled_rule_executions_response import (
+    SecurityMonitoringScheduledRuleExecutionsResponse,
 )
 from datadog_api_client.v2.model.get_rule_version_history_response import GetRuleVersionHistoryResponse
 from datadog_api_client.v2.model.sample_log_generation_subscriptions_response import (
@@ -3191,6 +3197,29 @@ class SecurityMonitoringApi:
             api_client=api_client,
         )
 
+        self._get_security_monitoring_scheduled_rule_executions_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringScheduledRuleExecutionsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/{rule_id}/scheduled_executions",
+                "operation_id": "get_security_monitoring_scheduled_rule_executions",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "rule_id": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "rule_id",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
         self._get_security_monitoring_signal_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityMonitoringSignalResponse,),
@@ -4442,6 +4471,22 @@ class SecurityMonitoringApi:
                     "location": "query",
                 },
             },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_security_monitoring_failed_scheduled_rules_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityMonitoringFailedScheduledRulesResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/rules/scheduled_executions/failed",
+                "operation_id": "list_security_monitoring_failed_scheduled_rules",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
             headers_map={
                 "accept": ["application/json"],
             },
@@ -8764,6 +8809,27 @@ class SecurityMonitoringApi:
 
         return self._get_security_monitoring_rule_proposal_endpoint.call_with_http_info(**kwargs)
 
+    def get_security_monitoring_scheduled_rule_executions(
+        self,
+        rule_id: str,
+    ) -> SecurityMonitoringScheduledRuleExecutionsResponse:
+        """Get a scheduled rule's execution history.
+
+        Get execution counts and the most recent outcome for a scheduled rule on its current compatible version, even if the rule is disabled. The compatible version is the rule version at which its detection logic last changed.
+
+        The counts cover a rolling window of 14 UTC dates: today and the previous 13 dates.
+
+        The failure history includes up to 100 failures, newest first, including those from earlier compatible versions. Non-scheduled rules return ``400`` with error code ``unsupported_rule_type``.
+
+        :param rule_id: The ID of the scheduled rule.
+        :type rule_id: str
+        :rtype: SecurityMonitoringScheduledRuleExecutionsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["rule_id"] = rule_id
+
+        return self._get_security_monitoring_scheduled_rule_executions_endpoint.call_with_http_info(**kwargs)
+
     def get_security_monitoring_signal(
         self,
         signal_id: str,
@@ -10244,6 +10310,18 @@ class SecurityMonitoringApi:
             kwargs["filter_query"] = filter_query
 
         return self._list_security_monitoring_datasets_endpoint.call_with_http_info(**kwargs)
+
+    def list_security_monitoring_failed_scheduled_rules(
+        self,
+    ) -> SecurityMonitoringFailedScheduledRulesResponse:
+        """List failing scheduled rules.
+
+        List enabled scheduled rules in your organization whose most recent execution failed. Results are sorted by most recent failure first.
+
+        :rtype: SecurityMonitoringFailedScheduledRulesResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_security_monitoring_failed_scheduled_rules_endpoint.call_with_http_info(**kwargs)
 
     def list_security_monitoring_histsignals(
         self,

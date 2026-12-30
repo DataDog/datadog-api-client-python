@@ -16,17 +16,17 @@ class HistoricalJobFailureReason(ModelSimple):
     """
     The reason why the job failed.
 
-    :param value: Must be one of ["rule_configuration", "query_too_expensive", "internal_error"].
+    :param value: Must be one of ["rule_configuration", "query_result_too_large", "internal_error"].
     :type value: str
     """
 
     allowed_values = {
         "rule_configuration",
-        "query_too_expensive",
+        "query_result_too_large",
         "internal_error",
     }
     RULE_CONFIGURATION: ClassVar["HistoricalJobFailureReason"]
-    QUERY_TOO_EXPENSIVE: ClassVar["HistoricalJobFailureReason"]
+    QUERY_RESULT_TOO_LARGE: ClassVar["HistoricalJobFailureReason"]
     INTERNAL_ERROR: ClassVar["HistoricalJobFailureReason"]
 
     @cached_property
@@ -37,5 +37,5 @@ class HistoricalJobFailureReason(ModelSimple):
 
 
 HistoricalJobFailureReason.RULE_CONFIGURATION = HistoricalJobFailureReason("rule_configuration")
-HistoricalJobFailureReason.QUERY_TOO_EXPENSIVE = HistoricalJobFailureReason("query_too_expensive")
+HistoricalJobFailureReason.QUERY_RESULT_TOO_LARGE = HistoricalJobFailureReason("query_result_too_large")
 HistoricalJobFailureReason.INTERNAL_ERROR = HistoricalJobFailureReason("internal_error")

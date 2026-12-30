@@ -5041,3 +5041,34 @@ Feature: Security Monitoring
     And body with value {"data": {"type": "integration_config", "attributes": {"integration_type": "GOOGLE_WORKSPACE", "domain": "siem-test.com", "secrets": {"service_account_json": {"type": "service_account", "project_id": "my-project", "private_key": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----", "client_email": "svc@my-project.iam.gserviceaccount.com"}, "admin_email": "admin@example.com"}}}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a scheduled rule's execution history returns "Bad Request" response
+    Given operation "GetSecurityMonitoringScheduledRuleExecutions" enabled
+    And new "GetSecurityMonitoringScheduledRuleExecutions" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a scheduled rule's execution history returns "Not Found" response
+    Given operation "GetSecurityMonitoringScheduledRuleExecutions" enabled
+    And new "GetSecurityMonitoringScheduledRuleExecutions" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: Get a scheduled rule's execution history returns "OK" response
+    Given operation "GetSecurityMonitoringScheduledRuleExecutions" enabled
+    And new "GetSecurityMonitoringScheduledRuleExecutions" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/cloud-siem
+  Scenario: List failing scheduled rules returns "OK" response
+    Given operation "ListSecurityMonitoringFailedScheduledRules" enabled
+    And new "ListSecurityMonitoringFailedScheduledRules" request
+    When the request is sent
+    Then the response status is 200 OK
