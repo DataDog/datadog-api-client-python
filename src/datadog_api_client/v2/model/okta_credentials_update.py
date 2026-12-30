@@ -15,10 +15,10 @@ class OktaCredentialsUpdate(ModelComposed):
         """
         The definition of the ``OktaCredentialsUpdate`` object.
 
-        :param api_token: The `OktaAPITokenUpdate` `api_token`.
+        :param api_token: Your [Okta API token](https://developer.okta.com/docs/guides/create-an-api-token/main/). Note: don't provide the `SSWS ` prefix.
         :type api_token: OktaAPITokenUpdateApiToken, optional
 
-        :param domain: The `OktaAPITokenUpdate` `domain`.
+        :param domain: [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
         :type domain: OktaAPITokenUpdateDomain, optional
 
         :param type: The definition of the `OktaAPIToken` object.
