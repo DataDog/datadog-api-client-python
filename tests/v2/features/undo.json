@@ -8074,6 +8074,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentDetectionRule": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityAgentGlobalKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -10689,6 +10695,12 @@
   },
   "ListScorecards": {
     "tag": "Scorecards",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentDetectionRules": {
+    "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
     }
@@ -13703,6 +13715,12 @@
   },
   "UpdateScorecardRule": {
     "tag": "Scorecards",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentDetectionRule": {
+    "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
     }
