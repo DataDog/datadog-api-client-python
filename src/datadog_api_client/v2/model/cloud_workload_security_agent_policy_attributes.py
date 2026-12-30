@@ -62,11 +62,9 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
             "pinned": (bool,),
             "policy_type": (str,),
             "policy_version": (str,),
-            "priority": (int,),
             "rule_count": (int,),
             "source_default_policy_id": (str,),
             "update_date": (int,),
-            "updated_at": (int,),
             "updater": (CloudWorkloadSecurityAgentPolicyUpdaterAttributes,),
             "versions": ([CloudWorkloadSecurityAgentPolicyVersion],),
         }
@@ -85,11 +83,9 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
         "pinned": "pinned",
         "policy_type": "policyType",
         "policy_version": "policyVersion",
-        "priority": "priority",
         "rule_count": "ruleCount",
         "source_default_policy_id": "sourceDefaultPolicyId",
         "update_date": "updateDate",
-        "updated_at": "updatedAt",
         "updater": "updater",
         "versions": "versions",
     }
@@ -109,11 +105,9 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
         pinned: Union[bool, UnsetType] = unset,
         policy_type: Union[str, UnsetType] = unset,
         policy_version: Union[str, UnsetType] = unset,
-        priority: Union[int, UnsetType] = unset,
         rule_count: Union[int, UnsetType] = unset,
         source_default_policy_id: Union[str, UnsetType] = unset,
         update_date: Union[int, UnsetType] = unset,
-        updated_at: Union[int, UnsetType] = unset,
         updater: Union[CloudWorkloadSecurityAgentPolicyUpdaterAttributes, UnsetType] = unset,
         versions: Union[List[CloudWorkloadSecurityAgentPolicyVersion], UnsetType] = unset,
         **kwargs,
@@ -139,7 +133,7 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
         :param enabled: Whether the Agent policy is enabled
         :type enabled: bool, optional
 
-        :param host_tags: The host tags defining where this policy is deployed
+        :param host_tags: The host tags defining where this policy is deployed. Deprecated: use ``hostTagsLists`` instead. **Deprecated**.
         :type host_tags: [str], optional
 
         :param host_tags_lists: The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
@@ -160,9 +154,6 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
         :param policy_version: The version of the policy
         :type policy_version: str, optional
 
-        :param priority: The priority of the policy
-        :type priority: int, optional
-
         :param rule_count: The number of rules in this policy
         :type rule_count: int, optional
 
@@ -171,9 +162,6 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
 
         :param update_date: Timestamp in milliseconds when the policy was last updated
         :type update_date: int, optional
-
-        :param updated_at: When the policy was last updated, timestamp in milliseconds
-        :type updated_at: int, optional
 
         :param updater: The attributes of the user who last updated the policy
         :type updater: CloudWorkloadSecurityAgentPolicyUpdaterAttributes, optional
@@ -207,16 +195,12 @@ class CloudWorkloadSecurityAgentPolicyAttributes(ModelNormal):
             kwargs["policy_type"] = policy_type
         if policy_version is not unset:
             kwargs["policy_version"] = policy_version
-        if priority is not unset:
-            kwargs["priority"] = priority
         if rule_count is not unset:
             kwargs["rule_count"] = rule_count
         if source_default_policy_id is not unset:
             kwargs["source_default_policy_id"] = source_default_policy_id
         if update_date is not unset:
             kwargs["update_date"] = update_date
-        if updated_at is not unset:
-            kwargs["updated_at"] = updated_at
         if updater is not unset:
             kwargs["updater"] = updater
         if versions is not unset:

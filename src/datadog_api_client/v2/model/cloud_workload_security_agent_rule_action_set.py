@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union, TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -69,7 +69,7 @@ class CloudWorkloadSecurityAgentRuleActionSet(ModelNormal):
         scope_field: Union[str, UnsetType] = unset,
         size: Union[int, UnsetType] = unset,
         ttl: Union[int, UnsetType] = unset,
-        value: Union[CloudWorkloadSecurityAgentRuleActionSetValue, str, int, bool, UnsetType] = unset,
+        value: Union[CloudWorkloadSecurityAgentRuleActionSetValue, str, int, bool, List[str], UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -96,7 +96,7 @@ class CloudWorkloadSecurityAgentRuleActionSet(ModelNormal):
         :param private: Whether the value of the set action is private.
         :type private: bool, optional
 
-        :param scope: The scope of the set action.
+        :param scope: The scope of the set action: ``process`` , ``container`` , or ``cgroup``.
         :type scope: str, optional
 
         :param scope_field: The scope field of the set action.
@@ -108,7 +108,7 @@ class CloudWorkloadSecurityAgentRuleActionSet(ModelNormal):
         :param ttl: The time to live of the set action.
         :type ttl: int, optional
 
-        :param value: The value of the set action
+        :param value: The value of the set action. An array of strings sets a list of values.
         :type value: CloudWorkloadSecurityAgentRuleActionSetValue, optional
         """
         if append is not unset:

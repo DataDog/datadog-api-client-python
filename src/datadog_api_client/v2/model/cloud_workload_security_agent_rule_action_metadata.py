@@ -3,7 +3,7 @@
 # Copyright 2019-Present Datadog, Inc.
 from __future__ import annotations
 
-from typing import Union
+from typing import List, Union
 
 from datadog_api_client.model_utils import (
     ModelNormal,
@@ -17,9 +17,9 @@ class CloudWorkloadSecurityAgentRuleActionMetadata(ModelNormal):
     @cached_property
     def openapi_types(_):
         return {
-            "image_tag": (str,),
-            "service": (str,),
-            "short_image": (str,),
+            "image_tag": ([str],),
+            "service": ([str],),
+            "short_image": ([str],),
         }
 
     attribute_map = {
@@ -30,22 +30,24 @@ class CloudWorkloadSecurityAgentRuleActionMetadata(ModelNormal):
 
     def __init__(
         self_,
-        image_tag: Union[str, UnsetType] = unset,
-        service: Union[str, UnsetType] = unset,
-        short_image: Union[str, UnsetType] = unset,
+        image_tag: Union[List[str], UnsetType] = unset,
+        service: Union[List[str], UnsetType] = unset,
+        short_image: Union[List[str], UnsetType] = unset,
         **kwargs,
     ):
         """
-        The metadata action applied on the scope matching the rule
+        The metadata action applied on the scope matching the rule.
+        It is not a valid action on its own: the action must also set ``kill`` , ``set`` , ``hash`` , ``coredump`` , or
+        ``network_filter``.
 
-        :param image_tag: The image tag of the metadata action
-        :type image_tag: str, optional
+        :param image_tag: The image tags of the metadata action
+        :type image_tag: [str], optional
 
-        :param service: The service of the metadata action
-        :type service: str, optional
+        :param service: The services of the metadata action
+        :type service: [str], optional
 
-        :param short_image: The short image of the metadata action
-        :type short_image: str, optional
+        :param short_image: The short images of the metadata action
+        :type short_image: [str], optional
         """
         if image_tag is not unset:
             kwargs["image_tag"] = image_tag

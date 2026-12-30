@@ -101,7 +101,9 @@ class CloudWorkloadSecurityAgentRuleAction(ModelNormal):
         **kwargs,
     ):
         """
-        The action the rule can perform if triggered
+        The action the rule can perform if triggered. Each action must set one of ``kill`` , ``set`` , ``hash`` , ``coredump`` , or
+        ``network_filter`` :
+        an action with only ``log`` , ``metadata`` , or ``filter`` returns a ``400`` error.
 
         :param coredump: The core dump action applied on the process matching the rule.
         :type coredump: CloudWorkloadSecurityAgentRuleActionCoreDump, optional
@@ -121,7 +123,9 @@ class CloudWorkloadSecurityAgentRuleAction(ModelNormal):
         :param log: The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
         :type log: CloudWorkloadSecurityAgentRuleActionLog, optional
 
-        :param metadata: The metadata action applied on the scope matching the rule
+        :param metadata: The metadata action applied on the scope matching the rule.
+            It is not a valid action on its own: the action must also set ``kill`` , ``set`` , ``hash`` , ``coredump`` , or
+            ``network_filter``.
         :type metadata: CloudWorkloadSecurityAgentRuleActionMetadata, optional
 
         :param network_filter: The network filter action applied on the network traffic matching the rule.

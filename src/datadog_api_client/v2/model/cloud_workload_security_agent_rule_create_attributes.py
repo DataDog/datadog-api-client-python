@@ -21,6 +21,21 @@ if TYPE_CHECKING:
 
 
 class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
+    validations = {
+        "description": {
+            "max_length": 1000,
+        },
+        "expression": {
+            "max_length": 4096,
+        },
+        "group_id": {
+            "max_length": 255,
+        },
+        "name": {
+            "max_length": 255,
+        },
+    }
+
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.cloud_workload_security_agent_rule_action import (
@@ -33,8 +48,10 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
             "description": (str,),
             "disabled": ([str],),
             "enabled": (bool,),
+            "every": (int,),
             "expression": (str,),
             "filters": ([str],),
+            "group_id": (str,),
             "monitoring": ([str],),
             "name": (str,),
             "policy_id": (str,),
@@ -48,8 +65,10 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
         "description": "description",
         "disabled": "disabled",
         "enabled": "enabled",
+        "every": "every",
         "expression": "expression",
         "filters": "filters",
+        "group_id": "group_id",
         "monitoring": "monitoring",
         "name": "name",
         "policy_id": "policy_id",
@@ -66,7 +85,9 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
         description: Union[str, UnsetType] = unset,
         disabled: Union[List[str], UnsetType] = unset,
         enabled: Union[bool, UnsetType] = unset,
+        every: Union[int, UnsetType] = unset,
         filters: Union[List[str], UnsetType] = unset,
+        group_id: Union[str, UnsetType] = unset,
         monitoring: Union[List[str], UnsetType] = unset,
         policy_id: Union[str, UnsetType] = unset,
         product_tags: Union[List[str], UnsetType] = unset,
@@ -82,28 +103,44 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
         :param agent_version: Constrain the rule to specific versions of the Datadog Agent.
         :type agent_version: str, optional
 
-        :param description: The description of the Agent rule.
+        :param description: The description of the Agent rule, at most 1000 characters long.
         :type description: str, optional
 
-        :param disabled: The disabled policies that the rule belongs to.
+        :param disabled: The disabled policies that the rule belongs to. Cannot be combined with ``policy_id``.
         :type disabled: [str], optional
 
         :param enabled: Whether the Agent rule is enabled.
+            Without ``monitoring`` or ``disabled`` , it applies to the policy set by ``policy_id`` (or the ``CWS_CUSTOM-canary``
+            policy). When not set, the rule is created disabled, unless it has a ``kill`` or ``network_filter`` action
+            that is not disabled.
+            With ``monitoring`` or ``disabled`` , the rule is enabled in the ``monitoring`` policies and disabled in the
+            ``disabled`` policies when ``enabled`` is not set or is ``true`` ; ``false`` disables it in every listed policy.
         :type enabled: bool, optional
 
-        :param expression: The SECL expression of the Agent rule. See `Agent expressions <https://docs.datadoghq.com/security/workload_protection/agent_expressions/>`_.
+        :param every: The rate limiting duration of the Agent rule, in nanoseconds.
+        :type every: int, optional
+
+        :param expression: The SECL expression of the Agent rule, at most 4096 characters long. See `Agent expressions <https://docs.datadoghq.com/security/workload_protection/agent_expressions/>`_.
         :type expression: str
 
-        :param filters: The platforms the Agent rule is supported on.
+        :param filters: The platforms the Agent rule is supported on. At most one filter is allowed: ``os == "linux"`` or ``os ==
+            "windows"`` ,
+            optionally combined with conditions as ``(<conditions>) && (os == "linux")``. Defaults to ``os == "linux"``.
         :type filters: [str], optional
 
-        :param monitoring: The monitoring policies that the rule belongs to.
+        :param group_id: The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+        :type group_id: str, optional
+
+        :param monitoring: The monitoring policies that the rule belongs to. Cannot be combined with ``policy_id``.
         :type monitoring: [str], optional
 
-        :param name: The name of the Agent rule.
+        :param name: The name of the Agent rule. It can only contain alphanumeric characters and underscores, and is at most 255
+            characters long.
+            It must be unique: a name already used by another rule, ignoring case, returns a ``400`` error.
         :type name: str
 
-        :param policy_id: The ID of the policy where the Agent rule is saved.
+        :param policy_id: The ID of the policy where the Agent rule is saved. Cannot be combined with ``monitoring`` or ``disabled``.
+            An unknown policy ID returns a ``404`` error.
         :type policy_id: str, optional
 
         :param product_tags: The list of product tags associated with the rule.
@@ -122,8 +159,12 @@ class CloudWorkloadSecurityAgentRuleCreateAttributes(ModelNormal):
             kwargs["disabled"] = disabled
         if enabled is not unset:
             kwargs["enabled"] = enabled
+        if every is not unset:
+            kwargs["every"] = every
         if filters is not unset:
             kwargs["filters"] = filters
+        if group_id is not unset:
+            kwargs["group_id"] = group_id
         if monitoring is not unset:
             kwargs["monitoring"] = monitoring
         if policy_id is not unset:

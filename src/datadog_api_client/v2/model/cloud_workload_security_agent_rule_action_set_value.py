@@ -13,7 +13,7 @@ from datadog_api_client.model_utils import (
 class CloudWorkloadSecurityAgentRuleActionSetValue(ModelComposed):
     def __init__(self, **kwargs):
         """
-        The value of the set action
+        The value of the set action. An array of strings sets a list of values.
         """
         super().__init__(kwargs)
 
@@ -31,5 +31,6 @@ class CloudWorkloadSecurityAgentRuleActionSetValue(ModelComposed):
                 str,
                 int,
                 bool,
+                [str],
             ],
         }
