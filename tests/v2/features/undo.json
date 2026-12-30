@@ -5442,6 +5442,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteSecurityAgentIntegrationConnection": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteSecurityAgentSituationalKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -8080,6 +8086,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentIntegrationConnection": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityAgentInvestigation": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -10689,6 +10701,12 @@
   },
   "ListScorecards": {
     "tag": "Scorecards",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityAgentIntegrationConnections": {
+    "tag": "Bits Security Analyst",
     "undo": {
       "type": "safe"
     }
@@ -13708,6 +13726,12 @@
     }
   },
   "UpdateSecurityAgentGlobalKnowledge": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentIntegrationConnection": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"

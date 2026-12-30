@@ -16,6 +16,15 @@ from datadog_api_client.v2.model.security_agent_global_knowledge_response import
 from datadog_api_client.v2.model.security_agent_global_knowledge_update_request import (
     SecurityAgentGlobalKnowledgeUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_integration_connection_list_response import (
+    SecurityAgentIntegrationConnectionListResponse,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_response import (
+    SecurityAgentIntegrationConnectionResponse,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_update_request import (
+    SecurityAgentIntegrationConnectionUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
 )
@@ -225,6 +234,29 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._delete_security_agent_integration_connection_endpoint = _Endpoint(
+            settings={
+                "response_type": None,
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/integration_connections/{source}",
+                "operation_id": "delete_security_agent_integration_connection",
+                "http_method": "DELETE",
+                "version": "v2",
+            },
+            params_map={
+                "source": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "source",
+                    "location": "path",
+                },
+            },
+            headers_map={
+                "accept": ["*/*"],
+            },
+            api_client=api_client,
+        )
+
         self._delete_security_agent_situational_knowledge_endpoint = _Endpoint(
             settings={
                 "response_type": None,
@@ -281,6 +313,29 @@ class BitsSecurityAnalystApi:
                 "version": "v2",
             },
             params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_integration_connection_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentIntegrationConnectionResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/integration_connections/{source}",
+                "operation_id": "get_security_agent_integration_connection",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "source": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "source",
+                    "location": "path",
+                },
+            },
             headers_map={
                 "accept": ["application/json"],
             },
@@ -372,6 +427,22 @@ class BitsSecurityAnalystApi:
                     "location": "path",
                 },
             },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_security_agent_integration_connections_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentIntegrationConnectionListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/integration_connections",
+                "operation_id": "list_security_agent_integration_connections",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
             headers_map={
                 "accept": ["application/json"],
             },
@@ -633,6 +704,32 @@ class BitsSecurityAnalystApi:
                 "body": {
                     "required": True,
                     "openapi_types": (SecurityAgentGlobalKnowledgeUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._update_security_agent_integration_connection_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentIntegrationConnectionResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/integration_connections/{source}",
+                "operation_id": "update_security_agent_integration_connection",
+                "http_method": "PUT",
+                "version": "v2",
+            },
+            params_map={
+                "source": {
+                    "required": True,
+                    "openapi_types": (str,),
+                    "attribute": "source",
+                    "location": "path",
+                },
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentIntegrationConnectionUpdateRequest,),
                     "location": "body",
                 },
             },
@@ -903,6 +1000,26 @@ class BitsSecurityAnalystApi:
 
         return self._create_security_agent_skill_endpoint.call_with_http_info(**kwargs)
 
+    def delete_security_agent_integration_connection(
+        self,
+        source: str,
+    ) -> None:
+        """Delete an integration connection.
+
+        Stop using a connection for an external tool. The connection itself is not deleted. If you can edit it and no
+        other tool uses it, Bits Security Analyst also loses its access to it. Bits Security Analyst no longer investigates
+        the signals of a tool that needs a connection for investigations, such as CrowdStrike or SentinelOne.
+
+        :param source: The external tool. You can set a connection for ``aws`` , ``azure`` , ``cloudflare`` , ``crowdstrike`` , ``gcp`` , ``github`` ,
+            ``gitlab`` , ``googleworkspace`` , ``kubernetes`` , ``okta`` , and ``sentinelone``.
+        :type source: str
+        :rtype: None
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["source"] = source
+
+        return self._delete_security_agent_integration_connection_endpoint.call_with_http_info(**kwargs)
+
     def delete_security_agent_situational_knowledge(
         self,
         knowledge_id: str,
@@ -949,6 +1066,24 @@ class BitsSecurityAnalystApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_security_agent_global_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_integration_connection(
+        self,
+        source: str,
+    ) -> SecurityAgentIntegrationConnectionResponse:
+        """Get an integration connection.
+
+        Get the Action Platform connection that Bits Security Analyst uses for an external tool.
+
+        :param source: The external tool. You can set a connection for ``aws`` , ``azure`` , ``cloudflare`` , ``crowdstrike`` , ``gcp`` , ``github`` ,
+            ``gitlab`` , ``googleworkspace`` , ``kubernetes`` , ``okta`` , and ``sentinelone``.
+        :type source: str
+        :rtype: SecurityAgentIntegrationConnectionResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["source"] = source
+
+        return self._get_security_agent_integration_connection_endpoint.call_with_http_info(**kwargs)
 
     def get_security_agent_investigation(
         self,
@@ -1026,6 +1161,19 @@ class BitsSecurityAnalystApi:
         kwargs["knowledge_id"] = knowledge_id
 
         return self._get_security_agent_skill_endpoint.call_with_http_info(**kwargs)
+
+    def list_security_agent_integration_connections(
+        self,
+    ) -> SecurityAgentIntegrationConnectionListResponse:
+        """List integration connections.
+
+        List the Action Platform connection that Bits Security Analyst uses for each external tool. A tool with no
+        connection is not in the list.
+
+        :rtype: SecurityAgentIntegrationConnectionListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._list_security_agent_integration_connections_endpoint.call_with_http_info(**kwargs)
 
     def list_security_agent_investigations(
         self,
@@ -1283,6 +1431,37 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_global_knowledge_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_integration_connection(
+        self,
+        source: str,
+        body: SecurityAgentIntegrationConnectionUpdateRequest,
+    ) -> SecurityAgentIntegrationConnectionResponse:
+        """Set an integration connection.
+
+        Set the Action Platform connection that Bits Security Analyst uses for an external tool. This replaces the tool's
+        current connection, if it has one.
+
+        If access to the connection is restricted, this also gives Bits Security Analyst the ``resolver`` relation in the
+        connection's restriction policy. It removes that relation from the previous connection when no other tool uses it
+        and you can edit that connection. If you manage the policy elsewhere, such as in Terraform, keep the ``resolver``
+        relation in it: without it, Bits Security Analyst cannot use the connection.
+
+        An application key with scopes also needs ``connections_read`` and ``connections_write``.
+
+        :param source: The external tool. You can set a connection for ``aws`` , ``azure`` , ``cloudflare`` , ``crowdstrike`` , ``gcp`` , ``github`` ,
+            ``gitlab`` , ``googleworkspace`` , ``kubernetes`` , ``okta`` , and ``sentinelone``.
+        :type source: str
+        :param body: The connection to use.
+        :type body: SecurityAgentIntegrationConnectionUpdateRequest
+        :rtype: SecurityAgentIntegrationConnectionResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["source"] = source
+
+        kwargs["body"] = body
+
+        return self._update_security_agent_integration_connection_endpoint.call_with_http_info(**kwargs)
 
     def update_security_agent_outreach_mode(
         self,

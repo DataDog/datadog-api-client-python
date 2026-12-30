@@ -12985,6 +12985,24 @@ from datadog_api_client.v2.model.security_agent_global_knowledge_update_data imp
 from datadog_api_client.v2.model.security_agent_global_knowledge_update_request import (
     SecurityAgentGlobalKnowledgeUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_integration_connection_attributes import (
+    SecurityAgentIntegrationConnectionAttributes,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_data import (
+    SecurityAgentIntegrationConnectionData,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_list_response import (
+    SecurityAgentIntegrationConnectionListResponse,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_response import (
+    SecurityAgentIntegrationConnectionResponse,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_type import (
+    SecurityAgentIntegrationConnectionType,
+)
+from datadog_api_client.v2.model.security_agent_integration_connection_update_request import (
+    SecurityAgentIntegrationConnectionUpdateRequest,
+)
 from datadog_api_client.v2.model.security_agent_investigation_attributes import SecurityAgentInvestigationAttributes
 from datadog_api_client.v2.model.security_agent_investigation_context_knowledge import (
     SecurityAgentInvestigationContextKnowledge,
@@ -25262,6 +25280,12 @@ __all__ = [
     "SecurityAgentGlobalKnowledgeUpdateAttributes",
     "SecurityAgentGlobalKnowledgeUpdateData",
     "SecurityAgentGlobalKnowledgeUpdateRequest",
+    "SecurityAgentIntegrationConnectionAttributes",
+    "SecurityAgentIntegrationConnectionData",
+    "SecurityAgentIntegrationConnectionListResponse",
+    "SecurityAgentIntegrationConnectionResponse",
+    "SecurityAgentIntegrationConnectionType",
+    "SecurityAgentIntegrationConnectionUpdateRequest",
     "SecurityAgentInvestigationAttributes",
     "SecurityAgentInvestigationContextKnowledge",
     "SecurityAgentInvestigationCount",
