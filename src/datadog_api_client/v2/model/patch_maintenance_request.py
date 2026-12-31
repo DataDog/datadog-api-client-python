@@ -15,28 +15,42 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.patch_maintenance_request_data import PatchMaintenanceRequestData
+    from datadog_api_client.v2.model.maintenance_request_meta import MaintenanceRequestMeta
 
 
 class PatchMaintenanceRequest(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.patch_maintenance_request_data import PatchMaintenanceRequestData
+        from datadog_api_client.v2.model.maintenance_request_meta import MaintenanceRequestMeta
 
         return {
             "data": (PatchMaintenanceRequestData,),
+            "meta": (MaintenanceRequestMeta,),
         }
 
     attribute_map = {
         "data": "data",
+        "meta": "meta",
     }
 
-    def __init__(self_, data: Union[PatchMaintenanceRequestData, UnsetType] = unset, **kwargs):
+    def __init__(
+        self_,
+        data: Union[PatchMaintenanceRequestData, UnsetType] = unset,
+        meta: Union[MaintenanceRequestMeta, UnsetType] = unset,
+        **kwargs,
+    ):
         """
         Request object for updating a maintenance.
 
         :param data: The data object for updating a maintenance.
         :type data: PatchMaintenanceRequestData, optional
+
+        :param meta: The supported metadata for a maintenance request.
+        :type meta: MaintenanceRequestMeta, optional
         """
         if data is not unset:
             kwargs["data"] = data
+        if meta is not unset:
+            kwargs["meta"] = meta
         super().__init__(kwargs)
