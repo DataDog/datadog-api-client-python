@@ -123,11 +123,11 @@ class FleetScheduleV2Attributes(ModelNormal):
         :param updated_by: User handle of the person who last updated the schedule.
         :type updated_by: str, optional
 
-        :param version_to_latest: Number of major versions behind the latest to target for upgrades.
+        :param version_to_latest: Number of minor versions behind the latest to target for upgrades.
 
             * 0: Always upgrade to the latest version.
-            * 1: Upgrade to latest minus 1 major version.
-            * 2: Upgrade to latest minus 2 major versions.
+            * 1: Upgrade to latest minus 1 minor version.
+            * 2: Upgrade to latest minus 2 minor versions.
         :type version_to_latest: int, optional
         """
         if created_at is not unset:
