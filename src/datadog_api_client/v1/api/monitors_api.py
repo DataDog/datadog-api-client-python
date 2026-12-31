@@ -860,20 +860,53 @@ class MonitorsApi:
 
         Search and filter your monitor groups details.
 
-        :param query: After entering a search query on the `Triggered Monitors page <https://app.datadoghq.com/monitors/triggered>`_ , use the query parameter value in the
-            URL of the page as a value for this parameter. For more information, see the `Manage Monitors documentation </monitors/manage/#triggered-monitors>`_.
+        :param query: Search query to filter monitor groups.
 
-            The query can contain any number of space-separated monitor attributes, for instance: ``query="type:metric group_status:alert"``.
+            Supported facets:
+
+            * ``id``
+            * ``title``
+            * ``status``
+            * ``type``
+            * ``priority``
+            * ``team``
+            * ``service``
+            * ``env``
+            * ``tag``
+            * ``scope``
+            * ``metric``
+            * ``notification``
+            * ``creator``
+            * ``muted``
+            * ``group``
+            * ``group_status``
+            * ``triggered``
+
+            Valid values for ``status`` and ``group_status`` : ``ok`` , ``alert`` , ``warn`` , and ``"no data"``.
+
+            The value of ``triggered`` is a number of minutes. For example, ``triggered:60`` returns the groups that triggered in the last 60 minutes.
+
+            Examples:
+
+            * Filter by group: ``group:"host:web-1"``
+            * Filter by group status: ``group_status:alert``
+            * Combine filters: ``service:web group_status:(alert OR warn)``
+            * Filter by tag: ``tag:"region:us-east-1"``
         :type query: str, optional
         :param page: Page to start paginating from.
         :type page: int, optional
         :param per_page: Number of monitors to return per page.
         :type per_page: int, optional
-        :param sort: String for sort order, composed of field and sort order separate by a comma, for example ``name,asc``. Supported sort directions: ``asc`` , ``desc``. Supported fields:
+        :param sort: String for sort order, composed of field and sort order separated by a comma, for example ``name,asc``. Supported sort directions: ``asc`` , ``desc``. Supported fields:
 
             * ``name``
             * ``status``
+            * ``group``
             * ``tags``
+            * ``triggered``
+            * ``priority``
+            * ``muted_elapsed``
+            * ``muted_left``
         :type sort: str, optional
         :rtype: MonitorGroupSearchResponse
         """
@@ -904,21 +937,51 @@ class MonitorsApi:
 
         Search and filter your monitors details.
 
-        :param query: After entering a search query in your `Manage Monitor page <https://app.datadoghq.com/monitors/manage>`_ use the query parameter value in the
-            URL of the page as value for this parameter. Consult the dedicated `manage monitor documentation </monitors/manage/#find-the-monitors>`_
-            page to learn more.
+        :param query: Search query to filter monitors.
 
-            The query can contain any number of space-separated monitor attributes, for instance ``query="type:metric status:alert"``.
+            Supported facets:
+
+            * ``id``
+            * ``title``
+            * ``status``
+            * ``type``
+            * ``priority``
+            * ``team``
+            * ``service``
+            * ``env``
+            * ``tag``
+            * ``scope``
+            * ``metric``
+            * ``notification``
+            * ``creator``
+            * ``muted``
+            * ``query``
+
+            Valid values for ``status`` : ``ok`` , ``alert`` , ``warn`` , and ``"no data"``.
+
+            Examples:
+
+            * Filter by facet: ``status:alert team:my-team``
+            * Combine filters: ``team:my-team AND (status:alert OR status:warn)``
+            * Filter by tag: ``tag:"region:us-east-1"``
+            * Filter by status: ``status:"no data"``
         :type query: str, optional
         :param page: Page to start paginating from.
         :type page: int, optional
         :param per_page: Number of monitors to return per page.
         :type per_page: int, optional
-        :param sort: String for sort order, composed of field and sort order separate by a comma, for example ``name,asc``. Supported sort directions: ``asc`` , ``desc``. Supported fields:
+        :param sort: String for sort order, composed of field and sort order separated by a comma, for example ``name,asc``. Supported sort directions: ``asc`` , ``desc``. Supported fields:
 
             * ``name``
             * ``status``
             * ``tags``
+            * ``triggered``
+            * ``created``
+            * ``modified``
+            * ``priority``
+            * ``muted_elapsed``
+            * ``muted_left``
+            * ``creator``
         :type sort: str, optional
         :rtype: MonitorSearchResponse
         """
