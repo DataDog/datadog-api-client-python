@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import collections
-from typing import Any, Dict, Union
+from typing import Any, Dict, List, Union
 
 from datadog_api_client.api_client import ApiClient, Endpoint as _Endpoint
 from datadog_api_client.configuration import Configuration
@@ -115,6 +115,15 @@ class SpansApi:
                     "attribute": "page[limit]",
                     "location": "query",
                 },
+                "include_fields": {
+                    "validation": {
+                        "max_items": 100,
+                    },
+                    "openapi_types": ([str],),
+                    "attribute": "include_fields",
+                    "location": "query",
+                    "collection_format": "multi",
+                },
             },
             headers_map={
                 "accept": ["application/json"],
@@ -205,6 +214,7 @@ class SpansApi:
         sort: Union[SpansSort, UnsetType] = unset,
         page_cursor: Union[str, UnsetType] = unset,
         page_limit: Union[int, UnsetType] = unset,
+        include_fields: Union[List[str], UnsetType] = unset,
     ) -> SpansListResponse:
         """Get a list of spans.
 
@@ -240,6 +250,14 @@ class SpansApi:
         :type page_cursor: str, optional
         :param page_limit: Maximum number of spans in the response. Use an integer, such as ``25`` , not a quoted number or a fractional value.
         :type page_limit: int, optional
+        :param include_fields: Span fields to return, for example ``error.message`` , ``http.*`` , or ``kube_cluster_name``. Each entry matches custom attribute
+            paths and tag keys, with or without a leading ``@`` , and ``*`` matches any run of characters.
+            Selecting a parent such as ``error`` or ``http`` returns its whole object.
+            The ``custom`` , ``tags`` , and ``error`` fields are filtered; top-level span fields such as IDs, ``service`` ,
+            ``resource_name`` , ``status`` , and timestamps are always returned.
+            When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+            Values may be passed as repeated query parameters or as a single comma-separated value.
+        :type include_fields: [str], optional
         :rtype: SpansListResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -261,6 +279,9 @@ class SpansApi:
         if page_limit is not unset:
             kwargs["page_limit"] = page_limit
 
+        if include_fields is not unset:
+            kwargs["include_fields"] = include_fields
+
         return self._list_spans_get_endpoint.call_with_http_info(**kwargs)
 
     def list_spans_get_with_pagination(
@@ -272,6 +293,7 @@ class SpansApi:
         sort: Union[SpansSort, UnsetType] = unset,
         page_cursor: Union[str, UnsetType] = unset,
         page_limit: Union[int, UnsetType] = unset,
+        include_fields: Union[List[str], UnsetType] = unset,
     ) -> collections.abc.Iterable[Span]:
         """Get a list of spans.
 
@@ -301,6 +323,14 @@ class SpansApi:
         :type page_cursor: str, optional
         :param page_limit: Maximum number of spans in the response. Use an integer, such as ``25`` , not a quoted number or a fractional value.
         :type page_limit: int, optional
+        :param include_fields: Span fields to return, for example ``error.message`` , ``http.*`` , or ``kube_cluster_name``. Each entry matches custom attribute
+            paths and tag keys, with or without a leading ``@`` , and ``*`` matches any run of characters.
+            Selecting a parent such as ``error`` or ``http`` returns its whole object.
+            The ``custom`` , ``tags`` , and ``error`` fields are filtered; top-level span fields such as IDs, ``service`` ,
+            ``resource_name`` , ``status`` , and timestamps are always returned.
+            When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+            Values may be passed as repeated query parameters or as a single comma-separated value.
+        :type include_fields: [str], optional
 
         :return: A generator of paginated results.
         :rtype: collections.abc.Iterable[Span]
@@ -323,6 +353,9 @@ class SpansApi:
 
         if page_limit is not unset:
             kwargs["page_limit"] = page_limit
+
+        if include_fields is not unset:
+            kwargs["include_fields"] = include_fields
 
         local_page_size = get_attribute_from_path(kwargs, "page_limit", 10)
         endpoint = self._list_spans_get_endpoint
