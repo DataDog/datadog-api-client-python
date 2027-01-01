@@ -542,3 +542,79 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.mode" is equal to "automated"
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a Bits Security Analyst detection rule returns "Bad Request" response
+    Given new "GetSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a Bits Security Analyst detection rule returns "Not Found" response
+    Given new "GetSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter with value "000-000-000"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get a Bits Security Analyst detection rule returns "OK" response
+    Given there is a valid "security_rule" in the system
+    And new "GetSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter from "security_rule.id"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "security_rule.id"
+    And the response "data.type" is equal to "security_agent_detection_rule"
+    And the response "data.attributes.enabled" is false
+
+  @generated @skip @team:ddoghq/k9-bits-ai
+  Scenario: List Bits Security Analyst detection rules returns "Bad Request" response
+    Given new "ListSecurityAgentDetectionRules" request
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: List Bits Security Analyst detection rules returns "OK" response
+    Given new "ListSecurityAgentDetectionRules" request
+    And request contains "page[size]" parameter with value 1
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data" has length 1
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a Bits Security Analyst detection rule returns "Bad Request" response
+    Given there is a valid "security_rule" in the system
+    And new "UpdateSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter from "security_rule.id"
+    And body with value {"data": {"id": "{{ security_rule.id }}", "type": "security_agent_detection_rule", "attributes": {"enabled": true}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a Bits Security Analyst detection rule returns "Not Found" response
+    Given new "UpdateSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter with value "000-000-000"
+    And body with value {"data": {"id": "000-000-000", "type": "security_agent_detection_rule", "attributes": {"enabled": false}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a Bits Security Analyst detection rule returns "OK" response
+    Given there is a valid "security_rule" in the system
+    And new "UpdateSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter from "security_rule.id"
+    And body with value {"data": {"id": "{{ security_rule.id }}", "type": "security_agent_detection_rule", "attributes": {"enabled": false}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" has the same value as "security_rule.id"
+    And the response "data.attributes.enabled" is false
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Update a Bits Security Analyst detection rule returns "Unprocessable Entity" response
+    Given there is a valid "security_rule" in the system
+    And new "UpdateSecurityAgentDetectionRule" request
+    And request contains "rule_id" parameter from "security_rule.id"
+    And body with value {"data": {"id": "000-000-000", "type": "security_agent_detection_rule", "attributes": {"enabled": false}}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
