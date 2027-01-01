@@ -518,9 +518,11 @@ Feature: Feature Flags
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/feature-flags
+  @team:ddoghq/feature-flags
   Scenario: Export feature flag change history returns "OK" response
-    Given new "ExportFeatureFlagHistory" request
+    Given there is a valid "feature_flag" in the system
+    And new "ExportFeatureFlagHistory" request
+    And request contains "feature_flag_id" parameter from "feature_flag.data.id"
     When the request is sent
     Then the response status is 200 OK
 
