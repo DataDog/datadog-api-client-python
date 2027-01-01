@@ -210782,8 +210782,6 @@ paths:
       summary: Get the accounts affected by an issue
       tags:
         - Error Tracking
-      x-unstable: |-
-        **Note**: This endpoint is in preview and is subject to change.
   /api/v2/error-tracking/issues/{issue_id}/impact/users:
     get:
       description: |-
@@ -210860,8 +210858,6 @@ paths:
       summary: Get the users affected by an issue
       tags:
         - Error Tracking
-      x-unstable: |-
-        **Note**: This endpoint is in preview and is subject to change.
   /api/v2/error-tracking/issues/{issue_id}/snooze:
     post:
       description: |-
