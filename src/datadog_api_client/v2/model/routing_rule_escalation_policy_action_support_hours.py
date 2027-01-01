@@ -34,12 +34,12 @@ class RoutingRuleEscalationPolicyActionSupportHours(ModelNormal):
 
     def __init__(self_, time_zone: str, restrictions: Union[List[TimeRestriction], UnsetType] = unset, **kwargs):
         """
-        Support hours during which the escalation policy will be executed. Outside of these hours, the escalation policy will be on hold and triggered once the next support hours window starts. This is mutually exclusive with the top-level ``time_restriction`` field on the routing rule.
+        Support hours during which this routing action can execute its escalation policy. Outside these windows, policy execution is held until the next window unless a user releases it earlier. Other routing actions can run immediately. The policy is not skipped in favor of a later rule. Windows use local days and times in ``time_zone`` , not UTC. This is mutually exclusive with the top-level ``time_restriction`` field on the routing rule.
 
         :param restrictions: The list of support hours time windows.
         :type restrictions: [TimeRestriction], optional
 
-        :param time_zone: The time zone in which the support hours are expressed.
+        :param time_zone: The IANA time zone in which the support-hours days and times are expressed, for example ``America/New_York``. Convert the timestamp to this zone before comparing it with a window.
         :type time_zone: str
         """
         if restrictions is not unset:
