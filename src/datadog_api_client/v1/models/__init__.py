@@ -1177,6 +1177,8 @@ from datadog_api_client.v1.model.synthetics_global_variable_totp_parameters impo
 from datadog_api_client.v1.model.synthetics_global_variable_value import SyntheticsGlobalVariableValue
 from datadog_api_client.v1.model.synthetics_list_global_variables_response import SyntheticsListGlobalVariablesResponse
 from datadog_api_client.v1.model.synthetics_list_tests_response import SyntheticsListTestsResponse
+from datadog_api_client.v1.model.synthetics_list_tests_response_meta import SyntheticsListTestsResponseMeta
+from datadog_api_client.v1.model.synthetics_list_tests_response_pagination import SyntheticsListTestsResponsePagination
 from datadog_api_client.v1.model.synthetics_local_variable_parsing_options_type import (
     SyntheticsLocalVariableParsingOptionsType,
 )
@@ -2437,6 +2439,8 @@ __all__ = [
     "SyntheticsGlobalVariableValue",
     "SyntheticsListGlobalVariablesResponse",
     "SyntheticsListTestsResponse",
+    "SyntheticsListTestsResponseMeta",
+    "SyntheticsListTestsResponsePagination",
     "SyntheticsLocalVariableParsingOptionsType",
     "SyntheticsLocation",
     "SyntheticsLocations",

@@ -1382,6 +1382,9 @@ class SyntheticsApi:
         number of entries returned on the requested page. Access filtering can leave a page short or empty even
         when later pages contain tests.
 
+        In paginated responses, ``meta.pagination.next_number`` gives the ``page_number`` for the next request,
+        when available.
+
         :param page_size: Used for pagination. The number of tests returned in the page.
         :type page_size: int, optional
         :param page_number: Used for pagination. Which page you want to retrieve. Starts at zero.
