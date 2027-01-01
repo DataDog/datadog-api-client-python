@@ -451,3 +451,110 @@ Feature: Deployment Gates
     And body with value {"data": {"attributes": {"dry_run": false, "name": "Updated deployment rule", "options": {"excluded_resources": []}}, "type": "deployment_rule"}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Create deployment gate evaluation feedback returns "Bad Request" response
+    Given operation "CreateDeploymentGateEvaluationFeedback" enabled
+    And new "CreateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "9f3c7e12-4a8b-4d6e-91c2-3b5a7d9e0f12", "type": "gate_evaluation_feedback", "attributes": {"verdict": "incorrect", "rule_evaluation_id": "2c9c8b63-6a3f-4c66-8e3b-7d8a0f9b2e02", "comment": "Monitor fired due to a planned load test rather than a deployment regression.", "notification_kind": "blocking"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Create deployment gate evaluation feedback returns "Created" response
+    Given operation "CreateDeploymentGateEvaluationFeedback" enabled
+    And new "CreateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "9f3c7e12-4a8b-4d6e-91c2-3b5a7d9e0f12", "type": "gate_evaluation_feedback", "attributes": {"verdict": "incorrect", "rule_evaluation_id": "2c9c8b63-6a3f-4c66-8e3b-7d8a0f9b2e02", "comment": "Monitor fired due to a planned load test rather than a deployment regression.", "notification_kind": "blocking"}}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Create deployment gate evaluation feedback returns "Not Found" response
+    Given operation "CreateDeploymentGateEvaluationFeedback" enabled
+    And new "CreateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "9f3c7e12-4a8b-4d6e-91c2-3b5a7d9e0f12", "type": "gate_evaluation_feedback", "attributes": {"verdict": "incorrect", "rule_evaluation_id": "2c9c8b63-6a3f-4c66-8e3b-7d8a0f9b2e02", "comment": "Monitor fired due to a planned load test rather than a deployment regression.", "notification_kind": "blocking"}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: List deployment gate evaluation feedback returns "Bad Request" response
+    Given operation "ListDeploymentGateEvaluationFeedback" enabled
+    And new "ListDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: List deployment gate evaluation feedback returns "OK" response
+    Given operation "ListDeploymentGateEvaluationFeedback" enabled
+    And new "ListDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: List deployment gate feedback returns "Bad Request" response
+    Given operation "ListDeploymentGateFeedback" enabled
+    And new "ListDeploymentGateFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: List deployment gate feedback returns "OK" response
+    Given operation "ListDeploymentGateFeedback" enabled
+    And new "ListDeploymentGateFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ci-app-backend @with-pagination
+  Scenario: List deployment gate feedback returns "OK" response with pagination
+    Given operation "ListDeploymentGateFeedback" enabled
+    And new "ListDeploymentGateFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    When the request with pagination is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Update deployment gate evaluation feedback returns "Bad Request" response
+    Given operation "UpdateDeploymentGateEvaluationFeedback" enabled
+    And new "UpdateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "feedback_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "4e1eac85-8c51-4e88-a05d-9fac2b1d4a04", "type": "deployment_gate_feedback", "attributes": {"verdict": "incorrect", "feedback": "false_positive", "comment": "Confirmed as a real regression after checking error logs."}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Update deployment gate evaluation feedback returns "Not Found" response
+    Given operation "UpdateDeploymentGateEvaluationFeedback" enabled
+    And new "UpdateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "feedback_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "4e1eac85-8c51-4e88-a05d-9fac2b1d4a04", "type": "deployment_gate_feedback", "attributes": {"verdict": "incorrect", "feedback": "false_positive", "comment": "Confirmed as a real regression after checking error logs."}}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Update deployment gate evaluation feedback returns "OK" response
+    Given operation "UpdateDeploymentGateEvaluationFeedback" enabled
+    And new "UpdateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And request contains "feedback_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "4e1eac85-8c51-4e88-a05d-9fac2b1d4a04", "type": "deployment_gate_feedback", "attributes": {"verdict": "incorrect", "feedback": "false_positive", "comment": "Confirmed as a real regression after checking error logs."}}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ci-app-backend
+  Scenario: Create deployment gate evaluation feedback returns "Conflict" response
+    Given operation "CreateDeploymentGateEvaluationFeedback" enabled
+    And new "CreateDeploymentGateEvaluationFeedback" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"id": "9f3c7e12-4a8b-4d6e-91c2-3b5a7d9e0f12", "type": "gate_evaluation_feedback", "attributes": {"verdict": "incorrect", "rule_evaluation_id": "2c9c8b63-6a3f-4c66-8e3b-7d8a0f9b2e02", "comment": "Monitor fired due to a planned load test rather than a deployment regression.", "notification_kind": "blocking"}}}
+    When the request is sent
+    Then the response status is 409 Conflict
