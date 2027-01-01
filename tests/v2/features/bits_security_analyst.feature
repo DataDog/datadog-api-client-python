@@ -542,3 +542,65 @@ Feature: Bits Security Analyst
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.mode" is equal to "automated"
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete an integration connection returns "No Content" response
+    Given new "DeleteSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "aws"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Delete an integration connection returns "Not Found" response
+    Given new "DeleteSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "unknown-tool"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get an integration connection returns "Not Found" response
+    Given new "GetSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "unknown-tool"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Get an integration connection returns "OK" response
+    Given new "GetSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "aws"
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "aws"
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: List integration connections returns "OK" response
+    Given new "ListSecurityAgentIntegrationConnections" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set an integration connection returns "Bad Request" response
+    Given new "UpdateSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "aws"
+    And body with value {"data": {"id": "aws", "type": "integration_connections", "attributes": {"connection_id": "00000000-0000-0000-0000-000000000000"}}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set an integration connection returns "OK" response
+    Given there is a valid "action_connection" in the system
+    And new "UpdateSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "aws"
+    And body with value {"data": {"id": "aws", "type": "integration_connections", "attributes": {"connection_id": "{{ action_connection.data.id }}"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "aws"
+    And the response "data.attributes.connection_id" has the same value as "action_connection.data.id"
+
+  @skip @team:ddoghq/k9-bits-ai
+  Scenario: Set an integration connection returns "Unprocessable Entity" response
+    Given new "UpdateSecurityAgentIntegrationConnection" request
+    And request contains "source" parameter with value "aws"
+    And body with value {"data": {"id": "gcp", "type": "integration_connections", "attributes": {"connection_id": "00000000-0000-0000-0000-000000000000"}}}
+    When the request is sent
+    Then the response status is 422 Unprocessable Entity
