@@ -46,7 +46,7 @@ class WatchDataAttributes(ModelNormal):
         :param application_id: RUM application ID.
         :type application_id: UUID
 
-        :param data_source: Data source type indicating the origin of the session data (e.g., rum or product_analytics).
+        :param data_source: Data source type indicating the origin of the session data. Valid values: ``replay`` , ``rum`` , or ``product_analytics``. Defaults to ``replay``.
         :type data_source: str, optional
 
         :param event_id: Unique identifier of the RUM event that was watched.

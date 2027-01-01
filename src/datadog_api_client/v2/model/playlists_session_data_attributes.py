@@ -54,7 +54,7 @@ class PlaylistsSessionDataAttributes(ModelNormal):
         :param session_event: Raw event data associated with the replay session.
         :type session_event: {str: (bool, date, datetime, dict, float, int, list, str, UUID, none_type,)}, optional
 
-        :param track: Replay track identifier indicating which recording track the session belongs to.
+        :param track: Track the session was recorded on: ``replay`` , ``rum`` , or ``prodlytics``. Sessions added without ``data_source`` are on ``replay``.
         :type track: str, optional
         """
         if session_event is not unset:

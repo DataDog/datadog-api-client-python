@@ -17,6 +17,7 @@ body = Watch(
     data=WatchData(
         attributes=WatchDataAttributes(
             application_id=UUID("abcd1234-0000-0000-abcd-1234abcd5678"),
+            data_source="replay",
             event_id="11111111-2222-3333-4444-555555555555",
             timestamp=datetime(2026, 1, 13, 17, 15, 53, 208340, tzinfo=tzutc()),
         ),

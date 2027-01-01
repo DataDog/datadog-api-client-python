@@ -303,7 +303,7 @@ class RUMReplayPlaylistsApi:
         :type playlist_id: int
         :param session_id: Unique identifier of the session.
         :type session_id: str
-        :param data_source: Data source type. Valid values: 'rum' or 'product_analytics'. Defaults to 'rum'.
+        :param data_source: Data source type. Valid values: ``replay`` , ``rum`` , or ``product_analytics``. Defaults to ``replay``. When this parameter is omitted, a session without a replay returns ``404``.
         :type data_source: str, optional
         :rtype: PlaylistsSession
         """
