@@ -1585,6 +1585,13 @@
     {
       "feature": "Monitors",
       "feature_file": "../../v1/features/monitors.feature",
+      "file": "v1/monitors/create-an-apm-metric-monitor-returns-ok-response.json",
+      "scenario": "Create an APM metric monitor returns \"OK\" response",
+      "version": "v1"
+    },
+    {
+      "feature": "Monitors",
+      "feature_file": "../../v1/features/monitors.feature",
       "file": "v1/monitors/create-an-error-tracking-monitor-returns-ok-response.json",
       "scenario": "Create an Error Tracking monitor returns \"OK\" response",
       "version": "v1"

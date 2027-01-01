@@ -91,6 +91,30 @@ class MonitorFormulaAndFunctionQueryDefinition(ModelComposed):
 
         :param filters: Filter conditions for the query.
         :type filters: [MonitorFormulaAndFunctionAggregateQueryFilter]
+
+        :param operation_mode: Operation mode used for aggregate operation values.
+        :type operation_mode: MonitorFormulaAndFunctionApmMetricOperationMode, optional
+
+        :param operation_name: Name of the operation on the service. Must not be set when `operation_mode` is set.
+        :type operation_name: str, optional
+
+        :param query_filter: Query filter to apply to the APM metric query.
+        :type query_filter: str, optional
+
+        :param resource_hash: Hash of the resource name. Use this field to identify the resource instead of `resource_name`.
+        :type resource_hash: str, optional
+
+        :param resource_name: Name of the APM resource to query.
+        :type resource_name: str, optional
+
+        :param service: Name of the APM service to query.
+        :type service: str, optional
+
+        :param span_kind: Span kind to query. Required when `operation_mode` is `union`. Must not be set when `operation_mode` is `primary`.
+        :type span_kind: MonitorFormulaAndFunctionApmMetricSpanKind, optional
+
+        :param stat: Statistic to compute for an APM metric query.
+        :type stat: MonitorFormulaAndFunctionApmMetricStat
         """
         super().__init__(kwargs)
 
@@ -124,6 +148,9 @@ class MonitorFormulaAndFunctionQueryDefinition(ModelComposed):
         from datadog_api_client.v1.model.monitor_formula_and_function_metric_query_definition import (
             MonitorFormulaAndFunctionMetricQueryDefinition,
         )
+        from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_query_definition import (
+            MonitorFormulaAndFunctionApmMetricQueryDefinition,
+        )
 
         return {
             "oneOf": [
@@ -134,5 +161,6 @@ class MonitorFormulaAndFunctionQueryDefinition(ModelComposed):
                 MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition,
                 MonitorFormulaAndFunctionAggregateFilteredQueryDefinition,
                 MonitorFormulaAndFunctionMetricQueryDefinition,
+                MonitorFormulaAndFunctionApmMetricQueryDefinition,
             ],
         }

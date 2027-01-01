@@ -47,6 +47,9 @@ if TYPE_CHECKING:
     from datadog_api_client.v1.model.monitor_formula_and_function_metric_query_definition import (
         MonitorFormulaAndFunctionMetricQueryDefinition,
     )
+    from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_query_definition import (
+        MonitorFormulaAndFunctionApmMetricQueryDefinition,
+    )
 
 
 class MonitorOptions(ModelNormal):
@@ -193,6 +196,7 @@ class MonitorOptions(ModelNormal):
                     MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition,
                     MonitorFormulaAndFunctionAggregateFilteredQueryDefinition,
                     MonitorFormulaAndFunctionMetricQueryDefinition,
+                    MonitorFormulaAndFunctionApmMetricQueryDefinition,
                 ]
             ],
             UnsetType,

@@ -552,6 +552,21 @@ from datadog_api_client.v1.model.monitor_formula_and_function_aggregate_query_jo
 from datadog_api_client.v1.model.monitor_formula_and_function_aggregate_query_join_type import (
     MonitorFormulaAndFunctionAggregateQueryJoinType,
 )
+from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_data_source import (
+    MonitorFormulaAndFunctionApmMetricDataSource,
+)
+from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_operation_mode import (
+    MonitorFormulaAndFunctionApmMetricOperationMode,
+)
+from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_query_definition import (
+    MonitorFormulaAndFunctionApmMetricQueryDefinition,
+)
+from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_span_kind import (
+    MonitorFormulaAndFunctionApmMetricSpanKind,
+)
+from datadog_api_client.v1.model.monitor_formula_and_function_apm_metric_stat import (
+    MonitorFormulaAndFunctionApmMetricStat,
+)
 from datadog_api_client.v1.model.monitor_formula_and_function_cost_aggregator import (
     MonitorFormulaAndFunctionCostAggregator,
 )
@@ -1962,6 +1977,11 @@ __all__ = [
     "MonitorFormulaAndFunctionAggregateQueryFilter",
     "MonitorFormulaAndFunctionAggregateQueryJoinCondition",
     "MonitorFormulaAndFunctionAggregateQueryJoinType",
+    "MonitorFormulaAndFunctionApmMetricDataSource",
+    "MonitorFormulaAndFunctionApmMetricOperationMode",
+    "MonitorFormulaAndFunctionApmMetricQueryDefinition",
+    "MonitorFormulaAndFunctionApmMetricSpanKind",
+    "MonitorFormulaAndFunctionApmMetricStat",
     "MonitorFormulaAndFunctionCostAggregator",
     "MonitorFormulaAndFunctionCostDataSource",
     "MonitorFormulaAndFunctionCostQueryDefinition",
