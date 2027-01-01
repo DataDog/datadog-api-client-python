@@ -529,6 +529,11 @@ class BitsSecurityAnalystApi:
                     "attribute": "filter[expires_after]",
                     "location": "query",
                 },
+                "filter_learned_by_bits": {
+                    "openapi_types": (bool,),
+                    "attribute": "filter[learned_by_bits]",
+                    "location": "query",
+                },
                 "sort": {
                     "openapi_types": (SecurityAgentSituationalKnowledgeSort,),
                     "attribute": "sort",
@@ -1156,6 +1161,7 @@ class BitsSecurityAnalystApi:
         filter_author_uuid: Union[List[str], UnsetType] = unset,
         filter_expires_before: Union[datetime, UnsetType] = unset,
         filter_expires_after: Union[datetime, UnsetType] = unset,
+        filter_learned_by_bits: Union[bool, UnsetType] = unset,
         sort: Union[SecurityAgentSituationalKnowledgeSort, UnsetType] = unset,
         page_number: Union[int, UnsetType] = unset,
         page_size: Union[int, UnsetType] = unset,
@@ -1178,6 +1184,9 @@ class BitsSecurityAnalystApi:
         :type filter_expires_before: datetime, optional
         :param filter_expires_after: Only return entries that expire at or after this time, and entries that never expire.
         :type filter_expires_after: datetime, optional
+        :param filter_learned_by_bits: When ``true`` , only return entries Bits Security Analyst learned, including ones a person has since edited.
+            When ``false`` , only return entries from any other source. An empty value is read as no filter.
+        :type filter_learned_by_bits: bool, optional
         :param sort: Sort field, prefixed with ``-`` for descending. ``title`` sorts by title, or by content for entries without a
             title.
         :type sort: SecurityAgentSituationalKnowledgeSort, optional
@@ -1205,6 +1214,9 @@ class BitsSecurityAnalystApi:
 
         if filter_expires_after is not unset:
             kwargs["filter_expires_after"] = filter_expires_after
+
+        if filter_learned_by_bits is not unset:
+            kwargs["filter_learned_by_bits"] = filter_learned_by_bits
 
         if sort is not unset:
             kwargs["sort"] = sort
