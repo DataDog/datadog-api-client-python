@@ -48,6 +48,7 @@ class ApplicationSecurityWafCustomRuleTags(ModelNormal):
         :type category: ApplicationSecurityWafCustomRuleTagsCategory
 
         :param type: The type of the WAF rule, associated with the category will form the security activity.
+            Set it to ``_auto`` to let Datadog infer the type from the endpoint (method and route) of the matched request.
         :type type: str
         """
         super().__init__(kwargs)
