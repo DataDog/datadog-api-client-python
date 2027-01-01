@@ -33,6 +33,8 @@ class SecurityMonitoringContentPackIntegrationStatus(ModelSimple):
     DETECTED: ClassVar["SecurityMonitoringContentPackIntegrationStatus"]
     ERROR: ClassVar["SecurityMonitoringContentPackIntegrationStatus"]
 
+    _nullable = True
+
     @cached_property
     def openapi_types(_):
         return {

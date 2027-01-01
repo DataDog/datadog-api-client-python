@@ -33,6 +33,8 @@ class SecurityMonitoringContentPackTimestampBucket(ModelSimple):
     OVER_72H_TO_30D: ClassVar["SecurityMonitoringContentPackTimestampBucket"]
     OVER_30D: ClassVar["SecurityMonitoringContentPackTimestampBucket"]
 
+    _nullable = True
+
     @cached_property
     def openapi_types(_):
         return {
