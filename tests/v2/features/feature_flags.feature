@@ -671,7 +671,7 @@ Feature: Feature Flags
     And the response "meta.page.limit" is equal to 25
     And the response "meta.page.offset" is equal to 0
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags combines exact keys tags search types creators and IDs
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -689,7 +689,7 @@ Feature: Feature Flags
     And the response "meta.page.total" is equal to 1
     And the response "data[0].id" has the same value as "feature_flag_list_a.data.id"
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags combines teams with legacy team tags
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -701,7 +701,7 @@ Feature: Feature Flags
     And the response "data" has length 2
     And the response "meta.page.total" is equal to 2
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags combines teams with ordinary tags
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -713,7 +713,7 @@ Feature: Feature Flags
     And the response "data" has length 1
     And the response "meta.page.total" is equal to 1
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags does not partially match keys
     Given there is a valid "feature_flag_list_a" in the system
     And new "ListFeatureFlags" request
@@ -724,7 +724,7 @@ Feature: Feature Flags
     And the response "data" has length 0
     And the response "meta.page.total" is equal to 0
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags excludes unknown saved filters
     Given there is a valid "feature_flag_list_a" in the system
     And new "ListFeatureFlags" request
@@ -735,7 +735,7 @@ Feature: Feature Flags
     And the response "data" has length 0
     And the response "meta.page.total" is equal to 0
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags excludes unknown teams
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -747,7 +747,7 @@ Feature: Feature Flags
     And the response "data" has length 0
     And the response "meta.page.total" is equal to 0
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags filters SDK availability for ALL
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -760,7 +760,7 @@ Feature: Feature Flags
     And the response "data" has length 3
     And the response "meta.page.total" is equal to 3
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags filters SDK availability for CLIENT
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -773,7 +773,7 @@ Feature: Feature Flags
     And the response "data" has length 2
     And the response "meta.page.total" is equal to 2
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags filters SDK availability for SERVER
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -788,7 +788,7 @@ Feature: Feature Flags
     And the response "meta.page.total" is equal to 2
     And the response "data[0].attributes.key" is equal to "list-b-{{ unique_lower }}"
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags filters disabled production status
     Given there is a valid "production_environment" in the system
     And there is a valid "feature_flag_list_a" in the system
@@ -801,7 +801,7 @@ Feature: Feature Flags
     And the response "data" has length 2
     And the response "meta.page.total" is equal to 2
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags filters permanent staleness using computed details
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -815,7 +815,7 @@ Feature: Feature Flags
     And the response "data[0].attributes.staleness_details.staleness_status" is equal to "PERMANENT"
     And the response "data[0].attributes.staleness_status" is equal to "ACTIVE"
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags gives page parameters precedence over aliases
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -833,7 +833,7 @@ Feature: Feature Flags
     And the response "meta.page.limit" is equal to 1
     And the response "meta.page.offset" is equal to 0
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags matches any selected team
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -859,7 +859,7 @@ Feature: Feature Flags
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags requires every ordinary tag
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -897,7 +897,7 @@ Feature: Feature Flags
     And the response "meta.page.next_offset" is equal to 1
     And the response "links" has field "next"
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags returns the second filtered page
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
@@ -915,7 +915,7 @@ Feature: Feature Flags
     And the response "meta.page.next_offset" is equal to null
     And the response "links" has field "prev"
 
-  @team:ddoghq/feature-flags
+  @skip-terraform-config @team:ddoghq/feature-flags
   Scenario: List feature flags supports legacy pagination aliases
     Given there is a valid "feature_flag_list_a" in the system
     And there is a valid "feature_flag_list_b" in the system
