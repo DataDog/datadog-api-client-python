@@ -21,7 +21,7 @@
           "type": "string"
         },
         "source": {
-          "path": "create_scorecard_rule.data.id",
+          "path": "rule_in_new_scorecard.data.id",
           "type": "fixture"
         },
         "style": null

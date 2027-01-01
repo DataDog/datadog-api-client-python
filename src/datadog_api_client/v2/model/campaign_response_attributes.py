@@ -27,6 +27,7 @@ class CampaignResponseAttributes(ModelNormal):
             "modified_at": (datetime,),
             "name": (str,),
             "owner": (str,),
+            "priority": (str,),
             "start_date": (datetime,),
             "status": (str,),
         }
@@ -41,6 +42,7 @@ class CampaignResponseAttributes(ModelNormal):
         "modified_at": "modified_at",
         "name": "name",
         "owner": "owner",
+        "priority": "priority",
         "start_date": "start_date",
         "status": "status",
     }
@@ -49,7 +51,6 @@ class CampaignResponseAttributes(ModelNormal):
         self_,
         created_at: datetime,
         key: str,
-        modified_at: datetime,
         name: str,
         owner: str,
         start_date: datetime,
@@ -58,6 +59,8 @@ class CampaignResponseAttributes(ModelNormal):
         due_date: Union[datetime, UnsetType] = unset,
         entity_scope: Union[str, UnsetType] = unset,
         guidance: Union[str, UnsetType] = unset,
+        modified_at: Union[datetime, UnsetType] = unset,
+        priority: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -72,7 +75,7 @@ class CampaignResponseAttributes(ModelNormal):
         :param due_date: The due date of the campaign.
         :type due_date: datetime, optional
 
-        :param entity_scope: Entity scope query to filter entities for this campaign.
+        :param entity_scope: The legacy entity query that filters the entities of the campaign. Read the ``policy_scope`` resource in ``included`` instead. **Deprecated**.
         :type entity_scope: str, optional
 
         :param guidance: Guidance for the campaign.
@@ -81,19 +84,22 @@ class CampaignResponseAttributes(ModelNormal):
         :param key: The unique key for the campaign.
         :type key: str
 
-        :param modified_at: Time of last campaign modification.
-        :type modified_at: datetime
+        :param modified_at: Time of last campaign modification. Omitted until the campaign is first modified.
+        :type modified_at: datetime, optional
 
         :param name: The name of the campaign.
         :type name: str
 
-        :param owner: The UUID of the campaign owner.
+        :param owner: The ID of the team that owns the campaign.
         :type owner: str
+
+        :param priority: The priority of the campaign, such as ``high`` , ``medium`` , or ``low``. Omitted when not set; ``no_priority`` in a request clears it.
+        :type priority: str, optional
 
         :param start_date: The start date of the campaign.
         :type start_date: datetime
 
-        :param status: The status of the campaign.
+        :param status: The status of the campaign, such as ``not_started`` , ``in_progress`` , or ``completed``.
         :type status: str
         """
         if description is not unset:
@@ -104,11 +110,14 @@ class CampaignResponseAttributes(ModelNormal):
             kwargs["entity_scope"] = entity_scope
         if guidance is not unset:
             kwargs["guidance"] = guidance
+        if modified_at is not unset:
+            kwargs["modified_at"] = modified_at
+        if priority is not unset:
+            kwargs["priority"] = priority
         super().__init__(kwargs)
 
         self_.created_at = created_at
         self_.key = key
-        self_.modified_at = modified_at
         self_.name = name
         self_.owner = owner
         self_.start_date = start_date

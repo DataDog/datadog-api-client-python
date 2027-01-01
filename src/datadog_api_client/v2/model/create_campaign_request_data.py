@@ -36,7 +36,8 @@ class CreateCampaignRequestData(ModelNormal):
         """
         Data for creating a new campaign.
 
-        :param attributes: Attributes for creating a new campaign.
+        :param attributes: Attributes for creating a new campaign. ``status`` defaults to ``not_started``.
+            The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
         :type attributes: CreateCampaignRequestAttributes
 
         :param type: The JSON:API type for campaigns.

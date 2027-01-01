@@ -36,7 +36,8 @@ class UpdateCampaignRequestData(ModelNormal):
         """
         Data for updating a campaign.
 
-        :param attributes: Attributes for updating a campaign.
+        :param attributes: Attributes for updating a campaign. The update replaces the campaign: ``name`` , ``owner_id`` , ``status`` , ``start_date`` , and ``rule_ids`` are required, and an omitted ``description`` , ``guidance`` , ``policy_scope`` , ``entity_scope`` , ``due_date`` , or ``priority`` is cleared.
+            Unknown rule IDs in ``rule_ids`` return 400.
         :type attributes: UpdateCampaignRequestAttributes
 
         :param type: The JSON:API type for campaigns.

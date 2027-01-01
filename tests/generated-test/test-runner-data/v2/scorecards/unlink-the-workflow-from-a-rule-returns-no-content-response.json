@@ -1,0 +1,35 @@
+{
+  "api": "Scorecards",
+  "expected_status": 204,
+  "feature": "Scorecards",
+  "id": "v2/Scorecards/Unlink the workflow from a rule returns \"No Content\" response",
+  "operation_id": "UnlinkWorkflowFromScorecardRule",
+  "request": {
+    "body": null,
+    "content_type": null,
+    "method": "DELETE",
+    "pagination": false,
+    "parameters": [
+      {
+        "explode": null,
+        "in": "path",
+        "name": "rule_id",
+        "required": true,
+        "schema": {
+          "format": null,
+          "ref": null,
+          "type": "string"
+        },
+        "source": {
+          "path": "create_scorecard_rule.data.id",
+          "type": "fixture"
+        },
+        "style": null
+      }
+    ],
+    "path": "/api/v2/scorecard/rules/{rule_id}/workflow"
+  },
+  "scenario": "Unlink the workflow from a rule returns \"No Content\" response",
+  "schema_version": 1,
+  "version": "v2"
+}

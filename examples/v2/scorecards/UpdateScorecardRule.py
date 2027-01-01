@@ -6,20 +6,33 @@ from os import environ
 from datadog_api_client import ApiClient, Configuration
 from datadog_api_client.v2.api.scorecards_api import ScorecardsApi
 from datadog_api_client.v2.model.rule_attributes_request import RuleAttributesRequest
+from datadog_api_client.v2.model.rule_policy_type import RulePolicyType
 from datadog_api_client.v2.model.rule_type import RuleType
+from datadog_api_client.v2.model.scorecard_policy_scope import ScorecardPolicyScope
+from datadog_api_client.v2.model.scorecard_policy_scope_entry import ScorecardPolicyScopeEntry
 from datadog_api_client.v2.model.update_rule_request import UpdateRuleRequest
 from datadog_api_client.v2.model.update_rule_request_data import UpdateRuleRequestData
 
 body = UpdateRuleRequest(
     data=UpdateRuleRequestData(
-        attributes=RuleAttributesRequest(
-            enabled=True,
-            level=2,
-            name="Team Defined",
-            scope_query="kind:service",
-            scorecard_name="Deployments automated via Deployment Trains",
-        ),
         type=RuleType.RULE,
+        attributes=RuleAttributesRequest(
+            name="Team Defined",
+            enabled=True,
+            scorecard_id="q8MQxk8TCqrHnWkp",
+            scorecard_name="Deployments automated via Deployment Trains",
+            level=2,
+            policy_scope=ScorecardPolicyScope(
+                scopes=[
+                    ScorecardPolicyScopeEntry(
+                        kind="service",
+                        query="team:my-team",
+                    ),
+                ],
+            ),
+            policy_type=RulePolicyType.DDSQL,
+            policy_definition="SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE",
+        ),
     ),
 )
 

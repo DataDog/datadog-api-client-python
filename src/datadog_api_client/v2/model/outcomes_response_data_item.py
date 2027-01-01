@@ -57,7 +57,7 @@ class OutcomesResponseDataItem(ModelNormal):
         :param id: The unique ID for a rule outcome.
         :type id: str, optional
 
-        :param relationships: The JSON:API relationship to a scorecard rule.
+        :param relationships: The JSON:API relationships of an outcome.
         :type relationships: RuleOutcomeRelationships, optional
 
         :param type: The JSON:API type for an outcome.

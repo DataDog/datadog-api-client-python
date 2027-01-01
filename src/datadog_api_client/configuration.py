@@ -953,6 +953,8 @@ class Configuration:
                 "v2.get_rum_config": False,
                 "v2.update_rum_config": False,
                 "v2.create_scorecard_outcomes_batch": False,
+                "v2.link_workflow_to_scorecard_rule": False,
+                "v2.unlink_workflow_from_scorecard_rule": False,
                 "v2.get_entity_risk_contributors": False,
                 "v2.get_entity_risk_score": False,
                 "v2.list_entity_risk_scores": False,

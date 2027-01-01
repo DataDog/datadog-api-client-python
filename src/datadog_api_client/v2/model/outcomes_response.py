@@ -15,22 +15,27 @@ from datadog_api_client.model_utils import (
 
 if TYPE_CHECKING:
     from datadog_api_client.v2.model.outcomes_response_data_item import OutcomesResponseDataItem
-    from datadog_api_client.v2.model.outcomes_response_included_item import OutcomesResponseIncludedItem
+    from datadog_api_client.v2.model.outcomes_response_included_resource import OutcomesResponseIncludedResource
     from datadog_api_client.v2.model.outcomes_response_links import OutcomesResponseLinks
     from datadog_api_client.v2.model.paginated_response_meta import PaginatedResponseMeta
+    from datadog_api_client.v2.model.outcomes_response_included_item import OutcomesResponseIncludedItem
+    from datadog_api_client.v2.model.outcome_included_entity import OutcomeIncludedEntity
+    from datadog_api_client.v2.model.rule_included_scorecard import RuleIncludedScorecard
+    from datadog_api_client.v2.model.rule_included_execution_state import RuleIncludedExecutionState
+    from datadog_api_client.v2.model.rule_included_entity_scope import RuleIncludedEntityScope
 
 
 class OutcomesResponse(ModelNormal):
     @cached_property
     def openapi_types(_):
         from datadog_api_client.v2.model.outcomes_response_data_item import OutcomesResponseDataItem
-        from datadog_api_client.v2.model.outcomes_response_included_item import OutcomesResponseIncludedItem
+        from datadog_api_client.v2.model.outcomes_response_included_resource import OutcomesResponseIncludedResource
         from datadog_api_client.v2.model.outcomes_response_links import OutcomesResponseLinks
         from datadog_api_client.v2.model.paginated_response_meta import PaginatedResponseMeta
 
         return {
             "data": ([OutcomesResponseDataItem],),
-            "included": ([OutcomesResponseIncludedItem],),
+            "included": ([OutcomesResponseIncludedResource],),
             "links": (OutcomesResponseLinks,),
             "meta": (PaginatedResponseMeta,),
         }
@@ -45,7 +50,19 @@ class OutcomesResponse(ModelNormal):
     def __init__(
         self_,
         data: Union[List[OutcomesResponseDataItem], UnsetType] = unset,
-        included: Union[List[OutcomesResponseIncludedItem], UnsetType] = unset,
+        included: Union[
+            List[
+                Union[
+                    OutcomesResponseIncludedResource,
+                    OutcomesResponseIncludedItem,
+                    OutcomeIncludedEntity,
+                    RuleIncludedScorecard,
+                    RuleIncludedExecutionState,
+                    RuleIncludedEntityScope,
+                ]
+            ],
+            UnsetType,
+        ] = unset,
         links: Union[OutcomesResponseLinks, UnsetType] = unset,
         meta: Union[PaginatedResponseMeta, UnsetType] = unset,
         **kwargs,
@@ -56,8 +73,8 @@ class OutcomesResponse(ModelNormal):
         :param data: List of rule outcomes.
         :type data: [OutcomesResponseDataItem], optional
 
-        :param included: Array of rule details.
-        :type included: [OutcomesResponseIncludedItem], optional
+        :param included: Resources related to the returned outcomes, requested with ``include``. Sparse fieldsets ( ``fields[<type>]`` ) can remove their attributes.
+        :type included: [OutcomesResponseIncludedResource], optional
 
         :param links: Pagination links for rule outcomes.
         :type links: OutcomesResponseLinks, optional
