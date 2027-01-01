@@ -113,6 +113,14 @@ class APMTraceApi:
                     "location": "query",
                     "collection_format": "multi",
                 },
+                "time_hint": {
+                    "validation": {
+                        "inclusive_maximum": 2147483647,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "time_hint",
+                    "location": "query",
+                },
             },
             headers_map={
                 "accept": ["application/json"],
@@ -201,6 +209,7 @@ class APMTraceApi:
         trace_id: str,
         *,
         include_fields: Union[List[str], UnsetType] = unset,
+        time_hint: Union[int, UnsetType] = unset,
     ) -> TraceResponse:
         """Get a trace by ID.
 
@@ -226,6 +235,9 @@ class APMTraceApi:
             When omitted, all tags are returned.
             Values may be passed as repeated query parameters or as a single comma-separated value.
         :type include_fields: [str], optional
+        :param time_hint: Optional Unix time hint, in seconds, used to optimize the lookup of the trace
+            in long-term storage.
+        :type time_hint: int, optional
         :rtype: TraceResponse
         """
         kwargs: Dict[str, Any] = {}
@@ -233,5 +245,8 @@ class APMTraceApi:
 
         if include_fields is not unset:
             kwargs["include_fields"] = include_fields
+
+        if time_hint is not unset:
+            kwargs["time_hint"] = time_hint
 
         return self._get_trace_by_id_endpoint.call_with_http_info(**kwargs)
