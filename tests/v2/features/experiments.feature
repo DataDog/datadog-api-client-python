@@ -2501,3 +2501,27 @@ Feature: Experiments
     And body with value {"data": {"attributes": {"name": "Checkout conversion"}, "id": "550e8400-e29b-41d4-a716-446655440020", "type": "metrics"}}
     When the request is sent
     Then the response status is 409 The metric is imported, certified, or managed by metric sync, or another metric in this organization already uses one of these values.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List metric SQL model property values returns "Malformed metric SQL model ID or property ID (not a valid UUID)." response
+    Given new "ListMetricSQLModelPropertyValues" request
+    And request contains "metric_sql_model_id" parameter from "REPLACE.ME"
+    And request contains "property_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Malformed metric SQL model ID or property ID (not a valid UUID).
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List metric SQL model property values returns "No metric SQL model with this ID exists for the organization, or the property does not belong to it." response
+    Given new "ListMetricSQLModelPropertyValues" request
+    And request contains "metric_sql_model_id" parameter from "REPLACE.ME"
+    And request contains "property_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 No metric SQL model with this ID exists for the organization, or the property does not belong to it.
+
+  @generated @skip @team:ddoghq/experimentation
+  Scenario: List metric SQL model property values returns "OK" response
+    Given new "ListMetricSQLModelPropertyValues" request
+    And request contains "metric_sql_model_id" parameter from "REPLACE.ME"
+    And request contains "property_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK

@@ -78,6 +78,9 @@ from datadog_api_client.v2.model.experiments_create_metric_sql_model_v2_request 
 from datadog_api_client.v2.model.experiments_update_metric_sql_model_v2_response import (
     ExperimentsUpdateMetricSQLModelV2Response,
 )
+from datadog_api_client.v2.model.experiments_metric_sql_model_property_value_v2_dto_array import (
+    ExperimentsMetricSQLModelPropertyValueV2DTOArray,
+)
 from datadog_api_client.v2.model.experiments_metric_v2_dto_array import ExperimentsMetricV2DTOArray
 from datadog_api_client.v2.model.experiments_metric_v2_dto import ExperimentsMetricV2DTO
 from datadog_api_client.v2.model.experiments_create_metric_v2_request import ExperimentsCreateMetricV2Request
@@ -1728,6 +1731,35 @@ class ExperimentsApi:
                     "openapi_types": (str,),
                     "attribute": "sort",
                     "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._list_metric_sql_model_property_values_endpoint = _Endpoint(
+            settings={
+                "response_type": (ExperimentsMetricSQLModelPropertyValueV2DTOArray,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/experiments/metric-sql-models/{metric_sql_model_id}/properties/{property_id}/values",
+                "operation_id": "list_metric_sql_model_property_values",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "metric_sql_model_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "metric_sql_model_id",
+                    "location": "path",
+                },
+                "property_id": {
+                    "required": True,
+                    "openapi_types": (UUID,),
+                    "attribute": "property_id",
+                    "location": "path",
                 },
             },
             headers_map={
@@ -3876,6 +3908,28 @@ class ExperimentsApi:
             kwargs["sort"] = sort
 
         return self._list_metrics_endpoint.call_with_http_info(**kwargs)
+
+    def list_metric_sql_model_property_values(
+        self,
+        metric_sql_model_id: UUID,
+        property_id: UUID,
+    ) -> ExperimentsMetricSQLModelPropertyValueV2DTOArray:
+        """List metric SQL model property values.
+
+        List the known values of a metric SQL model property, most common first. Each value includes the ``pipeline_column_suffix`` that names its property breakout column in the warehouse: ``aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>``. Values come from the last value discovery for the property.
+
+        :param metric_sql_model_id: The UUID of the metric SQL model.
+        :type metric_sql_model_id: UUID
+        :param property_id: The UUID of a property of the metric SQL model.
+        :type property_id: UUID
+        :rtype: ExperimentsMetricSQLModelPropertyValueV2DTOArray
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["metric_sql_model_id"] = metric_sql_model_id
+
+        kwargs["property_id"] = property_id
+
+        return self._list_metric_sql_model_property_values_endpoint.call_with_http_info(**kwargs)
 
     def list_metric_sql_models(
         self,

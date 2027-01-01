@@ -10165,6 +10165,12 @@
       "type": "safe"
     }
   },
+  "ListMetricSQLModelPropertyValues": {
+    "tag": "Experiments",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListMetricSQLModels": {
     "tag": "Experiments",
     "undo": {

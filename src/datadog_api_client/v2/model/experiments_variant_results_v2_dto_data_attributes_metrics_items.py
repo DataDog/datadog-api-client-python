@@ -51,7 +51,9 @@ class ExperimentsVariantResultsV2DTODataAttributesMetricsItems(ModelNormal):
             "metric_name": (str,),
             "numerator": (float, none_type),
             "sub_metric_property_name": (str,),
+            "sub_metric_property_suffix": (str,),
             "sub_metric_property_value": (str,),
+            "sub_metric_value_suffix": (str,),
         }
 
     attribute_map = {
@@ -66,7 +68,13 @@ class ExperimentsVariantResultsV2DTODataAttributesMetricsItems(ModelNormal):
         "metric_name": "metric_name",
         "numerator": "numerator",
         "sub_metric_property_name": "sub_metric_property_name",
+        "sub_metric_property_suffix": "sub_metric_property_suffix",
         "sub_metric_property_value": "sub_metric_property_value",
+        "sub_metric_value_suffix": "sub_metric_value_suffix",
+    }
+    read_only_vars = {
+        "sub_metric_property_suffix",
+        "sub_metric_value_suffix",
     }
 
     def __init__(
@@ -84,7 +92,9 @@ class ExperimentsVariantResultsV2DTODataAttributesMetricsItems(ModelNormal):
         metric_name: Union[str, UnsetType] = unset,
         numerator: Union[float, none_type, UnsetType] = unset,
         sub_metric_property_name: Union[str, UnsetType] = unset,
+        sub_metric_property_suffix: Union[str, UnsetType] = unset,
         sub_metric_property_value: Union[str, UnsetType] = unset,
+        sub_metric_value_suffix: Union[str, UnsetType] = unset,
         **kwargs,
     ):
         """
@@ -124,8 +134,17 @@ class ExperimentsVariantResultsV2DTODataAttributesMetricsItems(ModelNormal):
         :param sub_metric_property_name: Name of the property used to split this metric result.
         :type sub_metric_property_name: str, optional
 
+        :param sub_metric_property_suffix: Read-only. The ``pipeline_column_suffix`` of the metric SQL model property for this breakout. The breakout's
+            warehouse column is ``aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>``. Absent on rows
+            without a breakout.
+        :type sub_metric_property_suffix: str, optional
+
         :param sub_metric_property_value: Property value represented by this split metric result.
         :type sub_metric_property_value: str, optional
+
+        :param sub_metric_value_suffix: Read-only. The ``pipeline_column_suffix`` of the property value for this breakout. Absent on rows without a
+            breakout.
+        :type sub_metric_value_suffix: str, optional
         """
         if analyses is not unset:
             kwargs["analyses"] = analyses
@@ -149,6 +168,10 @@ class ExperimentsVariantResultsV2DTODataAttributesMetricsItems(ModelNormal):
             kwargs["numerator"] = numerator
         if sub_metric_property_name is not unset:
             kwargs["sub_metric_property_name"] = sub_metric_property_name
+        if sub_metric_property_suffix is not unset:
+            kwargs["sub_metric_property_suffix"] = sub_metric_property_suffix
         if sub_metric_property_value is not unset:
             kwargs["sub_metric_property_value"] = sub_metric_property_value
+        if sub_metric_value_suffix is not unset:
+            kwargs["sub_metric_value_suffix"] = sub_metric_value_suffix
         super().__init__(kwargs)

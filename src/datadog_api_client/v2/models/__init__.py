@@ -5026,6 +5026,18 @@ from datadog_api_client.v2.model.experiments_metric_property_filter import Exper
 from datadog_api_client.v2.model.experiments_metric_sql_model_property_input import (
     ExperimentsMetricSQLModelPropertyInput,
 )
+from datadog_api_client.v2.model.experiments_metric_sql_model_property_value_v2_dto_array import (
+    ExperimentsMetricSQLModelPropertyValueV2DTOArray,
+)
+from datadog_api_client.v2.model.experiments_metric_sql_model_property_value_v2_dto_data import (
+    ExperimentsMetricSQLModelPropertyValueV2DTOData,
+)
+from datadog_api_client.v2.model.experiments_metric_sql_model_property_value_v2_dto_data_attributes import (
+    ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes,
+)
+from datadog_api_client.v2.model.experiments_metric_sql_model_property_value_v2_dto_data_type import (
+    ExperimentsMetricSQLModelPropertyValueV2DTODataType,
+)
 from datadog_api_client.v2.model.experiments_metric_sql_model_v2_dto import ExperimentsMetricSQLModelV2DTO
 from datadog_api_client.v2.model.experiments_metric_sql_model_v2_dto_array import ExperimentsMetricSQLModelV2DTOArray
 from datadog_api_client.v2.model.experiments_metric_sql_model_v2_dto_data import ExperimentsMetricSQLModelV2DTOData
@@ -20088,6 +20100,10 @@ __all__ = [
     "ExperimentsMetricCollectionV2DTODataAttributesMetricsItems",
     "ExperimentsMetricPropertyFilter",
     "ExperimentsMetricSQLModelPropertyInput",
+    "ExperimentsMetricSQLModelPropertyValueV2DTOArray",
+    "ExperimentsMetricSQLModelPropertyValueV2DTOData",
+    "ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes",
+    "ExperimentsMetricSQLModelPropertyValueV2DTODataType",
     "ExperimentsMetricSQLModelV2DTO",
     "ExperimentsMetricSQLModelV2DTOArray",
     "ExperimentsMetricSQLModelV2DTOData",
