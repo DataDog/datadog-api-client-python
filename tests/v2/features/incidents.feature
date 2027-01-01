@@ -2575,3 +2575,27 @@ Feature: Incidents
     When the request is sent
     Then the response status is 200 OK
     And the response "data.id" has the same value as "incident_transition_form.data.id"
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Import incident user-defined field values returns "Bad Request" response
+    Given operation "ImportIncidentUserDefinedFieldValues" enabled
+    And new "ImportIncidentUserDefinedFieldValues" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Import incident user-defined field values returns "Created" response
+    Given operation "ImportIncidentUserDefinedFieldValues" enabled
+    And new "ImportIncidentUserDefinedFieldValues" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:ddoghq/incident-app
+  Scenario: Import incident user-defined field values returns "Not Found" response
+    Given operation "ImportIncidentUserDefinedFieldValues" enabled
+    And new "ImportIncidentUserDefinedFieldValues" request
+    And request contains "field_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
