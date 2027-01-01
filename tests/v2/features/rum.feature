@@ -21,7 +21,7 @@ Feature: RUM
   @team:ddoghq/rum-backend
   Scenario: Aggregate RUM events returns "OK" response
     Given new "AggregateRUMEvents" request
-    And body with value {"compute": [{"aggregation": "pc90", "metric": "@view.time_spent", "type": "total"}], "filter": {"from": "now-15m", "query": "@type:view AND @session.type:user", "to": "now"}, "group_by": [{"facet": "@view.time_spent", "limit": 10, "total": false}], "options": {"timezone": "GMT"}, "page": { "limit": 25}}
+    And body with value {"compute": [{"aggregation": "pc90", "metric": "@view.time_spent", "type": "total"}], "filter": {"from": "now-15m", "query": "@type:view AND @session.type:user", "to": "now"}, "group_by": [{"facet": "@view.name", "limit": 10, "total": false}], "options": {"timezone": "GMT"}, "page": { "limit": 25}}
     When the request is sent
     Then the response status is 200 OK
     And the response "meta.status" is equal to "done"
