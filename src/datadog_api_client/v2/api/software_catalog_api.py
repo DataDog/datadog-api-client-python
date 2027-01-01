@@ -18,6 +18,8 @@ from datadog_api_client.v2.model.list_entity_catalog_response import ListEntityC
 from datadog_api_client.v2.model.relation_type import RelationType
 from datadog_api_client.v2.model.include_type import IncludeType
 from datadog_api_client.v2.model.entity_data import EntityData
+from datadog_api_client.v2.model.update_catalog_entity_response import UpdateCatalogEntityResponse
+from datadog_api_client.v2.model.update_catalog_entity_request import UpdateCatalogEntityRequest
 from datadog_api_client.v2.model.upsert_catalog_entity_response import UpsertCatalogEntityResponse
 from datadog_api_client.v2.model.upsert_catalog_entity_request import UpsertCatalogEntityRequest
 from datadog_api_client.v2.model.entity_v3 import EntityV3
@@ -262,6 +264,26 @@ class SoftwareCatalogApi:
             headers_map={
                 "accept": ["application/json"],
             },
+            api_client=api_client,
+        )
+
+        self._update_catalog_entity_endpoint = _Endpoint(
+            settings={
+                "response_type": (UpdateCatalogEntityResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/catalog/entity",
+                "operation_id": "update_catalog_entity",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (UpdateCatalogEntityRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
             api_client=api_client,
         )
 
@@ -726,6 +748,49 @@ class SoftwareCatalogApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._preview_catalog_entities_endpoint.call_with_http_info(**kwargs)
+
+    def update_catalog_entity(
+        self,
+        body: UpdateCatalogEntityRequest,
+    ) -> UpdateCatalogEntityResponse:
+        """Patch an entity.
+
+        Change only some fields of an existing entity in Software Catalog.
+        The request body uses the same entity format as ``POST`` , with only the fields to change.
+        Use ``POST`` to replace the whole entity.
+
+        This endpoint follows these rules:
+
+        #. Only the fields in the request change. A field that the entity does not have yet is added.
+        #. Objects merge key by key. Lists and single values are replaced as a whole.
+
+           * ``metadata.tags: ["a"]`` replaces the whole tag list. To add one tag, send the full list.
+           * Each ``extensions.<name>`` is replaced as a whole. A patch to one extension does not change the others.
+           * ``spec.interface.definition`` is replaced as a whole.
+
+        #. ``null`` removes a field. If a parent object becomes empty, it is removed too.
+
+           * ``null`` on ``apiVersion`` , ``kind`` , ``metadata.name`` , or ``metadata.namespace`` returns ``400``.
+           * ``null`` does not remove a value that the entity inherits from its parent ( ``metadata.inheritFrom`` ).
+             Software Catalog applies the parent value again. To change an inherited value, change the parent.
+
+        #. The server validates the merged entity with the same rules as ``POST``. It does not validate the patch alone.
+           If the merged entity is not valid, or ``apiVersion`` does not match the stored entity, the response is ``400``.
+        #. This endpoint supports only v3 entities that have a stored raw document. Other entities return ``400``.
+        #. This endpoint never creates an entity. If the entity does not exist, it returns ``404``.
+        #. The write is asynchronous. The response is ``202`` and contains the merged entity, like ``POST``.
+        #. The server does not check for concurrent changes, and the last write wins. If you send a patch before an
+           earlier write to the same entity finishes, the patch can undo that write, even if it changes other fields.
+
+        :param body: Partial entity JSON. ``apiVersion`` , ``kind`` , ``metadata.name`` , and ``metadata.namespace`` identify the entity.
+            If you omit ``metadata.namespace`` , it defaults to ``default``.
+        :type body: UpdateCatalogEntityRequest
+        :rtype: UpdateCatalogEntityResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._update_catalog_entity_endpoint.call_with_http_info(**kwargs)
 
     def upsert_catalog_entity(
         self,

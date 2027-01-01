@@ -12647,6 +12647,12 @@
       "type": "idempotent"
     }
   },
+  "UpdateCatalogEntity": {
+    "tag": "Software Catalog",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateChatGPTEnterpriseIntegrationAccount": {
     "tag": "ChatGPT Enterprise Integration",
     "undo": {
