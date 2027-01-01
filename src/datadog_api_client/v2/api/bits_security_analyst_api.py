@@ -37,6 +37,8 @@ from datadog_api_client.v2.model.security_agent_outreach_domain_add_request impo
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_request import (
     SecurityAgentOutreachRulesUpdateRequest,
 )
+from datadog_api_client.v2.model.security_agent_settings_response import SecurityAgentSettingsResponse
+from datadog_api_client.v2.model.security_agent_settings_update_request import SecurityAgentSettingsUpdateRequest
 from datadog_api_client.v2.model.security_agent_situational_knowledge_list_response import (
     SecurityAgentSituationalKnowledgeListResponse,
 )
@@ -322,6 +324,22 @@ class BitsSecurityAnalystApi:
                 "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
                 "endpoint_path": "/api/v2/security_monitoring/security_agent/outreach_policy",
                 "operation_id": "get_security_agent_outreach_policy",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={},
+            headers_map={
+                "accept": ["application/json"],
+            },
+            api_client=api_client,
+        )
+
+        self._get_security_agent_settings_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSettingsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/settings",
+                "operation_id": "get_security_agent_settings",
                 "http_method": "GET",
                 "version": "v2",
             },
@@ -680,6 +698,26 @@ class BitsSecurityAnalystApi:
             api_client=api_client,
         )
 
+        self._update_security_agent_settings_endpoint = _Endpoint(
+            settings={
+                "response_type": (SecurityAgentSettingsResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security_monitoring/security_agent/settings",
+                "operation_id": "update_security_agent_settings",
+                "http_method": "PATCH",
+                "version": "v2",
+            },
+            params_map={
+                "body": {
+                    "required": True,
+                    "openapi_types": (SecurityAgentSettingsUpdateRequest,),
+                    "location": "body",
+                },
+            },
+            headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
         self._update_security_agent_situational_knowledge_endpoint = _Endpoint(
             settings={
                 "response_type": (SecurityAgentSituationalKnowledgeResponse,),
@@ -992,6 +1030,19 @@ class BitsSecurityAnalystApi:
         """
         kwargs: Dict[str, Any] = {}
         return self._get_security_agent_outreach_policy_endpoint.call_with_http_info(**kwargs)
+
+    def get_security_agent_settings(
+        self,
+    ) -> SecurityAgentSettingsResponse:
+        """Get the Bits Security Analyst settings.
+
+        Get the organization's Bits Security Analyst settings, such as the lowest signal severity that Bits Security
+        Analyst investigates automatically. The organization must have Cloud SIEM: other organizations get a ``403``.
+
+        :rtype: SecurityAgentSettingsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        return self._get_security_agent_settings_endpoint.call_with_http_info(**kwargs)
 
     def get_security_agent_situational_knowledge(
         self,
@@ -1321,6 +1372,25 @@ class BitsSecurityAnalystApi:
         kwargs["body"] = body
 
         return self._update_security_agent_outreach_policy_rules_endpoint.call_with_http_info(**kwargs)
+
+    def update_security_agent_settings(
+        self,
+        body: SecurityAgentSettingsUpdateRequest,
+    ) -> SecurityAgentSettingsResponse:
+        """Update the Bits Security Analyst settings.
+
+        Update the organization's Bits Security Analyst settings. Only the settings in the request change. A change
+        takes effect within about one minute. Settings can be saved while Bits Security Analyst is turned off.
+        The organization must have Cloud SIEM: other organizations get a ``403``.
+
+        :param body: The settings to change.
+        :type body: SecurityAgentSettingsUpdateRequest
+        :rtype: SecurityAgentSettingsResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        kwargs["body"] = body
+
+        return self._update_security_agent_settings_endpoint.call_with_http_info(**kwargs)
 
     def update_security_agent_situational_knowledge(
         self,
