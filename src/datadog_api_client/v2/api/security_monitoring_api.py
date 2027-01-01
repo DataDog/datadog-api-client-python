@@ -114,6 +114,9 @@ from datadog_api_client.v2.model.io_c_triage_state import IoCTriageState
 from datadog_api_client.v2.model.get_io_c_indicator_response import GetIoCIndicatorResponse
 from datadog_api_client.v2.model.io_c_triage_write_response import IoCTriageWriteResponse
 from datadog_api_client.v2.model.io_c_triage_write_request import IoCTriageWriteRequest
+from datadog_api_client.v2.model.muted_indicators_list_response import MutedIndicatorsListResponse
+from datadog_api_client.v2.model.muted_indicator_sort_field import MutedIndicatorSortField
+from datadog_api_client.v2.model.muted_indicator_sort_order import MutedIndicatorSortOrder
 from datadog_api_client.v2.model.notification_rules_list_response import NotificationRulesListResponse
 from datadog_api_client.v2.model.notification_rule_response import NotificationRuleResponse
 from datadog_api_client.v2.model.create_notification_rule_parameters import CreateNotificationRuleParameters
@@ -3933,6 +3936,54 @@ class SecurityMonitoringApi:
                 },
             },
             headers_map={"accept": ["application/json"], "content_type": ["application/json"]},
+            api_client=api_client,
+        )
+
+        self._list_muted_indicators_endpoint = _Endpoint(
+            settings={
+                "response_type": (MutedIndicatorsListResponse,),
+                "auth": ["apiKeyAuth", "appKeyAuth", "AuthZ"],
+                "endpoint_path": "/api/v2/security/siem/muted-indicators",
+                "operation_id": "list_muted_indicators",
+                "http_method": "GET",
+                "version": "v2",
+            },
+            params_map={
+                "limit": {
+                    "validation": {
+                        "inclusive_maximum": 500,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "limit",
+                    "location": "query",
+                },
+                "offset": {
+                    "validation": {
+                        "inclusive_maximum": 2147483647,
+                    },
+                    "openapi_types": (int,),
+                    "attribute": "offset",
+                    "location": "query",
+                },
+                "query": {
+                    "openapi_types": (str,),
+                    "attribute": "query",
+                    "location": "query",
+                },
+                "sort": {
+                    "openapi_types": (MutedIndicatorSortField,),
+                    "attribute": "sort",
+                    "location": "query",
+                },
+                "order": {
+                    "openapi_types": (MutedIndicatorSortOrder,),
+                    "attribute": "order",
+                    "location": "query",
+                },
+            },
+            headers_map={
+                "accept": ["application/json"],
+            },
             api_client=api_client,
         )
 
@@ -9636,6 +9687,54 @@ class SecurityMonitoringApi:
         kwargs["body"] = body
 
         return self._list_multiple_rulesets_endpoint.call_with_http_info(**kwargs)
+
+    def list_muted_indicators(
+        self,
+        *,
+        limit: Union[int, UnsetType] = unset,
+        offset: Union[int, UnsetType] = unset,
+        query: Union[str, UnsetType] = unset,
+        sort: Union[MutedIndicatorSortField, UnsetType] = unset,
+        order: Union[MutedIndicatorSortOrder, UnsetType] = unset,
+    ) -> MutedIndicatorsListResponse:
+        """List muted indicators.
+
+        Get the known-good indicators that are muted for the organization, combining
+        the global known-good list maintained by Datadog with indicators muted by the
+        organization. Each indicator appears once.
+
+        :param limit: Number of results per page. Values outside 1 to 500 fall back to the default.
+        :type limit: int, optional
+        :param offset: Pagination offset.
+        :type offset: int, optional
+        :param query: Search query supporting the facets ``indicator`` , ``indicator_type`` , ``source`` , ``reason`` , and ``scope``
+            ( ``global`` or ``org`` ), with wildcards. Bare terms match against the indicator. ``scope:all`` is not a
+            valid filter and matches nothing; use ``scope:global AND scope:org`` for indicators muted both
+            globally and by the organization.
+        :type query: str, optional
+        :param sort: Field to sort by. When omitted, results are ordered by global popularity rank, then indicator.
+        :type sort: MutedIndicatorSortField, optional
+        :param order: Sort direction.
+        :type order: MutedIndicatorSortOrder, optional
+        :rtype: MutedIndicatorsListResponse
+        """
+        kwargs: Dict[str, Any] = {}
+        if limit is not unset:
+            kwargs["limit"] = limit
+
+        if offset is not unset:
+            kwargs["offset"] = offset
+
+        if query is not unset:
+            kwargs["query"] = query
+
+        if sort is not unset:
+            kwargs["sort"] = sort
+
+        if order is not unset:
+            kwargs["order"] = order
+
+        return self._list_muted_indicators_endpoint.call_with_http_info(**kwargs)
 
     def list_sample_log_generation_subscriptions(
         self,
