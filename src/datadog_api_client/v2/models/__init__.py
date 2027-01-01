@@ -13059,6 +13059,7 @@ from datadog_api_client.v2.model.security_agent_investigations_list_meta import 
 from datadog_api_client.v2.model.security_agent_investigations_list_response import (
     SecurityAgentInvestigationsListResponse,
 )
+from datadog_api_client.v2.model.security_agent_minimum_severity import SecurityAgentMinimumSeverity
 from datadog_api_client.v2.model.security_agent_outreach_domain_add_request import SecurityAgentOutreachDomainAddRequest
 from datadog_api_client.v2.model.security_agent_outreach_domain_add_request_data import (
     SecurityAgentOutreachDomainAddRequestData,
@@ -13091,6 +13092,13 @@ from datadog_api_client.v2.model.security_agent_outreach_rules_update_request_da
     SecurityAgentOutreachRulesUpdateRequestData,
 )
 from datadog_api_client.v2.model.security_agent_outreach_rules_update_type import SecurityAgentOutreachRulesUpdateType
+from datadog_api_client.v2.model.security_agent_settings_attributes import SecurityAgentSettingsAttributes
+from datadog_api_client.v2.model.security_agent_settings_data import SecurityAgentSettingsData
+from datadog_api_client.v2.model.security_agent_settings_response import SecurityAgentSettingsResponse
+from datadog_api_client.v2.model.security_agent_settings_type import SecurityAgentSettingsType
+from datadog_api_client.v2.model.security_agent_settings_update_attributes import SecurityAgentSettingsUpdateAttributes
+from datadog_api_client.v2.model.security_agent_settings_update_data import SecurityAgentSettingsUpdateData
+from datadog_api_client.v2.model.security_agent_settings_update_request import SecurityAgentSettingsUpdateRequest
 from datadog_api_client.v2.model.security_agent_situational_knowledge_attributes import (
     SecurityAgentSituationalKnowledgeAttributes,
 )
@@ -25303,6 +25311,7 @@ __all__ = [
     "SecurityAgentInvestigationVerdict",
     "SecurityAgentInvestigationsListMeta",
     "SecurityAgentInvestigationsListResponse",
+    "SecurityAgentMinimumSeverity",
     "SecurityAgentOutreachDomainAddRequest",
     "SecurityAgentOutreachDomainAddRequestData",
     "SecurityAgentOutreachDomainAddRequestDataAttributes",
@@ -25323,6 +25332,13 @@ __all__ = [
     "SecurityAgentOutreachRulesUpdateRequest",
     "SecurityAgentOutreachRulesUpdateRequestData",
     "SecurityAgentOutreachRulesUpdateType",
+    "SecurityAgentSettingsAttributes",
+    "SecurityAgentSettingsData",
+    "SecurityAgentSettingsResponse",
+    "SecurityAgentSettingsType",
+    "SecurityAgentSettingsUpdateAttributes",
+    "SecurityAgentSettingsUpdateData",
+    "SecurityAgentSettingsUpdateRequest",
     "SecurityAgentSituationalKnowledgeAttributes",
     "SecurityAgentSituationalKnowledgeCreateAttributes",
     "SecurityAgentSituationalKnowledgeCreateData",

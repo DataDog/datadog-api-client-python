@@ -8092,6 +8092,12 @@
       "type": "safe"
     }
   },
+  "GetSecurityAgentSettings": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetSecurityAgentSituationalKnowledge": {
     "tag": "Bits Security Analyst",
     "undo": {
@@ -13720,6 +13726,12 @@
     }
   },
   "UpdateSecurityAgentOutreachPolicyRules": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityAgentSettings": {
     "tag": "Bits Security Analyst",
     "undo": {
       "type": "idempotent"
